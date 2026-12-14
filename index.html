@@ -353,10 +353,12 @@ async function archive(name,doc,pk){
   const url='https://graph.microsoft.com/v1.0/drives/'+REC.driveId+'/items/'+REC.parentId+':/'+encodeURIComponent(MS.folder)+'/'+encodeURIComponent(fn)+':/content?@microsoft.graph.conflictBehavior=rename';
   const r=await fetch(url,{method:'PUT',headers:{Authorization:'Bearer '+t,'Content-Type':'application/pdf'},body:doc.output('arraybuffer')});
   if(!r.ok)return 'NOT FILED IN TEAMS (error '+r.status+'). Tell Hayden.';
-  for(const k of (pk||[])){const jn=ds+' '+safe(k.payload.record.who)+' '+k.payload.record.endorsementForm+' - signed record '+k.payload.id.slice(0,8)+'.json';
-   const jr=await fetch('https://graph.microsoft.com/v1.0/drives/'+REC.driveId+'/items/'+REC.parentId+':/'+encodeURIComponent(MS.folder)+'/'+encodeURIComponent(jn)+':/content?@microsoft.graph.conflictBehavior=rename',{method:'PUT',headers:{Authorization:'Bearer '+t,'Content-Type':'application/json'},body:JSON.stringify(k,null,2)});
-   if(!jr.ok)return 'NOT FILED IN TEAMS (signed record, error '+jr.status+'). The PDF was filed but not its signed record. Tell Hayden.'}
-  return 'Copy filed in Teams: Endorsements / '+MS.folder+(pk&&pk.length?' (PDF and '+pk.length+' signed record'+(pk.length>1?'s':'')+')':'')+'.'}
+  if(pk&&pk.length){const one=pk.length===1,k=pk[0];
+   const jn=one?ds+' '+safe(k.payload.record.who)+' '+k.payload.record.endorsementForm+' - signed record '+k.payload.id.slice(0,8)+'.json':fn.replace(/\.pdf$/i,'')+' - signed records.json';
+   const body=one?k:{format:'aeroguard-esign-bundle/1',created:new Date().toISOString(),count:pk.length,records:pk};
+   const jr=await fetch('https://graph.microsoft.com/v1.0/drives/'+REC.driveId+'/items/'+REC.parentId+':/'+encodeURIComponent(MS.folder)+'/'+encodeURIComponent(jn)+':/content?@microsoft.graph.conflictBehavior=rename',{method:'PUT',headers:{Authorization:'Bearer '+t,'Content-Type':'application/json'},body:JSON.stringify(body,null,2)});
+   if(!jr.ok)return 'NOT FILED IN TEAMS (signed records, error '+jr.status+'). The PDF was filed but not its signed records. Tell Hayden.'}
+  return 'Copy filed in Teams: Endorsements / '+MS.folder+(pk&&pk.length?' (PDF and its signed record'+(pk.length>1?'s, '+pk.length+' in one file':'')+')':'')+'.'}
  catch(e){return 'NOT FILED IN TEAMS ('+((e&&(e.name+': '+e.message))||'unknown error')+'). Tell Hayden.'}}
 $('signin').onclick=()=>loadMs(true);
 window.addEventListener('load',()=>{setTimeout(()=>loadMs(false),0)});
