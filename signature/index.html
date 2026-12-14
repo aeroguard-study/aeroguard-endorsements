@@ -1,0 +1,278 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>E-Signature | AeroGuard Ground Training</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Caveat:wght@600&family=Dancing+Script:wght@600&family=Nunito+Sans:wght@400;600;700;800&display=swap">
+<style>
+:root{--bg:#f4f1ea;--fg:#1d1d1f;--mut:#63605a;--card:#fff;--line:#ddd6c8;--or:#e8890c;--navy:#14233b;--soft:#faf7f0;--ok:#1e7a46;--okb:#e6f4ec;--warn:#8a5a00;--warnb:#fff3d6;--bad:#a12626;--badb:#fbe7e7;--tb:#fff;--tf:#1d1d1f;--th:#0000000f}
+:root[data-theme=dark]{--bg:#121416;--fg:#f0ece4;--mut:#a8a39a;--card:#1d2023;--line:#33373b;--soft:#181b1e;--ok:#6cd39b;--okb:#12301f;--warn:#f0c15c;--warnb:#33290f;--bad:#f08a8a;--badb:#3a1818;--tb:#0c1522;--tf:#fff;--th:#ffffff1f;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 "Nunito Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.pad{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.in{max-width:1100px;margin:0 auto}
+.top{position:sticky;top:0;z-index:20;background:var(--tb);color:var(--tf);border-bottom:3px solid var(--or);box-shadow:0 1px 10px rgba(0,0,0,.1);padding-top:env(safe-area-inset-top,0px)}
+.top .in{display:flex;align-items:center;gap:14px;min-height:60px;flex-wrap:wrap;padding-block:8px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+.brand img{height:34px;background:#fff;border-radius:4px;padding:2px 6px}
+.brand b{font-size:17px}
+.sp{flex:1}
+.btn{font:700 14px "Nunito Sans",system-ui,sans-serif;min-height:40px;padding:8px 16px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+.btn:hover{border-color:var(--or)}.btn:focus-visible{outline:3px solid var(--or)}
+.btn.pri{background:var(--or);border-color:var(--or);color:#1a1100}
+.btn.pri:disabled,.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.sm{min-height:32px;padding:4px 12px;font-size:13px}
+h1{font-size:clamp(26px,4vw,36px);margin:26px 0 4px;line-height:1.15}
+.lead{color:var(--mut);margin:0 0 18px;max-width:75ch}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 18px;border-bottom:1px solid var(--line)}
+.tabs button{font:700 14px inherit;font-family:inherit;border:0;background:none;color:var(--mut);padding:10px 14px;cursor:pointer;border-bottom:3px solid transparent}
+.tabs button[aria-selected=true]{color:var(--fg);border-bottom-color:var(--or)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:18px}
+.card h2{margin:0 0 4px;font-size:19px}.card h3{margin:14px 0 6px;font-size:15px}
+.mut{color:var(--mut);font-size:13.5px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+label{display:block;font-weight:700;font-size:13px;margin-bottom:4px}
+input[type=text],input[type=datetime-local],input[type=number],select,textarea{width:100%;font:inherit;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--or);outline-offset:0}
+textarea{min-height:84px;resize:vertical}
+.req:after{content:" *";color:var(--bad)}
+.sigtabs{display:flex;gap:8px;margin:10px 0}
+.sigtabs button{border-radius:18px}
+.sigtabs button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+canvas{max-width:100%;background:#fff;border:1px dashed #999;border-radius:8px;touch-action:none;display:block}
+.fonts{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.fonts button{background:#fff;color:#111;border:2px solid var(--line);border-radius:8px;padding:2px 12px;font-size:28px;line-height:1.5;cursor:pointer}
+.fonts button[aria-pressed=true]{border-color:var(--or)}
+.note{border-radius:10px;padding:10px 14px;margin:10px 0;font-size:14px}
+.note.ok{background:var(--okb);color:var(--ok)}.note.warn{background:var(--warnb);color:var(--warn)}.note.bad{background:var(--badb);color:var(--bad)}
+.who{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.av{width:38px;height:38px;border-radius:50%;background:var(--or);color:#1a1100;display:grid;place-items:center;font-weight:800}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.tbl{overflow-x:auto}
+.badge{display:inline-block;font-size:12px;font-weight:800;border-radius:10px;padding:2px 9px}
+.badge.ok{background:var(--okb);color:var(--ok)}.badge.warn{background:var(--warnb);color:var(--warn)}.badge.bad{background:var(--badb);color:var(--bad)}
+.rec{border:2px solid var(--navy);border-radius:10px;padding:18px;background:#fff;color:#111}
+.rec h3{margin:0 0 2px;font-size:18px;color:#14233b}
+.rec dl{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:6px 14px;margin:12px 0}
+.rec dt{font-weight:800;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:#555}
+.rec dd{margin:0;overflow-wrap:anywhere}
+.rec .sigblock{border-top:2px solid #14233b;margin-top:14px;padding-top:10px}
+.rec .sigblock img{max-width:300px;width:100%;display:block;border-bottom:1px solid #111;margin:6px 0}
+.rec .hash{font:12px/1.4 ui-monospace,Consolas,monospace;color:#444;overflow-wrap:anywhere}
+.rec .void{color:#a12626;font-weight:800}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.hide{display:none!important}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:600}
+.chk input{margin-top:4px;width:18px;height:18px;flex:none}
+details{margin:8px 0}summary{cursor:pointer;font-weight:700}
+@media print{.top,.tabs,.actions,.noprint,.card:not(.printme),h1,.lead,footer{display:none!important}body{background:#fff}.card.printme{border:0;padding:0}.rec{border-color:#000}}
+</style>
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("aeroguard-aom-theme")||"light")}catch(e){}</script></head><body>
+<div class="top pad"><div class="in"><a class="brand" href="../hub/"><img src="logo.png" alt="AeroGuard Flight Training Center"><b>Ground Training</b></a><div class="sp"></div><button class="btn sm" id="theme" type="button">Night mode</button></div></div>
+<main class="pad"><div class="in">
+<h1>E-Signature</h1>
+<p class="lead">Sign training records and endorsements electronically, built around the key elements of FAA Advisory Circular 120-78B (Electronic Signatures, Electronic Recordkeeping, and Electronic Manuals). Sign in, adopt your signature, review the record, and sign. A signed record is locked; corrections are made with a new, superseding entry.</p>
+
+<div class="card" id="authcard"><div class="who" id="who"><span class="mut" id="whotxt">Checking sign-in…</span></div><div id="authnote"></div></div>
+
+<div class="tabs" role="tablist" aria-label="E-signature sections">
+<button role="tab" aria-selected="true" data-t="sign">1. My signature</button>
+<button role="tab" aria-selected="false" data-t="rec">2. Record &amp; sign</button>
+<button role="tab" aria-selected="false" data-t="arc">3. Archive</button>
+<button role="tab" aria-selected="false" data-t="ver">4. Verify</button>
+<button role="tab" aria-selected="false" data-t="acc">5. AC 120-78B checklist</button>
+</div>
+
+<!-- TAB 1 -->
+<section id="t-sign">
+<div class="card"><h2>Adopt your signature</h2>
+<p class="mut">Your signature is unique to you, kept on this device, and only applied when you deliberately sign a record. Draw it or type it, then adopt it. (AC 120-78B 2.1.2.1, 2.1.2.5)</p>
+<div id="cursig" class="hide"><h3>Current adopted signature</h3><img id="cursigimg" alt="Your adopted signature" style="background:#fff;max-width:320px;width:100%;border:1px solid var(--line);border-radius:8px"><p class="mut" id="cursigmeta"></p></div>
+<div class="sigtabs"><button class="btn sm" id="mDraw" aria-pressed="true" type="button">Draw</button><button class="btn sm" id="mType" aria-pressed="false" type="button">Type</button></div>
+<div id="pDraw"><canvas id="pad" width="600" height="200" aria-label="Signature drawing area. Use mouse, finger or stylus."></canvas><div class="actions"><button class="btn sm" id="clr" type="button">Clear</button></div></div>
+<div id="pType" class="hide"><label for="typed">Type your full name</label><input type="text" id="typed" autocomplete="off"><div class="fonts" id="fonts"></div></div>
+<div class="actions"><button class="btn pri" id="adopt" type="button" disabled>Adopt this as my signature</button></div>
+<div id="adoptmsg"></div></div>
+</section>
+
+<!-- TAB 2 -->
+<section id="t-rec" class="hide">
+<div class="card" id="formcard"><h2>Record to sign</h2>
+<p class="mut">Fields follow the key elements of an electronic record (AC 120-78B 3.1.1): what happened, when, where, who was involved, and the certification.</p>
+<div id="corrbox" class="note warn hide"></div>
+<div class="row">
+<div><label class="req" for="f_type">Record type</label><select id="f_type"><option value="">Select…</option><option>Endorsement (logbook or training record)</option><option>Certification of training / lesson completion</option><option>Knowledge test or stage check result</option><option>Ground instruction given</option><option>Other training record</option></select></div>
+<div><label class="req" for="f_when">Date and time of event</label><input type="datetime-local" id="f_when"></div>
+<div><label class="req" for="f_where">Location</label><input type="text" id="f_where" placeholder="e.g. KGTU Georgetown, TX"></div>
+<div><label class="req" for="f_who">Student / person involved</label><input type="text" id="f_who" placeholder="Full name"></div>
+<div><label for="f_cert">Student certificate number (if applicable)</label><input type="text" id="f_cert"></div>
+<div><label for="f_ac">Aircraft type and registration (if applicable)</label><input type="text" id="f_ac" placeholder="e.g. Piper PA-28-181, N123AG"></div>
+<div><label for="f_hrs">Hours of instruction (if applicable)</label><input type="number" id="f_hrs" min="0" step="0.1"></div>
+<div><label for="f_res">Result</label><select id="f_res"><option>Not applicable</option><option>Satisfactory / Pass</option><option>Unsatisfactory / Fail</option></select></div>
+</div>
+<div style="margin-top:14px"><label class="req" for="f_desc">Subject / course module / endorsement text</label><textarea id="f_desc" placeholder="Describe what is being certified, including the course module or subject and any regulation reference."></textarea></div>
+<div id="reasonwrap" class="hide" style="margin-top:14px"><label class="req" for="f_reason">Reason for correction</label><input type="text" id="f_reason"></div>
+<div class="actions"><button class="btn pri" id="review" type="button">Review before signing</button><button class="btn" id="reset" type="button">Clear form</button></div>
+<div id="formmsg"></div></div>
+
+<div class="card hide printme" id="revcard"><h2 id="revh">Review and sign</h2>
+<div id="revbody"></div>
+<div id="signarea">
+<h3>Statement of intent</h3>
+<label class="chk" for="intent"><input type="checkbox" id="intent"><span>I have reviewed this entire record. By clicking "Sign record" I intend to apply my electronic signature to it, and I understand it cannot be edited afterward without a new, superseding entry.</span></label>
+<div class="actions"><button class="btn pri" id="dosign" type="button" disabled>Sign record</button><button class="btn" id="back" type="button">Back to edit</button></div>
+<div id="signmsg"></div></div>
+<div id="donearea" class="hide"><div class="note ok" id="donenote"></div>
+<div class="actions"><button class="btn pri" id="dl" type="button">Download signed record (.json)</button><button class="btn" id="pr" type="button">Print / save as PDF</button><button class="btn" id="newrec" type="button">New record</button></div></div>
+</div>
+</section>
+
+<!-- TAB 3 -->
+<section id="t-arc" class="hide"><div class="card"><h2>Archive</h2>
+<p class="mut">Signed records stored in this browser for the signed-in account. Signed entries are never edited here. Download copies and keep them in AeroGuard's official record system as well (see checklist, tab 5).</p>
+<div class="tbl"><table><thead><tr><th>Signed</th><th>Type</th><th>Student</th><th>Status</th><th></th></tr></thead><tbody id="arcbody"></tbody></table></div><p class="mut hide" id="arcempty">No signed records yet.</p></div>
+<div class="card hide printme" id="arcview"><h2>Record</h2><div id="arcviewbody"></div><div class="actions"><button class="btn" id="arcclose" type="button">Close</button><button class="btn" id="arcprint" type="button">Print / save as PDF</button></div></div>
+</section>
+
+<!-- TAB 4 -->
+<section id="t-ver" class="hide"><div class="card"><h2>Verify a signed record</h2>
+<p class="mut">Check that a downloaded signed record (.json) is unaltered and that the signature matches the signer's key. Works for any file, no sign-in needed.</p>
+<input type="file" id="vfile" accept="application/json,.json"><div id="vout"></div></div></section>
+
+<!-- TAB 5 -->
+<section id="t-acc" class="hide"><div class="card"><h2>AC 120-78B checklist</h2>
+<p class="mut">What this tool does for each key element of an electronic signature (AC paragraphs 2.1.2 and 2.2), and what still has to be handled by AeroGuard. This tool is a signing aid. It does not by itself make AeroGuard compliant, and it is not FAA approval.</p>
+<div class="tbl"><table><thead><tr><th>AC ¶</th><th>Requirement</th><th>Status</th><th>How</th></tr></thead><tbody id="chk"></tbody></table></div>
+<h3>Applicability</h3>
+<p>Under AC 120-78B ¶1.9.5, parts 61, 63, 65 and 91 (not 91K) need no formal FAA approval, acceptance or authorization for electronic signatures, though the FAA recommends following the AC. Parts 141, 142 and 147 need OpSpec/LOA A025 authorization and FAA acceptance for electronic records and the signatures on them (¶1.9.2, ¶1.9.3). Which one applies to a given record is for AeroGuard's chief instructor and FAA principal inspector to decide.</p>
+<h3>Limits to know about</h3>
+<ul><li>Keys and the archive live in this browser profile. They are not a server-side recordkeeping system, backup (¶3.2.7) or audit trail.</li>
+<li>The signature is tamper-evident: any change to a signed record fails verification. It cannot stop someone from copying and editing a file.</li>
+<li>There is no certificate authority or trusted timestamp, so this is not a PKI digital signature in the sense of ¶2.1.1.1.</li>
+<li>Written policies, named responsible personnel, user training, QC and auditing (¶2.2.11, ¶2.2.12) are procedures AeroGuard must document.</li></ul></div></section>
+</div></main>
+<footer class="pad"><div class="in mut" style="padding-block:10px 30px">AeroGuard Ground Training. Built to follow FAA AC 120-78B (12/11/24). Not an FAA-approved system.</div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@azure/msal-browser@2.38.3/lib/msal-browser.min.js"></script>
+<script>
+(function(){
+'use strict';
+var $=function(i){return document.getElementById(i)};
+var MS={cid:'172b7e73-62e2-42e1-bdb7-8fd2c7494556',tid:'08e61745-5193-422e-b98f-80de1f581f6c',scopes:['User.Read']};
+var LOCAL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&/[?&]demo=1/.test(location.search);
+var user=null,pca=null,mode='draw',font='Dancing Script',drawn=false,adopted=null,pending=null,supersedes=null,lastPkg=null;
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function msg(id,cls,t){$(id).innerHTML=t?'<div class="note '+cls+'">'+esc(t)+'</div>':''}
+// theme
+(function(){var r=document.documentElement,b=$('theme');function l(){b.textContent=r.getAttribute('data-theme')==='dark'?'Day mode':'Night mode'}b.onclick=function(){var n=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('aeroguard-aom-theme',n)}catch(e){}l()};l()})();
+// tabs
+function showTab(t){document.querySelectorAll('.tabs button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.t===t)});['sign','rec','arc','ver','acc'].forEach(function(x){$('t-'+x).classList.toggle('hide',x!==t)});if(t==='arc')renderArchive()}
+document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){showTab(b.dataset.t)}});
+// ---------- crypto helpers ----------
+function b64(buf){var a=new Uint8Array(buf),s='';for(var i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s)}
+function unb64(s){var b=atob(s),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
+function hex(buf){return Array.prototype.map.call(new Uint8Array(buf),function(x){return('0'+x.toString(16)).slice(-2)}).join('')}
+function canon(v){if(v===null||typeof v!=='object')return JSON.stringify(v);if(Array.isArray(v))return'['+v.map(canon).join(',')+']';return'{'+Object.keys(v).sort().map(function(k){return JSON.stringify(k)+':'+canon(v[k])}).join(',')+'}'}
+var enc=new TextEncoder();
+async function sha256(bytes){return hex(await crypto.subtle.digest('SHA-256',bytes))}
+// ---------- IndexedDB ----------
+var dbp=null;
+function db(){if(dbp)return dbp;dbp=new Promise(function(res,rej){var r=indexedDB.open('aeroguard-esign',1);r.onupgradeneeded=function(){var d=r.result;d.createObjectStore('keys',{keyPath:'oid'});d.createObjectStore('sigs',{keyPath:'oid'});var a=d.createObjectStore('archive',{keyPath:'id'});a.createIndex('oid','oid')};r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}});return dbp}
+function tx(store,mode,fn){return db().then(function(d){return new Promise(function(res,rej){var t=d.transaction(store,mode),s=t.objectStore(store),q=fn(s);t.oncomplete=function(){res(q&&q.result)};t.onerror=function(){rej(t.error)}})})}
+var dbGet=function(s,k){return tx(s,'readonly',function(o){return o.get(k)})};
+var dbPut=function(s,v){return tx(s,'readwrite',function(o){return o.put(v)})};
+var dbAllByOid=function(oid){return tx('archive','readonly',function(o){return o.index('oid').getAll(oid)})};
+async function signerKey(oid){var k=await dbGet('keys',oid);if(k)return k;var kp=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},false,['sign','verify']);var jwk=await crypto.subtle.exportKey('jwk',kp.publicKey);k={oid:oid,priv:kp.privateKey,pub:kp.publicKey,jwk:{kty:jwk.kty,crv:jwk.crv,x:jwk.x,y:jwk.y},created:new Date().toISOString()};await dbPut('keys',k);return k}
+// ---------- sign-in ----------
+function setUser(u){user=u;var w=$('who');if(!u){w.innerHTML='<span>Sign in with your AeroGuard Microsoft account to adopt a signature and sign records.</span><button class="btn pri" id="si" type="button">Sign in with Microsoft</button>';$('si').onclick=signIn;lock(true);return}
+w.innerHTML='<div class="av">'+esc((u.name||'?').trim().charAt(0).toUpperCase())+'</div><div><b>'+esc(u.name)+'</b><div class="mut">'+esc(u.email)+' · signed in</div></div><div class="sp"></div><button class="btn sm" id="so" type="button">Sign out</button>';$('so').onclick=signOut;lock(false);loadSig();}
+function lock(on){['adopt','review','dosign'].forEach(function(i){if(on)$(i).disabled=true});$('review').disabled=on;if(!on)updAdopt()}
+async function initAuth(){
+ if(LOCAL){setUser({name:'Demo Instructor',email:'demo@example.test',oid:'demo-oid-0001',tid:MS.tid,iat:Math.floor(Date.now()/1000)});return}
+ if(!window.msal){setUser(null);msg('authnote','bad','Microsoft sign-in did not load. Check your connection and reload.');return}
+ try{pca=new window.msal.PublicClientApplication({auth:{clientId:MS.cid,authority:'https://login.microsoftonline.com/'+MS.tid,redirectUri:location.origin+location.pathname},cache:{cacheLocation:'localStorage'}});if(pca.initialize)await pca.initialize();var r=await pca.handleRedirectPromise();var acc=(r&&r.account)||pca.getAllAccounts()[0];
+  if(acc){var c=acc.idTokenClaims||{};if(acc.tenantId&&acc.tenantId!==MS.tid){setUser(null);msg('authnote','bad','This account is not in the AeroGuard tenant, so it cannot sign.');return}
+   setUser({name:acc.name||acc.username,email:acc.username,oid:acc.localAccountId,tid:acc.tenantId,iat:c.iat||0})}else setUser(null)}catch(e){setUser(null);msg('authnote','bad','Sign-in error: '+(e&&e.message?e.message:'unknown')+'. If this says the reply address is not registered, the app registration needs this page added as a redirect URI.')}}
+async function signIn(){if(!pca)return;try{await pca.loginRedirect({scopes:MS.scopes,prompt:'select_account'})}catch(e){msg('authnote','bad','Could not start sign-in.')}}
+async function signOut(){if(LOCAL){setUser(null);return}try{await pca.logoutRedirect({postLogoutRedirectUri:location.href})}catch(e){setUser(null)}}
+function fresh(){return LOCAL||(user&&user.iat&&(Date.now()/1000-user.iat)<12*3600)}
+// ---------- signature pad ----------
+var cv=$('pad'),cx=cv.getContext('2d');
+function blank(){cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height);cx.strokeStyle='#ddd';cx.beginPath();cx.moveTo(30,150);cx.lineTo(570,150);cx.stroke();drawn=false}
+cx.lineCap='round';cx.lineJoin='round';blank();
+var down=false,last=null;
+function pos(e){var r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*cv.width/r.width,y:(e.clientY-r.top)*cv.height/r.height}}
+cv.addEventListener('pointerdown',function(e){down=true;last=pos(e);cv.setPointerCapture(e.pointerId);e.preventDefault()});
+cv.addEventListener('pointermove',function(e){if(!down)return;var p=pos(e);cx.strokeStyle='#0b1b4a';cx.lineWidth=3;cx.beginPath();cx.moveTo(last.x,last.y);cx.lineTo(p.x,p.y);cx.stroke();last=p;drawn=true;updAdopt()});
+['pointerup','pointercancel'].forEach(function(n){cv.addEventListener(n,function(){down=false})});
+$('clr').onclick=function(){blank();updAdopt()};
+var FONTS=['Dancing Script','Allura','Caveat'];
+FONTS.forEach(function(f){var b=document.createElement('button');b.type='button';b.style.fontFamily='"'+f+'",cursive';b.textContent='Signature';b.setAttribute('aria-label','Style '+f);b.setAttribute('aria-pressed',f===font);b.onclick=function(){font=f;document.querySelectorAll('#fonts button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});updTyped()};b.dataset.f=f;$('fonts').appendChild(b)});
+function setMode(m){mode=m;$('mDraw').setAttribute('aria-pressed',m==='draw');$('mType').setAttribute('aria-pressed',m==='type');$('pDraw').classList.toggle('hide',m!=='draw');$('pType').classList.toggle('hide',m!=='type');if(m==='type'&&!$('typed').value&&user)$('typed').value=user.name;updTyped();updAdopt()}
+$('mDraw').onclick=function(){setMode('draw')};$('mType').onclick=function(){setMode('type')};
+$('typed').oninput=function(){updTyped();updAdopt()};
+function updTyped(){document.querySelectorAll('#fonts button').forEach(function(b){b.textContent=$('typed').value||'Signature'})}
+function updAdopt(){$('adopt').disabled=!user||(mode==='draw'?!drawn:!$('typed').value.trim())}
+async function sigDataUrl(){if(mode==='draw')return cv.toDataURL('image/png');var c=document.createElement('canvas');c.width=600;c.height=200;var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,600,200);await document.fonts.load('64px "'+font+'"');x.fillStyle='#0b1b4a';x.textBaseline='middle';var t=$('typed').value.trim(),sz=84;x.font=sz+'px "'+font+'"';while(x.measureText(t).width>560&&sz>20){sz-=4;x.font=sz+'px "'+font+'"'}x.fillText(t,20,100);return c.toDataURL('image/png')}
+$('adopt').onclick=async function(){if(!user)return;try{var url=await sigDataUrl();var h=await sha256(await (await fetch(url)).arrayBuffer());await signerKey(user.oid);adopted={oid:user.oid,img:url,sha:h,at:new Date().toISOString(),how:mode==='draw'?'drawn':'typed'};await dbPut('sigs',adopted);showSig();msg('adoptmsg','ok','Signature adopted. It will only be applied when you sign a record.')}catch(e){msg('adoptmsg','bad','Could not save your signature in this browser: '+(e.message||e))}};
+async function loadSig(){try{adopted=await dbGet('sigs',user.oid)||null}catch(e){adopted=null}showSig()}
+function showSig(){$('cursig').classList.toggle('hide',!adopted);if(adopted){$('cursigimg').src=adopted.img;$('cursigmeta').textContent='Adopted '+new Date(adopted.at).toLocaleString()+' ('+adopted.how+'). Adopt a new one at any time; records already signed keep the signature they were signed with.'}}
+// ---------- record form ----------
+var F=['type','when','where','who','cert','ac','hrs','res','desc'];
+function nowLocal(){var d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16)}
+function resetForm(){F.forEach(function(k){var e=$('f_'+k);if(e.tagName==='SELECT')e.selectedIndex=0;else e.value=''});$('f_when').value=nowLocal();$('f_reason').value='';supersedes=null;$('corrbox').classList.add('hide');$('reasonwrap').classList.add('hide');$('revcard').classList.add('hide');$('formcard').classList.remove('hide');pending=null;lastPkg=null;$('intent').checked=false;$('dosign').disabled=true;$('signarea').classList.remove('hide');$('donearea').classList.add('hide');msg('formmsg','',''); msg('signmsg','','')}
+$('reset').onclick=resetForm;$('newrec').onclick=resetForm;
+function readRecord(){var r={};F.forEach(function(k){r[k]=($('f_'+k).value||'').trim()});if(r.when){r.whenLocal=r.when;r.whenUtc=new Date(r.when).toISOString()}delete r.when;if(supersedes){r.supersedes=supersedes.id;r.correctionReason=$('f_reason').value.trim()}return r}
+function recHtml(p,extra){var r=p.record,s=p.signer;var rows=[['Record type',r.type],['Date / time of event',r.whenLocal?new Date(r.whenUtc).toLocaleString()+' ('+r.whenUtc+')':''],['Location',r.where],['Student / person',r.who],['Certificate no.',r.cert],['Aircraft',r.ac],['Hours',r.hrs],['Result',r.res],['Subject / certification',r.desc]];if(r.supersedes){rows.push(['Supersedes record',r.supersedes]);rows.push(['Reason for correction',r.correctionReason])}
+ var h='<div class="rec"><h3>AeroGuard Flight Training Center</h3><div class="mut" style="color:#555">Training record'+(extra&&extra.status?' · '+extra.status:'')+'</div><dl>';rows.forEach(function(x){if(x[1])h+='<dt>'+esc(x[0])+'</dt><dd>'+esc(x[1]).replace(/\n/g,'<br>')+'</dd>'});h+='</dl>';
+ h+='<div class="sigblock"><div><b>'+esc(p.intent)+':</b> '+esc(s.name)+' ('+esc(s.email)+')</div>';if(extra&&extra.img)h+='<img src="'+extra.img+'" alt="Signature of '+esc(s.name)+'">';else h+='<div class="mut" style="color:#555;margin:8px 0">[Signature will appear here when signed]</div>';
+ if(p.signedAt)h+='<div>Signed '+esc(new Date(p.signedAt).toLocaleString())+' ('+esc(p.signedAt)+')</div>';if(extra&&extra.sha)h+='<div class="hash">Record SHA-256: '+esc(extra.sha)+'<br>Signature: ECDSA P-256 / SHA-256<br>Record ID: '+esc(p.id)+'</div>';if(extra&&extra.superseded)h+='<div class="void">SUPERSEDED: this record was invalidated by a later correction.</div>';h+='</div></div>';return h}
+function buildPayload(rec){return{v:1,id:crypto.randomUUID(),record:rec,intent:'Certified by',attestation:$('intent').parentNode.textContent.trim(),signer:{name:user.name,email:user.email,oid:user.oid,tid:user.tid},signedAt:null,signatureImageSha256:adopted?adopted.sha:null,publicKey:null}}
+$('review').onclick=async function(){msg('formmsg','','');if(!user){msg('formmsg','bad','Sign in first.');return}if(!fresh()){msg('formmsg','warn','Your sign-in is more than 12 hours old. Sign in again to sign records.');return}if(!adopted){msg('formmsg','warn','Adopt your signature first (tab 1).');return}
+ var rec=readRecord(),miss=[];if(!rec.type)miss.push('record type');if(!rec.whenUtc)miss.push('date and time');if(!rec.where)miss.push('location');if(!rec.who)miss.push('student');if(!rec.desc)miss.push('subject / certification');if(supersedes&&!rec.correctionReason)miss.push('reason for correction');if(miss.length){msg('formmsg','bad','Please complete: '+miss.join(', ')+'.');return}
+ pending=buildPayload(rec);$('revh').textContent='Review before signing';$('revbody').innerHTML=recHtml(pending,null);$('formcard').classList.add('hide');$('revcard').classList.remove('hide');$('intent').checked=false;$('dosign').disabled=true;$('signarea').classList.remove('hide');$('donearea').classList.add('hide');window.scrollTo(0,0)};
+$('back').onclick=function(){$('revcard').classList.add('hide');$('formcard').classList.remove('hide')};
+$('intent').onchange=function(){$('dosign').disabled=!$('intent').checked};
+// ---------- sign ----------
+$('dosign').onclick=async function(){msg('signmsg','','');try{if(!user||!fresh()){msg('signmsg','bad','Sign-in expired. Sign in again.');return}if(!adopted||adopted.oid!==user.oid){msg('signmsg','bad','No adopted signature for this account.');return}if(!$('intent').checked)return;
+ $('dosign').disabled=true;var k=await signerKey(user.oid);var p=JSON.parse(JSON.stringify(pending));p.signedAt=new Date().toISOString();p.signatureImageSha256=adopted.sha;p.publicKey=k.jwk;
+ var bytes=enc.encode(canon(p));var sig=await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},k.priv,bytes);var sha=await sha256(bytes);
+ var pkg={format:'aeroguard-esign/1',payload:p,sha256:sha,algorithm:'ECDSA-P256-SHA256',signature:b64(sig),signatureImage:adopted.img};
+ await dbPut('archive',{id:p.id,oid:user.oid,pkg:pkg,status:'valid',signedAt:p.signedAt});
+ if(supersedes){var old=await dbGet('archive',supersedes.id);if(old){old.status='superseded';old.supersededBy=p.id;await dbPut('archive',old)}}
+ lastPkg=pkg;$('revh').textContent='Signed record';$('revbody').innerHTML=recHtml(p,{img:adopted.img,sha:sha});$('signarea').classList.add('hide');$('donearea').classList.remove('hide');$('donenote').textContent='Signed and locked. '+user.name+' signed this record at '+new Date(p.signedAt).toLocaleString()+'. It cannot be edited; use Archive, then Correct, to supersede it.';supersedes=null;pending=null}catch(e){msg('signmsg','bad','Signing failed: '+(e.message||e));$('dosign').disabled=false}};
+function dl(pkg){var b=new Blob([JSON.stringify(pkg,null,2)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='signed-record-'+pkg.payload.id.slice(0,8)+'.json';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
+$('dl').onclick=function(){if(lastPkg)dl(lastPkg)};$('pr').onclick=function(){window.print()};
+// ---------- verify ----------
+async function verifyPkg(pkg){var out={hash:false,sig:false,err:null};try{if(!pkg||pkg.format!=='aeroguard-esign/1')throw new Error('Not an AeroGuard signed record.');var bytes=enc.encode(canon(pkg.payload));out.hash=(await sha256(bytes))===pkg.sha256;var key=await crypto.subtle.importKey('jwk',pkg.payload.publicKey,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);out.sig=await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,unb64(pkg.signature),bytes);var ih=await sha256(await (await fetch(pkg.signatureImage)).arrayBuffer());out.img=ih===pkg.payload.signatureImageSha256}catch(e){out.err=e.message||String(e)}return out}
+function verHtml(v){if(v.err)return'<div class="note bad">Could not verify: '+esc(v.err)+'</div>';var ok=v.hash&&v.sig&&v.img;return'<div class="note '+(ok?'ok':'bad')+'">'+(ok?'Valid. The record is unaltered and the signature matches the signer\'s key.':'NOT VALID. This record or its signature has been changed.')+'</div><ul class="mut"><li>Content hash matches: '+(v.hash?'yes':'NO')+'</li><li>Signature matches signer key: '+(v.sig?'yes':'NO')+'</li><li>Signature image unchanged: '+(v.img?'yes':'NO')+'</li></ul>'}
+$('vfile').onchange=async function(){var f=$('vfile').files[0];if(!f)return;try{var pkg=JSON.parse(await f.text());var v=await verifyPkg(pkg);var h=verHtml(v);if(!v.err){h+=recHtml(Object.assign({},pkg.payload),{img:pkg.signatureImage,sha:pkg.sha256})}$('vout').innerHTML=h}catch(e){$('vout').innerHTML='<div class="note bad">That file could not be read as a signed record.</div>'}};
+// ---------- archive ----------
+async function renderArchive(){var b=$('arcbody');b.innerHTML='';$('arcview').classList.add('hide');if(!user){$('arcempty').classList.remove('hide');$('arcempty').textContent='Sign in to see your archive.';return}var all=(await dbAllByOid(user.oid)).sort(function(a,c){return c.signedAt<a.signedAt?-1:1});$('arcempty').classList.toggle('hide',all.length>0);$('arcempty').textContent='No signed records yet.';
+ all.forEach(function(e){var r=e.pkg.payload.record,tr=document.createElement('tr');tr.innerHTML='<td>'+esc(new Date(e.signedAt).toLocaleString())+'</td><td>'+esc(r.type)+'</td><td>'+esc(r.who)+'</td><td><span class="badge '+(e.status==='valid'?'ok':'warn')+'">'+(e.status==='valid'?'Valid':'Superseded')+'</span></td><td class="actions" style="margin:0"></td>';var a=tr.lastChild;
+  [['View',function(){viewEntry(e)}],['Verify',async function(){var v=await verifyPkg(e.pkg);$('arcviewbody').innerHTML=verHtml(v)+recHtml(e.pkg.payload,{img:e.pkg.signatureImage,sha:e.pkg.sha256,superseded:e.status==='superseded'});$('arcview').classList.remove('hide')}],['Download',function(){dl(e.pkg)}]].concat(e.status==='valid'?[['Correct',function(){startCorrection(e)}]]:[]).forEach(function(x){var bt=document.createElement('button');bt.className='btn sm';bt.type='button';bt.textContent=x[0];bt.onclick=x[1];a.appendChild(bt)});b.appendChild(tr)})}
+function viewEntry(e){$('arcviewbody').innerHTML=recHtml(e.pkg.payload,{img:e.pkg.signatureImage,sha:e.pkg.sha256,superseded:e.status==='superseded'});$('arcview').classList.remove('hide');$('arcview').scrollIntoView()}
+$('arcclose').onclick=function(){$('arcview').classList.add('hide')};$('arcprint').onclick=function(){window.print()};
+function startCorrection(e){resetForm();var r=e.pkg.payload.record;supersedes={id:e.id};F.forEach(function(k){if(k==='when'){$('f_when').value=r.whenLocal||nowLocal()}else $('f_'+k).value=r[k]||''});$('corrbox').textContent='You are correcting a signed record. The original stays in the archive marked Superseded and is invalidated once you sign this one. Record ID '+e.id+'.';$('corrbox').classList.remove('hide');$('reasonwrap').classList.remove('hide');showTab('rec')}
+// ---------- checklist ----------
+var CK=[
+['2.1.2.1','Signature is unique to the signer','Met','Your own drawn or typed signature, plus a per-person ECDSA key whose private half cannot be exported.'],
+['2.1.2.2 / 2.2.6','Identify and authenticate the signer','Met','Signing needs a Microsoft sign-in to the AeroGuard tenant. Signed-in name, email and account ID are written into the record.'],
+['2.1.2.3 / 2.2.6.1','Under sole control of the signer','Partial','Key stays in your browser profile and signing needs your sign-in. Do not sign on shared or unlocked computers. AeroGuard policy should say so.'],
+['2.1.2.4 / 2.2.2','Intent to sign','Met','Block reads "Certified by" with a statement of intent you must tick.'],
+['2.1.2.5','Deliberate action','Met','Adopting a signature and applying it are two separate clicks.'],
+['2.2.3','Notify signer that signature was affixed','Met','Confirmation banner with time of signing.'],
+['2.2.4','Review before signing; scope is clear','Met','Full record is shown read-only before the Sign button unlocks. The signature covers exactly that content.'],
+['2.1.2.6 / 2.2.5','Nonrepudiation','Partial','Identity, key and timestamp are bound into the signed data. No certificate authority or trusted timestamp service.'],
+['2.1.2.7 / 2.2.7','Permanent; unalterable without a new signature','Partial','Any change fails verification (tab 4). A copied file can still be edited, but it will show as not valid.'],
+['2.1.2.8','Signed document cannot be edited','Met','Signed records are read-only in this tool.'],
+['2.2.8','Correct records signed in error','Met','Correct creates a new signed entry with a reason; the old one is marked Superseded.'],
+['2.2.9 / 3.2.7','Archive and backup','Partial','Local archive plus downloadable files. AeroGuard needs a real backup and its official record system.'],
+['2.2.6.4','Block use after someone leaves','Partial','Signing needs an active AeroGuard account, so disabling the account blocks it. AeroGuard still needs a written step to retire a departing person's signature.'],
+['3.1.1','Key elements of the record','Met','Event type, subject, hours, result, date and time, location, people, aircraft, certification.'],
+['2.2.11 / 2.2.12','Policies, responsible people, QC, training','AeroGuard','Written procedures, named responsible personnel, audits and user training are AeroGuard\'s to document.'],
+['1.9 / 2.3','FAA acceptance / OpSpec A025 where required','AeroGuard','Parts 141, 142, 147 need it. Parts 61, 63, 65 and 91 do not (¶1.9.5).']];
+$('chk').innerHTML=CK.map(function(r){var c=r[2]==='Met'?'ok':r[2]==='Partial'?'warn':'bad';return'<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td><span class="badge '+c+'">'+esc(r[2])+'</span></td><td>'+esc(r[3])+'</td></tr>'}).join('');
+// init
+$('f_when').value=nowLocal();setMode('draw');setUser(null);initAuth();
+window.__esign={verifyPkg:verifyPkg,canon:canon};
+})();
+</script></body></html>
