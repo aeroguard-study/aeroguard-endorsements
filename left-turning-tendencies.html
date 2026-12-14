@@ -17,8 +17,26 @@ body{background:var(--bg);color:var(--fg);font:15px/1.5 Inter,system-ui,-apple-s
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("aeroguard-aom-theme")||"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script></head>
-<body>
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("aeroguard-aom-theme")||"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Nunito+Sans:wght@400;600;700;800&display=swap"><style id="sitebar">
+:root{--sbb:#fff;--sbf:#1d1d1f;--sbo:#e8890c}
+:root[data-theme=dark]{--sbb:#0c1522;--sbf:#fff}
+body{font-family:Avenir,"Avenir Next","Nunito Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+h1,h2{font-family:"Adobe Garamond Pro","EB Garamond",Georgia,serif;font-weight:600}
+.sb{position:sticky;top:0;z-index:60;background:var(--sbb);color:var(--sbf);border-bottom:3px solid var(--sbo);box-shadow:0 1px 10px rgba(0,0,0,.10);margin:-8px -8px 14px -8px;padding-top:env(safe-area-inset-top,0px)}
+.sbin{max-width:1360px;margin:0 auto;display:flex;align-items:center;gap:14px;min-height:56px;padding:6px 16px}
+.sbl{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--sbf)!important;font-weight:800;font-size:16px;min-width:0}
+.sbl img{height:32px;width:auto;flex:none}
+:root[data-theme=dark] .sbl img{background:#fff;padding:2px 6px;border-radius:4px}
+.sbsp{flex:1}
+.sbb{display:inline-flex;align-items:center;min-height:38px;padding:7px 16px;border-radius:19px;background:var(--sbo);color:#1a1100!important;text-decoration:none;font-weight:700;font-size:13px;white-space:nowrap}
+.sbb:hover{filter:brightness(1.08)}.sbb:focus-visible,.sbl:focus-visible{outline:3px solid var(--sbo);outline-offset:2px}
+@media (max-width:420px){.sbl b{display:none}}
+@media print{.sb{display:none}}
+</style><style>:root{--bg:#f4f1ea;--line:#ddd6c8;--accent:#b9650a}
+:root[data-theme="dark"]{--bg:#121416;--panel:#1d2023;--line:#33373b;--accent:#f0922a}
+.tabs button[aria-pressed="true"]{color:#fff}:root[data-theme="dark"] .tabs button[aria-pressed="true"]{color:#1a1100}
+h1{font-family:"Adobe Garamond Pro","EB Garamond",Georgia,serif!important;font-weight:600!important}</style></head>
+<body><div class="sb"><div class="sbin"><a class="sbl" href="hub/"><img src="hub/logo.png" alt="AeroGuard Flight Training Center"><b>Ground Training</b></a><span class="sbsp"></span><a class="sbb" href="hub/">&larr; Hub</a></div></div>
 <style>
 .wrap{max-width:1000px;margin:0 auto;padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 h1{font:700 clamp(24px,4vw,34px)/1.15 "Space Grotesk",Inter,sans-serif;margin:0 0 4px;text-wrap:balance}
