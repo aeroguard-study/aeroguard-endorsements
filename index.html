@@ -182,7 +182,7 @@ function esProcess(url){return new Promise((res,rej)=>{const im=new Image();im.o
  for(let y=0;y<h;y++)for(let xx=0;xx<w;xx++){const i=(y*w+xx)*4,m=Math.min(a[i],a[i+1],a[i+2]);let al=m>=205?0:Math.min(255,Math.round((205-m)/205*300));a[i]=11;a[i+1]=27;a[i+2]=74;a[i+3]=al;if(al>40){if(xx<x0)x0=xx;if(xx>x1)x1=xx;if(y<y0)y0=y;if(y>y1)y1=y}}
  if(x1<0)return rej(new Error('The adopted signature looks blank.'));x.putImageData(d,0,0);const pad=4;x0=Math.max(0,x0-pad);y0=Math.max(0,y0-pad);x1=Math.min(w-1,x1+pad);y1=Math.min(h-1,y1+pad);const cw=x1-x0+1,ch=y1-y0+1,o=document.createElement('canvas');o.width=cw;o.height=ch;o.getContext('2d').drawImage(c,x0,y0,cw,ch,0,0,cw,ch);
  const du=o.toDataURL('image/png'),el=new Image();el.onload=()=>res({d:du,el,r:cw/ch});el.onerror=()=>rej(new Error('image'));el.src=du}catch(e){rej(e)}};im.onerror=()=>rej(new Error('Could not read the adopted signature.'));im.src=url})}
-function esNameEq(a,b){const n=t=>String(t||'').toLowerCase().replace(/[^a-z\s]/g,' ').split(/\s+/).filter(Boolean);const x=n(a),y=n(b);return x.length>1&&y.length>1&&x[0]===y[0]&&x[x.length-1]===y[y.length-1]}
+function esNameEq(a,b){const n=t=>String(t||'').toLowerCase().replace(/[^a-z\s]/g,' ').split(/\s+/).filter(Boolean);let x=n(a),y=n(b);if(x.length>y.length)[x,y]=[y,x];return x.length>1&&x.every(t=>y.includes(t))}
 function esFresh(){const u=ES.user;return !!(u&&u.iat&&(Date.now()/1000-u.iat)<12*3600)}
 function esState(){
  if(!S.ins)return {ok:false,why:''};
@@ -210,9 +210,11 @@ $('aclear').onclick=ablank;
 async function adopt(url,how){const m=$('adoptmsg');try{if(!ES.user)throw new Error('Sign in first.');const sha=await esSha(await (await fetch(url)).arrayBuffer());await esKey(ES.user.oid);await esPut('sigs',{oid:ES.user.oid,img:url,sha,at:new Date().toISOString(),how});await refreshEs();m.textContent='Signature adopted. Tick "Sign these slips electronically" to use it.';$('adoptpanel').hidden=true;ablank()}catch(e){m.textContent='Could not save your signature in this browser: '+(e&&e.message||e)}}
 $('adodraw').onclick=()=>{if(!adrawn){$('adoptmsg').textContent='Draw your signature first.';return}adopt(ap.toDataURL('image/png'),'drawn')};
 $('adotype').onclick=()=>{const t=$('atyped').value.trim();if(!t){$('adoptmsg').textContent='Type your name first.';return}const c=document.createElement('canvas');c.width=600;c.height=200;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,600,200);x.fillStyle='#0b1b4a';x.textBaseline='middle';let sz=84;const f=z=>z+'px "Snell Roundhand","Brush Script MT","Segoe Script","Lucida Handwriting",cursive';x.font=f(sz);while(x.measureText(t).width>560&&sz>20){sz-=4;x.font=f(sz)}x.fillText(t,20,100);adopt(c.toDataURL('image/png'),'typed')};
-async function refreshEs(){try{const app=msalApp();ES.user=null;ES.adopted=null;ES.proc=null;const a=app&&app.getAllAccounts()[0];
+function esLock(){ES.locked=true;DATA={synced:'',instructors:[],rows:[]};$('sync').textContent='';fillIns();fillClasses();setLoaded(false);$('msg').textContent='';$('manual').open=false;$('anote').textContent='This page is for AeroGuard ground instructors. '+(ES.user?ES.user.name+' is not on the instructor list in the endorsement workbook.':'Could not confirm who is signed in.')+' If you should have access, tell Hayden.'}
+async function refreshEs(){try{const app=msalApp();ES.user=null;ES.adopted=null;ES.proc=null;ES.locked=false;const a=app&&app.getAllAccounts()[0];
   if(a){const c=a.idTokenClaims||{};ES.user={name:a.name||a.username,email:a.username,oid:a.localAccountId,tid:a.tenantId||c.tid||'',iat:c.iat||0};
    const rec=await esGet('sigs',ES.user.oid);if(rec){ES.adopted=rec;ES.proc=await esProcess(rec.img)}}}catch(e){ES.proc=null}
+ if(!(ES.user&&DATA.instructors.some(i=>esNameEq(ES.user.name,i.pname)||esNameEq(ES.user.name,i.name))))esLock();
  sigUI(true);render()}
 async function esReauth(){const app=msalApp();const r=await app.loginPopup({scopes:MS.scopesW,prompt:'login',account:app.getAllAccounts()[0]});if(r&&r.account){const c=r.account.idTokenClaims||{};ES.user=Object.assign(ES.user||{},{name:r.account.name||r.account.username,email:r.account.username,oid:r.account.localAccountId,tid:r.account.tenantId||c.tid||'',iat:c.iat||Math.floor(Date.now()/1000)})}}
 // returns null (unsigned slips), true (go ahead and sign) or false (stop; message shown)
@@ -339,7 +341,7 @@ async function loadMs(interactive){
   try{const m=await (await fetch(base+'?$select=id,parentReference',{headers:H})).json();REC=m&&m.parentReference&&m.parentReference.driveId?{driveId:m.parentReference.driveId,parentId:m.parentReference.id}:null}catch(e){REC=null}
   step(85,'Reading class data...');
   const buf=await r.arrayBuffer();
-  if(applyBuf(buf,'AeroGuard Endorsements.xlsx')){await refreshEs();step(100,'\u2713 Updated at '+new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+' \u00b7 '+DATA.rows.length+' courses \u00b7 FlightReady sync: '+(DATA.synced||'unknown')+'.'+(WR&&REC?' Saved slips are also filed in the Endorsements channel.':''));sb.dataset.t='Reload class data'}
+  if(applyBuf(buf,'AeroGuard Endorsements.xlsx')){await refreshEs();if(ES.locked){endBusy();return}step(100,'\u2713 Updated at '+new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+' \u00b7 '+DATA.rows.length+' courses \u00b7 FlightReady sync: '+(DATA.synced||'unknown')+'.'+(WR&&REC?' Saved slips are also filed in the Endorsements channel.':''));sb.dataset.t='Reload class data'}
   else sb.dataset.t=sb.dataset.t||'Reload class data';
   endBusy()}
  catch(e){$('anote').textContent=(e&&e.message)||'Sign-in failed.';$('manual').open=true;endBusy()}}
