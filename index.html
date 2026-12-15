@@ -236,18 +236,29 @@ async function refreshEs(){try{const app=msalApp();ES.user=null;ES.adopted=null;
 function esPrompt(){let sk=false;try{sk=sessionStorage.getItem('ag-skipsig')==='1'}catch(e){}
  if(ES.locked||!ES.user||ES.adopted||sk)return;$('fwho').textContent=(ES.typedOld?'The signature saved for '+ES.user.name+' was typed. Signatures must be drawn by hand. ':'Welcome, '+ES.user.name+'. ')+'Draw your signature with your finger, mouse or pen. You only need to do this once on each browser.';$('fmsg').textContent='';$('first').hidden=false}
 async function esReauth(){const app=msalApp();const r=await app.loginPopup({scopes:MS.scopesW,prompt:'login',account:app.getAllAccounts()[0]});if(r&&r.account){const c=r.account.idTokenClaims||{};ES.user=Object.assign(ES.user||{},{name:r.account.name||r.account.username,email:r.account.username,oid:r.account.localAccountId,tid:r.account.tenantId||c.tid||'',iat:c.iat||Math.floor(Date.now()/1000)})}}
+// trusted time: the signing time comes from the web server's clock (HTTP Date header), not the device. Signing is refused if no server time can be read or the device clock is more than 5 minutes off.
+var CLK=null;
+async function clkFetch(){const t0=performance.now(),u=location.origin+location.pathname.replace(/[^\/]*$/,'')+'?clk='+Date.now();const r=await fetch(u,{method:'HEAD',cache:'no-store'});const d=r.headers.get('Date');if(!d)throw new Error('no Date header');const ms=Date.parse(d);if(isNaN(ms))throw new Error('bad Date header');const t1=performance.now();return {base:ms+(t1-t0)/2,perf:t1,source:location.hostname+' (HTTP Date header)'}}
+async function clkAlt(){const t0=performance.now(),r=await fetch('https://timeapi.io/api/time/current/zone?timeZone=UTC',{cache:'no-store'});const j=await r.json(),ms=Date.parse(String(j.dateTime).slice(0,23)+'Z');if(isNaN(ms))throw new Error('bad time');const t1=performance.now();return {base:ms+(t1-t0)/2,perf:t1,source:'timeapi.io'}}
+async function esClock(){if(CLK&&performance.now()-CLK.perf<60000)return CLK;let c=null,err='';try{c=await clkFetch()}catch(e){err=String(e&&e.message||e)}
+ if(!c){try{c=await clkAlt()}catch(e){err+=' / '+String(e&&e.message||e)}}
+ if(!c)throw new Error('Could not read a trusted server time ('+err+').');
+ c.skew=Date.now()-(c.base+(performance.now()-c.perf));if(Math.abs(c.skew)>300000)throw new Error('This device\u2019s clock is off by about '+Math.round(Math.abs(c.skew)/60000)+' minutes. Fix the date and time on this device, then try again.');CLK=c;return c}
+function esNow(){return new Date(CLK.base+(performance.now()-CLK.perf))}
+function esTimeInfo(n){return {source:CLK.source,serverTime:n.toISOString(),deviceTime:new Date().toISOString(),deviceSkewMs:Math.round(CLK.skew)}}
 // returns null (unsigned slips), true (go ahead and sign) or false (stop; message shown)
 async function esGate(){if(!$('usesig').checked)return null;const msg=$('msg');let st=esState();if(!st.ok){msg.textContent='NOT SAVED. '+st.why;return false}
  if(!esFresh()){msg.textContent='Confirm it is you: sign in again to sign these slips.';try{await esReauth()}catch(e){msg.textContent='NOT SAVED. You must sign in again within the last 12 hours to sign electronically. Sign in again and retry.';return false}
   if(!esFresh()){msg.textContent='NOT SAVED. Sign in again to sign electronically.';return false}}
+ try{await esClock()}catch(e){msg.textContent='NOT SAVED. '+(e&&e.message||e)+' To print the slip for a handwritten signature instead, untick \u201cSign these slips electronically\u201d.';return false}
  return true}
 function esVerifyUrl(){return (location.origin+location.pathname.replace(/[^\/]*$/,'')+'signature').replace(/^https?:\/\//,'')}
-async function esSignOne(r,v,F){const u=ES.user,k=await esKey(u.oid),now=new Date(),frm=$('frm').value;
+async function esSignOne(r,v,F){const u=ES.user,k=await esKey(u.oid),now=esNow(),frm=$('frm').value;
  const loc=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,16);
  const rec={type:'Knowledge area endorsement ('+frm+' logbook slip)',whenLocal:loc,whenUtc:now.toISOString(),where:'AeroGuard Flight Training Center',who:r.n,cert:v.cert||'',
   desc:F.course+'\nI certify that '+r.n.toUpperCase()+' '+F.cert+'\nKnowledge areas covered: '+F.subjects.map((x,i)=>(i+1)+') '+x).join(' '),
   endorsementForm:frm,instructorName:v.ins||'',instructorCertExpiration:v.exp||'',courseStart:v.start||'',courseEnd:v.end||'',slipDate:todayF()};
- const p={v:1,id:crypto.randomUUID(),record:rec,intent:'Certified by',attestation:ES.intent,signer:{name:u.name,email:u.email,oid:u.oid,tid:u.tid},signedAt:now.toISOString(),signatureImageSha256:ES.adopted.sha,publicKey:k.jwk};
+ const p={v:1,id:crypto.randomUUID(),record:rec,intent:'Certified by',attestation:ES.intent,signer:{name:u.name,email:u.email,oid:u.oid,tid:u.tid},signedAt:now.toISOString(),timeSource:esTimeInfo(now),signatureImageSha256:ES.adopted.sha,publicKey:k.jwk};
  const bytes=enc.encode(esCanon(p)),sig=await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},k.priv,bytes),sha=await esSha(bytes);
  const pkg={format:'aeroguard-esign/1',payload:p,sha256:sha,algorithm:'ECDSA-P256-SHA256',signature:esB64(sig),signatureImage:ES.adopted.img};
  await esPut('archive',{id:p.id,oid:u.oid,pkg,status:'valid',signedAt:p.signedAt});
