@@ -246,11 +246,19 @@ async function esClock(){if(CLK&&performance.now()-CLK.perf<60000)return CLK;let
  c.skew=Date.now()-(c.base+(performance.now()-c.perf));if(Math.abs(c.skew)>300000)throw new Error('This device\u2019s clock is off by about '+Math.round(Math.abs(c.skew)/60000)+' minutes. Fix the date and time on this device, then try again.');CLK=c;return c}
 function esNow(){return new Date(CLK.base+(performance.now()-CLK.perf))}
 function esTimeInfo(n){return {source:CLK.source,serverTime:n.toISOString(),deviceTime:new Date().toISOString(),deviceSkewMs:Math.round(CLK.skew)}}
+async function esFp(j){return esSha(enc.encode(esCanon({crv:j.crv,kty:j.kty,x:j.x,y:j.y})))}
+// key registry: the first time a signing key is used, its public half is filed in Teams (Endorsement Records / Signing Keys) under the signed-in instructor's name, so a record can later be checked against it
+async function esRegister(){const u=ES.user,k=await esKey(u.oid),fp=await esFp(k.jwk);ES.fp=fp;if(ES.regFp===fp)return;
+ if(!WR||!REC)throw new Error('the page is not connected to the Teams folder');const t=await token(false,MS.scopesW);if(!t)throw new Error('sign in with Microsoft again');
+ const n=esNow(),body={format:'aeroguard-key/1',fingerprint:fp,publicKey:k.jwk,signer:{name:u.name,email:u.email,oid:u.oid,tid:u.tid},registeredAt:n.toISOString(),timeSource:esTimeInfo(n)};
+ const r=await fetch('https://graph.microsoft.com/v1.0/drives/'+REC.driveId+'/items/'+REC.parentId+':/'+encodeURIComponent(MS.folder)+'/Signing%20Keys/'+fp+'.json:/content?@microsoft.graph.conflictBehavior=fail',{method:'PUT',headers:{Authorization:'Bearer '+t,'Content-Type':'application/json'},body:JSON.stringify(body,null,2)});
+ if(r.ok||r.status===409){ES.regFp=fp;return}throw new Error('error '+r.status)}
 // returns null (unsigned slips), true (go ahead and sign) or false (stop; message shown)
 async function esGate(){if(!$('usesig').checked)return null;const msg=$('msg');let st=esState();if(!st.ok){msg.textContent='NOT SAVED. '+st.why;return false}
  if(!esFresh()){msg.textContent='Confirm it is you: sign in again to sign these slips.';try{await esReauth()}catch(e){msg.textContent='NOT SAVED. You must sign in again within the last 12 hours to sign electronically. Sign in again and retry.';return false}
   if(!esFresh()){msg.textContent='NOT SAVED. Sign in again to sign electronically.';return false}}
  try{await esClock()}catch(e){msg.textContent='NOT SAVED. '+(e&&e.message||e)+' To print the slip for a handwritten signature instead, untick \u201cSign these slips electronically\u201d.';return false}
+ try{await esRegister()}catch(e){msg.textContent='NOT SAVED. Your signing key could not be registered in Teams ('+(e&&e.message||e)+'). Try again, or untick \u201cSign these slips electronically\u201d to print for a handwritten signature.';return false}
  return true}
 function esVerifyUrl(){return (location.origin+location.pathname.replace(/[^\/]*$/,'')+'signature').replace(/^https?:\/\//,'')}
 async function esSignOne(r,v,F){const u=ES.user,k=await esKey(u.oid),now=esNow(),frm=$('frm').value;
@@ -258,7 +266,7 @@ async function esSignOne(r,v,F){const u=ES.user,k=await esKey(u.oid),now=esNow()
  const rec={type:'Knowledge area endorsement ('+frm+' logbook slip)',whenLocal:loc,whenUtc:now.toISOString(),where:'AeroGuard Flight Training Center',who:r.n,cert:v.cert||'',
   desc:F.course+'\nI certify that '+r.n.toUpperCase()+' '+F.cert+'\nKnowledge areas covered: '+F.subjects.map((x,i)=>(i+1)+') '+x).join(' '),
   endorsementForm:frm,instructorName:v.ins||'',instructorCertExpiration:v.exp||'',courseStart:v.start||'',courseEnd:v.end||'',slipDate:todayF()};
- const p={v:1,id:crypto.randomUUID(),record:rec,intent:'Certified by',attestation:ES.intent,signer:{name:u.name,email:u.email,oid:u.oid,tid:u.tid},signedAt:now.toISOString(),timeSource:esTimeInfo(now),signatureImageSha256:ES.adopted.sha,publicKey:k.jwk};
+ const p={v:1,id:crypto.randomUUID(),record:rec,intent:'Certified by',attestation:ES.intent,signer:{name:u.name,email:u.email,oid:u.oid,tid:u.tid},signedAt:now.toISOString(),timeSource:esTimeInfo(now),keyFingerprint:ES.fp,signatureImageSha256:ES.adopted.sha,publicKey:k.jwk};
  const bytes=enc.encode(esCanon(p)),sig=await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},k.priv,bytes),sha=await esSha(bytes);
  const pkg={format:'aeroguard-esign/1',payload:p,sha256:sha,algorithm:'ECDSA-P256-SHA256',signature:esB64(sig),signatureImage:ES.adopted.img};
  await esPut('archive',{id:p.id,oid:u.oid,pkg,status:'valid',signedAt:p.signedAt});
