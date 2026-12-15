@@ -84,9 +84,9 @@ details{margin:8px 0}summary{cursor:pointer;font-weight:700}
 <!-- TAB 1 -->
 <section id="t-sign">
 <div class="card"><h2>Adopt your signature</h2>
-<p class="mut">Your signature is unique to you, kept on this device, and only applied when you deliberately sign a record. Draw it or type it, then adopt it. (AC 120-78B 2.1.2.1, 2.1.2.5)</p>
+<p class="mut">Your signature is unique to you, kept on this device, and only applied when you deliberately sign a record. Draw it by hand, then adopt it. (AC 120-78B 2.1.2.1, 2.1.2.5)</p>
 <div id="cursig" class="hide"><h3>Current adopted signature</h3><img id="cursigimg" alt="Your adopted signature" style="background:#fff;max-width:320px;width:100%;border:1px solid var(--line);border-radius:8px"><p class="mut" id="cursigmeta"></p></div>
-<div class="sigtabs"><button class="btn sm" id="mDraw" aria-pressed="true" type="button">Draw</button><button class="btn sm" id="mType" aria-pressed="false" type="button">Type</button></div>
+<div class="sigtabs"><button class="btn sm" id="mDraw" aria-pressed="true" type="button">Draw</button></div>
 <div id="pDraw"><canvas id="pad" width="600" height="200" aria-label="Signature drawing area. Use mouse, finger or stylus."></canvas><div class="actions"><button class="btn sm" id="clr" type="button">Clear</button></div></div>
 <div id="pType" class="hide"><label for="typed">Type your full name</label><input type="text" id="typed" autocomplete="off"><div class="fonts" id="fonts"></div></div>
 <div class="actions"><button class="btn pri" id="adopt" type="button" disabled>Adopt this as my signature</button></div>
@@ -206,14 +206,14 @@ cv.addEventListener('pointermove',function(e){if(!down)return;var p=pos(e);cx.st
 $('clr').onclick=function(){blank();updAdopt()};
 var FONTS=['Dancing Script','Allura','Caveat'];
 FONTS.forEach(function(f){var b=document.createElement('button');b.type='button';b.style.fontFamily='"'+f+'",cursive';b.textContent='Signature';b.setAttribute('aria-label','Style '+f);b.setAttribute('aria-pressed',f===font);b.onclick=function(){font=f;document.querySelectorAll('#fonts button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});updTyped()};b.dataset.f=f;$('fonts').appendChild(b)});
-function setMode(m){mode=m;$('mDraw').setAttribute('aria-pressed',m==='draw');$('mType').setAttribute('aria-pressed',m==='type');$('pDraw').classList.toggle('hide',m!=='draw');$('pType').classList.toggle('hide',m!=='type');if(m==='type'&&!$('typed').value&&user)$('typed').value=user.name;updTyped();updAdopt()}
-$('mDraw').onclick=function(){setMode('draw')};$('mType').onclick=function(){setMode('type')};
+function setMode(m){mode=m;$('mDraw').setAttribute('aria-pressed',m==='draw');$('pDraw').classList.toggle('hide',m!=='draw');$('pType').classList.toggle('hide',m!=='type');if(m==='type'&&!$('typed').value&&user)$('typed').value=user.name;updTyped();updAdopt()}
+$('mDraw').onclick=function(){setMode('draw')};
 $('typed').oninput=function(){updTyped();updAdopt()};
 function updTyped(){document.querySelectorAll('#fonts button').forEach(function(b){b.textContent=$('typed').value||'Signature'})}
 function updAdopt(){$('adopt').disabled=!user||(mode==='draw'?!drawn:!$('typed').value.trim())}
 async function sigDataUrl(){if(mode==='draw')return cv.toDataURL('image/png');var c=document.createElement('canvas');c.width=600;c.height=200;var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,600,200);await document.fonts.load('64px "'+font+'"');x.fillStyle='#0b1b4a';x.textBaseline='middle';var t=$('typed').value.trim(),sz=84;x.font=sz+'px "'+font+'"';while(x.measureText(t).width>560&&sz>20){sz-=4;x.font=sz+'px "'+font+'"'}x.fillText(t,20,100);return c.toDataURL('image/png')}
 $('adopt').onclick=async function(){if(!user)return;try{var url=await sigDataUrl();var h=await sha256(await (await fetch(url)).arrayBuffer());await signerKey(user.oid);adopted={oid:user.oid,img:url,sha:h,at:new Date().toISOString(),how:mode==='draw'?'drawn':'typed'};await dbPut('sigs',adopted);showSig();msg('adoptmsg','ok','Signature adopted. It will only be applied when you sign a record.')}catch(e){msg('adoptmsg','bad','Could not save your signature in this browser: '+(e.message||e))}};
-async function loadSig(){try{adopted=await dbGet('sigs',user.oid)||null}catch(e){adopted=null}showSig()}
+async function loadSig(){var old=false;try{adopted=await dbGet('sigs',user.oid)||null;if(adopted&&adopted.how!=='drawn'){adopted=null;old=true}}catch(e){adopted=null}showSig();if(old)msg('adoptmsg','bad','Your saved signature was typed. Signatures must be drawn by hand. Please draw a new one and adopt it.')}
 function showSig(){$('cursig').classList.toggle('hide',!adopted);if(adopted){$('cursigimg').src=adopted.img;$('cursigmeta').textContent='Adopted '+new Date(adopted.at).toLocaleString()+' ('+adopted.how+'). Adopt a new one at any time; records already signed keep the signature they were signed with.'}}
 // ---------- record form ----------
 var F=['type','when','where','who','cert','ac','hrs','res','desc'];
@@ -254,7 +254,7 @@ $('arcclose').onclick=function(){$('arcview').classList.add('hide')};$('arcprint
 function startCorrection(e){resetForm();var r=e.pkg.payload.record;supersedes={id:e.id};F.forEach(function(k){if(k==='when'){$('f_when').value=r.whenLocal||nowLocal()}else $('f_'+k).value=r[k]||''});$('corrbox').textContent='You are correcting a signed record. The original stays in the archive marked Superseded and is invalidated once you sign this one. Record ID '+e.id+'.';$('corrbox').classList.remove('hide');$('reasonwrap').classList.remove('hide');showTab('rec')}
 // ---------- checklist ----------
 var CK=[
-['2.1.2.1','Signature is unique to the signer','Met','Your own drawn or typed signature, plus a per-person ECDSA key whose private half cannot be exported.'],
+['2.1.2.1','Signature is unique to the signer','Met','Your own hand-drawn signature, plus a per-person ECDSA key whose private half cannot be exported.'],
 ['2.1.2.2 / 2.2.6','Identify and authenticate the signer','Met','Signing needs a Microsoft sign-in to the AeroGuard tenant. Signed-in name, email and account ID are written into the record.'],
 ['2.1.2.3 / 2.2.6.1','Under sole control of the signer','Partial','Key stays in your browser profile and signing needs your sign-in. Do not sign on shared or unlocked computers. AeroGuard policy should say so.'],
 ['2.1.2.4 / 2.2.2','Intent to sign','Met','Block reads "Certified by" with a statement of intent you must tick.'],
