@@ -52,7 +52,7 @@ function run(){
  // footer on pages that do not have one
  if(!document.querySelector('footer')){var f=document.createElement('footer');f.className='sfoot';
   f.innerHTML='<div class="sfi"><div class="sfc"><div><h4>Instructors</h4><a href="'+ROOT+'">Endorsement slips</a><a href="'+ROOT+'scores/">Practice test scores</a><a href="'+ROOT+'signature/">E-signature</a></div>'
-  +'<div><h4>Students</h4><a href="'+ROOT+'aom/">Archer AOM study app</a><a href="'+ROOT+'study/">Knowledge test practice</a><a href="'+ROOT+'landings/">Landings video and quiz</a><a href="'+ROOT+'faa-reports/">FAA score reports</a></div>'
+  +'<div><h4>Students</h4><a href="'+ROOT+'aom/">Archer AOM study app</a><a href="'+ROOT+'study/">Knowledge test practice</a><a href="'+ROOT+'landings/">Landings video and quiz</a><a href="'+ROOT+'videos/">AeroGuard videos</a><a href="'+ROOT+'faa-reports/">FAA score reports</a></div>'
   +'<div><h4>Resources</h4><a href="'+ROOT+'hub/resources/">All resources</a><a href="'+ROOT+'left-turning-tendencies.html">Left-turning tendencies</a></div>'
   +'<div><h4>Help</h4><a href="'+ROOT+'hub/contact/">Contact &amp; help</a><a href="mailto:it@flyaeroguard.com">IT Help Desk</a><a href="'+ROOT+'hub/">Ground Training home</a></div></div>'
   +'<div class="sff">AeroGuard Flight Training Center &middot; Ground Training. Study aids only: the Pilot\u2019s Operating Handbook, AOM and FAA publications are the source of truth.</div></div>';
