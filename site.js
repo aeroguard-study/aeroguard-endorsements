@@ -13,6 +13,9 @@ var css='.tgl{flex:none;position:relative;width:58px;height:30px;border-radius:1
 +'.top .nav{display:flex;gap:4px;margin-left:8px;flex-wrap:wrap}.top .nav a{color:var(--tf,inherit);text-decoration:none;padding:8px 12px;border-radius:6px;font-weight:600;font-size:14px}.top .nav a:hover{background:#8883}'
 +'.sbin{flex-wrap:wrap}.sbhome{display:inline-flex;align-items:center;min-height:36px;padding:6px 16px;border-radius:18px;background:var(--sbo,#e8890c);color:#1a1100!important;text-decoration:none;font-weight:700;font-size:14px}.sbhome:hover{filter:brightness(1.08)}'
 +'@media (max-width:760px){.snav{order:5;width:100%;margin:0;overflow-x:auto;flex-wrap:nowrap}.snav a{white-space:nowrap}}'
+
++'.ub{background:#0a1220;color:#b9c6da;font-size:12.5px;font-family:Avenir,"Avenir Next","Nunito Sans",system-ui,sans-serif}.ubi{max-width:1360px;margin:0 auto;padding:6px 16px;display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}.ubs{display:flex;gap:16px}.ub a{color:#dbe4f2;text-decoration:none}.ub a:hover{text-decoration:underline;color:#fff}@media (max-width:640px){.ubi>span:first-child{display:none}.ubs{margin-left:auto}}@media print{.ub,.sfoot{display:none}}'
++'.sfoot{background:#0c1522;color:#cdd6e4;margin:30px calc(-1*max(16px,env(safe-area-inset-right,0px))) -40px calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:28px max(16px,env(safe-area-inset-right,0px)) 30px max(16px,env(safe-area-inset-left,0px));border-top:4px solid #e8890c;font-family:Avenir,"Avenir Next","Nunito Sans",system-ui,sans-serif;font-size:14px;line-height:1.5}.sfi{max-width:1360px;margin:0 auto}.sfc{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:24px}.sfoot h4{margin:0 0 8px;color:#fff;font-size:13px;letter-spacing:.06em;text-transform:uppercase}.sfoot a{display:block;color:#cdd6e4;text-decoration:none;padding:3px 0}.sfoot a:hover{color:#fff;text-decoration:underline}.sff{margin-top:20px;border-top:1px solid #ffffff22;padding-top:14px;font-size:12px;color:#9fb0c8}'
 +'@media (prefers-reduced-motion:reduce){.tgl,.tgl .k{transition:none}}@media print{.tgl{display:none}}';
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 var SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>';
@@ -41,6 +44,20 @@ function run(){
    n.innerHTML='<a href="'+ROOT+'hub/#instructors">Instructors</a><a href="'+ROOT+'hub/#students">Students</a><a href="'+ROOT+'hub/resources/">Resources</a><a href="'+ROOT+'hub/contact/">Contact</a>';brand.after(n)}}
   if(!top.querySelector('.tgl')){var sp=top.querySelector('.sp');var t=toggle();var last=top.querySelector('.in');(sp?sp.parentNode:last).appendChild(t)}
  }
+ // utility strip above the header
+ var hdr=document.querySelector('.sb')||document.querySelector('.top');
+ if(hdr&&!document.querySelector('.ub')){var ub=document.createElement('div');ub.className='ub';
+  ub.innerHTML='<div class="ubi"><span>AeroGuard Flight Training Center &middot; Ground Training</span><span class="ubs"><a href="'+ROOT+'hub/contact/">Contact &amp; help</a><a href="'+ROOT+'hub/resources/">FAA references</a><a href="https://www.flyaeroguard.com/" rel="noopener">flyaeroguard.com</a></span></div>';
+  hdr.parentNode.insertBefore(ub,hdr)}
+ // footer on pages that do not have one
+ if(!document.querySelector('footer')){var f=document.createElement('footer');f.className='sfoot';
+  f.innerHTML='<div class="sfi"><div class="sfc"><div><h4>Instructors</h4><a href="'+ROOT+'">Endorsement slips</a><a href="'+ROOT+'scores/">Practice test scores</a><a href="'+ROOT+'signature/">E-signature</a></div>'
+  +'<div><h4>Students</h4><a href="'+ROOT+'aom/">Archer AOM study app</a><a href="'+ROOT+'study/">Knowledge test practice</a><a href="'+ROOT+'landings/">Landings video and quiz</a><a href="'+ROOT+'faa-reports/">FAA score reports</a></div>'
+  +'<div><h4>Resources</h4><a href="'+ROOT+'hub/resources/">All resources</a><a href="'+ROOT+'left-turning-tendencies.html">Left-turning tendencies</a></div>'
+  +'<div><h4>Help</h4><a href="'+ROOT+'hub/contact/">Contact &amp; help</a><a href="mailto:it@flyaeroguard.com">IT Help Desk</a><a href="'+ROOT+'hub/">Ground Training home</a></div></div>'
+  +'<div class="sff">AeroGuard Flight Training Center &middot; Ground Training. Study aids only: the Pilot\u2019s Operating Handbook, AOM and FAA publications are the source of truth.</div></div>';
+  document.body.appendChild(f)}
+
 }
 run();
 
