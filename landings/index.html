@@ -62,13 +62,21 @@ header p{margin:0 0 14px;color:var(--mut)}
 .sc{font-size:44px;font-weight:800;margin:6px 0}
 .rv{margin:10px 0 0;padding-left:20px;color:var(--mut);font-size:15px}
 @media (max-width:520px){.qc{padding:14px}.qp{font-size:17px}}
+
+.vcol{position:relative}
+.cq{display:none;position:absolute;left:0;top:0;width:100%;aspect-ratio:16/9;z-index:5;background:var(--bg);border:2px solid var(--or);border-radius:12px;overflow:auto;padding:14px 18px}
+.cq.on{display:block}
+.cq .qp{font-size:17px;margin:2px 0 8px}.cq .op{padding:8px 12px;margin:6px 0;min-height:40px;font-size:15px}.cq .ex{margin-top:8px;padding:8px 12px;font-size:14px}.cq .bar{margin-top:8px}
+.opt{display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+@media (max-width:700px){.cq{position:static;aspect-ratio:auto;margin-top:10px}}
 @media (prefers-reduced-motion:reduce){.pg i{transition:none}}
 </style></head><body>
 <div class="sb"><div class="sbin"><a class="sbl" href="../hub/"><img src="../hub/logo.png" alt="AeroGuard Flight Training Center"><b>Ground Training</b></a><span class="sbsp"></span><a class="sbb" href="../hub/">&larr; Hub</a></div></div>
 <main>
 <header><h1>Normal Landing Procedures</h1><p>Watch the full video, then take the short quiz that opens when it ends.</p></header>
-<div class="stage"><div><div class="vw"><video id="v" controls playsinline preload="metadata" poster="poster.jpg"><source src="landings.mp4" type="video/mp4">Your browser can't play this video.</video></div>
-<div class="hint"><span>Already watched it?</span><a href="#quiz" id="skip">Jump to the quiz</a></div></div>
+<div class="stage"><div class="vcol"><div class="vw"><video id="v" controls playsinline preload="metadata" poster="poster.jpg"><source src="landings.mp4" type="video/mp4">Your browser can't play this video.</video></div>
+<div class="cq" id="cq" role="dialog" aria-live="polite" aria-label="Checkpoint question"></div>
+<div class="hint"><label class="opt"><input type="checkbox" id="cpon" checked> Pause for questions during the video</label><span>Already watched it?</span><a href="#quiz" id="skip">Jump to the quiz</a></div></div>
 <aside class="tw" aria-label="Video transcript"><div class="tr"><div class="th"><b>Transcript</b><span class="sp"></span><label><input type="checkbox" id="fol" checked> Follow video</label><a href="transcript.txt" target="_blank" rel="noopener">Text file</a></div><div class="tl" id="tl" tabindex="0"></div></div></aside></div>
 <p class="note">This video is TransPac Aviation Academy's normal landing lesson for the Piper Archer III. Its speeds, power settings and callouts are TransPac's standard operating procedures, so check them against the AeroGuard AOM and your instructor. The transcript is machine-generated and lightly corrected, so small errors are possible.</p>
 <section id="quiz" hidden aria-live="polite"><h2>Landing quiz</h2><div id="qb"></div></section>
@@ -321,6 +329,23 @@ function fm(s){return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2)}
 TR.forEach(function(r,n){var p=document.createElement('p');p.dataset.n=n;var b=document.createElement('button');b.type='button';b.className='ts';b.textContent=fm(r[0]);b.setAttribute('aria-label','Jump to '+fm(r[0]));var s=document.createElement('span');s.textContent=r[1];p.appendChild(b);p.appendChild(s);p.onclick=function(){v.currentTime=r[0];v.play&&v.play().catch(function(){})};tl.appendChild(p)});
 v.addEventListener('timeupdate',function(){var t=v.currentTime,k=-1;for(var n=0;n<TR.length;n++){if(TR[n][0]<=t)k=n;else break}
  if(k!==cur){var ps=tl.children;if(cur>=0)ps[cur].classList.remove('on');if(k>=0){ps[k].classList.add('on');if(fol.checked){var el=ps[k];tl.scrollTop=el.offsetTop-tl.offsetTop-tl.clientHeight/3}}cur=k}});
+
+var CP=[[175,1],[297,2],[359,5],[399,6],[451,9],[497,10],[545,11],[607,12],[841,14],[880,15],[1072,17]],cpd={},cq=document.getElementById('cq'),cpon=document.getElementById('cpon'),seeking=false;
+function leaveFs(){try{if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen();if(v.webkitDisplayingFullscreen&&v.webkitExitFullscreen)v.webkitExitFullscreen()}catch(e){}}
+function ask(n,qi){
+ cpd[n]=1;var q=Q[qi],pm=shuf(q.o.length);v.pause();leaveFs();
+ var h='<div class="qn">Checkpoint '+(Object.keys(cpd).length)+' of '+CP.length+'</div><div class="qp">'+esc(q.p)+'</div>';
+ pm.forEach(function(k){h+='<button type="button" class="op" data-k="'+k+'">'+esc(q.o[k])+'</button>'});
+ cq.innerHTML=h+'<div id="cfb"></div>';cq.classList.add('on');
+ if(window.matchMedia('(max-width:700px)').matches)cq.scrollIntoView({block:'nearest'});
+ cq.querySelectorAll('.op').forEach(function(b){b.onclick=function(){var k=+b.dataset.k,ok=k===q.a;
+  cq.querySelectorAll('.op').forEach(function(x){var m=+x.dataset.k;x.disabled=true;if(m===q.a)x.classList.add('ok');else if(m===k)x.classList.add('no')});
+  document.getElementById('cfb').innerHTML='<div class="ex"><b class="'+(ok?'g':'r')+'">'+(ok?'Correct.':'Not quite.')+'</b> '+esc(q.e)+'</div><div class="bar"><button type="button" class="b" id="cc">Continue video</button></div>';
+  var c=document.getElementById('cc');c.onclick=function(){cq.classList.remove('on');cq.innerHTML='';v.play&&v.play().catch(function(){})};c.focus()}});
+}
+v.addEventListener('seeking',function(){seeking=true});v.addEventListener('seeked',function(){seeking=false});
+v.addEventListener('timeupdate',function(){if(!cpon.checked||seeking||v.paused||cq.classList.contains('on'))return;var t=v.currentTime;
+ for(var n=0;n<CP.length;n++){if(!cpd[n]&&t>=CP[n][0]&&t<CP[n][0]+1.5){ask(n,CP[n][1]);break}}});
 v.addEventListener('ended',function(){open_(true)});
 document.getElementById('skip').addEventListener('click',function(e){e.preventDefault();open_(true)});
 if(location.hash==='#quiz')open_(false);
