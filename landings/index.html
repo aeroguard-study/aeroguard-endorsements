@@ -1,0 +1,104 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Normal Landing Procedures Video</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Nunito+Sans:wght@400;600;700;800&display=swap">
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("aeroguard-aom-theme")||"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<style>
+:root{--bg:#f4f1ec;--card:#fff;--ink:#1c1c1e;--mut:#5b5b60;--line:#dcd6cc;--or:#ee9232;--or2:#c96f10;--ok:#1d7a3c;--okbg:#e4f3e8;--bad:#b3261e;--badbg:#fbe7e5;--btn:#1c1c1e;--btnink:#fff;--chip:#efe9df;--sbb:#fff;--sbf:#1d1d1f;--sbo:#e8890c}
+:root[data-theme=dark]{--bg:#161617;--card:#232325;--ink:#f3f1ee;--mut:#a3a3a8;--line:#3a3a3d;--ok:#6fd08c;--okbg:#17321f;--bad:#ff8a80;--badbg:#3a1b19;--btn:#ee9232;--btnink:#1c1c1e;--chip:#2d2d30;--sbb:#0c1522;--sbf:#fff;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Avenir,"Avenir Next","Nunito Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-bottom:40px}
+h1,h2{font-family:"Adobe Garamond Pro","EB Garamond",Georgia,serif;font-weight:600;text-wrap:balance}
+.sb{position:sticky;top:0;z-index:60;background:var(--sbb);color:var(--sbf);border-bottom:3px solid var(--sbo);box-shadow:0 1px 10px rgba(0,0,0,.10);margin:0 calc(-1*max(16px,env(safe-area-inset-right,0px))) 14px calc(-1*max(16px,env(safe-area-inset-left,0px)));padding-top:env(safe-area-inset-top,0px)}
+.sbin{max-width:1360px;margin:0 auto;display:flex;align-items:center;gap:14px;min-height:56px;padding:6px 16px}
+.sbl{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--sbf);font-weight:800;font-size:16px;min-width:0}
+.sbl img{height:32px;width:auto;flex:none}
+:root[data-theme=dark] .sbl img{background:#fff;padding:2px 6px;border-radius:4px}
+.sbsp{flex:1}
+.sbb{color:var(--sbf);text-decoration:none;font-weight:700;font-size:14px;border:1px solid var(--line);border-radius:18px;padding:7px 14px}
+.sbb:hover{border-color:var(--or)}
+main{max-width:1060px;margin:0 auto}
+header h1{margin:6px 0 2px;font-size:clamp(26px,4.4vw,38px);line-height:1.12}
+header p{margin:0 0 14px;color:var(--mut)}
+.vw{background:#000;border-radius:12px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9}
+.vw video{display:block;width:100%;height:100%;background:#000}
+.hint{margin:10px 2px 0;color:var(--mut);font-size:14px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.hint a{color:var(--or2);font-weight:700}
+:root[data-theme=dark] .hint a{color:var(--or)}
+.note{margin:14px 0 0;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--or);border-radius:8px;padding:10px 14px;font-size:14px;color:var(--mut)}
+#quiz{margin-top:26px;scroll-margin-top:76px}
+#quiz[hidden]{display:none}
+#quiz h2{font-size:28px;margin:0 0 4px}
+.qc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-top:12px}
+.qn{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--or2)}
+:root[data-theme=dark] .qn{color:var(--or)}
+.qp{font-size:18px;font-weight:700;margin:4px 0 12px}
+.op{display:block;width:100%;text-align:left;font:inherit;padding:11px 14px;margin:8px 0;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:46px}
+.op:hover:not(:disabled){border-color:var(--or)}
+.op:focus-visible{outline:3px solid var(--or);outline-offset:1px}
+.op.ok{background:var(--okbg);border-color:var(--ok)}
+.op.no{background:var(--badbg);border-color:var(--bad)}
+.op:disabled{cursor:default;color:var(--ink)}
+.ex{margin-top:12px;padding:10px 14px;border-radius:10px;background:var(--chip);font-size:15px}
+.ex b.g{color:var(--ok)}.ex b.r{color:var(--bad)}
+.bar{display:flex;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}
+.pg{flex:1;height:8px;border-radius:4px;background:var(--chip);overflow:hidden;min-width:100px}
+.pg i{display:block;height:100%;width:0;background:var(--or);transition:width .25s}
+.b{font:700 15px inherit;font-family:inherit;min-height:44px;padding:9px 20px;border-radius:22px;border:0;background:var(--btn);color:var(--btnink);cursor:pointer}
+.b.sec{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.b:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.sc{font-size:44px;font-weight:800;margin:6px 0}
+.rv{margin:10px 0 0;padding-left:20px;color:var(--mut);font-size:15px}
+@media (max-width:520px){.qc{padding:14px}.qp{font-size:17px}}
+@media (prefers-reduced-motion:reduce){.pg i{transition:none}}
+</style></head><body>
+<div class="sb"><div class="sbin"><a class="sbl" href="../hub/"><img src="../hub/logo.png" alt="AeroGuard Flight Training Center"><b>Ground Training</b></a><span class="sbsp"></span><a class="sbb" href="../hub/">&larr; Hub</a></div></div>
+<main>
+<header><h1>Normal Landing Procedures</h1><p>Watch the full video, then take the short quiz that opens when it ends.</p></header>
+<div class="vw"><video id="v" controls playsinline preload="metadata" poster="poster.jpg"><source src="landings.mp4" type="video/mp4">Your browser can't play this video.</video></div>
+<div class="hint"><span>Already watched it?</span><a href="#quiz" id="skip">Jump to the quiz</a></div>
+<p class="note">This video comes from TransPac Aviation Academy and shows its standard operating procedures. Item names, flap settings and speeds in it (for example the air conditioner item and the 80-knot target) may differ from the Piper Archer III. For Archer numbers, use the AOM and your instructor.</p>
+<section id="quiz" hidden aria-live="polite"><h2>Landing quiz</h2><div id="qb"></div></section>
+</main>
+<script>
+(function(){
+var Q=[
+{p:"What is the stated objective of the lesson?",o:["Memorize the stall speeds of every aircraft in the fleet","Expand the pilot's knowledge of normal approach and landings through a visual demonstration of the Standard Operating Procedures","Practice emergency landings after an engine failure","Learn crosswind landings only"],a:1,e:"The lesson objective slide says it expands the pilot's knowledge of normal approaches and landings through a visual demonstration of the Standard Operating Procedures."},
+{p:"Which set describes the conditions of a normal landing in the video?",o:["Strong gusty crosswind, reduced power, and obstacles in the approach path","Light or no wind, available power, and no obstacles","Tailwind, no power available, and a short runway","Night, low visibility, and a wet runway"],a:1,e:"The video lists a normal landing as light or no wind, available power, and no obstacles."},
+{p:"On the Approach and Landing checklist, what is the electric fuel pump item?",o:["Verify off","Verify on","As required","Cycle on then off"],a:1,e:"The checklist reads ELECTRIC FUEL PUMP ... VERIFY ON."},
+{p:"Which callout goes with the first flap setting in the video, flaps 10?",o:["\"White arc, Flaps 10, Target airspeed 85\"","\"White arc, Flaps 10, Target airspeed 70\"","\"White arc, Flaps 10, Target airspeed 80\"","\"Green arc, Flaps 10, Target airspeed 100\""],a:0,e:"Flaps 10 is called with a target airspeed of 85."},
+{p:"Which callout matches flaps 25?",o:["Target airspeed 85","Target airspeed 80","Target airspeed 70","Target airspeed 90"],a:1,e:"\"White arc, Flaps 25, Target airspeed 80.\" The video also shows the instruction to verify power to maintain 80 KIAS."},
+{p:"Which callout matches flaps 40 (full flaps)?",o:["Target airspeed 85","Target airspeed 80","Target airspeed 70","Target airspeed 60"],a:2,e:"\"White arc, Flaps 40, Target airspeed 70.\" Speed comes down as flaps go out: 85, then 80, then 70."},
+{p:"What callout is made once the airplane is established on final?",o:["\"Stabilized on glidepath, Runway clear, Cleared to land\"","\"Flaps down, Gear down, Cleared to land\"","\"Going around, Flaps up\"","\"Touchdown, Brakes, Runway vacated\""],a:0,e:"The final standard callout is \"Stabilized on glidepath, Runway clear, Cleared to land.\""},
+{p:"Why does the video use standardized callouts and a stabilized approach?",o:["To keep every landing consistent and safe from pilot to pilot","To make the approach shorter","To avoid talking to the tower","To use less fuel"],a:0,e:"The video says standard procedures build consistency and safety across pilots, which is what the standardization objective is about."}
+];
+var v=document.getElementById('v'),qz=document.getElementById('quiz'),qb=document.getElementById('qb'),i=0,sc=0,miss=[],opened=false;
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function open_(scroll){if(!opened){opened=true;qz.hidden=false;start()}if(scroll)qz.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}
+function start(){i=0;sc=0;miss=[];show()}
+function show(){
+ if(i>=Q.length)return done();
+ var q=Q[i],h='<div class="qc"><div class="qn">Question '+(i+1)+' of '+Q.length+'</div><div class="qp">'+esc(q.p)+'</div>';
+ q.o.forEach(function(t,k){h+='<button type="button" class="op" data-k="'+k+'">'+esc(t)+'</button>'});
+ h+='<div id="fb"></div></div><div class="bar"><div class="pg" role="progressbar" aria-valuemin="0" aria-valuemax="'+Q.length+'" aria-valuenow="'+i+'"><i style="width:'+(i/Q.length*100)+'%"></i></div><span style="color:var(--mut);font-size:14px">Score '+sc+'</span></div>';
+ qb.innerHTML=h;
+ qb.querySelectorAll('.op').forEach(function(b){b.onclick=function(){pick(+b.dataset.k)}});
+}
+function pick(k){
+ var q=Q[i],ok=k===q.a;if(ok)sc++;else miss.push(i);
+ qb.querySelectorAll('.op').forEach(function(b,n){b.disabled=true;if(n===q.a)b.classList.add('ok');else if(n===k)b.classList.add('no')});
+ var last=i===Q.length-1;
+ document.getElementById('fb').innerHTML='<div class="ex"><b class="'+(ok?'g':'r')+'">'+(ok?'Correct.':'Not quite.')+'</b> '+esc(q.e)+'</div><div class="bar"><button type="button" class="b" id="nx">'+(last?'See my score':'Next question')+'</button></div>';
+ var nx=document.getElementById('nx');nx.onclick=function(){i++;show()};nx.focus();
+}
+function done(){
+ var h='<div class="qc"><div class="qn">Finished</div><div class="sc">'+sc+' / '+Q.length+'</div><div>'+(sc===Q.length?'Perfect score.':sc>=Q.length*0.75?'Solid. Review the ones you missed below.':'Watch the video again, then retry the quiz.')+'</div>';
+ if(miss.length){h+='<ul class="rv">';miss.forEach(function(n){h+='<li>'+esc(Q[n].p)+' &mdash; '+esc(Q[n].o[Q[n].a])+'</li>'});h+='</ul>'}
+ h+='<div class="bar"><button type="button" class="b" id="rt">Retake quiz</button><button type="button" class="b sec" id="rw">Rewatch video</button></div></div>';
+ qb.innerHTML=h;
+ document.getElementById('rt').onclick=function(){start()};
+ document.getElementById('rw').onclick=function(){window.scrollTo(0,0);v.currentTime=0;v.play&&v.play().catch(function(){})};
+}
+v.addEventListener('ended',function(){open_(true)});
+document.getElementById('skip').addEventListener('click',function(e){e.preventDefault();open_(true)});
+if(location.hash==='#quiz')open_(false);
+})();
+</script></body></html>
