@@ -1,0 +1,232 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Ground School Homework</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Nunito+Sans:wght@400;600;700;800&display=swap">
+<link rel="icon" href="../hub/favicon.ico" sizes="any">
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("aeroguard-aom-theme")||"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<style>
+:root{--bg:#f4f1ec;--card:#fff;--ink:#1c1c1e;--mut:#5b5b60;--line:#dcd6cc;--or:#ee9232;--or2:#c96f10;--soft:#f1ece3;--ok:#2e9e5b;--mid:#d9962b;--bad:#c9524a;--sbb:#fff;--sbf:#1d1d1f;--sbo:#e8890c}
+:root[data-theme=dark]{--bg:#161617;--card:#232325;--ink:#f3f1ee;--mut:#a3a3a8;--line:#3a3a3d;--soft:#2c2c2f;--sbb:#0c1522;--sbf:#fff;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Avenir,"Avenir Next","Nunito Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-bottom:40px}
+h1,h2,h3{font-family:"Adobe Garamond Pro","EB Garamond",Georgia,serif;font-weight:600;text-wrap:balance}
+.sb{position:sticky;top:0;z-index:60;background:var(--sbb);color:var(--sbf);border-bottom:3px solid var(--sbo);box-shadow:0 1px 10px rgba(0,0,0,.10);margin:0 calc(-1*max(16px,env(safe-area-inset-right,0px))) 14px calc(-1*max(16px,env(safe-area-inset-left,0px)));padding-top:env(safe-area-inset-top,0px)}
+.sbin{max-width:1360px;margin:0 auto;display:flex;align-items:center;gap:14px;min-height:56px;padding:6px 16px}
+.sbl{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--sbf);font-weight:800;font-size:16px}.sbl img{height:32px;width:auto}
+:root[data-theme=dark] .sbl img{background:#fff;padding:2px 6px;border-radius:4px}.sbsp{flex:1}
+main{max-width:1360px;margin:0 auto}
+header h1{margin:6px 0 2px;font-size:clamp(26px,4.4vw,38px);line-height:1.12}header p{margin:0 0 8px;color:var(--mut)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px;border-bottom:1px solid var(--line)}
+.tabs button{appearance:none;border:0;background:none;color:var(--mut);font:700 14px inherit;font-family:inherit;padding:10px 14px;border-bottom:3px solid transparent;cursor:pointer;margin-bottom:-1px}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--or)}.tabs button:hover{color:var(--ink)}
+.banner{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--or);border-radius:8px;padding:10px 14px;font-size:14px;color:var(--mut);margin:0 0 14px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.banner b{color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}.stat b{display:block;font-family:"EB Garamond",Georgia,serif;font-size:30px;line-height:1.1}.stat span{font-size:12.5px;color:var(--mut)}
+.row2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:980px){.row2{grid-template-columns:minmax(0,1fr)}}
+h2{font-size:22px;margin:18px 0 8px;border-left:5px solid var(--or);padding-left:12px}h2.f{margin-top:4px}
+h3{margin:0 0 6px;font-size:18px}
+.bk{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:16px 0 6px}
+.wl{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.w{display:flex;flex-direction:column;gap:4px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 13px;cursor:pointer;color:inherit;font:inherit;min-width:0}
+.w:hover{border-color:var(--or);box-shadow:0 0 0 2px var(--or)}.w .c{font-size:12px;font-weight:800;color:var(--or2)}.w .t{font-weight:700;line-height:1.3}.w .s{margin-top:auto;padding-top:6px;display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:12.5px;color:var(--mut)}
+.pill{display:inline-block;font-size:11.5px;font-weight:800;padding:2px 9px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--mut);white-space:nowrap}
+.pill.sub{background:#e3eefb;border-color:#b9d3f3;color:#1f5aa8}.pill.gr{background:#e1f3e8;border-color:#a9dbbc;color:#1d7a43}.pill.rev{background:#fbe9d5;border-color:#efc79a;color:#9a5a10}.pill.dr{background:var(--soft)}
+:root[data-theme=dark] .pill.sub{background:#1b2c44;border-color:#2c476e;color:#8db8f0}:root[data-theme=dark] .pill.gr{background:#173325;border-color:#27573c;color:#7fd3a0}:root[data-theme=dark] .pill.rev{background:#3b2a14;border-color:#6a4a1f;color:#f0b868}
+.btn{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 14px inherit;font-family:inherit;padding:9px 16px;border-radius:20px;cursor:pointer}
+.btn.pri{background:var(--or);border-color:var(--or);color:#1a1100}.btn:hover{filter:brightness(1.06)}.btn:disabled{opacity:.5;cursor:default}
+.btn.sm{padding:5px 12px;font-size:13px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 10px}
+.q .qt{display:flex;gap:10px;font-weight:600}.q .qn{flex:none;width:26px;height:26px;border-radius:50%;background:var(--or);color:#1a1100;display:grid;place-items:center;font-size:13px;font-weight:800}
+.q textarea{width:100%;margin-top:8px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;background:var(--bg);color:var(--ink);resize:vertical;min-height:48px}
+.q textarea:focus{outline:2px solid var(--or)}.q textarea[readonly]{opacity:.85}
+.q .ans{margin-top:8px;padding:8px 10px;background:var(--soft);border-radius:8px;white-space:pre-wrap;font-size:15px;min-height:36px}.q .ans.e{color:var(--mut);font-style:italic}
+.mk{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
+.mk button{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 13px inherit;font-family:inherit;padding:5px 12px;border-radius:16px;cursor:pointer}
+.mk button.on.c{background:var(--ok);border-color:var(--ok);color:#fff}.mk button.on.p{background:var(--mid);border-color:var(--mid);color:#1a1100}.mk button.on.i{background:var(--bad);border-color:var(--bad);color:#fff}
+.mk input{flex:1;min-width:160px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font:inherit;font-size:14px;background:var(--bg);color:var(--ink)}
+.cm{margin-top:6px;font-size:14px;color:var(--mut)}.cm b{color:var(--ink)}
+.mi{display:inline-block;font-size:12px;font-weight:800;padding:1px 9px;border-radius:10px;color:#fff}.mi.c{background:var(--ok)}.mi.p{background:var(--mid);color:#1a1100}.mi.i{background:var(--bad)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:middle}th{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+tr.k{cursor:pointer}tr.k:hover td{background:var(--soft)}
+.tw{overflow-x:auto}
+.sel{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.sel select,.sel input{border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:inherit;font-size:14px;background:var(--card);color:var(--ink)}
+.ch{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}.ch h4{margin:0 0 4px;font-size:12px;color:var(--mut);font-weight:700;letter-spacing:.04em;text-transform:uppercase}.ch svg{display:block;width:100%;height:auto}.ch text{fill:var(--mut);font:10px Avenir,"Nunito Sans",system-ui,sans-serif}
+.dn{display:flex;align-items:center;gap:14px}.dn svg{width:96px;flex:none}.lg{font-size:13px;line-height:1.8}.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+.hm{display:grid;gap:3px;align-items:center;font-size:12px}.hm .h{width:100%;height:20px;border-radius:4px;background:var(--soft);cursor:default}.hm .h.sub{background:#6aa0e0}.hm .h.gr{background:var(--ok)}.hm .h.rev{background:var(--mid)}.hm .h.dr{background:#c9c3b8}
+.hm .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:6px}.hm .hd{font-size:10px;color:var(--mut);text-align:center}
+.empty{padding:28px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:12px;background:var(--card)}
+.back{background:none;border:0;color:var(--or2);font:700 14px inherit;font-family:inherit;cursor:pointer;padding:0;margin:0 0 6px}
+.back:hover{text-decoration:underline}
+.sc{font-family:"EB Garamond",Georgia,serif;font-size:34px;line-height:1}
+.msg{padding:10px 14px;border-radius:8px;background:var(--soft);margin:10px 0;font-size:14px}
+</style></head><body>
+<div class="sb"></div>
+<main>
+<header><h1>Ground school homework</h1><p>Fill in your worksheets online, submit them to your instructor, and see your grades in one place.</p></header>
+<div id="bn"></div>
+<div class="tabs" id="tabs" role="tablist"></div>
+<div id="app"><div class="empty">Loading...</div></div>
+</main>
+<script src="data.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@azure/msal-browser@2.38.3/lib/msal-browser.min.js"></script>
+<script>
+(function(){'use strict';
+/* Set HW_FLOW to the Power Automate HTTP URL of the "AeroGuard Homework" flow to turn on shared saving.
+   Left empty, the page runs in preview mode and keeps everything in this browser only. */
+var HW_FLOW='';
+var MS={cid:'172b7e73-62e2-42e1-bdb7-8fd2c7494556',tid:'08e61745-5193-422e-b98f-80de1f581f6c',scopes:['User.Read']};
+var $=function(s,r){return (r||document).querySelector(s)};
+var app=$('#app'),tabsEl=$('#tabs'),bn=$('#bn');
+var CERT={ppl:'Private Pilot (PPL)',ir:'Instrument Rating (IR)'};
+var ALL=[];Object.keys(HW).forEach(function(c){HW[c].forEach(function(w){w.cert=c;ALL.push(w)})});
+var W={};ALL.forEach(function(w){W[w.id]=w});
+var ME={name:'',email:''},preview=!HW_FLOW,isInst=false,mode='student',tab='ws',cur=null;
+var items=[],all=[],pca=null,token=null;
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function lsGet(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+/* ---------- scoring ---------- */
+function score(sub){var w=W[sub.ws];if(!w||!sub.marks)return null;var n=w.q.length,t=0,g=0;w.q.forEach(function(q){var m=sub.marks[q.n];if(m){g++;t+=m==='c'?1:(m==='p'?.5:0)}});return g<n?null:Math.round(100*t/n)}
+function pct(sub){return sub.status==='Graded'||sub.status==='Needs revision'?(sub.score!=null?sub.score:score(sub)):null}
+function pcls(s){return s==='Graded'?'gr':s==='Submitted'?'sub':s==='Needs revision'?'rev':'dr'}
+function band(p){return p>=90?'#2e9e5b':p>=70?'#d9962b':'#c9524a'}
+/* ---------- storage: preview (browser) or flow ---------- */
+function pv(){return lsGet('aeroguard-hw-preview',{subs:[]})}
+function pvSave(o){lsSet('aeroguard-hw-preview',o)}
+async function msal(){if(pca)return pca;if(!window.msal)return null;pca=new window.msal.PublicClientApplication({auth:{clientId:MS.cid,authority:'https://login.microsoftonline.com/'+MS.tid,redirectUri:location.origin+location.pathname},cache:{cacheLocation:'localStorage'}});if(pca.initialize)await pca.initialize();return pca}
+async function getToken(){var a=await msal();if(!a)return null;await a.handleRedirectPromise().catch(function(){});var ac=a.getAllAccounts()[0];if(!ac)return null;ME.name=ac.name||ac.username||'';ME.email=(ac.username||'').toLowerCase();try{return (await a.acquireTokenSilent({scopes:MS.scopes,account:ac})).accessToken}catch(e){return null}}
+async function call(action,payload){
+ if(preview){var o=pv(),me=ME.email||'preview@student';
+  if(action==='mine')return{ok:true,items:o.subs.filter(function(s){return s.email===me})};
+  if(action==='list')return isInst||mode==='instructor'?{ok:true,items:o.subs}:{ok:false,error:'Not an instructor'};
+  if(action==='submit'){var id=me+'|'+payload.ws,i=o.subs.findIndex(function(s){return s.id===id}),s=i>=0?o.subs[i]:{id:id,ws:payload.ws,cert:payload.cert,student:ME.name||'Preview student',email:me};s.answers=payload.answers;s.status='Submitted';s.submittedAt=new Date().toISOString();s.marks=null;s.comments=null;s.overall='';s.score=null;if(i>=0)o.subs[i]=s;else o.subs.push(s);pvSave(o);return{ok:true}}
+  if(action==='grade'){var t=o.subs.find(function(s){return s.id===payload.id});if(!t)return{ok:false,error:'Not found'};t.marks=payload.marks;t.comments=payload.comments;t.overall=payload.overall;t.status=payload.status;t.score=payload.score;t.gradedAt=new Date().toISOString();t.gradedBy=ME.name||'Instructor';pvSave(o);return{ok:true}}
+  return{ok:false}}
+ var t=token||await getToken();token=t;if(!t)return{ok:false,error:'signin'};
+ var body=Object.assign({token:t,action:action},payload||{});
+ try{var r=await fetch(HW_FLOW,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(body)});if(!r.ok)return{ok:false,error:'Service error '+r.status};var j=await r.json();return j}catch(e){return{ok:false,error:'Could not reach the homework service'}}}
+function norm(r){var g=function(k){return r[k]!=null?r[k]:r[k.toLowerCase()]};var j=function(v){if(!v)return null;if(typeof v==='object')return v;try{return JSON.parse(v)}catch(e){return null}};
+ var gr=j(g('Grade'))||{};return{id:g('id')||g('Title'),ws:g('Worksheet')||g('ws'),cert:g('Cert')||g('cert'),student:g('StudentName')||g('student'),email:String(g('StudentEmail')||g('email')||'').toLowerCase(),status:g('Status')||g('status')||'Submitted',score:g('Score')!=null&&g('Score')!==''?+g('Score'):(g('score')!=null?+g('score'):null),submittedAt:g('SubmittedAt')||g('submittedAt'),answers:j(g('Answers'))||g('answers')||{},marks:gr.marks||g('marks')||null,comments:gr.comments||g('comments')||null,overall:gr.overall||g('overall')||'',gradedAt:g('GradedAt')||g('gradedAt'),gradedBy:g('GradedBy')||g('gradedBy')}}
+async function refresh(){
+ var m=await call('mine');if(m.ok)items=(m.items||[]).map(norm);else if(m.error==='signin')items=[];
+ var l=await call('list');isInst=!!l.ok;all=l.ok?(l.items||[]).map(norm):[];
+ if(preview&&mode==='instructor'){isInst=true;all=pv().subs.map(norm)}}
+/* ---------- charts ---------- */
+function donut(p,c1,c2,lab){var r=34,C=2*Math.PI*r,d=C*Math.max(0,Math.min(100,p))/100;return'<svg viewBox="0 0 92 92" role="img" aria-label="'+Math.round(p)+' percent"><circle cx="46" cy="46" r="'+r+'" fill="none" stroke="'+c2+'" stroke-width="12"/><circle cx="46" cy="46" r="'+r+'" fill="none" stroke="'+c1+'" stroke-width="12" stroke-dasharray="'+d+' '+C+'" transform="rotate(-90 46 46)"/><text x="46" y="51" text-anchor="middle" style="font-size:16px;font-weight:700;fill:var(--ink)">'+(lab!=null?lab:Math.round(p)+'%')+'</text></svg>'}
+function bars(vals,labels,cols,mx){mx=mx||Math.max.apply(null,vals.concat([1]));var w=300,H=80,bw=w/vals.length,o='<svg viewBox="0 0 '+w+' '+(H+22)+'">';vals.forEach(function(v,i){var bh=Math.round((H-14)*v/mx);o+='<rect x="'+(i*bw+8)+'" y="'+(H-bh)+'" width="'+(bw-16)+'" height="'+bh+'" rx="3" fill="'+(Array.isArray(cols)?cols[i]:cols)+'"/><text x="'+(i*bw+bw/2)+'" y="'+(H-bh-3)+'" text-anchor="middle">'+v+'</text><text x="'+(i*bw+bw/2)+'" y="'+(H+14)+'" text-anchor="middle">'+labels[i]+'</text>'});return o+'</svg>'}
+function hbars(rows){return rows.map(function(r){return'<div style="margin:6px 0"><div style="display:flex;justify-content:space-between;font-size:13px"><span>'+esc(r[0])+'</span><b>'+r[1]+'</b></div><div style="height:8px;background:var(--line);border-radius:5px;overflow:hidden"><i style="display:block;height:100%;width:'+Math.max(0,Math.min(100,r[2]))+'%;background:'+r[3]+'"></i></div></div>'}).join('')}
+/* ---------- tabs ---------- */
+function setTabs(){var t=[['ws','Worksheets'],['grades','My grades']];if(isInst){t.push(['queue','Grade homework'],['class','Class dashboard'])}
+ tabsEl.innerHTML=t.map(function(x){return'<button type="button" role="tab" data-t="'+x[0]+'" class="'+(tab===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('');
+ tabsEl.querySelectorAll('button').forEach(function(b){b.onclick=function(){tab=b.dataset.t;cur=null;go()}})}
+function banner(){var h='';
+ if(preview)h+='<div class="banner"><span><b>Preview mode.</b> Homework is saved in this browser only until the AeroGuard homework service is connected.</span><label>View as <select id="rl"><option value="student"'+(mode==='student'?' selected':'')+'>Student</option><option value="instructor"'+(mode==='instructor'?' selected':'')+'>Instructor</option></select></label><button type="button" class="btn sm" id="smp">Add sample class data</button><button type="button" class="btn sm" id="clr">Clear preview data</button></div>';
+ else if(!ME.email)h+='<div class="banner"><span><b>Sign in to start.</b> Use your AeroGuard Microsoft account so your homework and grades are saved to you.</span><a class="btn pri sm" href="../hub/?signin=1" style="text-decoration:none">Sign in</a></div>';
+ else h+='<div class="banner"><span>Signed in as <b>'+esc(ME.name||ME.email)+'</b>'+(isInst?' (instructor)':'')+'</span></div>';
+ bn.innerHTML=h;var rl=$('#rl');if(rl)rl.onchange=async function(){mode=rl.value;ME.email=mode==='instructor'?'instructor@preview':'preview@student';ME.name=mode==='instructor'?'Preview instructor':'Preview student';await boot(true)};
+ var sm=$('#smp');if(sm)sm.onclick=function(){sample();boot(true)};var cl=$('#clr');if(cl)cl.onclick=function(){pvSave({subs:[]});boot(true)}}
+function sample(){var o=pv(),names=['Alex Carter','Jordan Lee','Sam Patel','Riley Nguyen','Casey Brooks','Morgan Diaz'],st=['Graded','Graded','Submitted','Needs revision','Graded'],W1=HW.ppl.slice(0,6);
+ names.forEach(function(nm,ni){var em=nm.toLowerCase().replace(' ','.')+'@sample';W1.forEach(function(w,wi){if((ni+wi)%7===6)return;var id=em+'|'+w.id;if(o.subs.some(function(s){return s.id===id}))return;var s={id:id,ws:w.id,cert:'ppl',student:nm,email:em,answers:{},status:st[(ni+wi)%st.length],submittedAt:new Date(Date.now()-((ni*2+wi)*86400000)).toISOString()};
+  w.q.forEach(function(q){s.answers[q.n]='Sample answer for question '+q.n+'.'});
+  if(s.status==='Graded'||s.status==='Needs revision'){s.marks={};s.comments={};w.q.forEach(function(q,qi){var r=(ni*5+wi*3+qi)%10;s.marks[q.n]=r<6?'c':r<8?'p':'i'});s.overall=s.status==='Graded'?'Nice work.':'Please review the weather questions and resubmit.';s.score=score(s);s.gradedBy='Sample instructor'}
+  o.subs.push(s)})});pvSave(o)}
+/* ---------- views ---------- */
+function mySub(ws){return items.find(function(s){return s.ws===ws})}
+function listView(){var h='';ME.email||preview?0:0;
+ var done=items.length,tot=ALL.length;
+ Object.keys(HW).forEach(function(c){var blk='';h+='<h2>'+CERT[c]+'</h2>';HW[c].forEach(function(w){if(w.block!==blk){blk=w.block;h+='<div class="bk">'+esc(blk)+'</div><div class="wl">'}
+  var s=mySub(w.id),st=s?s.status:'Not started',d=draftGet(w.id);if(!s&&d&&Object.keys(d).some(function(k){return d[k]}))st='Draft';var p=s?pct(s):null;
+  h+='<button type="button" class="w" data-w="'+w.id+'"><span class="c">'+esc(w.code)+'</span><span class="t">'+esc(w.title)+'</span><span class="s"><span class="pill '+pcls(st)+'">'+st+'</span><span>'+(p!=null?p+'%':w.q.length+' questions')+'</span></span></button>';
+  var nx=HW[c][HW[c].indexOf(w)+1];if(!nx||nx.block!==blk)h+='</div>'}) });
+ app.innerHTML=h;app.querySelectorAll('.w').forEach(function(b){b.onclick=function(){cur={view:'ws',id:b.dataset.w};go()}})}
+function draftKey(id){return'aeroguard-hw-draft:'+(ME.email||'anon')+':'+id}
+function draftGet(id){return lsGet(draftKey(id),null)}
+function draftSet(id,a){lsSet(draftKey(id),a)}
+function wsView(id){var w=W[id],s=mySub(id),locked=s&&(s.status==='Submitted'||s.status==='Graded'),ans=(s&&s.answers)||{},d=draftGet(id)||{};
+ var h='<button class="back" type="button" id="bk">&larr; All worksheets</button><div class="card"><div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center"><div><div class="bk" style="margin:0">'+esc(w.code)+' &middot; '+esc(w.block)+'</div><h3 style="font-size:24px;margin:2px 0">'+esc(w.title)+'</h3></div>'+(s?'<span class="pill '+pcls(s.status)+'">'+s.status+'</span>':'')+'</div><p style="margin:6px 0 0;color:var(--mut)">'+esc(w.focus)+'</p></div>';
+ if(s&&(s.status==='Graded'||s.status==='Needs revision')){var p=pct(s);h+='<div class="card" style="margin-top:10px;display:flex;flex-wrap:wrap;gap:16px;align-items:center"><div class="sc" style="color:'+band(p||0)+'">'+(p!=null?p+'%':'-')+'</div><div style="flex:1;min-width:200px"><b>'+(s.status==='Graded'?'Graded':'Needs revision')+'</b>'+(s.gradedBy?' by '+esc(s.gradedBy):'')+(s.overall?'<div class="cm">'+esc(s.overall)+'</div>':'')+'</div></div>'}
+ h+='<div style="margin-top:12px">';
+ w.q.forEach(function(q){var v=locked||(s&&s.status==='Graded')?(ans[q.n]||''):(d[q.n]!=null?d[q.n]:(ans[q.n]||''));var m=s&&s.marks?s.marks[q.n]:null,c=s&&s.comments?s.comments[q.n]:'';
+  h+='<div class="q"><div class="qt"><span class="qn">'+q.n+'</span><span>'+esc(q.t)+'</span></div>';
+  if(locked||(s&&s.status==='Graded'))h+='<div class="ans'+(v?'':' e')+'">'+(v?esc(v):'No answer')+'</div>';
+  else h+='<textarea data-q="'+q.n+'" rows="'+Math.max(2,Math.min(6,q.l+1))+'" aria-label="Answer to question '+q.n+'">'+esc(v)+'</textarea>';
+  if(m)h+='<div class="mk"><span class="mi '+m+'">'+(m==='c'?'Correct':m==='p'?'Partial':'Incorrect')+'</span></div>';
+  if(c)h+='<div class="cm"><b>Instructor:</b> '+esc(c)+'</div>';h+='</div>'});
+ h+='</div>';
+ if(!locked&&!(s&&s.status==='Graded'))h+='<div class="bar"><button class="btn pri" type="button" id="sb">Submit worksheet</button><span id="sv" style="color:var(--mut);font-size:13px">Your answers save in this browser as you type. Submitting sends them to your instructor.</span></div>';
+ else if(s.status==='Submitted')h+='<div class="msg">Submitted '+esc(new Date(s.submittedAt).toLocaleString())+'. Your instructor will grade it.</div>';
+ app.innerHTML=h;$('#bk').onclick=function(){cur=null;go()};
+ app.querySelectorAll('textarea').forEach(function(t){t.oninput=function(){var o=draftGet(id)||{};o[t.dataset.q]=t.value;draftSet(id,o);var sv=$('#sv');if(sv)sv.textContent='Saved in this browser'}});
+ var sb=$('#sb');if(sb)sb.onclick=async function(){var o={};app.querySelectorAll('textarea').forEach(function(t){o[t.dataset.q]=t.value});var empty=w.q.filter(function(q){return!String(o[q.n]||'').trim()}).length;
+  if(empty&&!sb.dataset.c){sb.dataset.c=1;sb.textContent=empty+' unanswered. Submit anyway?';return}
+  sb.disabled=true;sb.textContent='Submitting...';var r=await call('submit',{ws:id,cert:w.cert,answers:o});if(!r.ok){sb.disabled=false;sb.textContent='Submit worksheet';var sv=$('#sv');sv.textContent=r.error==='signin'?'Please sign in first, then submit again.':(r.error||'Could not submit');return}
+  lsSet(draftKey(id),null);await boot(true,{view:'ws',id:id})}}
+/* student grades dashboard */
+function gradesView(){var gd=items.filter(function(s){return pct(s)!=null}),sub=items.filter(function(s){return s.status==='Submitted'}),rev=items.filter(function(s){return s.status==='Needs revision'});
+ var avg=gd.length?Math.round(gd.reduce(function(t,s){return t+pct(s)},0)/gd.length):null;
+ var h='<div class="stats"><div class="stat"><b>'+items.length+' / '+ALL.length+'</b><span>worksheets submitted</span></div><div class="stat"><b>'+(avg==null?'-':avg+'%')+'</b><span>average grade</span></div><div class="stat"><b>'+sub.length+'</b><span>waiting for grading</span></div><div class="stat"><b>'+rev.length+'</b><span>need revision</span></div></div>';
+ if(!items.length){app.innerHTML=h+'<div class="empty"><b>No submissions yet</b><br>Open a worksheet, fill it in and submit it. Your grades and comments show up here.</div>';return}
+ h+='<div class="row2"><div class="card"><h3>My worksheets</h3><div class="tw"><table><thead><tr><th>Worksheet</th><th>Status</th><th>Grade</th><th>Submitted</th></tr></thead><tbody>'+items.slice().sort(function(a,b){return ALL.indexOf(W[a.ws])-ALL.indexOf(W[b.ws])}).map(function(s){var w=W[s.ws]||{code:s.ws,title:''},p=pct(s);return'<tr class="k" data-w="'+s.ws+'"><td><b>'+esc(w.code)+'</b> '+esc(w.title)+'</td><td><span class="pill '+pcls(s.status)+'">'+s.status+'</span></td><td><b style="color:'+(p!=null?band(p):'inherit')+'">'+(p!=null?p+'%':'-')+'</b></td><td>'+(s.submittedAt?esc(new Date(s.submittedAt).toLocaleDateString()):'')+'</td></tr>'}).join('')+'</tbody></table></div></div>';
+ h+='<div class="card"><h3>Progress</h3>';
+ Object.keys(HW).forEach(function(c){var n=HW[c].length,d=items.filter(function(s){return s.cert===c}).length;h+='<div class="ch" style="border:0;padding-top:4px;margin-top:6px"><h4>'+CERT[c]+'</h4><div class="dn">'+donut(100*d/n,'#ee9232','var(--line)',d+'/'+n)+'<div class="lg">'+d+' of '+n+' submitted</div></div></div>'});
+ var g=[0,0,0,0];gd.forEach(function(s){var p=pct(s);g[p>=90?3:p>=80?2:p>=70?1:0]++});
+ h+='<div class="ch"><h4>Grade distribution</h4>'+bars(g,['<70','70s','80s','90+'],['#c9524a','#d9962b','#8fb85a','#2e9e5b'])+'</div>';
+ var bl={};gd.forEach(function(s){var w=W[s.ws];if(!w)return;(bl[w.block]=bl[w.block]||[]).push(pct(s))});var rows=Object.keys(bl).map(function(k){var v=bl[k],a=Math.round(v.reduce(function(t,x){return t+x},0)/v.length);return[k.replace(/^Block \d+:\s*/,'').slice(0,40),a+'%',a,band(a)]});
+ if(rows.length)h+='<div class="ch"><h4>Average by block</h4>'+hbars(rows)+'</div>';
+ h+='</div></div>';app.innerHTML=h;app.querySelectorAll('tr.k').forEach(function(r){r.onclick=function(){tab='ws';cur={view:'ws',id:r.dataset.w};go()}})}
+/* instructor queue + grading */
+var QF={cert:'',st:'Submitted',q:''};
+function queueView(){var rows=all.filter(function(s){return(!QF.cert||s.cert===QF.cert)&&(!QF.st||s.status===QF.st)&&(!QF.q||(s.student+' '+s.email).toLowerCase().indexOf(QF.q.toLowerCase())>=0)}).sort(function(a,b){return new Date(a.submittedAt)-new Date(b.submittedAt)});
+ var waiting=all.filter(function(s){return s.status==='Submitted'}).length;
+ var h='<div class="stats"><div class="stat"><b>'+waiting+'</b><span>waiting for grading</span></div><div class="stat"><b>'+all.filter(function(s){return s.status==='Graded'}).length+'</b><span>graded</span></div><div class="stat"><b>'+all.filter(function(s){return s.status==='Needs revision'}).length+'</b><span>sent back for revision</span></div><div class="stat"><b>'+new Set(all.map(function(s){return s.email})).size+'</b><span>students with submissions</span></div></div>';
+ h+='<div class="sel"><select id="fc"><option value="">All certificates</option><option value="ppl"'+(QF.cert==='ppl'?' selected':'')+'>PPL</option><option value="ir"'+(QF.cert==='ir'?' selected':'')+'>IR</option></select><select id="fs">'+['Submitted','Graded','Needs revision',''].map(function(x){return'<option value="'+x+'"'+(QF.st===x?' selected':'')+'>'+(x||'All statuses')+'</option>'}).join('')+'</select><input id="fq" type="search" placeholder="Search student" value="'+esc(QF.q)+'"></div>';
+ if(!rows.length)h+='<div class="empty"><b>'+(QF.st==='Submitted'?'Nothing waiting for grading':'No submissions match')+'</b><br>Submissions appear here as students turn in worksheets.</div>';
+ else h+='<div class="card tw"><table><thead><tr><th>Student</th><th>Worksheet</th><th>Submitted</th><th>Status</th><th>Grade</th></tr></thead><tbody>'+rows.map(function(s){var w=W[s.ws]||{code:s.ws,title:''},p=pct(s);return'<tr class="k" data-i="'+esc(s.id)+'"><td><b>'+esc(s.student)+'</b><div style="font-size:12px;color:var(--mut)">'+esc(s.email)+'</div></td><td>'+esc(w.code)+' '+esc(w.title)+'</td><td>'+(s.submittedAt?esc(new Date(s.submittedAt).toLocaleDateString()):'')+'</td><td><span class="pill '+pcls(s.status)+'">'+s.status+'</span></td><td><b>'+(p!=null?p+'%':'-')+'</b></td></tr>'}).join('')+'</tbody></table></div>';
+ app.innerHTML=h;$('#fc').onchange=function(e){QF.cert=e.target.value;queueView()};$('#fs').onchange=function(e){QF.st=e.target.value;queueView()};var fq=$('#fq');fq.oninput=function(e){QF.q=e.target.value;var p=e.target.selectionStart;queueView();var n=$('#fq');n.focus();try{n.setSelectionRange(p,p)}catch(x){}};
+ app.querySelectorAll('tr.k').forEach(function(r){r.onclick=function(){cur={view:'grade',id:r.dataset.i};go()}})}
+function gradeView(id){var s=all.find(function(x){return x.id===id});if(!s){cur=null;return queueView()}var w=W[s.ws],marks=Object.assign({},s.marks||{}),cms=Object.assign({},s.comments||{}),ov=s.overall||'';
+ function pr(){var t=0,g=0;w.q.forEach(function(q){var m=marks[q.n];if(m){g++;t+=m==='c'?1:m==='p'?.5:0}});return{g:g,p:g?Math.round(100*t/w.q.length):null,all:g===w.q.length}}
+ var h='<button class="back" type="button" id="bk">&larr; Back to the list</button><div class="card"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px"><div><div class="bk" style="margin:0">'+esc(w.code)+'</div><h3 style="font-size:22px;margin:2px 0">'+esc(w.title)+'</h3><div>'+esc(s.student)+' &middot; <span style="color:var(--mut)">'+esc(s.email)+'</span></div></div><div style="text-align:right"><span class="pill '+pcls(s.status)+'">'+s.status+'</span><div class="sc" id="sc" style="margin-top:4px"></div><div style="font-size:12px;color:var(--mut)" id="sg"></div></div></div></div><div style="margin-top:12px">';
+ w.q.forEach(function(q){var a=(s.answers||{})[q.n]||'';h+='<div class="q" data-q="'+q.n+'"><div class="qt"><span class="qn">'+q.n+'</span><span>'+esc(q.t)+'</span></div><div class="ans'+(a?'':' e')+'">'+(a?esc(a):'No answer')+'</div><div class="mk"><button type="button" class="c" data-m="c">Correct</button><button type="button" class="p" data-m="p">Partial</button><button type="button" class="i" data-m="i">Incorrect</button><input type="text" placeholder="Comment (optional)" value="'+esc(cms[q.n]||'')+'" aria-label="Comment on question '+q.n+'"></div></div>'});
+ h+='</div><div class="card"><h3>Overall comment</h3><textarea id="ov" rows="3" style="width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;background:var(--bg);color:var(--ink)">'+esc(ov)+'</textarea><div class="bar"><button class="btn" type="button" id="allc">Mark all correct</button><span style="flex:1"></span><button class="btn" type="button" id="rv">Return for revision</button><button class="btn pri" type="button" id="gv">Save grade</button></div><div id="gm"></div></div>';
+ app.innerHTML=h;
+ function paint(){app.querySelectorAll('.q').forEach(function(el){var n=el.dataset.q;el.querySelectorAll('.mk button').forEach(function(b){b.classList.toggle('on',marks[n]===b.dataset.m)})});var p=pr();$('#sc').textContent=p.p==null?'-':p.p+'%';$('#sc').style.color=p.p==null?'inherit':band(p.p);$('#sg').textContent=p.g+' of '+w.q.length+' marked'}
+ app.querySelectorAll('.q').forEach(function(el){var n=el.dataset.q;el.querySelectorAll('.mk button').forEach(function(b){b.onclick=function(){marks[n]=marks[n]===b.dataset.m?undefined:b.dataset.m;if(!marks[n])delete marks[n];paint()}});el.querySelector('.mk input').oninput=function(e){cms[n]=e.target.value}});
+ $('#ov').oninput=function(e){ov=e.target.value};$('#allc').onclick=function(){w.q.forEach(function(q){marks[q.n]='c'});paint()};paint();
+ $('#bk').onclick=function(){cur=null;go()};
+ async function save(status){var p=pr();if(status==='Graded'&&!p.all){$('#gm').innerHTML='<div class="msg">Mark every question before saving the grade, or use Return for revision.</div>';return}
+  var sc=p.all?p.p:null;var r=await call('grade',{id:s.id,marks:marks,comments:cms,overall:ov,status:status,score:sc});if(!r.ok){$('#gm').innerHTML='<div class="msg">'+esc(r.error||'Could not save the grade')+'</div>';return}
+  await boot(true,{view:'queue'})}
+ $('#gv').onclick=function(){save('Graded')};$('#rv').onclick=function(){save('Needs revision')}}
+/* instructor class dashboard */
+function classView(){var certs=['ppl','ir'].filter(function(c){return all.some(function(s){return s.cert===c})});if(!certs.length){app.innerHTML='<div class="empty"><b>No submissions yet</b><br>The class dashboard fills in as students submit worksheets.</div>';return}
+ var c=QF.dc&&certs.indexOf(QF.dc)>=0?QF.dc:certs[0],rows=all.filter(function(s){return s.cert===c}),gd=rows.filter(function(s){return pct(s)!=null});
+ var students={};rows.forEach(function(s){(students[s.email]=students[s.email]||{name:s.student,m:{}}).m[s.ws]=s});var emails=Object.keys(students).sort(function(a,b){return students[a].name.localeCompare(students[b].name)});
+ var avg=gd.length?Math.round(gd.reduce(function(t,s){return t+pct(s)},0)/gd.length):null,wsl=HW[c];
+ var h='<div class="sel"><select id="dc">'+certs.map(function(x){return'<option value="'+x+'"'+(x===c?' selected':'')+'>'+CERT[x]+'</option>'}).join('')+'</select></div>';
+ h+='<div class="stats"><div class="stat"><b>'+emails.length+'</b><span>students</span></div><div class="stat"><b>'+rows.length+'</b><span>worksheets submitted</span></div><div class="stat"><b>'+(avg==null?'-':avg+'%')+'</b><span>average grade</span></div><div class="stat"><b>'+rows.filter(function(s){return s.status==='Submitted'}).length+'</b><span>waiting for grading</span></div></div>';
+ var stp=['Submitted','Graded','Needs revision'].map(function(x){return rows.filter(function(s){return s.status===x}).length});
+ var g=[0,0,0,0];gd.forEach(function(s){var p=pct(s);g[p>=90?3:p>=80?2:p>=70?1:0]++});
+ h+='<div class="row2"><div class="card"><h3>Who has turned in what</h3><div class="tw"><div class="hm" style="grid-template-columns:150px repeat('+wsl.length+',minmax(18px,1fr));min-width:'+(150+wsl.length*22)+'px"><span></span>'+wsl.map(function(w){return'<span class="hd" title="'+esc(w.code+' '+w.title)+'">'+esc(w.code.replace(/^\D+/,''))+'</span>'}).join('')+emails.map(function(e){var st=students[e];return'<span class="nm" title="'+esc(st.name)+'">'+esc(st.name)+'</span>'+wsl.map(function(w){var s=st.m[w.id];return'<span class="h '+(s?pcls(s.status):'')+'" title="'+esc(st.name+' - '+w.code+': '+(s?s.status+(pct(s)!=null?' '+pct(s)+'%':''):'not submitted'))+'"></span>'}).join('')}).join('')+'</div></div><div class="lg" style="margin-top:10px"><i style="background:#6aa0e0"></i>Submitted &nbsp; <i style="background:var(--ok)"></i>Graded &nbsp; <i style="background:var(--mid)"></i>Needs revision &nbsp; <i style="background:var(--soft);border:1px solid var(--line)"></i>Not submitted</div></div>';
+ h+='<div class="card"><h3>Class summary</h3><div class="ch" style="border:0"><h4>Status</h4><div class="dn">'+donut(rows.length?100*(stp[1])/rows.length:0,'#2e9e5b','var(--line)',stp[1]+'/'+rows.length)+'<div class="lg"><i style="background:#2e9e5b"></i>'+stp[1]+' graded<br><i style="background:#6aa0e0"></i>'+stp[0]+' waiting<br><i style="background:#d9962b"></i>'+stp[2]+' revision</div></div></div><div class="ch"><h4>Grade distribution</h4>'+bars(g,['<70','70s','80s','90+'],['#c9524a','#d9962b','#8fb85a','#2e9e5b'])+'</div>';
+ var pw=wsl.map(function(w){var v=gd.filter(function(s){return s.ws===w.id});return v.length?[w.code+' '+w.title.slice(0,28),Math.round(v.reduce(function(t,s){return t+pct(s)},0)/v.length)]:null}).filter(Boolean).sort(function(a,b){return a[1]-b[1]}).slice(0,6);
+ if(pw.length)h+='<div class="ch"><h4>Lowest average worksheets</h4>'+hbars(pw.map(function(r){return[r[0],r[1]+'%',r[1],band(r[1])]}))+'</div>';
+ h+='</div></div>';app.innerHTML=h;$('#dc').onchange=function(e){QF.dc=e.target.value;classView()}}
+/* ---------- router ---------- */
+function go(){setTabs();window.scrollTo(0,0);
+ if(tab==='ws')return cur&&cur.view==='ws'?wsView(cur.id):listView();
+ if(tab==='grades')return cur&&cur.view==='ws'?wsView(cur.id):gradesView();
+ if(tab==='queue')return cur&&cur.view==='grade'?gradeView(cur.id):queueView();
+ if(tab==='class')return classView()}
+async function boot(again,to){if(!preview||again){await refresh()}
+ if(!preview){var t=token||await getToken();if(!t){isInst=false}}
+ banner();if(to){if(to.view==='queue'){tab='queue';cur=null}else{tab=tab==='grades'?'grades':'ws';cur=to}}
+ if(!isInst&&(tab==='queue'||tab==='class')){tab='ws';cur=null}go()}
+(async function init(){
+ if(preview){ME.email='preview@student';ME.name='Preview student';await boot(true);return}
+ await getToken();await boot(true)})();
+})();
+</script>
+<script src="../site.js" data-root="../"></script></body></html>
