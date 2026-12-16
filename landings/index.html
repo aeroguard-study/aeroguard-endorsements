@@ -76,30 +76,233 @@ header p{margin:0 0 14px;color:var(--mut)}
 <script>
 (function(){
 var Q=[
-{p:"What is the stated objective of the lesson?",o:["Memorize the stall speeds of every aircraft in the fleet","Expand the pilot's knowledge of normal approach and landings through a visual demonstration of the Standard Operating Procedures","Practice emergency landings after an engine failure","Learn crosswind landings only"],a:1,e:"The lesson objective slide says it expands the pilot's knowledge of normal approaches and landings through a visual demonstration of the Standard Operating Procedures."},
-{p:"Which set describes the conditions of a normal landing in the video?",o:["Strong gusty crosswind, reduced power, and obstacles in the approach path","Light or no wind, available power, and no obstacles","Tailwind, no power available, and a short runway","Night, low visibility, and a wet runway"],a:1,e:"The video lists a normal landing as light or no wind, available power, and no obstacles."},
-{p:"On the Approach and Landing checklist, what is the electric fuel pump item?",o:["Verify off","Verify on","As required","Cycle on then off"],a:1,e:"The checklist reads ELECTRIC FUEL PUMP ... VERIFY ON."},
-{p:"Which callout goes with the first flap setting in the video, flaps 10?",o:["\"White arc, Flaps 10, Target airspeed 85\"","\"White arc, Flaps 10, Target airspeed 70\"","\"White arc, Flaps 10, Target airspeed 80\"","\"Green arc, Flaps 10, Target airspeed 100\""],a:0,e:"Flaps 10 is called with a target airspeed of 85."},
-{p:"Which callout matches flaps 25?",o:["Target airspeed 85","Target airspeed 80","Target airspeed 70","Target airspeed 90"],a:1,e:"\"White arc, Flaps 25, Target airspeed 80.\" The video also shows the instruction to verify power to maintain 80 KIAS."},
-{p:"Which callout matches flaps 40 (full flaps)?",o:["Target airspeed 85","Target airspeed 80","Target airspeed 70","Target airspeed 60"],a:2,e:"\"White arc, Flaps 40, Target airspeed 70.\" Speed comes down as flaps go out: 85, then 80, then 70."},
-{p:"What callout is made once the airplane is established on final?",o:["\"Stabilized on glidepath, Runway clear, Cleared to land\"","\"Flaps down, Gear down, Cleared to land\"","\"Going around, Flaps up\"","\"Touchdown, Brakes, Runway vacated\""],a:0,e:"The final standard callout is \"Stabilized on glidepath, Runway clear, Cleared to land.\""},
-{p:"Why does the video use standardized callouts and a stabilized approach?",o:["To keep every landing consistent and safe from pilot to pilot","To make the approach shorter","To avoid talking to the tower","To use less fuel"],a:0,e:"The video says standard procedures build consistency and safety across pilots, which is what the standardization objective is about."}
+{
+"p": "What is the stated objective of the lesson?",
+"o": [
+"Memorize the stall speeds of every aircraft in the fleet",
+"Expand the pilot's knowledge of normal approach and landings through a visual demonstration of the Standard Operating Procedures",
+"Practice emergency landings after an engine failure",
+"Learn crosswind landings only"
+],
+"a": 1,
+"e": "The lesson objective slide says it expands the pilot's knowledge of normal approaches and landings through a visual demonstration of the Standard Operating Procedures."
+},
+{
+"p": "Which set describes the conditions of a normal landing in the video?",
+"o": [
+"Strong gusty crosswind, reduced power, and obstacles in the approach path",
+"Light or no wind, available power, and no obstacles",
+"Tailwind, no power available, and a short runway",
+"Night, low visibility, and a wet runway"
+],
+"a": 1,
+"e": "The video lists a normal landing as light or no wind, available power, and no obstacles."
+},
+{
+"p": "How far from the runway is the normal downwind leg flown?",
+"o": [
+"Directly over the runway",
+"One-half to three-quarters of a mile",
+"About two miles",
+"One-quarter mile"
+],
+"a": 1,
+"e": "The normal downwind leg is flown one-half to three-quarters of a mile from the runway, which puts the runway about two-thirds of the way up the wing."
+},
+{
+"p": "Before midfield downwind, what power setting does the video give to attain 90 knots?",
+"o": [
+"Approximately 1,700 RPM",
+"Approximately 2,100 RPM",
+"Approximately 2,500 RPM",
+"Full power"
+],
+"a": 1,
+"e": "Power is set at approximately 2,100 RPM for 90 knots, according to the pitch and power table in the TransPac SOPs."
+},
+{
+"p": "On the Approach and Landing checklist, what is the electric fuel pump item?",
+"o": [
+"Verify off",
+"Verify on",
+"As required",
+"Cycle on then off"
+],
+"a": 1,
+"e": "The checklist reads ELECTRIC FUEL PUMP ... VERIFY ON."
+},
+{
+"p": "Where does the descent normally begin in the traffic pattern?",
+"o": [
+"At the beam point, 90 degrees from the touchdown point",
+"On the departure end of the runway",
+"When turning final",
+"At the 45 degree point on base"
+],
+"a": 0,
+"e": "In a normal pattern the descent starts at the beam point. It can be delayed for reasons like terrain or ATC sequencing, and then pattern altitude is held."
+},
+{
+"p": "At the beam point, what does the pilot do first?",
+"o": [
+"Extend 40 degrees of flaps",
+"Slowly reduce power to 1,700 RPM while holding altitude until 85 knots",
+"Pitch down 10 degrees",
+"Turn base immediately"
+],
+"a": 1,
+"e": "Power comes back to 1,700 RPM, altitude is held until 85 knots, then the pitch is allowed to decrease to about minus 2 degrees."
+},
+{
+"p": "What descent rate should be anticipated on the 3 degree glide slope in the Archer?",
+"o": [
+"100 to 200 feet per minute",
+"400 to 500 feet per minute",
+"800 to 1,000 feet per minute",
+"1,200 feet per minute"
+],
+"a": 1,
+"e": "The video says to anticipate a 400 to 500 feet per minute descent, which gives the desired 3 degree glide slope."
+},
+{
+"p": "Which callout goes with the first flap setting in the video, flaps 10?",
+"o": [
+"\"White arc, Flaps 10, Target airspeed 85\"",
+"\"White arc, Flaps 10, Target airspeed 70\"",
+"\"White arc, Flaps 10, Target airspeed 80\"",
+"\"Green arc, Flaps 10, Target airspeed 100\""
+],
+"a": 0,
+"e": "Flaps 10 is called with a target airspeed of 85."
+},
+{
+"p": "When is the turn from downwind to base made, and how steep is it?",
+"o": [
+"At 90 degrees from touchdown, with a steep 45 degree bank",
+"Approximately 45 degrees from the touchdown point, with a medium bank of no more than 30 degrees",
+"Over the runway threshold, with a 60 degree bank",
+"On the beam point, with a shallow 10 degree bank"
+],
+"a": 1,
+"e": "The descent continues to a point about 45 degrees from the intended touchdown point, and the turn to base uses no more than 30 degrees of bank."
+},
+{
+"p": "Which callout matches flaps 25?",
+"o": [
+"Target airspeed 85",
+"Target airspeed 80",
+"Target airspeed 70",
+"Target airspeed 90"
+],
+"a": 1,
+"e": "\"White arc, Flaps 25, Target airspeed 80.\" The video also shows the instruction to verify power to maintain 80 KIAS."
+},
+{
+"p": "On the approach, what is each control used for?",
+"o": [
+"Pitch changes airspeed and power changes vertical speed",
+"Pitch changes vertical speed and maintains the glide path, while power maintains or adjusts airspeed",
+"Both pitch and power only control airspeed",
+"Pitch is for the flare only"
+],
+"a": 1,
+"e": "The TransPac attitude flight procedures say pitch is used to change vertical speed and maintain the glide path, while power is used to maintain or adjust airspeed."
+},
+{
+"p": "Which callout matches flaps 40 (full flaps)?",
+"o": [
+"Target airspeed 85",
+"Target airspeed 80",
+"Target airspeed 70",
+"Target airspeed 60"
+],
+"a": 2,
+"e": "\"White arc, Flaps 40, Target airspeed 70.\" Speed comes down as flaps go out: 85, then 80, then 70."
+},
+{
+"p": "What callout is made once the airplane is established on final?",
+"o": [
+"\"Stabilized on glidepath, Runway clear, Cleared to land\"",
+"\"Flaps down, Gear down, Cleared to land\"",
+"\"Going around, Flaps up\"",
+"\"Touchdown, Brakes, Runway vacated\""
+],
+"a": 0,
+"e": "The final standard callout is \"Stabilized on glidepath, Runway clear, Cleared to land.\""
+},
+{
+"p": "About how much does a 100 RPM power change affect airspeed in the Archer?",
+"o": [
+"About 1 knot",
+"About 5 knots",
+"About 15 knots",
+"About 30 knots"
+],
+"a": 1,
+"e": "A good rule of thumb in the Archer is that a 100 RPM change results in approximately a 5 knot change in airspeed."
+},
+{
+"p": "What should the pilot do if the aircraft is not stabilized at or below 200 feet AGL?",
+"o": [
+"Continue and fix it in the flare",
+"Promptly execute a go around",
+"Add full flaps and slow down",
+"Call the tower for permission to land"
+],
+"a": 1,
+"e": "If the aircraft isn't stabilized at or below 200 feet AGL, or the outcome of the landing is ever in doubt, promptly execute a go around."
+},
+{
+"p": "What happens on short final, and when does the roundout begin?",
+"o": [
+"Target airspeed reduces to 66 knots, and the roundout begins about 10 to 15 feet above the runway",
+"Target airspeed stays at 80 knots, and the roundout begins at 100 feet",
+"Target airspeed rises to 90 knots, and the roundout begins on the runway",
+"Flaps are retracted, and the roundout begins at 50 feet"
+],
+"a": 0,
+"e": "On short final the target airspeed is reduced to 66 knots. The roundout begins about 10 to 15 feet above the runway, where ground effect starts to be felt."
+},
+{
+"p": "After the main gear touches down, what should the pilot do with the control wheel?",
+"o": [
+"Push forward to force the nose down",
+"Release all pressure",
+"Keep applying back pressure and hold the wheel aft until exiting the runway",
+"Pull the wheel back only until the nose wheel touches"
+],
+"a": 2,
+"e": "Back pressure is not released. The wheel is held in the full aft position until exiting the runway, and forward pressure is never used to force the aircraft down."
+},
+{
+"p": "Why does the video use standardized callouts and a stabilized approach?",
+"o": [
+"To keep every landing consistent and safe from pilot to pilot",
+"To make the approach shorter",
+"To avoid talking to the tower",
+"To use less fuel"
+],
+"a": 0,
+"e": "The video says standard procedures build consistency and safety across pilots, which is what the standardization objective is about."
+}
 ];
+var perm=[];
+function shuf(n){var a=[],k,j,t;for(k=0;k<n;k++)a.push(k);for(k=n-1;k>0;k--){j=Math.floor(Math.random()*(k+1));t=a[k];a[k]=a[j];a[j]=t}return a}
 var v=document.getElementById('v'),qz=document.getElementById('quiz'),qb=document.getElementById('qb'),i=0,sc=0,miss=[],opened=false;
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function open_(scroll){if(!opened){opened=true;qz.hidden=false;start()}if(scroll)qz.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}
 function start(){i=0;sc=0;miss=[];show()}
 function show(){
  if(i>=Q.length)return done();
- var q=Q[i],h='<div class="qc"><div class="qn">Question '+(i+1)+' of '+Q.length+'</div><div class="qp">'+esc(q.p)+'</div>';
- q.o.forEach(function(t,k){h+='<button type="button" class="op" data-k="'+k+'">'+esc(t)+'</button>'});
+ var q=Q[i];perm=shuf(q.o.length);var h='<div class="qc"><div class="qn">Question '+(i+1)+' of '+Q.length+'</div><div class="qp">'+esc(q.p)+'</div>';
+ perm.forEach(function(k){h+='<button type="button" class="op" data-k="'+k+'">'+esc(q.o[k])+'</button>'});
  h+='<div id="fb"></div></div><div class="bar"><div class="pg" role="progressbar" aria-valuemin="0" aria-valuemax="'+Q.length+'" aria-valuenow="'+i+'"><i style="width:'+(i/Q.length*100)+'%"></i></div><span style="color:var(--mut);font-size:14px">Score '+sc+'</span></div>';
  qb.innerHTML=h;
  qb.querySelectorAll('.op').forEach(function(b){b.onclick=function(){pick(+b.dataset.k)}});
 }
 function pick(k){
  var q=Q[i],ok=k===q.a;if(ok)sc++;else miss.push(i);
- qb.querySelectorAll('.op').forEach(function(b,n){b.disabled=true;if(n===q.a)b.classList.add('ok');else if(n===k)b.classList.add('no')});
+ qb.querySelectorAll('.op').forEach(function(b){var n=+b.dataset.k;b.disabled=true;if(n===q.a)b.classList.add('ok');else if(n===k)b.classList.add('no')});
  var last=i===Q.length-1;
  document.getElementById('fb').innerHTML='<div class="ex"><b class="'+(ok?'g':'r')+'">'+(ok?'Correct.':'Not quite.')+'</b> '+esc(q.e)+'</div><div class="bar"><button type="button" class="b" id="nx">'+(last?'See my score':'Next question')+'</button></div>';
  var nx=document.getElementById('nx');nx.onclick=function(){i++;show()};nx.focus();
