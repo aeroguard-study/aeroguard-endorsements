@@ -484,7 +484,7 @@ LXT.order=function(box,s){
   show()};
 
 // ---- Flows on the cockpit: tap the controls in flow order ----
-var CKN={out:'Outside',starter:'Starter',batt:'Battery master',altr:'Alternator',fpump:'Fuel pump',mags:'Magnetos',emerg:'Emergency battery',avion:'Avionics master',elec:'Electrical switches',extl:'Exterior lights',landl:'Landing light',asi:'Airspeed indicator',altm:'Altimeter',com:'COM radio',xpdr:'Transponder',hsi:'Heading indicator',stby:'Standby instrument',eis:'Engine instruments',oilp:'Oil pressure',fuelp:'Fuel pressure',fuelq:'Fuel quantity',cas:'CAS and messages',ann:'Annunciator panel',fsel:'Fuel selector',stat:'Alternate static source',brake:'Parking brake',belt:'Seatbelts',thr:'Throttle',mix:'Mixture',carb:'Carb heat',flap:'Flaps',heat:'Cabin heat and defroster',vent:'Vents',ac:'Air conditioner',env:'Environmental controls',cb:'Circuit breakers'};
+var CKN={out:'Outside',starter:'Starter',batt:'Battery master',altr:'Alternator',fpump:'Fuel pump',mags:'Magnetos',emerg:'Emergency battery',avion:'Avionics master',elec:'Electrical switches',extl:'Exterior lights',landl:'Landing light',asi:'Airspeed indicator',altm:'Altimeter',att:'Attitude indicator',turn:'Turn coordinator',vsi:'Vertical speed indicator',com:'COM radio',xpdr:'Transponder',hsi:'Heading indicator',stby:'Standby instrument',eis:'Engine instruments',oilp:'Oil pressure',fuelp:'Fuel pressure',fuelq:'Fuel quantity',cas:'CAS and messages',ann:'Annunciator panel',fsel:'Fuel selector',stat:'Alternate static source',brake:'Parking brake',belt:'Seatbelts',thr:'Throttle',mix:'Mixture',carb:'Carb heat',flap:'Flaps',heat:'Cabin heat and defroster',vent:'Vents',ac:'Air conditioner',env:'Environmental controls',cb:'Circuit breakers'};
 // hit rectangle [centerX,centerY,width,height] in picture pixels; m = ring position when it differs from the center; back = sits behind the others
 var GEO={
  G:{W:1672,H:941,img:'img/cockpit-g1000.jpg',c:{
@@ -496,7 +496,7 @@ var GEO={
   heat:{r:[1284,522,100,20]},vent:{r:[1284,546,100,20]},env:{r:[1284,534,110,56],m:[1284,534],back:1}}},
  S:{W:1672,H:941,img:'img/cockpit-standard.jpg',c:{
   out:{r:[830,160,1300,110],m:[1500,150],back:1},starter:{r:[453,58,62,92]},batt:{r:[619,58,62,92]},altr:{r:[681,58,62,92]},fpump:{r:[743,58,62,92]},mags:{r:[884,58,128,92]},landl:{r:[1032,58,62,92]},extl:{r:[1136,58,134,92]},elec:{r:[780,58,860,104],m:[335,58],back:1},
-  asi:{r:[382,418,124,124]},altm:{r:[660,420,124,124]},hsi:{r:[520,544,124,124]},eis:{r:[733,753,104,104]},oilp:{r:[650,686,84,58]},fuelp:{r:[690,636,56,72]},fuelq:{r:[593,751,112,112]},ann:{r:[595,321,218,72]},com:{r:[1030,497,290,64]},xpdr:{r:[1030,570,290,56]},
+  asi:{r:[382,418,124,124]},altm:{r:[660,420,124,124]},att:{r:[520,420,124,124]},turn:{r:[383,545,124,124]},vsi:{r:[658,545,124,124]},hsi:{r:[520,544,124,124]},eis:{r:[733,753,104,104]},oilp:{r:[650,686,84,58]},fuelp:{r:[690,636,56,72]},fuelq:{r:[593,751,112,112]},ann:{r:[595,321,218,72]},com:{r:[1030,497,290,64]},xpdr:{r:[1030,570,290,56]},
   ac:{r:[1440,630,54,78]},heat:{r:[1268,618,140,20]},vent:{r:[1268,646,140,20]},env:{r:[1268,632,150,58],m:[1268,632],back:1},
   carb:{r:[1030,752,50,100],m:[1030,718]},cb:{r:[1320,725,490,100]},thr:{r:[868,800,72,150],m:[868,812]},mix:{r:[925,740,64,120],m:[925,702]},flap:{r:[992,835,50,150]},brake:{r:[700,865,62,120]},fsel:{r:[208,876,150,150]},stat:{r:[372,800,104,30]},belt:{r:[34,820,70,200]}}}};
 var FM={
@@ -528,6 +528,7 @@ LXT.flowmap=function(box,s){
   function show(){
     var f=sets[cur],ctl=FM[f.id],done=0,mist=0,sel=-1,hint=false,badC='',ids=[];
     ctl.forEach(function(c){if(ids.indexOf(c)<0&&ckGeo(c,ver))ids.push(c)});
+    if(ver==='S')['asi','att','altm','turn','hsi','vsi'].forEach(function(c){if(ids.indexOf(c)<0&&ckGeo(c,ver))ids.push(c)});
     function nums(c,upto){var r=[];ctl.forEach(function(x,i){if(x===c&&i<upto)r.push(i+1)});return r}
     function inf(c,i){return '<div class="fmi"><b>'+esc(CKN[c])+'</b><div>'+esc(f.s[i])+'</div></div>'}
     var geo={};ids.forEach(function(c){geo[c]=ckGeo(c,ver)});
@@ -573,7 +574,7 @@ LXT.flowmap=function(box,s){
     $('#fmh').onclick=function(){hint=true;paint()};
     w.querySelectorAll('.fmh').forEach(function(b){b.onclick=function(){
       var c=b.getAttribute('data-c');
-      if(mode==='learn'){sel=ctl.indexOf(c);paint();return}
+      if(mode==='learn'){sel=ctl.indexOf(c);paint();if(sel<0)$('#fmo').innerHTML='<div class="fmi"><b>'+esc(CKN[c])+'</b><div>Not a step in this flow.</div></div>';return}
       if(done>=ctl.length)return;
       if(ctl[done]===c){done++;hint=false;badC='';paint();if(done<ctl.length)$('#fmo').innerHTML=inf(c,done-1)}
       else{mist++;badC=c;paint();$('#fmo').innerHTML='<div class="fmi bad"><b>Not yet.</b><div>That is not step '+(done+1)+'. Think about what comes next.</div></div>';setTimeout(function(){badC='';var e=w.querySelector('.fmh.bad');if(e)e.classList.remove('bad')},700)}}});
