@@ -46,6 +46,7 @@ a{color:inherit}
 .quick a{background:rgba(12,21,34,.55);backdrop-filter:blur(4px);border:1px solid #ffffff55;color:#fff;text-decoration:none;padding:7px 14px;border-radius:18px;font-size:13px;font-weight:600}
 .quick a:hover{background:#ffffff33}
 /* layout */
+
 .main{display:grid;grid-template-columns:340px minmax(0,1fr);gap:22px;padding-block:20px 28px;align-items:start}
 .left{margin-top:74px;display:flex;flex-direction:column;gap:16px}.ig{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}.ig h3{margin:0;padding:12px 14px 4px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}.ig iframe{display:block;width:100%;height:520px;border:0;background:#fff}.ig a.o{display:block;padding:10px 14px;font-weight:700;font-size:13px;color:var(--or2,#c96f10);text-decoration:none;border-top:1px solid var(--line)}
 .side{margin-top:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
@@ -76,7 +77,16 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr
 footer h4{margin:0 0 8px;color:#fff;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
 footer a{display:block;color:#cdd6e4;text-decoration:none;padding:3px 0;font-size:14px}footer a:hover{color:#fff;text-decoration:underline}
 footer .fine{margin-top:20px;border-top:1px solid #ffffff22;padding-top:14px;font-size:12px;color:#9fb0c8}
-@media (max-width:900px){.main{grid-template-columns:minmax(0,1fr)}.left{margin-top:0}.ig{display:none}.side{margin-top:0;position:static;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.side hr,.side p,.side h3{display:none}.side a{border:1px solid var(--line)}.nav{display:none}}
+.main{grid-template-columns:340px minmax(0,1fr) 290px;grid-template-areas:"l m r"}
+.left{grid-area:l}#content{grid-area:m}.right{grid-area:r;margin-top:74px;position:sticky;top:84px;display:flex;flex-direction:column;gap:12px}
+.pg{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.pg h3{margin:0 0 4px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}.pg h2{margin:0 0 10px;font-size:19px}
+.pg .k{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pg .k div{background:var(--soft,rgba(128,128,128,.08));border-radius:8px;padding:8px 10px}.pg .k b{display:block;font-family:"EB Garamond",Georgia,serif;font-size:26px;line-height:1.1}.pg .k span{font-size:12px;color:var(--mut)}
+.pg .row{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:6px 0;border-top:1px solid var(--line)}.pg .row b{white-space:nowrap}
+.pg p{font-size:12.5px;color:var(--mut);margin:8px 0 0}.pg a{color:var(--or2,#c96f10);font-weight:700;text-decoration:none;font-size:13px}.pg a:hover{text-decoration:underline}
+.pg .bar{height:7px;background:var(--line);border-radius:5px;overflow:hidden;margin-top:3px}.pg .bar i{display:block;height:100%;background:var(--or)}
+@media (max-width:1279px){.main{grid-template-columns:340px minmax(0,1fr);grid-template-areas:"l r" "l m"}.right{margin-top:74px;position:static}.main>#content{grid-row:2}}
+@media (max-width:900px){.main{grid-template-columns:minmax(0,1fr);grid-template-areas:"r" "m" "l"}.right{margin-top:0}.left{margin-top:0}.ig{display:none}.side{margin-top:0;position:static;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.side hr,.side p,.side h3{display:none}.side a{border:1px solid var(--line)}.nav{display:none}}
 @media (max-width:700px){.hero{padding-block:40px 110px;background-position:70% bottom}}
 @media (max-width:520px){.brand b{font-size:15px}.who span.nm{display:none}}
 h1,h2{font-family:"Adobe Garamond Pro","EB Garamond",Georgia,serif;font-weight:600}h1{letter-spacing:.2px}section h2,.page h2{font-weight:600}
@@ -169,7 +179,8 @@ section h2{border-left:5px solid var(--or);padding-left:12px}.feat h2{border-lef
 <a class="card" href="../left-turning-tendencies.html" data-k="left turning tendencies p-factor torque gyroscopic slipstream"><img src="img/turning.jpg" alt="" loading="lazy"><div class="cb"><span class="tag">Instructors and students</span><h3>Left-turning tendencies</h3><p>Teaching page on the four left-turning tendencies.</p><span class="go">Open →</span></div></a>
 </div></section>
 <div class="empty" id="empty">No tools match that search.</div>
-</main></div>
+</main>
+<aside class="right" aria-label="Student progress"><section class="pg" id="pgc" hidden></section><section class="pg" id="pgm"></section></aside></div>
 
 <footer class="pad" id="contact"><div class="in"><div class="cols">
 <div><h4>Instructors</h4><a href="../">Endorsement slips</a><a href="../scores/">Practice test scores</a></div>
@@ -208,5 +219,32 @@ async function init(){var a=app();if(!a)return;try{if(a.initialize)await a.initi
 $('si').onclick=async function(){var a=app();if(!a){note('Microsoft sign-in did not load. Check your connection and try again.');return}try{if(a.initialize)await a.initialize();await a.loginRedirect({scopes:MS.scopes})}catch(e){note('Could not start sign-in.')}};
 $('so').onclick=function(){var a=app(),ac=a&&a.getAllAccounts()[0];show(null);if(a&&ac){try{a.logoutRedirect({account:ac,postLogoutRedirectUri:location.origin+location.pathname})}catch(e){}}};
 init();
+/* progress panels */
+var FLOW='https://default08e617455193422eb98f80de1f581f.6c.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/21/workflows/000b9d4fd4b7461fbe4d8262d639474b/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=F1-vfJfHRVzG6vcT4xwW4Y5mclKeoLQqYxh8w5VhWHE',TOT={study:425,aom:239};
+function lsj(k){try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return {}}}
+function tally(o){var seen=0,n=0,c=0,h=o.h||{};Object.keys(h).forEach(function(k){var x=h[k];if(x&&x.n){seen++;n+=x.n;c+=x.c}});return{seen:seen,n:n,c:c,pct:n?Math.round(100*c/n):null}}
+function bar(p){return '<div class="bar"><i style="width:'+Math.max(0,Math.min(100,p||0))+'%"></i></div>'}
+function mine(){var s=tally(lsj('aeroguard-study-v1')),a=tally(lsj('aeroguard-aom-v1'));
+ var h='<h3>My progress</h3><h2>On this device</h2>';
+ if(!s.n&&!a.n){h+='<p>Nothing yet. Answer a few practice or AOM questions and your numbers show up here.</p><p><a href="../study/">Start practice questions</a> · <a href="../aom/">AOM study</a></p>';$('pgm').innerHTML=h;return}
+ h+='<div class="k"><div><b>'+(s.n+a.n)+'</b><span>questions answered</span></div><div><b>'+Math.round(100*(s.c+a.c)/Math.max(1,s.n+a.n))+'%</b><span>answered correctly</span></div></div>';
+ h+='<div class="row"><span>Knowledge test: '+s.seen+' of '+TOT.study+' seen</span><b>'+(s.pct==null?'-':s.pct+'%')+'</b></div>'+bar(100*s.seen/TOT.study);
+ h+='<div class="row"><span>Piper Archer AOM: '+a.seen+' of '+TOT.aom+' seen</span><b>'+(a.pct==null?'-':a.pct+'%')+'</b></div>'+bar(100*a.seen/TOT.aom);
+ h+='<p>Saved in this browser only. Finished practice tests also count toward your instructor\'s report when you are signed in.</p>';$('pgm').innerHTML=h}
+function gv(r,names){var k=Object.keys(r);for(var i=0;i<names.length;i++)for(var j=0;j<k.length;j++)if(k[j].toLowerCase().replace(/[^a-z0-9]/g,'').indexOf(names[i])===0)return r[k[j]];return ''}
+function dv(d){if(typeof d==='number')return Math.round((d-25569)*86400000);var t=new Date(d).getTime();return isNaN(t)?0:t}
+function classStats(rows){var R=rows.map(function(r){var p=parseFloat(gv(r,['percent']));if(p>0&&p<=1)p*=100;var q=gv(r,['qualifies']);return{s:String(gv(r,['email'])||gv(r,['student'])).toLowerCase(),c:String(gv(r,['certificate'])).trim(),p:isNaN(p)?0:p,q:(q===1||q==='1'||q===true||/^(true|yes)$/i.test(String(q)))?1:0,t:dv(gv(r,['datetime','date']))}}).filter(function(r){return r.s});
+ if(!R.length)return '<h3>Class progress</h3><h2>All students</h2><p>No practice test scores yet. They appear here once students finish a test while signed in.</p><p><a href="../scores/">Open scores</a></p>';
+ var by={},wk=Date.now()-7*864e5,nw=0,sum=0;R.forEach(function(r){var k=r.s+'|'+r.c,x=by[k]||(by[k]={c:r.c,q:0});x.q+=r.q;sum+=r.p;if(r.t>wk)nw++});
+ var G=Object.keys(by).map(function(k){return by[k]}),ready=G.filter(function(x){return x.q>=2}).length,st=new Set(R.map(function(r){return r.s})).size;
+ var certs={};R.forEach(function(r){var x=certs[r.c||'Other']||(certs[r.c||'Other']={n:0,sum:0,who:new Set()});x.n++;x.sum+=r.p;x.who.add(r.s)});
+ var h='<h3>Class progress</h3><h2>All students</h2><div class="k"><div><b>'+st+'</b><span>students testing</span></div><div><b>'+R.length+'</b><span>tests taken</span></div><div><b>'+Math.round(sum/R.length)+'%</b><span>average score</span></div><div><b>'+ready+'</b><span>ready to endorse</span></div></div>';
+ h+='<div class="row"><span>Tests in the last 7 days</span><b>'+nw+'</b></div>';
+ Object.keys(certs).sort().forEach(function(c){var x=certs[c];h+='<div class="row"><span>'+c.replace(/[<>&]/g,'')+': '+x.who.size+(x.who.size===1?' student':' students')+'</span><b>avg '+Math.round(x.sum/x.n)+'%</b></div>'});
+ return h+'<p>Ready means two full practice tests at 90% or higher.</p><p><a href="../scores/">Open the full score list</a></p>'}
+async function classPanel(){var a=app(),ac=a&&a.getAllAccounts()[0];if(!ac)return;try{if(a.initialize)await a.initialize();var t=(await a.acquireTokenSilent({scopes:MS.scopes,account:ac})).accessToken;
+ var res=await fetch(FLOW,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({token:t})});if(!res.ok)return;var j=await res.json();if(!j||!j.ok)return;
+ var c=$('pgc');c.innerHTML=classStats(j.rows||[]);c.hidden=false}catch(e){}}
+mine();setTimeout(classPanel,700);
 if(location.search.indexOf('signin=1')>-1)setTimeout(function(){var b=$('si');if(b&&b.style.display!=='none')b.click()},900);
 })()</script><script src="../site.js" data-root="../"></script></body></html>
