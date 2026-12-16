@@ -175,4 +175,5 @@ async function init(){var a=app();if(!a)return;try{if(a.initialize)await a.initi
 $('si').onclick=async function(){var a=app();if(!a){note('Microsoft sign-in did not load. Check your connection and try again.');return}try{if(a.initialize)await a.initialize();await a.loginRedirect({scopes:MS.scopes})}catch(e){note('Could not start sign-in.')}};
 $('so').onclick=function(){var a=app(),ac=a&&a.getAllAccounts()[0];show(null);if(a&&ac){try{a.logoutRedirect({account:ac,postLogoutRedirectUri:location.origin+location.pathname})}catch(e){}}};
 init();
+if(location.search.indexOf('signin=1')>-1)setTimeout(function(){var b=$('si');if(b&&b.style.display!=='none')b.click()},900);
 })()</script><script src="../site.js" data-root="../"></script></body></html>
