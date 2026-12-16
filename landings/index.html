@@ -76,7 +76,7 @@ header p{margin:0 0 14px;color:var(--mut)}
 <header><h1>Normal Landing Procedures</h1><p>Watch the full video, then take the short quiz that opens when it ends.</p></header>
 <div class="stage"><div class="vcol"><div class="vw"><video id="v" controls playsinline preload="metadata" poster="poster.jpg"><source src="landings.mp4" type="video/mp4">Your browser can't play this video.</video></div>
 <div class="cq" id="cq" role="dialog" aria-live="polite" aria-label="Checkpoint question"></div>
-<div class="hint"><label class="opt"><input type="checkbox" id="cpon" checked> Pause for questions during the video</label><span>Already watched it?</span><a href="#quiz" id="skip">Jump to the quiz</a></div></div>
+<div class="hint"><span>Already watched it?</span><a href="#quiz" id="skip">Jump to the quiz</a></div></div>
 <aside class="tw" aria-label="Video transcript"><div class="tr"><div class="th"><b>Transcript</b><span class="sp"></span><label><input type="checkbox" id="fol" checked> Follow video</label><a href="transcript.txt" target="_blank" rel="noopener">Text file</a></div><div class="tl" id="tl" tabindex="0"></div></div></aside></div>
 <p class="note">This video shows TransPac Aviation Academy's standard operating procedures for normal landings in the Piper Archer (PA28-181), filmed at Phoenix Deer Valley Airport. Its speeds, power settings and callouts come from those procedures, so check them against the AeroGuard AOM and your instructor. The transcript is machine-generated and lightly corrected.</p>
 <section id="quiz" hidden aria-live="polite"><h2>Landing quiz</h2><div id="qb"></div></section>
@@ -385,7 +385,7 @@ TR.forEach(function(r,n){var p=document.createElement('p');p.dataset.n=n;var b=d
 v.addEventListener('timeupdate',function(){var t=v.currentTime,k=-1;for(var n=0;n<TR.length;n++){if(TR[n][0]<=t)k=n;else break}
  if(k!==cur){var ps=tl.children;if(cur>=0)ps[cur].classList.remove('on');if(k>=0){ps[k].classList.add('on');if(fol.checked){var el=ps[k];tl.scrollTop=el.offsetTop-tl.offsetTop-tl.clientHeight/3}}cur=k}});
 
-var CP=[[128,0],[172,1],[316,5],[357,7],[381,8],[409,9],[585,12],[674,15],[724,16],[818,18],[920,20],[1030,22]],cpd={},cq=document.getElementById('cq'),cpon=document.getElementById('cpon'),seeking=false;
+var CP=[[128,0],[172,1],[316,5],[357,7],[381,8],[409,9],[585,12],[674,15],[724,16],[818,18],[920,20],[1030,22]],cpd={},cq=document.getElementById('cq'),seeking=false;
 function leaveFs(){try{if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen();if(v.webkitDisplayingFullscreen&&v.webkitExitFullscreen)v.webkitExitFullscreen()}catch(e){}}
 function ask(n,qi){
  cpd[n]=1;var q=Q[qi],pm=shuf(q.o.length);v.pause();leaveFs();
@@ -399,7 +399,7 @@ function ask(n,qi){
   var c=document.getElementById('cc');c.onclick=function(){cq.classList.remove('on');cq.innerHTML='';v.play&&v.play().catch(function(){})};c.focus()}});
 }
 v.addEventListener('seeking',function(){seeking=true});v.addEventListener('seeked',function(){seeking=false});
-v.addEventListener('timeupdate',function(){if(!cpon.checked||seeking||v.paused||cq.classList.contains('on'))return;var t=v.currentTime;
+v.addEventListener('timeupdate',function(){if(seeking||v.paused||cq.classList.contains('on'))return;var t=v.currentTime;
  for(var n=0;n<CP.length;n++){if(!cpd[n]&&t>=CP[n][0]&&t<CP[n][0]+1.5){ask(n,CP[n][1]);break}}});
 v.addEventListener('ended',function(){open_(true)});
 document.getElementById('skip').addEventListener('click',function(e){e.preventDefault();open_(true)});
