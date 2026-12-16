@@ -47,7 +47,7 @@ a{color:inherit}
 .quick a:hover{background:#ffffff33}
 /* layout */
 .main{display:grid;grid-template-columns:200px minmax(0,1fr);gap:22px;padding-block:20px 28px;align-items:start}
-.side{position:sticky;top:84px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.side{margin-top:74px;position:sticky;top:84px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
 .side h3{margin:0 0 8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
 .side a{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px}
 .side a:hover,.side a.on{background:var(--soft);box-shadow:inset 3px 0 0 var(--or)}
@@ -75,7 +75,7 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr
 footer h4{margin:0 0 8px;color:#fff;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
 footer a{display:block;color:#cdd6e4;text-decoration:none;padding:3px 0;font-size:14px}footer a:hover{color:#fff;text-decoration:underline}
 footer .fine{margin-top:20px;border-top:1px solid #ffffff22;padding-top:14px;font-size:12px;color:#9fb0c8}
-@media (max-width:900px){.main{grid-template-columns:minmax(0,1fr)}.side{position:static;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.side hr,.side p,.side h3{display:none}.side a{border:1px solid var(--line)}.nav{display:none}}
+@media (max-width:900px){.main{grid-template-columns:minmax(0,1fr)}.side{margin-top:0;position:static;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.side hr,.side p,.side h3{display:none}.side a{border:1px solid var(--line)}.nav{display:none}}
 @media (max-width:700px){.hero{padding-block:40px 110px;background-position:70% bottom}}
 @media (max-width:520px){.brand b{font-size:15px}.who span.nm{display:none}}
 h1,h2{font-family:"Adobe Garamond Pro","EB Garamond",Georgia,serif;font-weight:600}h1{letter-spacing:.2px}section h2,.page h2{font-weight:600}
