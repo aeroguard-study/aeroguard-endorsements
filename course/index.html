@@ -38,7 +38,7 @@ figure{margin:14px 0;text-align:center}figure img{max-width:100%;max-height:480p
 .aom{margin:14px 0;padding:10px 14px;background:var(--aom);border:1px solid var(--aomb);border-left:5px solid var(--aomf);border-radius:8px;font-size:14.5px}.aom b.t{display:block;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--aomf);margin-bottom:2px}.aom .r{display:block;margin-top:4px;font-size:12.5px;color:var(--mut)}
 .key{margin:14px 0;padding:10px 14px;background:var(--keyb);border:1px solid var(--or);border-left:5px solid var(--or);border-radius:8px}
 .ask{margin:16px 0;padding:12px 14px;border:2px dashed var(--line);border-radius:10px}.ask b.t{font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--or2)}.ask .a{display:none;margin-top:8px;padding:8px 12px;background:var(--soft);border-radius:8px;font-size:15px}.ask.open .a{display:block}
-.sec.locked{opacity:.75}.lk{border:1px dashed var(--line);border-radius:10px;padding:14px 16px;color:var(--mut);background:var(--soft);font-size:14px}
+.sec.locked{opacity:.75}.rd .st{font-size:14px}.sec.flash{animation:fl 1.2s ease-out}@keyframes fl{from{background:var(--soft)}to{background:transparent}}.lk{border:1px dashed var(--line);border-radius:10px;padding:14px 16px;color:var(--mut);background:var(--soft);font-size:14px}
 .rd{margin:18px 0 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px;font-size:14px;color:var(--mut)}
 .q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 10px}
 .q .qt{display:flex;gap:10px;font-weight:600}.q .qn{flex:none;width:26px;height:26px;border-radius:50%;background:var(--or);color:#1a1100;display:grid;place-items:center;font-size:13px;font-weight:800}
@@ -160,18 +160,39 @@ function lesson(id){var L=LB[id],D=content(id),r=rec(id)||{sections:[],score:nul
  var h='<div class="card lh"><button type="button" class="btn sm" id="bk">&larr; Course overview</button><h2 style="margin-top:12px">'+id+' &middot; '+esc(L.title)+'</h2><p class="meta">'+esc(L.sub)+' &middot; about '+L.min+' minutes &middot; Piper Archer III</p><p>'+esc(D.intro)+'</p><b style="font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)">By the end you will be able to</b><ul class="obj">'+D.objectives.map(function(o){return'<li>'+esc(o)+'</li>'}).join('')+'</ul>';
  var open=true,allRead=D.sections.every(function(s){return read.indexOf(s.id)>=0});
  D.sections.forEach(function(s,i){var on=read.indexOf(s.id)>=0;
-  if(!open){h+='<section class="sec locked" id="s-'+s.id+'"><h3>'+(i+1)+'. '+esc(s.title)+'</h3><div class="lk">&#128274; Locked. Mark section '+i+' as read to unlock this one.</div></section>';return}
-  open=on;
-  h+='<section class="sec" id="s-'+s.id+'"><h3>'+(i+1)+'. '+esc(s.title)+'</h3>'+s.blocks.map(block).join('')+'<div class="rd"><button type="button" class="btn sm mk" data-s="'+s.id+'">'+(on?'&#10003; Section read':'Mark section as read')+'</button><span>'+(on?'Done':'')+'</span></div></section>'});
- if(allRead){h+='<section class="sec"><h3>Lesson summary</h3><ul>'+D.summary.map(function(x){return'<li>'+esc(x)+'</li>'}).join('')+'</ul></section>';
- h+='<section class="sec" id="ck"><h3>Check your understanding</h3>'+checkHtml(id,r)+'</section></div>'}
- else h+='<section class="sec locked"><h3>Summary and check</h3><div class="lk">&#128274; Locked. Mark every section above as read to unlock the lesson summary and the check.</div></section></div>';
+  if(!open){h+=lockedSec(s,i);return}
+  open=on;h+=secHtml(s,i,on)});
+ h+=allRead?tailHtml(id,r):lockedTail();
+ h+='</div>';
  app.innerHTML=h;$('#bk').onclick=function(){curId=null;history.replaceState(null,'',location.pathname);render();drawNav()};
- app.querySelectorAll('.rv').forEach(function(b){b.onclick=function(){var a=b.closest('.ask,.act');a.classList.toggle('open');b.textContent=a.classList.contains('open')?'Hide answer':(a.classList.contains('act')?'Show the answer':'Reveal the answer')}});
- app.querySelectorAll('.mc').forEach(function(b){b.onclick=function(){var box=b.closest('.mt'),ss=box.querySelectorAll('select'),ok=0;ss.forEach(function(s){var g=s.value===s.dataset.a;s.className=s.value?(g?'good':'bad'):'';if(g)ok++});box.querySelector('.sc').textContent=ok+' of '+ss.length+' correct'+(ok===ss.length?'. Nice work.':'. Fix the red ones and check again.')}});
- app.querySelectorAll('.mk').forEach(function(b){b.onclick=async function(){var cur=(rec(id)||{sections:[]}).sections.slice(),s=b.dataset.s,i=cur.indexOf(s);if(i>=0)cur.splice(i,1);else cur.push(s);
-  var x=mine[id]||(mine[id]={lesson:id,sections:[],score:null,passed:false,attempts:0});x.sections=cur;await call('save',{lesson:id,sections:cur});lesson(id);drawNav();var ids=secIds(id),nx=cur.indexOf(s)>=0?ids[ids.indexOf(s)+1]:null,el=nx?$('#s-'+nx):(cur.indexOf(s)>=0&&ids.every(function(q){return cur.indexOf(q)>=0})?$('#ck'):$('#s-'+s));if(el)el.scrollIntoView({block:'start'})}});
- wireCheck(id)}
+ wireScope(app);wireCheck(id);watchRd(id)}
+function secHtml(s,i,on){return'<section class="sec" id="s-'+s.id+'"><h3>'+(i+1)+'. '+esc(s.title)+'</h3>'+s.blocks.map(block).join('')+'<div class="rd" data-s="'+s.id+'"><span class="st">'+(on?'&#10003; Section complete':'Keep reading. The next section unlocks when you reach the end of this one.')+'</span></div></section>'}
+function lockedSec(s,i){return'<section class="sec locked" id="s-'+s.id+'"><h3>'+(i+1)+'. '+esc(s.title)+'</h3><div class="lk">&#128274; Locked. Finish the section above to unlock this one.</div></section>'}
+function tailHtml(id,r){var D=content(id);return'<section class="sec" id="sm"><h3>Lesson summary</h3><ul>'+D.summary.map(function(x){return'<li>'+esc(x)+'</li>'}).join('')+'</ul></section><section class="sec" id="ck"><h3>Check your understanding</h3>'+checkHtml(id,r)+'</section>'}
+function lockedTail(){return'<section class="sec locked" id="tl"><h3>Summary and check</h3><div class="lk">&#128274; Locked. Finish every section above to unlock the lesson summary and the check.</div></section>'}
+function wireScope(root){
+ root.querySelectorAll('.rv').forEach(function(b){b.onclick=function(){var a=b.closest('.ask,.act');a.classList.toggle('open');b.textContent=a.classList.contains('open')?'Hide answer':(a.classList.contains('act')?'Show the answer':'Reveal the answer')}});
+ root.querySelectorAll('.mc').forEach(function(b){b.onclick=function(){var box=b.closest('.mt'),ss=box.querySelectorAll('select'),ok=0;ss.forEach(function(s){var g=s.value===s.dataset.a;s.className=s.value?(g?'good':'bad'):'';if(g)ok++});box.querySelector('.sc').textContent=ok+' of '+ss.length+' correct'+(ok===ss.length?'. Nice work.':'. Fix the red ones and check again.')}})}
+var rdObs=null,rdTimer=null;
+function watchRd(id){if(rdObs){rdObs.disconnect();rdObs=null}clearTimeout(rdTimer);
+ var D=content(id),read=(rec(id)||{sections:[]}).sections||[],sid=null;
+ for(var i=0;i<D.sections.length;i++){if(read.indexOf(D.sections[i].id)<0){sid=D.sections[i].id;break}}
+ if(!sid||!window.IntersectionObserver)return;
+ var el=document.querySelector('#s-'+sid+' .rd');if(!el)return;
+ rdObs=new IntersectionObserver(function(es){es.forEach(function(e){clearTimeout(rdTimer);if(e.isIntersecting&&curId===id)rdTimer=setTimeout(function(){finishSec(id,sid)},1500)})},{threshold:0.9});
+ rdObs.observe(el)}
+async function finishSec(id,sid){if(curId!==id)return;
+ var D=content(id),cur=((rec(id)||{sections:[]}).sections||[]).slice();if(cur.indexOf(sid)<0)cur.push(sid);
+ var x=mine[id]||(mine[id]={lesson:id,sections:[],score:null,passed:false,attempts:0});x.sections=cur;
+ var st=document.querySelector('#s-'+sid+' .rd .st');if(st)st.innerHTML='&#10003; Section complete';
+ var ids=secIds(id),k=ids.indexOf(sid),nx=D.sections[k+1],node,fresh;
+ if(nx&&cur.indexOf(nx.id)>=0){try{await call('save',{lesson:id,sections:cur})}catch(e){}lesson(id);drawNav();return}
+ if(nx){node=document.getElementById('s-'+nx.id);if(node&&node.classList.contains('locked')){var t=document.createElement('div');t.innerHTML=secHtml(nx,k+1,cur.indexOf(nx.id)>=0);fresh=t.firstChild;node.replaceWith(fresh);
+}}
+ else{node=document.getElementById('tl');if(node){var t2=document.createElement('div');t2.innerHTML=tailHtml(id,rec(id)||{});var fr=document.createDocumentFragment();while(t2.firstChild)fr.appendChild(t2.firstChild);fresh=fr.firstChild;node.replaceWith(fr);}}
+ if(fresh&&fresh.classList){fresh.classList.add('flash');wireScope(fresh.parentNode||app);if(!nx)wireCheck(id)}
+ drawNav();watchRd(id);
+ try{await call('save',{lesson:id,sections:cur})}catch(e){}}
 function checkHtml(id,r){var D=content(id),st=chk[id]||{ans:{},done:false},h='';
  if(r.score!=null&&!st.done)h+='<div class="res"><b>'+r.score+'%</b><span>Your last result'+(r.passed?' passed.':' did not reach '+C.pass+'%.')+' Attempts: '+(r.attempts||1)+'. You can retake the check any time.</span></div>';
  D.check.forEach(function(q){var v=st.ans[q.n],m=st.done?autoMark(q,v):null;
@@ -181,7 +202,7 @@ function checkHtml(id,r){var D=content(id),st=chk[id]||{ans:{},done:false},h='';
   if(st.done)h+='<div class="fb '+m+'">'+(m==='c'?'Correct':'Not quite. Correct answer: '+esc(keyText(q)))+'</div>';
   h+='</div>'});
  if(st.done){var n=D.check.length,c=D.check.filter(function(q){return autoMark(q,st.ans[q.n])==='c'}).length,p=Math.round(100*c/n);
-  h+='<div class="res"><b>'+p+'%</b><span>'+c+' of '+n+' correct. '+(p>=C.pass?'<b style="font-size:inherit;font-family:inherit;color:var(--ok)">Passed.</b> Mark every section as read to complete the lesson.':'You need '+C.pass+'% to pass. Review the lesson and try again.')+'</span><button type="button" class="btn" id="rt">Retake the check</button></div>'}
+  h+='<div class="res"><b>'+p+'%</b><span>'+c+' of '+n+' correct. '+(p>=C.pass?'<b style="font-size:inherit;font-family:inherit;color:var(--ok)">Passed.</b> The lesson is complete.':'You need '+C.pass+'% to pass. Review the lesson and try again.')+'</span><button type="button" class="btn" id="rt">Retake the check</button></div>'}
  else h+='<button type="button" class="btn pri" id="sb2">Check my answers</button>';
  return h}
 function wireCheck(id){var D=content(id),st=chk[id]||(chk[id]={ans:{},done:false});
