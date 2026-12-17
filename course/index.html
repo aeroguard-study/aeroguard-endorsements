@@ -1,0 +1,187 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Private Pilot Online Course</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Nunito+Sans:wght@400;600;700;800&display=swap">
+<link rel="icon" href="../hub/favicon.ico" sizes="any">
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("aeroguard-aom-theme")||"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<style>
+:root{--bg:#f4f1ec;--card:#fff;--ink:#1c1c1e;--mut:#5b5b60;--line:#dcd6cc;--or:#ee9232;--or2:#c96f10;--soft:#f1ece3;--ok:#2e9e5b;--mid:#d9962b;--bad:#c9524a;--sbb:#fff;--sbf:#1d1d1f;--sbo:#e8890c;--aom:#e7f0fb;--aomb:#8db8f0;--aomf:#1f4f8f;--keyb:#fff4e3}
+:root[data-theme=dark]{--bg:#161617;--card:#232325;--ink:#f3f1ee;--mut:#a3a3a8;--line:#3a3a3d;--soft:#2c2c2f;--sbb:#0c1522;--sbf:#fff;--aom:#14263d;--aomb:#2c476e;--aomf:#a9cdf7;--keyb:#33270f;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Avenir,"Avenir Next","Nunito Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:"Adobe Garamond Pro","EB Garamond",Georgia,serif;font-weight:600;text-wrap:balance}
+.sb{position:sticky;top:0;z-index:60;background:var(--sbb);color:var(--sbf);border-bottom:3px solid var(--sbo);box-shadow:0 1px 10px rgba(0,0,0,.10);margin:0 calc(-1*max(16px,env(safe-area-inset-right,0px))) 14px calc(-1*max(16px,env(safe-area-inset-left,0px)))}
+.sbin{max-width:1360px;margin:0 auto;display:flex;align-items:center;gap:14px;min-height:56px;padding:6px 16px}
+.sbl{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--sbf);font-weight:800;font-size:16px}.sbl img{height:32px;width:auto}
+:root[data-theme=dark] .sbl img{background:#fff;padding:2px 6px;border-radius:4px}.sbsp{flex:1}
+main{max-width:1360px;margin:0 auto}
+header h1{margin:6px 0 2px;font-size:clamp(26px,4.4vw,38px);line-height:1.12}header p{margin:0 0 8px;color:var(--mut)}
+.banner{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--or);border-radius:8px;padding:10px 14px;font-size:14px;color:var(--mut);margin:0 0 14px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}.banner b{color:var(--ink)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px;border-bottom:1px solid var(--line)}
+.tabs button{appearance:none;border:0;background:none;color:var(--mut);font:700 14px inherit;font-family:inherit;padding:10px 14px;border-bottom:3px solid transparent;cursor:pointer;margin-bottom:-1px}.tabs button.on{color:var(--ink);border-bottom-color:var(--or)}
+.lay{display:grid;grid-template-columns:300px minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:900px){.lay{grid-template-columns:minmax(0,1fr)}.nav{position:static!important;max-height:none!important}}
+.nav{position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.nav h4{margin:12px 0 4px;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--mut)}.nav h4:first-child{margin-top:0}
+.nav a{display:flex;gap:8px;align-items:flex-start;padding:6px 8px;border-radius:8px;color:inherit;text-decoration:none;font-size:14px;line-height:1.35}
+.nav a:hover{background:var(--soft)}.nav a.on{background:var(--soft);box-shadow:inset 3px 0 0 var(--or);font-weight:700}.nav a.soon{color:var(--mut)}
+.dot{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid var(--line);margin-top:2px;display:grid;place-items:center;font-size:11px;font-weight:800;color:#fff}
+.dot.part{border-color:var(--or);background:linear-gradient(90deg,var(--or) 50%,transparent 50%)}.dot.done{background:var(--ok);border-color:var(--ok)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;min-width:0}
+.pbar{height:9px;border-radius:6px;background:var(--line);overflow:hidden;margin:6px 0}.pbar i{display:block;height:100%;background:var(--ok);border-radius:6px}
+.btn{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 14px inherit;font-family:inherit;padding:9px 16px;border-radius:20px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.pri{background:var(--or);border-color:var(--or);color:#1a1100}.btn:hover{filter:brightness(1.06)}.btn:disabled{opacity:.5;cursor:default}.btn.sm{padding:5px 12px;font-size:13px}
+.lh h2{font-size:clamp(24px,3.6vw,32px);margin:0 0 4px;border:0;padding:0}.lh .meta{color:var(--mut);font-size:14px;margin:0 0 10px}
+.obj{margin:10px 0 0;padding:12px 16px 12px 34px;background:var(--soft);border-radius:10px;font-size:15px}.obj li{margin:2px 0}
+.sec{margin:20px 0 0;scroll-margin-top:80px}.sec>h3{font-size:24px;margin:0 0 8px;border-left:5px solid var(--or);padding-left:12px}
+.sec p,.card p{margin:10px 0}
+figure{margin:14px 0;text-align:center}figure img{max-width:100%;max-height:480px;border-radius:8px;border:1px solid var(--line);background:#fff}figcaption{font-size:13px;color:var(--mut);margin-top:6px}
+.tw{overflow-x:auto;margin:12px 0}table{width:100%;border-collapse:collapse;font-size:14.5px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);background:var(--soft)}
+.aom{margin:14px 0;padding:10px 14px;background:var(--aom);border:1px solid var(--aomb);border-left:5px solid var(--aomf);border-radius:8px;font-size:14.5px}.aom b.t{display:block;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--aomf);margin-bottom:2px}.aom .r{display:block;margin-top:4px;font-size:12.5px;color:var(--mut)}
+.key{margin:14px 0;padding:10px 14px;background:var(--keyb);border:1px solid var(--or);border-left:5px solid var(--or);border-radius:8px}
+.ask{margin:16px 0;padding:12px 14px;border:2px dashed var(--line);border-radius:10px}.ask b.t{font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--or2)}.ask .a{display:none;margin-top:8px;padding:8px 12px;background:var(--soft);border-radius:8px;font-size:15px}.ask.open .a{display:block}
+.rd{margin:18px 0 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px;font-size:14px;color:var(--mut)}
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 10px}
+.q .qt{display:flex;gap:10px;font-weight:600}.q .qn{flex:none;width:26px;height:26px;border-radius:50%;background:var(--or);color:#1a1100;display:grid;place-items:center;font-size:13px;font-weight:800}
+.opt{display:flex;gap:8px;align-items:flex-start;margin-top:6px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;cursor:pointer}.opt:hover{border-color:var(--or)}.opt input{margin-top:4px}
+.opt.good{border-color:var(--ok);background:rgba(46,158,91,.12)}.opt.bad{border-color:var(--bad);background:rgba(201,82,74,.12)}
+.q input.num{margin-top:8px;width:200px;max-width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;background:var(--bg);color:var(--ink)}
+.fb{margin-top:8px;font-size:14px;font-weight:700}.fb.c{color:var(--ok)}.fb.i{color:var(--bad)}
+.res{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:12px 14px;border-radius:10px;background:var(--soft);margin:12px 0}.res b{font-family:"EB Garamond",Georgia,serif;font-size:34px;line-height:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:8px}
+.lc{display:flex;flex-direction:column;gap:3px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 13px;color:inherit;text-decoration:none;min-width:0}.lc.go:hover{border-color:var(--or);box-shadow:0 0 0 2px var(--or)}.lc .c{font-size:12px;font-weight:800;color:var(--or2)}.lc.soon{opacity:.6}.lc .s{font-size:13px;color:var(--mut)}
+.pill{display:inline-block;font-size:11.5px;font-weight:800;padding:2px 9px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--mut);white-space:nowrap}.pill.gr{background:#e1f3e8;border-color:#a9dbbc;color:#1d7a43}.pill.pt{background:#fbe9d5;border-color:#efc79a;color:#9a5a10}
+:root[data-theme=dark] .pill.gr{background:#173325;border-color:#27573c;color:#7fd3a0}:root[data-theme=dark] .pill.pt{background:#3b2a14;border-color:#6a4a1f;color:#f0b868}
+h2.bl{font-size:20px;margin:20px 0 4px;border-left:5px solid var(--or);padding-left:12px}
+.empty{padding:28px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:12px;background:var(--card)}
+.src{font-size:12.5px;color:var(--mut);margin-top:18px}
+</style></head><body>
+<div class="sb"></div>
+<main>
+<header><h1>Private Pilot online course</h1><p>Work through the ground lessons from start to finish, with the Piper Archer III Aircraft Operating Manual built in.</p></header>
+<div id="bn"></div>
+<div class="tabs" id="tabs" role="tablist"></div>
+<div class="lay"><nav class="nav" id="nav" aria-label="Course outline"></nav><div id="app"></div></div>
+</main>
+<script src="data.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@azure/msal-browser@2.38.3/lib/msal-browser.min.js"></script>
+<script>
+(function(){'use strict';
+/* Set CRS_FLOW to the Power Automate HTTP URL of the "AeroGuard Course Progress" flow to turn on shared progress saving.
+   Left empty, the course runs in preview mode and keeps progress in this browser only. */
+var CRS_FLOW='';
+var MS={cid:'172b7e73-62e2-42e1-bdb7-8fd2c7494556',tid:'08e61745-5193-422e-b98f-80de1f581f6c',scopes:['User.Read']};
+var C=window.COURSE,$=function(s,r){return (r||document).querySelector(s)};
+var app=$('#app'),navEl=$('#nav'),tabsEl=$('#tabs'),bn=$('#bn');
+var ME={name:'',email:''},preview=!CRS_FLOW,isInst=false,mode='student',tab='course',pca=null,token=null;
+var mine={},roster=[],curId=null,chk={};
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function lsGet(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var LET='ABCDEFG';
+function numOf(v){var m=String(v==null?'':v).replace(/,/g,'').match(/-?\d*\.?\d+/);return m?parseFloat(m[0]):NaN}
+function autoMark(q,v){if(q.o&&q.a!=null)return v&&v===LET[q.a]?'c':'i';if(q.k&&q.k.v!=null){var x=numOf(v);return !isNaN(x)&&Math.abs(x-q.k.v)<=(q.k.tol||0)?'c':'i'}return null}
+function keyText(q){if(q.o&&q.a!=null)return LET[q.a]+'. '+q.o[q.a];return q.k.v.toLocaleString()+(q.k.tol?' (accepted within '+q.k.tol+')':'')+(q.k.u?' '+q.k.u:'')}
+/* ---------- course data helpers ---------- */
+var LESSONS=[];C.blocks.forEach(function(b){b.lessons.forEach(function(l){l.block=b;LESSONS.push(l)})});
+var LB={};LESSONS.forEach(function(l){LB[l.id]=l});
+function content(id){return C.L[id]}
+function secIds(id){return content(id).sections.map(function(s){return s.id})}
+function rec(id,r){return(r||mine)[id]||null}
+function lstatus(id,r){var x=rec(id,r);if(!x)return'new';var all=secIds(id),rd=(x.sections||[]).length;if(x.passed&&rd>=all.length)return'done';return(rd||x.score!=null)?'part':'new'}
+/* ---------- storage: preview (browser) or flow ---------- */
+function pv(){return lsGet('aeroguard-course-preview',{recs:[]})}
+async function msal(){if(pca)return pca;if(!window.msal)return null;pca=new window.msal.PublicClientApplication({auth:{clientId:MS.cid,authority:'https://login.microsoftonline.com/'+MS.tid,redirectUri:location.origin+location.pathname},cache:{cacheLocation:'localStorage'}});if(pca.initialize)await pca.initialize();return pca}
+async function getToken(){var a=await msal();if(!a)return null;await a.handleRedirectPromise().catch(function(){});var ac=a.getAllAccounts()[0];if(!ac)return null;ME.name=ac.name||ac.username||'';ME.email=(ac.username||'').toLowerCase();try{return (await a.acquireTokenSilent({scopes:MS.scopes,account:ac})).accessToken}catch(e){return null}}
+async function call(action,payload){
+ if(preview){var o=pv(),me=ME.email||'preview@student';
+  if(action==='mine')return{ok:true,items:o.recs.filter(function(r){return r.email===me})};
+  if(action==='roster')return isInst||mode==='instructor'?{ok:true,items:o.recs}:{ok:false,error:'Not an instructor'};
+  if(action==='save'){var i=o.recs.findIndex(function(r){return r.email===me&&r.lesson===payload.lesson}),r=i>=0?o.recs[i]:{email:me,student:ME.name||'Preview student',lesson:payload.lesson,attempts:0,sections:[],score:null,passed:false};
+   if(payload.sections)r.sections=payload.sections;if(payload.score!=null){r.score=payload.score;r.passed=!!payload.passed;r.attempts=(r.attempts||0)+1}r.at=new Date().toISOString();if(i>=0)o.recs[i]=r;else o.recs.push(r);lsSet('aeroguard-course-preview',o);return{ok:true}}
+  return{ok:false}}
+ var t=token||await getToken();token=t;if(!t)return{ok:false,error:'signin'};
+ try{var r=await fetch(CRS_FLOW,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(Object.assign({token:t,action:action},payload||{}))});if(!r.ok)return{ok:false,error:'Service error '+r.status};return await r.json()}catch(e){return{ok:false,error:'Could not reach the course service'}}}
+function norm(r){var g=function(k){return r[k]!=null?r[k]:r[k.toLowerCase()]};var s=g('Sections');if(typeof s==='string'){try{s=JSON.parse(s)}catch(e){s=[]}}
+ return{email:String(g('StudentEmail')||g('email')||'').toLowerCase(),student:g('StudentName')||g('student'),lesson:g('Lesson')||g('lesson'),sections:s||[],score:g('Score')!=null&&g('Score')!==''?+g('Score'):null,passed:g('Passed')===true||g('Passed')==='true'||g('passed')===true,attempts:+(g('Attempts')||g('attempts')||0),at:g('UpdatedAt')||g('at')}}
+async function refresh(){var m=await call('mine');mine={};if(m.ok)(m.items||[]).map(norm).forEach(function(r){mine[r.lesson]=r});
+ var l=await call('roster');isInst=!!l.ok;roster=l.ok?(l.items||[]).map(norm):[];if(preview&&mode==='instructor')isInst=true}
+/* ---------- chrome ---------- */
+function banner(){var h='';
+ if(preview)h+='<div class="banner"><span><b>Preview mode.</b> Your progress is saved in this browser only until the AeroGuard course service is connected. Two sample lessons are ready; the rest of the course is being built.</span><label>View as <select id="rl"><option value="student"'+(mode==='student'?' selected':'')+'>Student</option><option value="instructor"'+(mode==='instructor'?' selected':'')+'>Instructor</option></select></label><button type="button" class="btn sm" id="clr">Clear preview data</button></div>';
+ else if(!ME.email)h+='<div class="banner"><span><b>Sign in to save your progress.</b> Use your AeroGuard Microsoft account.</span><a class="btn pri sm" href="../hub/?signin=1">Sign in</a></div>';
+ else h+='<div class="banner"><span>Signed in as <b>'+esc(ME.name||ME.email)+'</b>'+(isInst?' (instructor)':'')+'</span></div>';
+ bn.innerHTML=h;var rl=$('#rl');if(rl)rl.onchange=async function(){mode=rl.value;ME.email=mode==='instructor'?'instructor@preview':'preview@student';ME.name=mode==='instructor'?'Preview instructor':'Preview student';await refresh();setTabs();render()};
+ var c=$('#clr');if(c)c.onclick=function(){try{localStorage.removeItem('aeroguard-course-preview')}catch(e){}mine={};render();drawNav()}}
+function setTabs(){var t=[['course','Course']];if(isInst)t.push(['class','Class progress']);
+ tabsEl.innerHTML=t.map(function(x){return'<button type="button" role="tab" data-t="'+x[0]+'" class="'+(tab===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('');
+ tabsEl.querySelectorAll('button').forEach(function(b){b.onclick=function(){tab=b.dataset.t;curId=null;if(location.hash)history.replaceState(null,'',location.pathname);render();drawNav()}})}
+function dot(id){var s=lstatus(id);return'<span class="dot '+s+'">'+(s==='done'?'&#10003;':'')+'</span>'}
+function pctDone(){var d=0,n=LESSONS.filter(function(l){return l.ready}).length;LESSONS.forEach(function(l){if(l.ready&&lstatus(l.id)==='done')d++});return{d:d,n:n}}
+function drawNav(){var h='<a href="#" data-h="" class="'+(!curId&&tab==='course'?'on':'')+'"><b>Course overview</b></a>';
+ C.blocks.forEach(function(b){h+='<h4>'+esc(b.title)+'</h4>';b.lessons.forEach(function(l){h+='<a href="#'+l.id+'" data-h="'+l.id+'" class="'+(curId===l.id?'on':'')+(l.ready?'':' soon')+'">'+(l.ready?dot(l.id):'<span class="dot"></span>')+'<span>'+l.id+' '+esc(l.title)+(l.ready?'':' <small>(coming soon)</small>')+'</span></a>'})});
+ navEl.innerHTML=h;navEl.querySelectorAll('a').forEach(function(a){a.onclick=function(e){e.preventDefault();var id=a.dataset.h;if(id&&!LB[id].ready)return;tab='course';setTabs();curId=id||null;history.replaceState(null,'',id?'#'+id:location.pathname);render();drawNav();window.scrollTo(0,0)}})}
+/* ---------- views ---------- */
+function home(){var p=pctDone(),h='<div class="card"><h2 style="margin:0 0 4px;border:0;padding:0">Start to finish</h2><p style="margin:0;color:var(--mut)">'+LESSONS.length+' lessons in six blocks. Each lesson is a short reading with FAA figures and Archer III AOM callouts, a few "think first" questions, and a check you must pass with '+C.pass+'% to complete the lesson.</p>'
+ +'<div style="margin-top:10px;font-size:14px"><b>'+p.d+' of '+p.n+'</b> available lessons complete</div><div class="pbar"><i style="width:'+Math.round(100*p.d/Math.max(1,p.n))+'%"></i></div>';
+ var nx=LESSONS.filter(function(l){return l.ready&&lstatus(l.id)!=='done'})[0];
+ h+=nx?'<a class="btn pri" href="#'+nx.id+'" data-go="'+nx.id+'">'+(lstatus(nx.id)==='part'?'Continue':'Start')+' lesson '+nx.id+'</a>':'<span class="pill gr">All available lessons complete</span>';
+ h+='</div>';
+ C.blocks.forEach(function(b){h+='<h2 class="bl">'+esc(b.title)+'</h2><div class="grid">'+b.lessons.map(function(l){var s=l.ready?lstatus(l.id):'';
+  return(l.ready?'<a class="lc go" href="#'+l.id+'" data-go="'+l.id+'">':'<div class="lc soon">')+'<span class="c">LESSON '+l.id+(s==='done'?' &middot; COMPLETE':s==='part'?' &middot; IN PROGRESS':'')+'</span><b>'+esc(l.title)+'</b><span class="s">'+esc(l.sub)+'</span>'+(l.ready?'':'<span class="s"><i>Coming soon</i></span>')+(l.ready?'</a>':'</div>')}).join('')+'</div>'});
+ h+='<p class="src">Lessons are built from the AeroGuard PPL PowerPoints and the Piper Archer III AOM. Figures marked (PHAK) are from the FAA Pilot\u2019s Handbook of Aeronautical Knowledge (FAA-H-8083-25C). The AOM and the airplane\u2019s approved flight manual always take priority over this course.</p>';
+ app.innerHTML=h;wireGo()}
+function wireGo(){app.querySelectorAll('[data-go]').forEach(function(a){a.onclick=function(e){e.preventDefault();open(a.dataset.go)}})}
+function open(id){curId=id;history.replaceState(null,'',(location.pathname)+'#'+id);render();drawNav();window.scrollTo(0,0)}
+function block(b){
+ if(b.t==='p')return'<p>'+b.x+'</p>';
+ if(b.t==='fig')return'<figure><img src="'+b.src+'" alt="'+esc(b.cap)+'" loading="lazy"><figcaption>'+esc(b.cap)+'</figcaption></figure>';
+ if(b.t==='tbl')return'<div class="tw"><table><tr>'+b.head.map(function(x){return'<th>'+esc(x)+'</th>'}).join('')+'</tr>'+b.rows.map(function(r){return'<tr>'+r.map(function(x){return'<td>'+esc(x)+'</td>'}).join('')+'</tr>'}).join('')+'</table></div>';
+ if(b.t==='aom')return'<div class="aom"><b class="t">From the Archer III AOM</b>'+esc(b.x)+'<span class="r">'+esc(b.ref)+'</span></div>';
+ if(b.t==='key')return'<div class="key">'+b.x+'</div>';
+ if(b.t==='ask')return'<div class="ask"><b class="t">Think first</b><p style="margin:4px 0 8px"><b>'+esc(b.q)+'</b></p><button type="button" class="btn sm rv">Reveal the answer</button><div class="a">'+esc(b.a)+'</div></div>';
+ return''}
+function lesson(id){var L=LB[id],D=content(id),r=rec(id)||{sections:[],score:null,passed:false},read=r.sections||[];
+ var h='<div class="card lh"><button type="button" class="btn sm" id="bk">&larr; Course overview</button><h2 style="margin-top:12px">'+id+' &middot; '+esc(L.title)+'</h2><p class="meta">'+esc(L.sub)+' &middot; about '+L.min+' minutes &middot; Piper Archer III</p><p>'+esc(D.intro)+'</p><b style="font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)">By the end you will be able to</b><ul class="obj">'+D.objectives.map(function(o){return'<li>'+esc(o)+'</li>'}).join('')+'</ul>';
+ D.sections.forEach(function(s,i){var on=read.indexOf(s.id)>=0;h+='<section class="sec" id="s-'+s.id+'"><h3>'+(i+1)+'. '+esc(s.title)+'</h3>'+s.blocks.map(block).join('')+'<div class="rd"><button type="button" class="btn sm mk" data-s="'+s.id+'">'+(on?'&#10003; Section read':'Mark section as read')+'</button><span>'+(on?'Done':'')+'</span></div></section>'});
+ h+='<section class="sec"><h3>Lesson summary</h3><ul>'+D.summary.map(function(x){return'<li>'+esc(x)+'</li>'}).join('')+'</ul></section>';
+ h+='<section class="sec" id="ck"><h3>Check your understanding</h3>'+checkHtml(id,r)+'</section></div>';
+ app.innerHTML=h;$('#bk').onclick=function(){curId=null;history.replaceState(null,'',location.pathname);render();drawNav()};
+ app.querySelectorAll('.rv').forEach(function(b){b.onclick=function(){var a=b.closest('.ask');a.classList.toggle('open');b.textContent=a.classList.contains('open')?'Hide answer':'Reveal the answer'}});
+ app.querySelectorAll('.mk').forEach(function(b){b.onclick=async function(){var cur=(rec(id)||{sections:[]}).sections.slice(),s=b.dataset.s,i=cur.indexOf(s);if(i>=0)cur.splice(i,1);else cur.push(s);
+  var x=mine[id]||(mine[id]={lesson:id,sections:[],score:null,passed:false,attempts:0});x.sections=cur;await call('save',{lesson:id,sections:cur});lesson(id);drawNav();var el=$('#s-'+s);if(el)el.scrollIntoView({block:'center'})}});
+ wireCheck(id)}
+function checkHtml(id,r){var D=content(id),st=chk[id]||{ans:{},done:false},h='';
+ if(r.score!=null&&!st.done)h+='<div class="res"><b>'+r.score+'%</b><span>Your last result'+(r.passed?' passed.':' did not reach '+C.pass+'%.')+' Attempts: '+(r.attempts||1)+'. You can retake the check any time.</span></div>';
+ D.check.forEach(function(q){var v=st.ans[q.n],m=st.done?autoMark(q,v):null;
+  h+='<div class="q"><div class="qt"><span class="qn">'+q.n+'</span><span>'+esc(q.t)+'</span></div>';
+  if(q.o)h+=q.o.map(function(o,i){var cls=st.done?(i===q.a?' good':(v===LET[i]?' bad':'')):'';return'<label class="opt'+cls+'"><input type="radio" name="q'+q.n+'" value="'+LET[i]+'"'+(v===LET[i]?' checked':'')+(st.done?' disabled':'')+'><span>'+LET[i]+'. '+esc(o)+'</span></label>'}).join('');
+  else h+='<input class="num" type="text" inputmode="decimal" data-q="'+q.n+'" placeholder="Answer'+(q.k.u?' in '+esc(q.k.u):'')+'" value="'+esc(v||'')+'"'+(st.done?' disabled':'')+'>';
+  if(st.done)h+='<div class="fb '+m+'">'+(m==='c'?'Correct':'Not quite. Correct answer: '+esc(keyText(q)))+'</div>';
+  h+='</div>'});
+ if(st.done){var n=D.check.length,c=D.check.filter(function(q){return autoMark(q,st.ans[q.n])==='c'}).length,p=Math.round(100*c/n);
+  h+='<div class="res"><b>'+p+'%</b><span>'+c+' of '+n+' correct. '+(p>=C.pass?'<b style="font-size:inherit;font-family:inherit;color:var(--ok)">Passed.</b> Mark every section as read to complete the lesson.':'You need '+C.pass+'% to pass. Review the lesson and try again.')+'</span><button type="button" class="btn" id="rt">Retake the check</button></div>'}
+ else h+='<button type="button" class="btn pri" id="sb2">Check my answers</button>';
+ return h}
+function wireCheck(id){var D=content(id),st=chk[id]||(chk[id]={ans:{},done:false});
+ app.querySelectorAll('#ck input[type=radio]').forEach(function(i){i.onchange=function(){st.ans[+i.name.slice(1)]=i.value}});
+ app.querySelectorAll('#ck input.num').forEach(function(i){i.oninput=function(){st.ans[+i.dataset.q]=i.value}});
+ var sb=$('#sb2');if(sb)sb.onclick=async function(){var un=D.check.filter(function(q){return !st.ans[q.n]});if(un.length&&!confirm('Some questions are blank and will count as wrong. Check anyway?'))return;
+  st.done=true;var n=D.check.length,c=D.check.filter(function(q){return autoMark(q,st.ans[q.n])==='c'}).length,p=Math.round(100*c/n),pass=p>=C.pass;
+  var x=mine[id]||(mine[id]={lesson:id,sections:[],score:null,passed:false,attempts:0});x.score=p;x.passed=pass||x.passed;x.attempts=(x.attempts||0)+1;
+  await call('save',{lesson:id,score:p,passed:pass,answers:st.ans});lesson(id);drawNav();var el=$('#ck');if(el)el.scrollIntoView()};
+ var rt=$('#rt');if(rt)rt.onclick=function(){chk[id]={ans:{},done:false};lesson(id);var el=$('#ck');if(el)el.scrollIntoView()}}
+function classView(){var ready=LESSONS.filter(function(l){return l.ready}),by={};roster.forEach(function(r){var k=r.email;(by[k]=by[k]||{name:r.student||k,email:k,r:{}}).r[r.lesson]=r});
+ var rows=Object.keys(by).map(function(k){return by[k]});
+ var h='<div class="card"><h2 style="margin:0 0 6px;border:0;padding:0">Class progress</h2><p style="margin:0 0 10px;color:var(--mut)">Lessons completed and check scores for every student who has opened the course.</p>';
+ if(!rows.length)h+='<div class="empty">No student progress yet.</div>';
+ else h+='<div class="tw"><table><tr><th>Student</th><th>Done</th>'+ready.map(function(l){return'<th>'+l.id+'</th>'}).join('')+'</tr>'+rows.map(function(s){var d=ready.filter(function(l){return lstatus(l.id,s.r)==='done'}).length;
+  return'<tr><td>'+esc(s.name)+'<br><small style="color:var(--mut)">'+esc(s.email)+'</small></td><td><b>'+d+'/'+ready.length+'</b></td>'+ready.map(function(l){var x=s.r[l.id],st=lstatus(l.id,s.r);return'<td>'+(st==='new'?'<span class="pill">Not started</span>':'<span class="pill '+(st==='done'?'gr':'pt')+'">'+(st==='done'?'Done':'In progress')+(x&&x.score!=null?' &middot; '+x.score+'%':'')+'</span>')+'</td>'}).join('')+'</tr>'}).join('')+'</table></div>';
+ app.innerHTML=h+'</div>'}
+function render(){if(tab==='class'&&isInst)return classView();if(curId&&LB[curId]&&LB[curId].ready)return lesson(curId);home()}
+(async function init(){
+ if(preview){ME.email='preview@student';ME.name='Preview student'}else await getToken();
+ await refresh();var h=location.hash.slice(1);if(h&&LB[h]&&LB[h].ready)curId=h;
+ banner();setTabs();drawNav();render();
+ window.addEventListener('hashchange',function(){var h=location.hash.slice(1);curId=h&&LB[h]&&LB[h].ready?h:null;render();drawNav()})})();
+})();
+</script>
+<script src="../site.js" data-root="../"></script></body></html>
