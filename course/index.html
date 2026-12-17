@@ -73,7 +73,7 @@ h2.bl{font-size:20px;margin:20px 0 4px;border-left:5px solid var(--or);padding-l
 (function(){'use strict';
 /* Set CRS_FLOW to the Power Automate HTTP URL of the "AeroGuard Course Progress API" flow (a copy of the Homework API flow pointed at the Course Progress list; rows use Worksheet = course-<lesson>) to turn on shared progress saving.
    Left empty, the course runs in preview mode and keeps progress in this browser only. */
-var CRS_FLOW='';
+var CRS_FLOW='https://default08e617455193422eb98f80de1f581f.6c.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/03/workflows/c050856337f2412292ba98c61a8375c5/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=RPpdXc5_gntbMrBaFSJL_M2hAiJH2WfHeuNRrmM_STs';
 var MS={cid:'172b7e73-62e2-42e1-bdb7-8fd2c7494556',tid:'08e61745-5193-422e-b98f-80de1f581f6c',scopes:['User.Read']};
 var C=window.COURSE,$=function(s,r){return (r||document).querySelector(s)};
 var app=$('#app'),navEl=$('#nav'),tabsEl=$('#tabs'),bn=$('#bn');
