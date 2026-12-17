@@ -27,7 +27,7 @@ header h1{margin:6px 0 2px;font-size:clamp(26px,4.4vw,38px);line-height:1.12}hea
 h2{font-size:22px;margin:18px 0 8px;border-left:5px solid var(--or);padding-left:12px}h2.f{margin-top:4px}
 h3{margin:0 0 6px;font-size:18px}
 .bk{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:16px 0 6px}
-.wl{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.cs{display:flex;gap:8px;margin:0 0 14px;flex-wrap:wrap}.cs button{flex:1 1 220px;text-align:left;padding:12px 16px;border:2px solid var(--line);border-radius:12px;background:var(--card,transparent);color:inherit;font:inherit;cursor:pointer;min-height:44px}.cs button b{display:block;font-size:16px}.cs button span{font-size:12.5px;color:var(--mut)}.cs button.on{border-color:var(--or);box-shadow:0 0 0 3px rgba(238,146,50,.18)}.cs button:hover{border-color:var(--or)}.wl{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
 .w{display:flex;flex-direction:column;gap:4px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 13px;cursor:pointer;color:inherit;font:inherit;min-width:0}
 .w:hover{border-color:var(--or);box-shadow:0 0 0 2px var(--or)}.w .c{font-size:12px;font-weight:800;color:var(--or2)}.w .t{font-weight:700;line-height:1.3}.w .s{margin-top:auto;padding-top:6px;display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:12.5px;color:var(--mut)}
 .pill{display:inline-block;font-size:11.5px;font-weight:800;padding:2px 9px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--mut);white-space:nowrap}
@@ -140,13 +140,16 @@ function sample(){var o=pv(),names=['Alex Carter','Jordan Lee','Sam Patel','Rile
   o.subs.push(s)})});pvSave(o)}
 /* ---------- views ---------- */
 function mySub(ws){return items.find(function(s){return s.ws===ws})}
-function listView(){var h='';ME.email||preview?0:0;
- var done=items.length,tot=ALL.length;
- Object.keys(HW).forEach(function(c){var blk='';h+='<h2>'+CERT[c]+'</h2>';HW[c].forEach(function(w){if(w.block!==blk){blk=w.block;h+='<div class="bk">'+esc(blk)+'</div><div class="wl">'}
+function listView(){var c=lsGet('aeroguard-hw-cert',null);if(!HW[c])c='ppl';
+ var h='<div class="cs" role="tablist" aria-label="Certificate">';
+ Object.keys(HW).forEach(function(k){var n=HW[k].length,d=HW[k].filter(function(w){return mySub(w.id)}).length;h+='<button type="button" role="tab" aria-selected="'+(k===c)+'" class="'+(k===c?'on':'')+'" data-c="'+k+'"><b>'+CERT[k]+'</b><span>'+d+' of '+n+' worksheets submitted</span></button>'});
+ h+='</div>';var blk='';
+ HW[c].forEach(function(w){if(w.block!==blk){blk=w.block;h+='<div class="bk">'+esc(blk)+'</div><div class="wl">'}
   var s=mySub(w.id),st=s?s.status:'Not started',d=draftGet(w.id);if(!s&&d&&Object.keys(d).some(function(k){return d[k]}))st='Draft';var p=s?pct(s):null;
   h+='<button type="button" class="w" data-w="'+w.id+'"><span class="c">'+esc(w.code)+'</span><span class="t">'+esc(w.title)+'</span><span class="s"><span class="pill '+pcls(st)+'">'+st+'</span><span>'+(p!=null?p+'%':w.q.length+' questions')+'</span></span></button>';
-  var nx=HW[c][HW[c].indexOf(w)+1];if(!nx||nx.block!==blk)h+='</div>'}) });
- app.innerHTML=h;app.querySelectorAll('.w').forEach(function(b){b.onclick=function(){cur={view:'ws',id:b.dataset.w};go()}})}
+  var nx=HW[c][HW[c].indexOf(w)+1];if(!nx||nx.block!==blk)h+='</div>'});
+ app.innerHTML=h;app.querySelectorAll('.w').forEach(function(b){b.onclick=function(){cur={view:'ws',id:b.dataset.w};go()}});
+ app.querySelectorAll('.cs button').forEach(function(b){b.onclick=function(){lsSet('aeroguard-hw-cert',b.dataset.c);listView()}})}
 function draftKey(id){return'aeroguard-hw-draft:'+(ME.email||'anon')+':'+id}
 function draftGet(id){return lsGet(draftKey(id),null)}
 function draftSet(id,a){lsSet(draftKey(id),a)}
