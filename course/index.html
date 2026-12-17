@@ -135,6 +135,7 @@ function block(b){
  if(b.t==='p')return'<p>'+b.x+'</p>';
  if(b.t==='fig')return'<figure><img src="'+b.src+'" alt="'+esc(b.cap)+'" loading="lazy"><figcaption>'+esc(b.cap)+'</figcaption></figure>';
  if(b.t==='tbl')return'<div class="tw"><table><tr>'+b.head.map(function(x){return'<th>'+esc(x)+'</th>'}).join('')+'</tr>'+b.rows.map(function(r){return'<tr>'+r.map(function(x){return'<td>'+esc(x)+'</td>'}).join('')+'</tr>'}).join('')+'</table></div>';
+ if(b.t==='svg')return'<figure style="max-width:780px;margin-left:auto;margin-right:auto">'+b.x+'<figcaption>'+esc(b.cap)+'</figcaption></figure>';
  if(b.t==='aom')return'<div class="aom"><b class="t">From the Archer III AOM</b>'+esc(b.x)+'<span class="r">'+esc(b.ref)+'</span></div>';
  if(b.t==='key')return'<div class="key">'+b.x+'</div>';
  if(b.t==='ask')return'<div class="ask"><b class="t">Think first</b><p style="margin:4px 0 8px"><b>'+esc(b.q)+'</b></p><button type="button" class="btn sm rv">Reveal the answer</button><div class="a">'+esc(b.a)+'</div></div>';
