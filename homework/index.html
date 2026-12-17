@@ -40,7 +40,7 @@ h3{margin:0 0 6px;font-size:18px}
 .q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 10px}
 .q .qt{display:flex;gap:10px;font-weight:600}.q .qn{flex:none;width:26px;height:26px;border-radius:50%;background:var(--or);color:#1a1100;display:grid;place-items:center;font-size:13px;font-weight:800}
 .q textarea{width:100%;margin-top:8px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;background:var(--bg);color:var(--ink);resize:vertical;min-height:48px}
-.q textarea:focus{outline:2px solid var(--or)}.q textarea[readonly]{opacity:.85}
+.opt{display:flex;gap:8px;align-items:flex-start;margin-top:6px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;cursor:pointer}.opt:hover{border-color:var(--or)}.opt input{margin-top:3px}.key{font-size:12px;color:var(--mut);margin-top:4px}.q textarea:focus{outline:2px solid var(--or)}.q textarea[readonly]{opacity:.85}
 .q .ans{margin-top:8px;padding:8px 10px;background:var(--soft);border-radius:8px;white-space:pre-wrap;font-size:15px;min-height:36px}.q .ans.e{color:var(--mut);font-style:italic}
 .mk{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
 .mk button{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 13px inherit;font-family:inherit;padding:5px 12px;border-radius:16px;cursor:pointer}
@@ -87,6 +87,10 @@ var items=[],all=[],pca=null,token=null;
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function lsGet(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+/* ---------- multiple choice ---------- */
+var LET='ABCDEFG';
+function mcText(q,v){var i=LET.indexOf(v);return(v&&i>=0&&q.o[i]!=null)?v+'. '+q.o[i]:''}
+function autoMark(q,v){if(!q.o||q.a==null)return null;return v&&v===LET[q.a]?'c':'i'}
 /* ---------- scoring ---------- */
 function score(sub){var w=W[sub.ws];if(!w||!sub.marks)return null;var n=w.q.length,t=0,g=0;w.q.forEach(function(q){var m=sub.marks[q.n];if(m){g++;t+=m==='c'?1:(m==='p'?.5:0)}});return g<n?null:Math.round(100*t/n)}
 function pct(sub){return sub.status==='Graded'||sub.status==='Needs revision'?(sub.score!=null?sub.score:score(sub)):null}
@@ -129,7 +133,7 @@ function banner(){var h='';
  var sm=$('#smp');if(sm)sm.onclick=function(){sample();boot(true)};var cl=$('#clr');if(cl)cl.onclick=function(){pvSave({subs:[]});boot(true)}}
 function sample(){var o=pv(),names=['Alex Carter','Jordan Lee','Sam Patel','Riley Nguyen','Casey Brooks','Morgan Diaz'],st=['Graded','Graded','Submitted','Needs revision','Graded'],W1=HW.ppl.slice(0,6);
  names.forEach(function(nm,ni){var em=nm.toLowerCase().replace(' ','.')+'@sample';W1.forEach(function(w,wi){if((ni+wi)%7===6)return;var id=em+'|'+w.id;if(o.subs.some(function(s){return s.id===id}))return;var s={id:id,ws:w.id,cert:'ppl',student:nm,email:em,answers:{},status:st[(ni+wi)%st.length],submittedAt:new Date(Date.now()-((ni*2+wi)*86400000)).toISOString()};
-  w.q.forEach(function(q){s.answers[q.n]='Sample answer for question '+q.n+'.'});
+  w.q.forEach(function(q,qi){s.answers[q.n]=q.o?LET[(q.a!=null&&qi%4)?q.a:((q.a||0)+1)%q.o.length]:'Sample answer for question '+q.n+'.'});
   if(s.status==='Graded'||s.status==='Needs revision'){s.marks={};s.comments={};w.q.forEach(function(q,qi){var r=(ni*5+wi*3+qi)%10;s.marks[q.n]=r<6?'c':r<8?'p':'i'});s.overall=s.status==='Graded'?'Nice work.':'Please review the weather questions and resubmit.';s.score=score(s);s.gradedBy='Sample instructor'}
   o.subs.push(s)})});pvSave(o)}
 /* ---------- views ---------- */
@@ -150,7 +154,8 @@ function wsView(id){var w=W[id],s=mySub(id),locked=s&&(s.status==='Submitted'||s
  h+='<div style="margin-top:12px">';
  w.q.forEach(function(q){var v=locked||(s&&s.status==='Graded')?(ans[q.n]||''):(d[q.n]!=null?d[q.n]:(ans[q.n]||''));var m=s&&s.marks?s.marks[q.n]:null,c=s&&s.comments?s.comments[q.n]:'';
   h+='<div class="q"><div class="qt"><span class="qn">'+q.n+'</span><span>'+esc(q.t)+'</span></div>';
-  if(locked||(s&&s.status==='Graded'))h+='<div class="ans'+(v?'':' e')+'">'+(v?esc(v):'No answer')+'</div>';
+  if(q.o){if(locked||(s&&s.status==='Graded')){var mt=mcText(q,v);h+='<div class="ans'+(mt?'':' e')+'">'+(mt?esc(mt):'No answer')+'</div>'}else h+='<div role="radiogroup" aria-label="Answer to question '+q.n+'">'+q.o.map(function(t,i){return'<label class="opt"><input type="radio" name="q'+q.n+'" data-q="'+q.n+'" value="'+LET[i]+'"'+(v===LET[i]?' checked':'')+'><span><b>'+LET[i]+'.</b> '+esc(t)+'</span></label>'}).join('')+'</div>'}
+  else if(locked||(s&&s.status==='Graded'))h+='<div class="ans'+(v?'':' e')+'">'+(v?esc(v):'No answer')+'</div>';
   else h+='<textarea data-q="'+q.n+'" rows="'+Math.max(2,Math.min(6,q.l+1))+'" aria-label="Answer to question '+q.n+'">'+esc(v)+'</textarea>';
   if(m)h+='<div class="mk"><span class="mi '+m+'">'+(m==='c'?'Correct':m==='p'?'Partial':'Incorrect')+'</span></div>';
   if(c)h+='<div class="cm"><b>Instructor:</b> '+esc(c)+'</div>';h+='</div>'});
@@ -159,7 +164,8 @@ function wsView(id){var w=W[id],s=mySub(id),locked=s&&(s.status==='Submitted'||s
  else if(s.status==='Submitted')h+='<div class="msg">Submitted '+esc(new Date(s.submittedAt).toLocaleString())+'. Your instructor will grade it.</div>';
  app.innerHTML=h;$('#bk').onclick=function(){cur=null;go()};
  app.querySelectorAll('textarea').forEach(function(t){t.oninput=function(){var o=draftGet(id)||{};o[t.dataset.q]=t.value;draftSet(id,o);var sv=$('#sv');if(sv)sv.textContent='Saved in this browser'}});
- var sb=$('#sb');if(sb)sb.onclick=async function(){var o={};app.querySelectorAll('textarea').forEach(function(t){o[t.dataset.q]=t.value});var empty=w.q.filter(function(q){return!String(o[q.n]||'').trim()}).length;
+ app.querySelectorAll('input[type=radio]').forEach(function(t){t.onchange=function(){var o=draftGet(id)||{};o[t.dataset.q]=t.value;draftSet(id,o);var sv=$('#sv');if(sv)sv.textContent='Saved in this browser'}});
+ var sb=$('#sb');if(sb)sb.onclick=async function(){var o={};app.querySelectorAll('textarea').forEach(function(t){o[t.dataset.q]=t.value});app.querySelectorAll('input[type=radio]:checked').forEach(function(t){o[t.dataset.q]=t.value});var empty=w.q.filter(function(q){return!String(o[q.n]||'').trim()}).length;
   if(empty&&!sb.dataset.c){sb.dataset.c=1;sb.textContent=empty+' unanswered. Submit anyway?';return}
   sb.disabled=true;sb.textContent='Submitting...';var r=await call('submit',{ws:id,cert:w.cert,answers:o});if(!r.ok){sb.disabled=false;sb.textContent='Submit worksheet';var sv=$('#sv');sv.textContent=r.error==='signin'?'Please sign in first, then submit again.':(r.error||'Could not submit');return}
   lsSet(draftKey(id),null);await boot(true,{view:'ws',id:id})}}
@@ -187,9 +193,10 @@ function queueView(){var rows=all.filter(function(s){return(!QF.cert||s.cert===Q
  app.innerHTML=h;$('#fc').onchange=function(e){QF.cert=e.target.value;queueView()};$('#fs').onchange=function(e){QF.st=e.target.value;queueView()};var fq=$('#fq');fq.oninput=function(e){QF.q=e.target.value;var p=e.target.selectionStart;queueView();var n=$('#fq');n.focus();try{n.setSelectionRange(p,p)}catch(x){}};
  app.querySelectorAll('tr.k').forEach(function(r){r.onclick=function(){cur={view:'grade',id:r.dataset.i};go()}})}
 function gradeView(id){var s=all.find(function(x){return x.id===id});if(!s){cur=null;return queueView()}var w=W[s.ws],marks=Object.assign({},s.marks||{}),cms=Object.assign({},s.comments||{}),ov=s.overall||'';
+ w.q.forEach(function(q){if(!marks[q.n]){var am=autoMark(q,(s.answers||{})[q.n]);if(am)marks[q.n]=am}});
  function pr(){var t=0,g=0;w.q.forEach(function(q){var m=marks[q.n];if(m){g++;t+=m==='c'?1:m==='p'?.5:0}});return{g:g,p:g?Math.round(100*t/w.q.length):null,all:g===w.q.length}}
  var h='<button class="back" type="button" id="bk">&larr; Back to the list</button><div class="card"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px"><div><div class="bk" style="margin:0">'+esc(w.code)+'</div><h3 style="font-size:22px;margin:2px 0">'+esc(w.title)+'</h3><div>'+esc(s.student)+' &middot; <span style="color:var(--mut)">'+esc(s.email)+'</span></div></div><div style="text-align:right"><span class="pill '+pcls(s.status)+'">'+s.status+'</span><div class="sc" id="sc" style="margin-top:4px"></div><div style="font-size:12px;color:var(--mut)" id="sg"></div></div></div></div><div style="margin-top:12px">';
- w.q.forEach(function(q){var a=(s.answers||{})[q.n]||'';h+='<div class="q" data-q="'+q.n+'"><div class="qt"><span class="qn">'+q.n+'</span><span>'+esc(q.t)+'</span></div><div class="ans'+(a?'':' e')+'">'+(a?esc(a):'No answer')+'</div><div class="mk"><button type="button" class="c" data-m="c">Correct</button><button type="button" class="p" data-m="p">Partial</button><button type="button" class="i" data-m="i">Incorrect</button><input type="text" placeholder="Comment (optional)" value="'+esc(cms[q.n]||'')+'" aria-label="Comment on question '+q.n+'"></div></div>'});
+ w.q.forEach(function(q){var a=(s.answers||{})[q.n]||'';var shown=q.o?mcText(q,a):a;var kh=q.o&&q.a!=null?'<div class="key">Auto-graded. Correct answer: '+esc(LET[q.a]+'. '+q.o[q.a])+'</div>':'';h+='<div class="q" data-q="'+q.n+'"><div class="qt"><span class="qn">'+q.n+'</span><span>'+esc(q.t)+'</span></div><div class="ans'+(shown?'':' e')+'">'+(shown?esc(shown):'No answer')+'</div>'+kh+'<div class="mk"><button type="button" class="c" data-m="c">Correct</button><button type="button" class="p" data-m="p">Partial</button><button type="button" class="i" data-m="i">Incorrect</button><input type="text" placeholder="Comment (optional)" value="'+esc(cms[q.n]||'')+'" aria-label="Comment on question '+q.n+'"></div></div>'});
  h+='</div><div class="card"><h3>Overall comment</h3><textarea id="ov" rows="3" style="width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;background:var(--bg);color:var(--ink)">'+esc(ov)+'</textarea><div class="bar"><button class="btn" type="button" id="allc">Mark all correct</button><span style="flex:1"></span><button class="btn" type="button" id="rv">Return for revision</button><button class="btn pri" type="button" id="gv">Save grade</button></div><div id="gm"></div></div>';
  app.innerHTML=h;
  function paint(){app.querySelectorAll('.q').forEach(function(el){var n=el.dataset.q;el.querySelectorAll('.mk button').forEach(function(b){b.classList.toggle('on',marks[n]===b.dataset.m)})});var p=pr();$('#sc').textContent=p.p==null?'-':p.p+'%';$('#sc').style.color=p.p==null?'inherit':band(p.p);$('#sg').textContent=p.g+' of '+w.q.length+' marked'}
