@@ -53,6 +53,11 @@ figure{margin:14px 0;text-align:center}figure img{max-width:100%;max-height:480p
 h2.bl{font-size:20px;margin:20px 0 4px;border-left:5px solid var(--or);padding-left:12px}
 .empty{padding:28px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:12px;background:var(--card)}
 .src{font-size:12.5px;color:var(--mut);margin-top:18px}
+.act{margin:16px 0;padding:12px 14px;border:2px solid var(--aomb);border-radius:10px;background:var(--card)}.act>b.t{font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--aomf)}.act p{margin:6px 0}
+.mrow{display:grid;grid-template-columns:minmax(120px,200px) minmax(0,1fr);gap:8px;align-items:center;margin:6px 0}@media (max-width:640px){.mrow{grid-template-columns:minmax(0,1fr)}}
+.mrow select{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px}.mrow select.good{border-color:var(--ok);background:rgba(46,158,91,.14)}.mrow select.bad{border-color:var(--bad);background:rgba(201,82,74,.14)}
+.act textarea{width:100%;min-height:60px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;background:var(--bg);color:var(--ink);resize:vertical}.act .a{display:none;margin-top:8px;padding:8px 12px;background:var(--soft);border-radius:8px;font-size:15px}.act.open .a{display:block}
+.act .sc{font-weight:700;margin-left:8px;font-size:14px}
 </style></head><body>
 <div class="sb"></div>
 <main>
@@ -136,6 +141,9 @@ function block(b){
  if(b.t==='fig')return'<figure><img src="'+b.src+'" alt="'+esc(b.cap)+'" loading="lazy"><figcaption>'+esc(b.cap)+'</figcaption></figure>';
  if(b.t==='tbl')return'<div class="tw"><table><tr>'+b.head.map(function(x){return'<th>'+esc(x)+'</th>'}).join('')+'</tr>'+b.rows.map(function(r){return'<tr>'+r.map(function(x){return'<td>'+esc(x)+'</td>'}).join('')+'</tr>'}).join('')+'</table></div>';
  if(b.t==='svg')return'<figure style="max-width:780px;margin-left:auto;margin-right:auto">'+b.x+'<figcaption>'+esc(b.cap)+'</figcaption></figure>';
+ if(b.t==='match'){var defs=b.pairs.map(function(p){return p[1]});var opts=defs.map(function(_,i){return defs[(i*2+1)%defs.length]});if(new Set(opts).size!==defs.length)opts=defs.slice().reverse();
+  return'<div class="act mt"><b class="t">Matching activity</b><p><b>'+esc(b.title)+'</b></p>'+b.pairs.map(function(p,i){return'<div class="mrow"><span><b>'+esc(p[0])+'</b></span><select data-a="'+esc(p[1])+'"><option value="">Choose...</option>'+opts.map(function(o){return'<option>'+esc(o)+'</option>'}).join('')+'</select></div>'}).join('')+'<button type="button" class="btn sm mc">Check matches</button><span class="sc"></span></div>'}
+ if(b.t==='lookup')return'<div class="act lk"><b class="t">Look it up in the PHAK</b><p><b>'+esc(b.q)+'</b></p><p style="font-size:14px;color:var(--mut)">Find it in <b>'+esc(b.where)+'</b>.</p><p><a class="btn sm" target="_blank" rel="noopener" href="https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/'+b.ch+'">Open the PHAK chapter (FAA, PDF)</a></p><textarea placeholder="Write what you find, in your own words" aria-label="Your answer"></textarea><p><button type="button" class="btn sm rv">Show the answer</button></p><div class="a">'+esc(b.a)+'</div></div>';
  if(b.t==='aom')return'<div class="aom"><b class="t">From the Archer III AOM</b>'+esc(b.x)+'<span class="r">'+esc(b.ref)+'</span></div>';
  if(b.t==='key')return'<div class="key">'+b.x+'</div>';
  if(b.t==='ask')return'<div class="ask"><b class="t">Think first</b><p style="margin:4px 0 8px"><b>'+esc(b.q)+'</b></p><button type="button" class="btn sm rv">Reveal the answer</button><div class="a">'+esc(b.a)+'</div></div>';
@@ -146,7 +154,8 @@ function lesson(id){var L=LB[id],D=content(id),r=rec(id)||{sections:[],score:nul
  h+='<section class="sec"><h3>Lesson summary</h3><ul>'+D.summary.map(function(x){return'<li>'+esc(x)+'</li>'}).join('')+'</ul></section>';
  h+='<section class="sec" id="ck"><h3>Check your understanding</h3>'+checkHtml(id,r)+'</section></div>';
  app.innerHTML=h;$('#bk').onclick=function(){curId=null;history.replaceState(null,'',location.pathname);render();drawNav()};
- app.querySelectorAll('.rv').forEach(function(b){b.onclick=function(){var a=b.closest('.ask');a.classList.toggle('open');b.textContent=a.classList.contains('open')?'Hide answer':'Reveal the answer'}});
+ app.querySelectorAll('.rv').forEach(function(b){b.onclick=function(){var a=b.closest('.ask,.act');a.classList.toggle('open');b.textContent=a.classList.contains('open')?'Hide answer':(a.classList.contains('act')?'Show the answer':'Reveal the answer')}});
+ app.querySelectorAll('.mc').forEach(function(b){b.onclick=function(){var box=b.closest('.mt'),ss=box.querySelectorAll('select'),ok=0;ss.forEach(function(s){var g=s.value===s.dataset.a;s.className=s.value?(g?'good':'bad'):'';if(g)ok++});box.querySelector('.sc').textContent=ok+' of '+ss.length+' correct'+(ok===ss.length?'. Nice work.':'. Fix the red ones and check again.')}});
  app.querySelectorAll('.mk').forEach(function(b){b.onclick=async function(){var cur=(rec(id)||{sections:[]}).sections.slice(),s=b.dataset.s,i=cur.indexOf(s);if(i>=0)cur.splice(i,1);else cur.push(s);
   var x=mine[id]||(mine[id]={lesson:id,sections:[],score:null,passed:false,attempts:0});x.sections=cur;await call('save',{lesson:id,sections:cur});lesson(id);drawNav();var el=$('#s-'+s);if(el)el.scrollIntoView({block:'center'})}});
  wireCheck(id)}
