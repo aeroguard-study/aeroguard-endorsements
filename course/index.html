@@ -126,10 +126,12 @@ function setTabs(){var t=[['course','Course']];if(isInst)t.push(['class','Class 
  tabsEl.innerHTML=t.map(function(x){return'<button type="button" role="tab" data-t="'+x[0]+'" class="'+(tab===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('');
  tabsEl.querySelectorAll('button').forEach(function(b){b.onclick=function(){tab=b.dataset.t;curId=null;if(location.hash)history.replaceState(null,'',location.pathname);render();drawNav()}})}
 function dot(id){var s=lstatus(id);return'<span class="dot '+s+'">'+(s==='done'?'&#10003;':'')+'</span>'}
+function canOpen(id){if(isInst||mode==='instructor')return true;for(var i=0;i<LESSONS.length;i++){var l=LESSONS[i];if(l.id===id)return true;if(l.ready&&lstatus(l.id)!=='done')return false}return true}
+function prevOf(id){var p=null;for(var i=0;i<LESSONS.length;i++){var l=LESSONS[i];if(l.id===id)return p;if(l.ready&&lstatus(l.id)!=='done')p=l}return p}
 function pctDone(){var d=0,n=LESSONS.filter(function(l){return l.ready}).length;LESSONS.forEach(function(l){if(l.ready&&lstatus(l.id)==='done')d++});return{d:d,n:n}}
 function drawNav(){var h='<a href="#" data-h="" class="'+(!curId&&tab==='course'?'on':'')+'"><b>Course overview</b></a>';
- C.blocks.forEach(function(b){h+='<h4>'+esc(b.title)+'</h4>';b.lessons.forEach(function(l){h+='<a href="#'+l.id+'" data-h="'+l.id+'" class="'+(curId===l.id?'on':'')+(l.ready?'':' soon')+'">'+(l.ready?dot(l.id):'<span class="dot"></span>')+'<span>'+l.id+' '+esc(l.title)+(l.ready?'':' <small>(coming soon)</small>')+'</span></a>'})});
- navEl.innerHTML=h;navEl.querySelectorAll('a').forEach(function(a){a.onclick=function(e){e.preventDefault();var id=a.dataset.h;if(id&&!LB[id].ready)return;tab='course';setTabs();curId=id||null;history.replaceState(null,'',id?'#'+id:location.pathname);render();drawNav();window.scrollTo(0,0)}})}
+ C.blocks.forEach(function(b){h+='<h4>'+esc(b.title)+'</h4>';b.lessons.forEach(function(l){h+='<a href="#'+l.id+'" data-h="'+l.id+'" class="'+(curId===l.id?'on':'')+(l.ready&&canOpen(l.id)?'':' soon')+'">'+(l.ready?dot(l.id):'<span class="dot"></span>')+'<span>'+l.id+' '+esc(l.title)+(l.ready?(canOpen(l.id)?'':' &#128274;'):' <small>(coming soon)</small>')+'</span></a>'})});
+ navEl.innerHTML=h;navEl.querySelectorAll('a').forEach(function(a){a.onclick=function(e){e.preventDefault();var id=a.dataset.h;if(id&&(!LB[id].ready||!canOpen(id)))return;tab='course';setTabs();curId=id||null;history.replaceState(null,'',id?'#'+id:location.pathname);render();drawNav();window.scrollTo(0,0)}})}
 /* ---------- views ---------- */
 function home(){var p=pctDone(),h='<div class="card"><h2 style="margin:0 0 4px;border:0;padding:0">Start to finish</h2><p style="margin:0;color:var(--mut)">'+LESSONS.length+' lessons in six blocks. Each lesson is a short reading with FAA figures and Archer III AOM callouts, a few "think first" questions, and a check you must pass with '+C.pass+'% to complete the lesson.</p>'
  +'<div style="margin-top:10px;font-size:14px"><b>'+p.d+' of '+p.n+'</b> available lessons complete</div><div class="pbar"><i style="width:'+Math.round(100*p.d/Math.max(1,p.n))+'%"></i></div>';
@@ -137,7 +139,7 @@ function home(){var p=pctDone(),h='<div class="card"><h2 style="margin:0 0 4px;b
  h+=nx?'<a class="btn pri" href="#'+nx.id+'" data-go="'+nx.id+'">'+(lstatus(nx.id)==='part'?'Continue':'Start')+' lesson '+nx.id+'</a>':'<span class="pill gr">All available lessons complete</span>';
  h+='</div>';
  C.blocks.forEach(function(b){h+='<h2 class="bl">'+esc(b.title)+'</h2><div class="grid">'+b.lessons.map(function(l){var s=l.ready?lstatus(l.id):'';
-  return(l.ready?'<a class="lc go" href="#'+l.id+'" data-go="'+l.id+'">':'<div class="lc soon">')+'<span class="c">LESSON '+l.id+(s==='done'?' &middot; COMPLETE':s==='part'?' &middot; IN PROGRESS':'')+'</span><b>'+esc(l.title)+'</b><span class="s">'+esc(l.sub)+'</span>'+(l.ready?'':'<span class="s"><i>Coming soon</i></span>')+(l.ready?'</a>':'</div>')}).join('')+'</div>'});
+  var lk=l.ready&&!canOpen(l.id);return(l.ready&&!lk?'<a class="lc go" href="#'+l.id+'" data-go="'+l.id+'">':'<div class="lc soon">')+'<span class="c">LESSON '+l.id+(s==='done'?' &middot; COMPLETE':s==='part'?' &middot; IN PROGRESS':'')+'</span><b>'+esc(l.title)+'</b><span class="s">'+esc(l.sub)+'</span>'+(!l.ready?'<span class="s"><i>Coming soon</i></span>':lk?'<span class="s"><i>&#128274; Locked. Finish lesson '+prevOf(l.id).id+' first.</i></span>':'')+(l.ready&&!lk?'</a>':'</div>')}).join('')+'</div>'});
  h+='<p class="src">Lessons are built from the AeroGuard PPL PowerPoints and the Piper Archer III AOM. Figures marked (PHAK) are from the FAA Pilot\u2019s Handbook of Aeronautical Knowledge (FAA-H-8083-25C). The AOM and the airplane\u2019s approved flight manual always take priority over this course.</p>';
  app.innerHTML=h;wireGo()}
 function wireGo(){app.querySelectorAll('[data-go]').forEach(function(a){a.onclick=function(e){e.preventDefault();open(a.dataset.go)}})}
@@ -220,7 +222,7 @@ function classView(){var ready=LESSONS.filter(function(l){return l.ready}),by={}
  else h+='<div class="tw"><table><tr><th>Student</th><th>Done</th>'+ready.map(function(l){return'<th>'+l.id+'</th>'}).join('')+'</tr>'+rows.map(function(s){var d=ready.filter(function(l){return lstatus(l.id,s.r)==='done'}).length;
   return'<tr><td>'+esc(s.name)+'<br><small style="color:var(--mut)">'+esc(s.email)+'</small></td><td><b>'+d+'/'+ready.length+'</b></td>'+ready.map(function(l){var x=s.r[l.id],st=lstatus(l.id,s.r);return'<td>'+(st==='new'?'<span class="pill">Not started</span>':'<span class="pill '+(st==='done'?'gr':'pt')+'">'+(st==='done'?'Done':'In progress')+(x&&x.score!=null?' &middot; '+x.score+'%':'')+'</span>')+'</td>'}).join('')+'</tr>'}).join('')+'</table></div>';
  app.innerHTML=h+'</div>'}
-function render(){if(tab==='class'&&isInst)return classView();if(curId&&LB[curId]&&LB[curId].ready)return lesson(curId);home()}
+function render(){if(curId&&!canOpen(curId)){curId=null;history.replaceState(null,'',location.pathname)}if(tab==='class'&&isInst)return classView();if(curId&&LB[curId]&&LB[curId].ready)return lesson(curId);home()}
 (async function init(){
  if(preview){ME.email='preview@student';ME.name='Preview student'}else await getToken();
  await refresh();var h=location.hash.slice(1);if(h&&LB[h]&&LB[h].ready)curId=h;
