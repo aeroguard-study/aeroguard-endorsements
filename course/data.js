@@ -1,5 +1,5 @@
 /* AeroGuard Private Pilot online course: outline and lesson content.
-   Lesson text is built from the AeroGuard PPL PowerPoints (Piper Archer III only) with callouts from the Archer AOM.
+   Lessons 1.2 onward are in lessons.js (generated from the same decks).
    Figures are from the PowerPoints (FAA Pilot's Handbook of Aeronautical Knowledge, FAA-H-8083-25C) and the AeroGuard decks.
    Block types: p (paragraph, html), fig (src, cap), tbl (head, rows), aom (x, ref), key (x), ask (q, a), list (items).
    Check questions use the same format as the homework page: {n,t,o:[options],a:index} or numeric {n,t,k:{v,tol,u}}. */
@@ -33,7 +33,8 @@ window.COURSE={
    {id:'5.20',title:'Aeromedical Factors',sub:'Hypoxia, illusions and fitness'}]},
   {id:6,title:'Block 6 · Navigation and flight planning',lessons:[
    {id:'6.21',title:'Aircraft Navigation',sub:'Pilotage, dead reckoning, VOR and GPS'},
-   {id:'6.22',title:'Flight Planning I',sub:'The VFR navigation log'}]}
+   {id:'6.22',title:'Flight Planning I',sub:'The VFR navigation log'},
+   {id:'6.23',title:'Flight Planning II',sub:'Completing the navigation log'}]}
  ],
  pass:80,
  L:{

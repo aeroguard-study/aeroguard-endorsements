@@ -58,7 +58,7 @@ h2.bl{font-size:20px;margin:20px 0 4px;border-left:5px solid var(--or);padding-l
 .mrow select{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px}.mrow select.good{border-color:var(--ok);background:rgba(46,158,91,.14)}.mrow select.bad{border-color:var(--bad);background:rgba(201,82,74,.14)}
 .act textarea{width:100%;min-height:60px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;background:var(--bg);color:var(--ink);resize:vertical}.act .a{display:none;margin-top:8px;padding:8px 12px;background:var(--soft);border-radius:8px;font-size:15px}.act.open .a{display:block}
 .act .sc{font-weight:700;margin-left:8px;font-size:14px}
-</style></head><body>
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px;margin:14px 0}.figs figure{margin:0}.figs img{width:100%;height:auto;border-radius:8px;border:1px solid var(--bd,#8884)}.figs .fc{grid-column:1/-1;font-size:13px;color:var(--mut)}</style></head><body>
 <div class="sb"></div>
 <main>
 <header><h1>Private Pilot online course</h1><p>Work through the ground lessons from start to finish, with the Piper Archer III Aircraft Operating Manual built in.</p></header>
@@ -67,6 +67,7 @@ h2.bl{font-size:20px;margin:20px 0 4px;border-left:5px solid var(--or);padding-l
 <div class="lay"><nav class="nav" id="nav" aria-label="Course outline"></nav><div id="app"></div></div>
 </main>
 <script src="data.js"></script>
+<script src="lessons.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@azure/msal-browser@2.38.3/lib/msal-browser.min.js"></script>
 <script>
 (function(){'use strict';
@@ -111,7 +112,7 @@ async function refresh(){var m=await call('mine');mine={};if(m.ok)(m.items||[]).
  var l=await call('roster');isInst=!!l.ok;roster=l.ok?(l.items||[]).map(norm):[];if(preview&&mode==='instructor')isInst=true}
 /* ---------- chrome ---------- */
 function banner(){var h='';
- if(preview)h+='<div class="banner"><span><b>Preview mode.</b> Your progress is saved in this browser only until the AeroGuard course service is connected. Two sample lessons are ready; the rest of the course is being built.</span><label>View as <select id="rl"><option value="student"'+(mode==='student'?' selected':'')+'>Student</option><option value="instructor"'+(mode==='instructor'?' selected':'')+'>Instructor</option></select></label><button type="button" class="btn sm" id="clr">Clear preview data</button></div>';
+ if(preview)h+='<div class="banner"><span><b>Preview mode.</b> Your progress is saved in this browser only until the AeroGuard course service is connected. All 23 lessons are ready.</span><label>View as <select id="rl"><option value="student"'+(mode==='student'?' selected':'')+'>Student</option><option value="instructor"'+(mode==='instructor'?' selected':'')+'>Instructor</option></select></label><button type="button" class="btn sm" id="clr">Clear preview data</button></div>';
  else if(!ME.email)h+='<div class="banner"><span><b>Sign in to save your progress.</b> Use your AeroGuard Microsoft account.</span><a class="btn pri sm" href="../hub/?signin=1">Sign in</a></div>';
  else h+='<div class="banner"><span>Signed in as <b>'+esc(ME.name||ME.email)+'</b>'+(isInst?' (instructor)':'')+'</span></div>';
  bn.innerHTML=h;var rl=$('#rl');if(rl)rl.onchange=async function(){mode=rl.value;ME.email=mode==='instructor'?'instructor@preview':'preview@student';ME.name=mode==='instructor'?'Preview instructor':'Preview student';await refresh();setTabs();render()};
@@ -140,13 +141,15 @@ function block(b){
  if(b.t==='p')return'<p>'+b.x+'</p>';
  if(b.t==='fig')return'<figure><img src="'+b.src+'" alt="'+esc(b.cap)+'" loading="lazy"><figcaption>'+esc(b.cap)+'</figcaption></figure>';
  if(b.t==='tbl')return'<div class="tw"><table><tr>'+b.head.map(function(x){return'<th>'+esc(x)+'</th>'}).join('')+'</tr>'+b.rows.map(function(r){return'<tr>'+r.map(function(x){return'<td>'+esc(x)+'</td>'}).join('')+'</tr>'}).join('')+'</table></div>';
+ if(b.t==='figs')return'<div class="figs">'+b.srcs.map(function(x){return'<figure><img src="'+x+'" alt="'+esc(b.cap)+'" loading="lazy"></figure>'}).join('')+'<div class="fc">'+esc(b.cap)+'</div></div>';
+ if(b.t==='list')return'<ul>'+b.items.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ul>';
  if(b.t==='svg')return'<figure style="max-width:780px;margin-left:auto;margin-right:auto">'+b.x+'<figcaption>'+esc(b.cap)+'</figcaption></figure>';
  if(b.t==='match'){var defs=b.pairs.map(function(p){return p[1]});var opts=defs.map(function(_,i){return defs[(i*2+1)%defs.length]});if(new Set(opts).size!==defs.length)opts=defs.slice().reverse();
   return'<div class="act mt"><b class="t">Matching activity</b><p><b>'+esc(b.title)+'</b></p>'+b.pairs.map(function(p,i){return'<div class="mrow"><span><b>'+esc(p[0])+'</b></span><select data-a="'+esc(p[1])+'"><option value="">Choose...</option>'+opts.map(function(o){return'<option>'+esc(o)+'</option>'}).join('')+'</select></div>'}).join('')+'<button type="button" class="btn sm mc">Check matches</button><span class="sc"></span></div>'}
- if(b.t==='lookup')return'<div class="act lk"><b class="t">Look it up in the PHAK</b><p><b>'+esc(b.q)+'</b></p><p style="font-size:14px;color:var(--mut)">Find it in <b>'+esc(b.where)+'</b>.</p><p><a class="btn sm" target="_blank" rel="noopener" href="https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/'+b.ch+'">Open the PHAK chapter (FAA, PDF)</a></p><textarea placeholder="Write what you find, in your own words" aria-label="Your answer"></textarea><p><button type="button" class="btn sm rv">Show the answer</button></p><div class="a">'+esc(b.a)+'</div></div>';
+ if(b.t==='lookup')return'<div class="act lk"><b class="t">'+(b.href?'Look it up in the regulations':'Look it up in the PHAK')+'</b><p><b>'+esc(b.q)+'</b></p><p style="font-size:14px;color:var(--mut)">'+(b.href?'Find it in':'Find it in')+' <b>'+esc(b.where)+'</b>.</p><p><a class="btn sm" target="_blank" rel="noopener" href="'+(b.href||'https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/'+b.ch)+'">'+(b.btn||'Open the PHAK chapter (FAA)')+'</a></p><textarea placeholder="Write what you find, in your own words" aria-label="Your answer"></textarea><p><button type="button" class="btn sm rv">Show the answer</button></p><div class="a">'+esc(b.a)+'</div></div>';
  if(b.t==='aom')return'<div class="aom"><b class="t">From the Archer III AOM</b>'+esc(b.x)+'<span class="r">'+esc(b.ref)+'</span></div>';
  if(b.t==='key')return'<div class="key">'+b.x+'</div>';
- if(b.t==='ask')return'<div class="ask"><b class="t">Think first</b><p style="margin:4px 0 8px"><b>'+esc(b.q)+'</b></p><button type="button" class="btn sm rv">Reveal the answer</button><div class="a">'+esc(b.a)+'</div></div>';
+ if(b.t==='ask')return'<div class="ask"><b class="t">Think first</b><p style="margin:4px 0 8px"><b>'+esc(b.q)+'</b></p><button type="button" class="btn sm rv">Reveal the answer</button><div class="a">'+esc(b.a)+(b.at?'<div class="tw"><table><tr>'+b.at.head.map(function(x){return'<th>'+esc(x)+'</th>'}).join('')+'</tr>'+b.at.rows.map(function(r){return'<tr>'+r.map(function(x){return'<td>'+esc(x)+'</td>'}).join('')+'</tr>'}).join('')+'</table></div>':'')+'</div></div>';
  return''}
 function lesson(id){var L=LB[id],D=content(id),r=rec(id)||{sections:[],score:null,passed:false},read=r.sections||[];
  var h='<div class="card lh"><button type="button" class="btn sm" id="bk">&larr; Course overview</button><h2 style="margin-top:12px">'+id+' &middot; '+esc(L.title)+'</h2><p class="meta">'+esc(L.sub)+' &middot; about '+L.min+' minutes &middot; Piper Archer III</p><p>'+esc(D.intro)+'</p><b style="font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)">By the end you will be able to</b><ul class="obj">'+D.objectives.map(function(o){return'<li>'+esc(o)+'</li>'}).join('')+'</ul>';
