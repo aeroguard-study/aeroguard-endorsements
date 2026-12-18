@@ -137,3 +137,53 @@ function openProfile(){
 }
 initAcct();
 })();
+
+var SCR=(document.currentScript&&document.currentScript.getAttribute('data-root'))||'';
+/* Site search: static index, opens from the magnifier in the header or the "/" key */
+(function(){
+var I=[
+['Endorsement slips','Print knowledge-area endorsement slips for PPL, IR and CPL logbooks','','logbook ppl ir cpl flightready'],
+['Practice test scores','Instructor view of student practice scores and who is ready to endorse','scores/','students ready endorse'],
+['E-signature','Adopt your signature and sign training records (AC 120-78B)','signature/','sign records verification'],
+['FAA written score reports','Upload your Airman Knowledge Test report','faa-reports/','airman knowledge test upload'],
+['Private Pilot online course','23 ground lessons, start to finish, with a check after each','course/','ppl lessons ground school'],
+['Homework and grades','PPL and IR worksheets online','homework/','worksheets assignments'],
+['Piper Archer III AOM study app','Study cards, lessons, quizzes and the AOM exam','aom/','archer aom g1000 exam flash cards'],
+['Knowledge test practice','Private and Instrument knowledge test practice with score tracking','study/','written exam practice questions'],
+['Normal landings video and quiz','Video with transcript and checkpoint questions','landings/','landing pattern flaps callouts'],
+['AeroGuard videos','Ground school lessons and campus videos','videos/','youtube'],
+['FAA Handbook Library','PHAK, Weight and Balance, Risk Management, Plane Sense and more','library/','handbooks figures phak afh ifr'],
+['Left-turning tendencies','Torque, gyroscopic precession, slipstream and P-factor','left-turning-tendencies.html','p-factor torque'],
+['Density Altitude Explorer','Elevation, altimeter and temperature to density altitude','teaching/density-altitude/','performance hot high'],
+['Crosswind Component Calculator','Headwind and crosswind from runway and wind','teaching/crosswind/','wind runway landing'],
+['Angle of Attack and Stalls','Critical angle of attack and stall speed in turns','teaching/stall-aoa/','stall aoa load factor bank'],
+['Weight and Balance Practice','Load a practice airplane and watch the CG','teaching/weight-balance/','cg moment arm envelope'],
+['Airspace Classes','Class A, B, C, D, E and G: entry rules and VFR minimums','teaching/airspace/','bravo charlie delta vfr minimums'],
+['Resources and FAA links','FAA references, teaching pages and study tools','hub/resources/','iacra psi faa'],
+['Contact and Help','Who to contact and how to get help','hub/contact/','it help desk support'],
+['Instructor Tools','Endorsements, scores and e-signature','hub/instructors/',''],
+['Student Tools','Course, study apps, practice tests and homework','hub/students/','']];
+var L=[["1.1","Aircraft Systems I","Engines, ignition, fuel, induction and oil"],["1.2","Aircraft Systems II","Controls, electrical and environmental"],["1.3","Aircraft Systems III","Pitot-static instruments"],["1.4","Aircraft Systems IV","Gyroscopic instruments and compass"],["2.5","Aircraft Airworthiness","Documents and inspections"],["2.6","Airport Operations","Signs, markings and lighting"],["2.7","National Airspace System","Classes, equipment and communications"],["2.8","Use of Aeronautical Charts","Sectional charts"],["3.9","Weather Theory I","Atmosphere, wind and clouds"],["3.10","Weather Theory II","Fronts, icing and thunderstorms"],["3.11","Weather Products I","Briefings, METAR and TAF"],["3.12","Weather Products II","NOTAMs, advisories and PIREPs"],["4.13","Principles of Flight I","Lift, drag and the four forces"],["4.14","Principles of Flight II","Stability and left-turning tendencies"],["4.15","Principles of Flight III","Maneuvering forces and load factor"],["4.16","Aircraft Performance","Factors, charts and weight and balance"],["5.17","Pilot Privileges and Limitations","Certificates and medicals"],["5.18","Federal Aviation Regulations","Part 91 general operating rules"],["5.19","Aeronautical Decision Making","Risk and judgment"],["5.20","Aeromedical Factors","Hypoxia, illusions and fitness"],["6.21","Aircraft Navigation","Pilotage, dead reckoning, VOR and GPS"],["6.22","Flight Planning I","The VFR navigation log"],["6.23","Flight Planning II","Completing the navigation log"]];
+L.forEach(function(l){I.push(['Lesson '+l[0]+': '+l[1],l[2],'course/#'+l[0],'course lesson ppl'])});
+var ROOT=(SCR)||'';
+function css(){var s=document.createElement('style');s.textContent='.srb{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid #8886;background:transparent;color:inherit;cursor:pointer;display:inline-grid;place-items:center;margin-right:6px;vertical-align:middle}.srb:hover{background:#8883}.srb:focus-visible{outline:3px solid #e8890c;outline-offset:2px}.srb svg{width:18px;height:18px}.sro{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.55);display:none;padding:max(12px,env(safe-area-inset-top,0px)) 14px 14px}.sro.on{display:block}.srp{max-width:640px;margin:8vh auto 0;background:#fff;color:#1d1d1f;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.4);overflow:hidden}:root[data-theme=dark] .srp{background:#232325;color:#f3f1ee}.srp input{width:100%;font:600 17px Avenir,"Nunito Sans",system-ui,sans-serif;padding:16px 18px;border:0;border-bottom:1px solid #8884;background:transparent;color:inherit;outline:none}.srr{max-height:58vh;overflow:auto;padding:6px}.srr a{display:block;padding:9px 12px;border-radius:8px;text-decoration:none;color:inherit}.srr a b{display:block;font:700 15px Avenir,"Nunito Sans",system-ui,sans-serif}.srr a span{font-size:13px;color:#777}.srr a:hover,.srr a.sel{background:#8882;box-shadow:inset 3px 0 0 #e8890c}.srn{padding:16px;color:#777;font-size:14px}.srh{padding:8px 16px;font-size:12px;color:#777;border-top:1px solid #8883}';document.head.appendChild(s)}
+function mk(){var o=document.createElement('div');o.className='sro';o.innerHTML='<div class="srp" role="dialog" aria-label="Search the site"><input type="search" placeholder="Search tools, lessons, handbooks..." aria-label="Search" autocomplete="off"><div class="srr"></div><div class="srh">Press / to search anywhere, Esc to close</div></div>';document.body.appendChild(o);return o}
+function init(){css();var o=mk(),inp=o.querySelector('input'),res=o.querySelector('.srr'),sel=0,cur=[];
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function draw(){var q=inp.value.trim().toLowerCase(),ws=q.split(/\s+/).filter(Boolean);
+ cur=I.map(function(x){var h=(x[0]+' '+x[1]+' '+x[3]).toLowerCase(),sc=0;if(!ws.length)return x[2].indexOf('course/#')===0?null:{x:x,s:1};
+  for(var i=0;i<ws.length;i++){if(h.indexOf(ws[i])<0)return null;sc+=x[0].toLowerCase().indexOf(ws[i])>-1?3:1}return{x:x,s:sc}}).filter(Boolean).sort(function(a,b){return b.s-a.s}).slice(0,12);
+ sel=0;res.innerHTML=cur.length?cur.map(function(r,i){return '<a href="'+ROOT+r.x[2]+'"'+(i?'':' class="sel"')+'><b>'+esc(r.x[0])+'</b><span>'+esc(r.x[1])+'</span></a>'}).join(''):'<div class="srn">No matches. Try another word, like "weather" or "weight".</div>'}
+function mark(){[].forEach.call(res.children,function(a,i){a.classList.toggle('sel',i===sel);if(i===sel&&a.scrollIntoView)a.scrollIntoView({block:'nearest'})})}
+function open(){o.classList.add('on');inp.value='';draw();setTimeout(function(){inp.focus()},30)}
+function close(){o.classList.remove('on')}
+inp.addEventListener('input',draw);
+o.addEventListener('click',function(e){if(e.target===o)close()});
+document.addEventListener('keydown',function(e){var t=e.target&&e.target.tagName;
+ if(o.classList.contains('on')){if(e.key==='Escape')close();else if(e.key==='ArrowDown'){e.preventDefault();sel=Math.min(cur.length-1,sel+1);mark()}else if(e.key==='ArrowUp'){e.preventDefault();sel=Math.max(0,sel-1);mark()}else if(e.key==='Enter'&&cur[sel]){location.href=ROOT+cur[sel].x[2]}return}
+ if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(t||'')&&!(e.target&&e.target.isContentEditable)){e.preventDefault();open()}});
+var b=document.createElement('button');b.type='button';b.className='srb';b.setAttribute('aria-label','Search the site');b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>';b.onclick=open;
+function place(){var t=document.querySelector('.tgl');if(t&&t.parentNode&&!document.querySelector('.srb'))t.parentNode.insertBefore(b,t)}
+place();setTimeout(place,400);setTimeout(place,1500)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
