@@ -66,8 +66,8 @@ h2.bl{font-size:20px;margin:20px 0 4px;border-left:5px solid var(--or);padding-l
 .act .sc{font-weight:700;margin-left:8px;font-size:14px}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px;margin:14px 0}.figs figure{margin:0}.figs img{width:100%;height:auto;border-radius:8px;border:1px solid var(--bd,#8884)}.figs .fc{grid-column:1/-1;font-size:13px;color:var(--mut)}
 /* overview: calm single column */
-.lay.ovw{grid-template-columns:minmax(0,1fr);max-width:860px;margin:0 auto}.lay.ovw .nav{display:none}.lay.ovw.wide{max-width:1100px}
-body.ov header{text-align:center;max-width:760px;margin:0 auto}body.ov header h1{margin-top:14px}body.ov .tabs{justify-content:center;border-bottom:0}body.ov #bn{max-width:760px;margin-left:auto;margin-right:auto}
+.lay.ovw{grid-template-columns:minmax(0,1fr);max-width:1240px;margin:0 auto}.lay.ovw .nav{display:none}.lay.ovw.wide{max-width:1240px}
+body.ov header{text-align:center;max-width:900px;margin:0 auto}body.ov header h1{margin-top:14px}body.ov .tabs{justify-content:center;border-bottom:0}body.ov #bn{max-width:900px;margin-left:auto;margin-right:auto}
 .hero2{display:flex;gap:28px;align-items:center;flex-wrap:wrap;padding:28px 32px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(135deg,var(--card),var(--soft));box-shadow:0 10px 34px rgba(0,0,0,.07)}
 .hero2 .ring{flex:none;position:relative;width:128px;height:128px}.hero2 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}.hero2 .ring b{position:absolute;inset:0;display:grid;place-items:center;font:600 34px "EB Garamond",Georgia,serif}
 .hero2 .tx{flex:1 1 280px;min-width:0}.hero2 h2{margin:0 0 6px;border:0;padding:0;font-size:clamp(24px,3.4vw,32px)}.hero2 p{margin:0 0 14px;color:var(--mut);font-size:15.5px;line-height:1.55}
@@ -84,6 +84,17 @@ body.ov header{text-align:center;max-width:760px;margin:0 auto}body.ov header h1
 .lr.soon{opacity:.6}
 .ovsrc{max-width:640px;margin:48px auto 0;text-align:center;font-size:12.5px;color:var(--mut);line-height:1.6}
 @media (max-width:640px){.hero2{padding:22px 20px}.tl{padding-left:26px}.lr .nd{left:-32px}.lr .st{display:none}}
+
+.ovg{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:34px;align-items:start;margin-top:8px}
+.ova{position:sticky;top:84px;display:flex;flex-direction:column;gap:16px;margin-top:44px}
+.ova .pc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:0 6px 20px rgba(0,0,0,.05)}
+.ova h3{margin:0 0 10px;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.ova .nx b{display:block;font:600 22px/1.25 "EB Garamond",Georgia,serif;margin:0 0 4px}.ova .nx p{margin:0 0 12px;color:var(--mut);font-size:14px}.ova .nx .chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}.ova .chips span{font-size:12.5px;font-weight:700;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:3px 10px;color:var(--mut)}
+.ova .stt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.ova .stt b{display:block;font:600 28px/1.1 "EB Garamond",Georgia,serif}.ova .stt span{font-size:12px;color:var(--mut)}
+.ova .bp{display:flex;align-items:center;gap:10px;font-size:13.5px;margin:7px 0}.ova .bp span{flex:none;width:96px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ova .bp i{flex:1;height:7px;border-radius:5px;background:var(--line);overflow:hidden}.ova .bp i u{display:block;height:100%;background:var(--ok);border-radius:5px}.ova .bp em{flex:none;font-style:normal;color:var(--mut);font-size:12.5px;width:30px;text-align:right}
+.ova .ql a{display:flex;justify-content:space-between;gap:8px;padding:9px 10px;margin:0 -10px;border-radius:10px;color:inherit;text-decoration:none;font-weight:600;font-size:14.5px}.ova .ql a:hover{background:var(--soft)}.ova .ql a small{color:var(--mut);font-weight:500}
+.ova .tip p{margin:0;font-size:14px;color:var(--mut);line-height:1.55}
+@media (max-width:1000px){.ovg{grid-template-columns:minmax(0,1fr)}.ova{position:static;margin-top:36px}}
 </style></head><body>
 <div class="sb"></div>
 <main>
@@ -160,15 +171,23 @@ function drawNav(){var h='<a href="#" data-h="" class="'+(!curId&&tab==='course'
 /* ---------- views ---------- */
 function home(){var p=pctDone(),pc=Math.round(100*p.d/Math.max(1,p.n)),R=54,Cc=2*Math.PI*R;
  var nx=LESSONS.filter(function(l){return l.ready&&lstatus(l.id)!=='done'})[0];
- var h='<section class="hero2"><div class="ring"><svg viewBox="0 0 128 128" aria-hidden="true"><circle cx="64" cy="64" r="'+R+'" fill="none" stroke="var(--line)" stroke-width="10"/><circle cx="64" cy="64" r="'+R+'" fill="none" stroke="var(--ok)" stroke-width="10" stroke-linecap="round" stroke-dasharray="'+(pc?Cc*pc/100:0)+' '+Cc+'"/></svg><b>'+pc+'%</b></div>'
+ var h='<section class="hero2"><div class="ring"><svg viewBox="0 0 128 128" aria-hidden="true"><circle cx="64" cy="64" r="'+R+'" fill="none" stroke="var(--line)" stroke-width="10"/><circle cx="64" cy="64" r="'+R+'" fill="none" stroke="var(--ok)" stroke-width="'+(pc?10:0)+'" stroke-linecap="round" stroke-dasharray="'+(pc?Cc*pc/100:0)+' '+Cc+'"/></svg><b>'+pc+'%</b></div>'
  +'<div class="tx"><h2>Start to Finish</h2><p>'+LESSONS.length+' short lessons in six blocks, with FAA figures and Archer III callouts. Pass each check with '+C.pass+'% to move on.</p><div class="cnt">'+p.d+' of '+p.n+' available lessons complete</div>'
  +(nx?'<a class="btn pri" href="#'+nx.id+'" data-go="'+nx.id+'">'+(lstatus(nx.id)==='part'?'Continue':'Start')+' lesson '+nx.id+'</a>':'<span class="pill gr">All available lessons complete</span>')+'</div></section>';
- C.blocks.forEach(function(b){var dn=b.lessons.filter(function(l){return l.ready&&lstatus(l.id)==='done'}).length,nm=String(b.title).split(' \u00b7 '),num=(nm[0].match(/\d+/)||[''])[0],ttl=nm[1]||b.title;
+ h+='<div class="ovg"><div class="ovm">';C.blocks.forEach(function(b){var dn=b.lessons.filter(function(l){return l.ready&&lstatus(l.id)==='done'}).length,nm=String(b.title).split(' \u00b7 '),num=(nm[0].match(/\d+/)||[''])[0],ttl=nm[1]||b.title;
   h+='<section class="bk"><div class="bkh"><span class="n">'+esc(num)+'</span><h2>'+esc(ttl)+'</h2><small>'+dn+' of '+b.lessons.length+'</small></div><div class="tl">'+b.lessons.map(function(l){var s=l.ready?lstatus(l.id):'',lk=l.ready&&!canOpen(l.id),go=l.ready&&!lk;
    var st=!l.ready?'Coming soon':lk?'&#128274; Finish '+prevOf(l.id).id+' first':s==='done'?'<span class="st ok">&#10003; Complete</span>':s==='part'?'<span class="st pt">In progress</span>':'';
    if(st&&st.indexOf('<span')!==0)st='<span class="st">'+st+'</span>';
    return(go?'<a class="lr go" href="#'+l.id+'" data-go="'+l.id+'">':'<div class="lr soon">')+'<span class="nd '+s+'">'+(s==='done'?'&#10003;':'')+'</span><span class="tt"><b>'+l.id+' &nbsp;'+esc(l.title)+'</b><span>'+esc(l.sub)+'</span></span>'+st+(go?'<span class="ch">&rsaquo;</span></a>':'</div>')}).join('')+'</div></section>'});
- h+='<p class="ovsrc">Lessons are built from the AeroGuard PPL PowerPoints and the Piper Archer III AOM. Figures marked (PHAK) are from the FAA Pilot\u2019s Handbook of Aeronautical Knowledge (FAA-H-8083-25C). The AOM and the airplane\u2019s approved flight manual always take priority over this course.</p>';
+var done=0,secRead=0,secTot=0,sc=[],att=0,minLeft=0;LESSONS.forEach(function(l){if(!l.ready)return;var r=rec(l.id),n=secIds(l.id).length;secTot+=n;if(r){secRead+=Math.min(n,(r.sections||[]).length);if(r.score!=null)sc.push(r.score);att+=r.attempts||0}if(lstatus(l.id)==='done')done++;else minLeft+=l.min||0});
+ var avg=sc.length?Math.round(sc.reduce(function(x,y){return x+y},0)/sc.length):null,hrs=minLeft?(minLeft>=60?(Math.round(minLeft/6)/10)+' hr':minLeft+' min'):'';
+ h+='</div><aside class="ova" aria-label="Course summary">';
+ if(nx){var rr=rec(nx.id),nsec=secIds(nx.id).length,rd=rr?Math.min(nsec,(rr.sections||[]).length):0;h+='<div class="pc nx"><h3>Up next</h3><b>'+nx.id+' '+esc(nx.title)+'</b><p>'+esc(nx.sub||'')+'</p><div class="chips"><span>'+nsec+' sections</span>'+(nx.min?'<span>about '+nx.min+' min</span>':'')+(rd?'<span>'+rd+' of '+nsec+' read</span>':'')+'</div><a class="btn pri" href="#'+nx.id+'" data-go="'+nx.id+'">'+(rd?'Continue':'Start')+' lesson</a></div>'}
+ h+='<div class="pc"><h3>Your progress</h3><div class="stt"><div><b>'+done+'</b><span>lessons done</span></div><div><b>'+secRead+'</b><span>sections read</span></div><div><b>'+(avg==null?'-':avg+'%')+'</b><span>avg check</span></div></div>'+(hrs?'<p style="margin:12px 0 0;font-size:13.5px;color:var(--mut)">About '+hrs+' of reading left across the lessons that are ready.</p>':'')+'</div>';
+ h+='<div class="pc"><h3>Blocks</h3>'+C.blocks.map(function(b){var rl=b.lessons.filter(function(l){return l.ready}),d=rl.filter(function(l){return lstatus(l.id)==='done'}).length,nm=String(b.title).split(' \u00b7 ')[1]||b.title;return'<div class="bp"><span title="'+esc(nm)+'">'+esc(nm)+'</span><i><u style="width:'+Math.round(100*d/Math.max(1,rl.length))+'%"></u></i><em>'+d+'/'+rl.length+'</em></div>'}).join('')+'</div>';
+ h+='<div class="pc ql"><h3>Study more</h3><a href="../aom/">Piper Archer III AOM <small>flash cards, quizzes</small></a><a href="../study/">Practice test questions <small>knowledge test</small></a><a href="../homework/">Homework <small>worksheets</small></a><a href="../videos/">AeroGuard videos <small>YouTube</small></a></div>';
+ h+='<div class="pc tip"><h3>Tip</h3><p>Each lesson can be read aloud. Use the Listen bar at the bottom of a lesson to play, pause and change the speed of the narrator.</p></div></aside></div>';
+  h+='<p class="ovsrc">Lessons are built from the AeroGuard PPL PowerPoints and the Piper Archer III AOM. Figures marked (PHAK) are from the FAA Pilot\u2019s Handbook of Aeronautical Knowledge (FAA-H-8083-25C). The AOM and the airplane\u2019s approved flight manual always take priority over this course.</p>';
  app.innerHTML=h;wireGo()}
 function wireGo(){app.querySelectorAll('[data-go]').forEach(function(a){a.onclick=function(e){e.preventDefault();open(a.dataset.go)}})}
 function open(id){curId=id;history.replaceState(null,'',(location.pathname)+'#'+id);render();drawNav();window.scrollTo(0,0)}
