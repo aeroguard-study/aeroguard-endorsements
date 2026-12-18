@@ -6,7 +6,7 @@ var css='.tgl{flex:none;position:relative;width:58px;height:30px;border-radius:1
 +'.tgl:focus-visible{outline:3px solid #e8890c;outline-offset:2px}'
 +'.tgl .i{position:absolute;top:6px;width:16px;height:16px;opacity:.55}.tgl .i.s{left:7px;color:#f59e0b}.tgl .i.m{right:7px;color:#cbd5e1}'
 +'.tgl .k{position:absolute;top:2px;left:2px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.35);display:grid;place-items:center;transition:transform .25s}'
-+'.tgl .k svg{width:16px;height:16px}'
++'.tgl .i svg,.tgl .k svg{width:16px;height:16px;max-width:none;display:block}'
 +'.tgl[aria-checked=true] .k{transform:translateX(28px);background:#e8eefc}'
 +'.snav{display:flex;gap:2px;flex-wrap:wrap;margin-left:6px}.snav a{color:var(--sbf,inherit);text-decoration:none;padding:8px 11px;border-radius:6px;font-weight:600;font-size:14px}.snav a:hover,.snav a:focus-visible{background:#8883;outline:none}.snav a.cur{box-shadow:inset 0 -3px 0 var(--sbo,#e8890c)}'
 +':root[data-theme=dark] .snav a:not(.sbhome){color:#fff}:root:not([data-theme=dark]) .snav a:not(.sbhome){color:#1d1d1f}'
