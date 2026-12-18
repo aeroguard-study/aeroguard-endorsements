@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Weight and Balance Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Nunito+Sans:wght@400;600;700;800&display=swap">
+<link rel="icon" href="../../hub/favicon.ico" sizes="any">
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("aeroguard-aom-theme")||"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<style>
+:root{--bg:#f2f2f3;--card:#fff;--ink:#1c1c1e;--mut:#5b5b60;--line:#dcdcdf;--or:#ee9232;--or2:#b9650a;--soft:#f1f1f3;--ok:#2e9e5b;--bad:#c9524a;--sky:#e9eef4;--sbb:#fff;--sbf:#1d1d1f;--sbo:#e8890c}
+:root[data-theme=dark]{--bg:#161617;--card:#232325;--ink:#f3f1ee;--mut:#a3a3a8;--line:#3a3a3d;--soft:#2c2c2f;--or2:#f0922a;--sky:#2a2d33;--sbb:#1e1f22;--sbf:#fff;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Avenir,"Avenir Next","Nunito Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:"Adobe Garamond Pro","EB Garamond",Georgia,serif;font-weight:600;text-wrap:balance}
+.sb{position:sticky;top:0;z-index:60;background:var(--sbb);color:var(--sbf);border-bottom:3px solid var(--sbo);box-shadow:0 1px 10px rgba(0,0,0,.10);margin:0 calc(-1*max(16px,env(safe-area-inset-right,0px))) 14px calc(-1*max(16px,env(safe-area-inset-left,0px)));padding-top:env(safe-area-inset-top,0px)}
+.sbin{max-width:1360px;margin:0 auto;display:flex;align-items:center;gap:14px;min-height:56px;padding:6px 16px}
+.sbl{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--sbf);font-weight:800;font-size:16px}.sbl img{height:32px;width:auto}
+:root[data-theme=dark] .sbl img{background:#fff;padding:2px 6px;border-radius:4px}.sbsp{flex:1}
+main{max-width:980px;margin:0 auto;padding-block:8px 48px}
+h1{font-size:38px;text-align:center;margin:10px 0 6px}.sub{text-align:center;color:var(--mut);max-width:640px;margin:0 auto 22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px;min-width:0}
+.card h2{margin:0 0 10px;font-size:24px}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px 18px;margin-bottom:12px}
+.ctl label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14px}
+.ctl input[type=number],.ctl select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-height:40px}
+.ctl input[type=range]{width:100%;accent-color:var(--or);height:22px}
+.val{font-weight:800;color:var(--or2)}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:12px 0}
+.out div{background:var(--soft);border-radius:10px;padding:10px 12px}.out b{display:block;font:600 28px "EB Garamond",Georgia,serif;line-height:1.1}.out span{font-size:13px;color:var(--mut)}
+svg{width:100%;height:auto;display:block;background:var(--sky);border-radius:10px}
+svg text{font:600 12px Avenir,"Nunito Sans",system-ui,sans-serif;fill:var(--ink)}
+.msg{margin:10px 0 0;padding:10px 12px;border-left:4px solid var(--or);background:var(--soft);border-radius:0 8px 8px 0;font-size:15px}
+.msg.bad{border-color:var(--bad)}.msg.ok{border-color:var(--ok)}
+ul.k{margin:0;padding-left:20px}ul.k li{margin:4px 0}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+details{border-top:1px solid var(--line);padding:8px 0}summary{cursor:pointer;font-weight:700}
+.back{display:inline-block;margin:0 0 6px;color:var(--or2);font-weight:700;text-decoration:none}
+</style></head><body>
+<div class="sb"></div>
+<main><a class="back" href="../../hub/resources/">&larr; All resources</a>
+<h1>Weight and Balance Practice</h1><p class="sub">Load a practice airplane and see where the center of gravity lands.</p>
+<div class="card"><h2>Load the Airplane</h2>
+<div class="ctl">
+<label>Front seats (lb) <span class="val" id="v1"></span><input id="s1" type="range" min="0" max="440" step="5" value="340"></label>
+<label>Rear seats (lb) <span class="val" id="v2"></span><input id="s2" type="range" min="0" max="400" step="5" value="0"></label>
+<label>Fuel (gal) <span class="val" id="v3"></span><input id="s3" type="range" min="0" max="50" step="1" value="30"></label>
+<label>Baggage (lb) <span class="val" id="v4"></span><input id="s4" type="range" min="0" max="120" step="5" value="20"></label></div>
+<div class="out"><div><b id="w">-</b><span>total weight (lb)</span></div><div><b id="cg">-</b><span>CG (in. aft of datum)</span></div><div><b id="mo">-</b><span>total moment (lb-in)</span></div></div>
+<svg viewBox="0 0 600 300" role="img" aria-label="CG envelope"><path id="env" fill="#2e9e5b33" stroke="var(--ok)" stroke-width="2"/><circle id="pt" r="7" fill="var(--or)" stroke="#fff" stroke-width="2"/><line x1="50" y1="270" x2="570" y2="270" stroke="#888"/><text x="570" y="290" text-anchor="end">CG (in. aft of datum)</text><text x="6" y="16">Weight (lb)</text><text id="tl" x="50" y="288">80</text><text id="tr" x="560" y="262" text-anchor="end">95</text></svg>
+<div class="msg" id="msg"></div></div>
+<div class="card"><h2>Practice Airplane Data</h2>
+<table style="width:100%;border-collapse:collapse;font-size:14px"><tr><th align="left">Item</th><th align="right">Weight (lb)</th><th align="right">Arm (in.)</th></tr><tr><td>Empty airplane</td><td align="right">1,500</td><td align="right">85.0</td></tr><tr><td>Front seats</td><td align="right">varies</td><td align="right">80.5</td></tr><tr><td>Rear seats</td><td align="right">varies</td><td align="right">118.0</td></tr><tr><td>Fuel (6 lb per gal)</td><td align="right">varies</td><td align="right">95.0</td></tr><tr><td>Baggage</td><td align="right">varies</td><td align="right">142.0</td></tr></table>
+<p class="note">Maximum weight 2,400 lb. CG limits: forward 82.0 in. up to 2,000 lb, sloping to 84.0 in. at 2,400 lb. Aft limit 93.0 in.</p>
+<ul class="k" style="margin-top:8px"><li><b>Moment = weight &times; arm.</b> <b>CG = total moment &divide; total weight.</b></li><li>Burning fuel removes weight at the fuel arm, so the CG moves. Check the landing condition too.</li></ul></div>
+<div class="card"><h2>Check Yourself</h2><details><summary>A 100 lb bag is added at an arm of 142 in. What happens to the CG?</summary><p>It moves aft, because the weight is added behind the current CG.</p></details><details><summary>What happens to the CG as fuel is burned from a tank behind the CG?</summary><p>It moves forward.</p></details><details><summary>How do you find CG?</summary><p>Divide the total moment by the total weight.</p></details></div>
+<p class="note">Based on the FAA Aircraft Weight and Balance Handbook (FAA-H-8083-1B). This is a made-up practice airplane, not the Archer III. Teaching aid only. Use the Piper Archer III POH/AOM and current FAA publications for real numbers.</p>
+<script>(function(){var rows=[[1500,85],[0,80.5],[0,118],[0,95],[0,142]];
+var S=['s1','s2','s3','s4'].map(function(i){return document.getElementById(i)});
+function fwd(w){return w<=2000?82:82+(w-2000)*2/400}
+function X(c){return 50+(c-80)/(95-80)*520}function Y(w){return 270-(w-1400)/(2500-1400)*250}
+var p=[];for(var w=1500;w<=2400;w+=100)p.push([X(fwd(w)),Y(w)]);var q=[];for(var w2=2400;w2>=1500;w2-=100)q.push([X(93),Y(w2)]);
+var all=[[X(fwd(1500)),Y(1500)]].concat(p,q);document.getElementById('env').setAttribute('d','M'+all.map(function(a){return a.join(' ')}).join('L')+'Z');
+function run(){var f=+S[0].value,r=+S[1].value,fu=+S[2].value,b=+S[3].value;
+['v1','v2','v3','v4'].forEach(function(id,i){document.getElementById(id).textContent=S[i].value+(i==2?' gal ('+(fu*6)+' lb)':' lb')});
+var it=[[1500,85],[f,80.5],[r,118],[fu*6,95],[b,142]],W=0,M=0;it.forEach(function(x){W+=x[0];M+=x[0]*x[1]});var cg=M/W;
+document.getElementById('w').textContent=Math.round(W).toLocaleString();document.getElementById('cg').textContent=cg.toFixed(1);document.getElementById('mo').textContent=Math.round(M).toLocaleString();
+var pt=document.getElementById('pt');pt.setAttribute('cx',Math.max(50,Math.min(570,X(cg))));pt.setAttribute('cy',Math.max(14,Math.min(270,Y(W))));
+var m=document.getElementById('msg'),bad=[];if(W>2400)bad.push('Over maximum weight by '+Math.round(W-2400)+' lb.');if(cg<fwd(W))bad.push('CG is forward of the limit.');if(cg>93)bad.push('CG is aft of the limit.');
+if(bad.length){m.className='msg bad';m.textContent=bad.join(' ')+' Move weight or reduce the load.'}else{m.className='msg ok';m.textContent='Inside the envelope. Now check the landing weight after fuel burn.'}}
+S.forEach(function(s){s.addEventListener('input',run)});run()})()</script></main><script src="../../site.js" data-root="../../"></script></body></html>

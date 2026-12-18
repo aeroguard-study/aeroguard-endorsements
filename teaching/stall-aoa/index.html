@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Angle of Attack and Stalls</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Nunito+Sans:wght@400;600;700;800&display=swap">
+<link rel="icon" href="../../hub/favicon.ico" sizes="any">
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("aeroguard-aom-theme")||"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<style>
+:root{--bg:#f2f2f3;--card:#fff;--ink:#1c1c1e;--mut:#5b5b60;--line:#dcdcdf;--or:#ee9232;--or2:#b9650a;--soft:#f1f1f3;--ok:#2e9e5b;--bad:#c9524a;--sky:#e9eef4;--sbb:#fff;--sbf:#1d1d1f;--sbo:#e8890c}
+:root[data-theme=dark]{--bg:#161617;--card:#232325;--ink:#f3f1ee;--mut:#a3a3a8;--line:#3a3a3d;--soft:#2c2c2f;--or2:#f0922a;--sky:#2a2d33;--sbb:#1e1f22;--sbf:#fff;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Avenir,"Avenir Next","Nunito Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:"Adobe Garamond Pro","EB Garamond",Georgia,serif;font-weight:600;text-wrap:balance}
+.sb{position:sticky;top:0;z-index:60;background:var(--sbb);color:var(--sbf);border-bottom:3px solid var(--sbo);box-shadow:0 1px 10px rgba(0,0,0,.10);margin:0 calc(-1*max(16px,env(safe-area-inset-right,0px))) 14px calc(-1*max(16px,env(safe-area-inset-left,0px)));padding-top:env(safe-area-inset-top,0px)}
+.sbin{max-width:1360px;margin:0 auto;display:flex;align-items:center;gap:14px;min-height:56px;padding:6px 16px}
+.sbl{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--sbf);font-weight:800;font-size:16px}.sbl img{height:32px;width:auto}
+:root[data-theme=dark] .sbl img{background:#fff;padding:2px 6px;border-radius:4px}.sbsp{flex:1}
+main{max-width:980px;margin:0 auto;padding-block:8px 48px}
+h1{font-size:38px;text-align:center;margin:10px 0 6px}.sub{text-align:center;color:var(--mut);max-width:640px;margin:0 auto 22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px;min-width:0}
+.card h2{margin:0 0 10px;font-size:24px}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px 18px;margin-bottom:12px}
+.ctl label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14px}
+.ctl input[type=number],.ctl select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-height:40px}
+.ctl input[type=range]{width:100%;accent-color:var(--or);height:22px}
+.val{font-weight:800;color:var(--or2)}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:12px 0}
+.out div{background:var(--soft);border-radius:10px;padding:10px 12px}.out b{display:block;font:600 28px "EB Garamond",Georgia,serif;line-height:1.1}.out span{font-size:13px;color:var(--mut)}
+svg{width:100%;height:auto;display:block;background:var(--sky);border-radius:10px}
+svg text{font:600 12px Avenir,"Nunito Sans",system-ui,sans-serif;fill:var(--ink)}
+.msg{margin:10px 0 0;padding:10px 12px;border-left:4px solid var(--or);background:var(--soft);border-radius:0 8px 8px 0;font-size:15px}
+.msg.bad{border-color:var(--bad)}.msg.ok{border-color:var(--ok)}
+ul.k{margin:0;padding-left:20px}ul.k li{margin:4px 0}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+details{border-top:1px solid var(--line);padding:8px 0}summary{cursor:pointer;font-weight:700}
+.back{display:inline-block;margin:0 0 6px;color:var(--or2);font-weight:700;text-decoration:none}
+</style></head><body>
+<div class="sb"></div>
+<main><a class="back" href="../../hub/resources/">&larr; All resources</a>
+<h1>Angle of Attack and Stalls</h1><p class="sub">A wing stalls at a critical angle of attack, at any speed, any weight and any attitude.</p>
+<div class="card"><h2>Angle of Attack</h2>
+<div class="ctl"><label>Angle of attack: <span class="val" id="av">5&deg;</span><input id="a" type="range" min="0" max="22" step="0.5" value="5"></label></div>
+<svg viewBox="0 0 600 240" role="img" aria-label="Wing with relative wind"><g transform="translate(300 120)"><g id="wing"><path d="M-130 0 C-100 -26 40 -30 130 2 C40 8 -80 10 -130 0Z" fill="#9aa3ad" stroke="#555" stroke-width="2"/><line x1="-130" y1="0" x2="130" y2="2" stroke="#555" stroke-dasharray="5 4"/></g>
+<g id="sep"><path id="wake" d="" fill="#ee923255" stroke="none"/></g></g>
+<line x1="20" y1="120" x2="160" y2="120" stroke="#2f6fd0" stroke-width="4"/><polygon points="170,120 152,112 152,128" fill="#2f6fd0"/><text x="22" y="108">Relative wind</text>
+<text x="20" y="226" id="ptxt">Smooth airflow</text></svg>
+<div class="out"><div><b id="cl">-</b><span>relative lift (illustration)</span></div><div><b id="st">-</b><span>wing status</span></div></div>
+<svg viewBox="0 0 600 180" role="img" aria-label="Lift against angle of attack"><path id="curve" fill="none" stroke="var(--or2)" stroke-width="3"/><circle id="dot" r="6" fill="var(--or)"/><line x1="40" y1="150" x2="570" y2="150" stroke="#888"/><text x="570" y="170" text-anchor="end">Angle of attack</text><text x="44" y="16">Lift</text><line id="crit" y1="20" y2="150" stroke="#c9524a" stroke-dasharray="5 4"/><text id="critl" y="34" style="fill:var(--bad)">Critical angle</text></svg>
+<div class="msg" id="msg"></div></div>
+<div class="card"><h2>Stall Speed in Turns</h2>
+<div class="ctl"><label>Bank angle: <span class="val" id="bv">0&deg;</span><input id="b" type="range" min="0" max="75" step="5" value="0"></label></div>
+<div class="out"><div><b id="n">1.00 G</b><span>load factor</span></div><div><b id="vs">+0%</b><span>increase in stall speed</span></div></div>
+<p class="note" style="margin-top:0">Load factor in a level turn is 1 ÷ cos(bank). Stall speed increases with the square root of the load factor.</p></div>
+<div class="card"><h2>What to Remember</h2><ul class="k"><li>The <b>critical angle of attack</b> is about the same for a given wing, often near 16° to 18° in light airplanes. Past it, the airflow separates and lift drops.</li><li>A stall can happen at any airspeed, in any attitude. Airspeed only matters because it changes the angle of attack needed.</li><li><b>Recovery:</b> reduce the angle of attack first (lower the nose), then add full power and level the wings, then climb.</li><li>Steeper bank means higher load factor and a higher stall speed, so the airplane stalls at a higher airspeed.</li></ul></div>
+<div class="card"><h2>Check Yourself</h2><details><summary>Can an airplane stall at a high airspeed?</summary><p>Yes. A stall depends on angle of attack, not airspeed. A hard pull in a steep turn can exceed the critical angle at high speed.</p></details><details><summary>What is the first step in a stall recovery?</summary><p>Reduce the angle of attack by lowering the nose.</p></details><details><summary>Does stall speed go up or down in a 60° bank?</summary><p>Up. The load factor is 2 G, so stall speed goes up about 41%.</p></details></div>
+<p class="note">Based on the FAA Pilot’s Handbook of Aeronautical Knowledge, Principles of Flight. Teaching aid only. Use the Piper Archer III POH/AOM and current FAA publications for real numbers.</p>
+<script>(function(){var A=document.getElementById('a'),B=document.getElementById('b'),CRIT=16;
+function cl(a){return a<=CRIT?0.1*a+0.15:Math.max(0.25,(0.1*CRIT+0.15)-0.09*(a-CRIT)*1.6)}
+function X(a){return 50+a/22*500}function Y(c){return 150-c*60}
+var d='';for(var i=0;i<=22;i+=0.5){d+=(i?'L':'M')+X(i)+' '+Y(cl(i))}document.getElementById('curve').setAttribute('d',d);
+document.getElementById('crit').setAttribute('x1',X(CRIT));document.getElementById('crit').setAttribute('x2',X(CRIT));document.getElementById('critl').setAttribute('x',X(CRIT)+6);
+function run(){var a=parseFloat(A.value),s=a>CRIT;document.getElementById('av').textContent=a+'\u00b0';
+document.getElementById('wing').setAttribute('transform','rotate('+(-a)+')');
+document.getElementById('wake').setAttribute('d',s?'M-20 -22 C40 -34 120 -30 170 20 C100 40 20 40 -20 -22Z':'');
+document.getElementById('cl').textContent=cl(a).toFixed(2);var st=document.getElementById('st');st.textContent=s?'STALLED':(a>CRIT-3?'Near stall':'Flying');st.style.color=s?'var(--bad)':'';
+document.getElementById('ptxt').textContent=s?'Airflow separated from the top of the wing':'Smooth airflow over the wing';
+var x=X(a),y=Y(cl(a));document.getElementById('dot').setAttribute('cx',x);document.getElementById('dot').setAttribute('cy',y);
+var m=document.getElementById('msg');if(s){m.className='msg bad';m.textContent='Past the critical angle. Lift has dropped. Lower the nose to reduce the angle of attack, add full power, level the wings.'}else if(a>CRIT-3){m.className='msg';m.textContent='Close to the critical angle. The stall warning would be sounding.'}else{m.className='msg ok';m.textContent='Well below the critical angle of attack.'}}
+function turn(){var b=parseFloat(B.value),n=1/Math.cos(b*Math.PI/180);document.getElementById('bv').textContent=b+'\u00b0';document.getElementById('n').textContent=n.toFixed(2)+' G';document.getElementById('vs').textContent='+'+Math.round((Math.sqrt(n)-1)*100)+'%'}
+A.addEventListener('input',run);B.addEventListener('input',turn);run();turn()})()</script></main><script src="../../site.js" data-root="../../"></script></body></html>

@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Density Altitude Explorer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Nunito+Sans:wght@400;600;700;800&display=swap">
+<link rel="icon" href="../../hub/favicon.ico" sizes="any">
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("aeroguard-aom-theme")||"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<style>
+:root{--bg:#f2f2f3;--card:#fff;--ink:#1c1c1e;--mut:#5b5b60;--line:#dcdcdf;--or:#ee9232;--or2:#b9650a;--soft:#f1f1f3;--ok:#2e9e5b;--bad:#c9524a;--sky:#e9eef4;--sbb:#fff;--sbf:#1d1d1f;--sbo:#e8890c}
+:root[data-theme=dark]{--bg:#161617;--card:#232325;--ink:#f3f1ee;--mut:#a3a3a8;--line:#3a3a3d;--soft:#2c2c2f;--or2:#f0922a;--sky:#2a2d33;--sbb:#1e1f22;--sbf:#fff;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Avenir,"Avenir Next","Nunito Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:"Adobe Garamond Pro","EB Garamond",Georgia,serif;font-weight:600;text-wrap:balance}
+.sb{position:sticky;top:0;z-index:60;background:var(--sbb);color:var(--sbf);border-bottom:3px solid var(--sbo);box-shadow:0 1px 10px rgba(0,0,0,.10);margin:0 calc(-1*max(16px,env(safe-area-inset-right,0px))) 14px calc(-1*max(16px,env(safe-area-inset-left,0px)));padding-top:env(safe-area-inset-top,0px)}
+.sbin{max-width:1360px;margin:0 auto;display:flex;align-items:center;gap:14px;min-height:56px;padding:6px 16px}
+.sbl{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--sbf);font-weight:800;font-size:16px}.sbl img{height:32px;width:auto}
+:root[data-theme=dark] .sbl img{background:#fff;padding:2px 6px;border-radius:4px}.sbsp{flex:1}
+main{max-width:980px;margin:0 auto;padding-block:8px 48px}
+h1{font-size:38px;text-align:center;margin:10px 0 6px}.sub{text-align:center;color:var(--mut);max-width:640px;margin:0 auto 22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px;min-width:0}
+.card h2{margin:0 0 10px;font-size:24px}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px 18px;margin-bottom:12px}
+.ctl label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14px}
+.ctl input[type=number],.ctl select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-height:40px}
+.ctl input[type=range]{width:100%;accent-color:var(--or);height:22px}
+.val{font-weight:800;color:var(--or2)}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:12px 0}
+.out div{background:var(--soft);border-radius:10px;padding:10px 12px}.out b{display:block;font:600 28px "EB Garamond",Georgia,serif;line-height:1.1}.out span{font-size:13px;color:var(--mut)}
+svg{width:100%;height:auto;display:block;background:var(--sky);border-radius:10px}
+svg text{font:600 12px Avenir,"Nunito Sans",system-ui,sans-serif;fill:var(--ink)}
+.msg{margin:10px 0 0;padding:10px 12px;border-left:4px solid var(--or);background:var(--soft);border-radius:0 8px 8px 0;font-size:15px}
+.msg.bad{border-color:var(--bad)}.msg.ok{border-color:var(--ok)}
+ul.k{margin:0;padding-left:20px}ul.k li{margin:4px 0}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+details{border-top:1px solid var(--line);padding:8px 0}summary{cursor:pointer;font-weight:700}
+.back{display:inline-block;margin:0 0 6px;color:var(--or2);font-weight:700;text-decoration:none}
+</style></head><body>
+<div class="sb"></div>
+<main><a class="back" href="../../hub/resources/">&larr; All resources</a>
+<h1>Density Altitude Explorer</h1><p class="sub">Change the field elevation, altimeter setting and temperature to see how the airplane will feel.</p>
+<div class="card"><h2>Try It</h2>
+<div class="ctl">
+<label>Field elevation (ft)<input id="el" type="number" value="256" step="50"></label>
+<label>Altimeter setting (inHg)<input id="al" type="number" value="29.92" step="0.01"></label>
+<label>Temperature (&deg;C)<input id="t" type="number" value="35" step="1"></label></div>
+<div class="out"><div><b id="pa">-</b><span>pressure altitude (ft)</span></div><div><b id="isa">-</b><span>standard temperature (&deg;C)</span></div><div><b id="da">-</b><span>density altitude (ft)</span></div></div>
+<svg viewBox="0 0 600 120" role="img" aria-label="Density altitude compared with field elevation"><rect x="40" y="70" width="520" height="14" rx="7" fill="#8883"/><line id="m1" y1="56" y2="98" stroke="#888" stroke-width="3"/><text id="l1" y="48" text-anchor="middle">Field</text><line id="m2" y1="56" y2="98" stroke="#ee9232" stroke-width="4"/><text id="l2" y="112" text-anchor="middle" style="fill:var(--or2)">Density altitude</text><text x="40" y="28">0 ft</text><text x="560" y="28" text-anchor="end">12,000 ft</text></svg>
+<div class="msg" id="msg"></div></div>
+<div class="card"><h2>What to Remember</h2><ul class="k"><li><b>Density altitude</b> is pressure altitude corrected for nonstandard temperature. It is how high the airplane “feels” it is.</li><li>High, hot and humid means higher density altitude. The engine makes less power, the propeller makes less thrust and the wing needs more speed to make the same lift.</li><li>Takeoff roll gets longer and climb gets weaker. Indicated airspeeds stay the same, but ground speed is higher.</li><li>Humidity is not in this calculation. It adds to the effect, so treat humid days as worse.</li></ul></div>
+<div class="card"><h2>Check Yourself</h2><details><summary>What is density altitude?</summary><p>Pressure altitude corrected for nonstandard temperature.</p></details><details><summary>Does hot air raise or lower density altitude?</summary><p>Hot air is less dense, so density altitude goes up.</p></details><details><summary>Your field is at 256 ft, the altimeter is 29.92 and it is 35 °C. Is density altitude above or below field elevation?</summary><p>Above. Standard temperature at that altitude is about 14.5 °C, and it is much hotter than that.</p></details></div>
+<p class="note">Based on the FAA Pilot’s Handbook of Aeronautical Knowledge, Aircraft Performance. Teaching aid only. Use the Piper Archer III POH/AOM and current FAA publications for real numbers.</p>
+<script>(function(){function g(i){return parseFloat(document.getElementById(i).value)}
+function run(){var el=g('el'),al=g('al'),t=g('t');if([el,al,t].some(isNaN))return;
+var pa=el+(29.92-al)*1000,isa=15-2*(pa/1000),da=pa+120*(t-isa);
+document.getElementById('pa').textContent=Math.round(pa).toLocaleString();document.getElementById('isa').textContent=isa.toFixed(1);document.getElementById('da').textContent=Math.round(da).toLocaleString();
+function x(v){return 40+520*Math.max(0,Math.min(12000,v))/12000}
+var a=document.getElementById('m1'),b=document.getElementById('m2');a.setAttribute('x1',x(el));a.setAttribute('x2',x(el));b.setAttribute('x1',x(da));b.setAttribute('x2',x(da));
+var l1=document.getElementById('l1'),l2=document.getElementById('l2');l1.setAttribute('x',x(el));l2.setAttribute('x',Math.max(70,Math.min(530,x(da))));
+var d=da-el,m=document.getElementById('msg');
+if(d>2000){m.className='msg bad';m.textContent='The airplane will act like it is '+Math.round(d).toLocaleString()+' ft higher than the field. Expect a much longer takeoff roll and a weak climb. Check the performance charts and think about reducing weight.'}
+else if(d>500){m.className='msg';m.textContent='The airplane will act '+Math.round(d).toLocaleString()+' ft higher than the field. Use the takeoff chart with the density altitude.'}
+else{m.className='msg ok';m.textContent='Density altitude is close to the field elevation or lower. Performance will be near or better than standard.'}}
+['el','al','t'].forEach(function(i){document.getElementById(i).addEventListener('input',run)});run()})()</script></main><script src="../../site.js" data-root="../../"></script></body></html>

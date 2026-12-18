@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Crosswind Component Calculator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Nunito+Sans:wght@400;600;700;800&display=swap">
+<link rel="icon" href="../../hub/favicon.ico" sizes="any">
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("aeroguard-aom-theme")||"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<style>
+:root{--bg:#f2f2f3;--card:#fff;--ink:#1c1c1e;--mut:#5b5b60;--line:#dcdcdf;--or:#ee9232;--or2:#b9650a;--soft:#f1f1f3;--ok:#2e9e5b;--bad:#c9524a;--sky:#e9eef4;--sbb:#fff;--sbf:#1d1d1f;--sbo:#e8890c}
+:root[data-theme=dark]{--bg:#161617;--card:#232325;--ink:#f3f1ee;--mut:#a3a3a8;--line:#3a3a3d;--soft:#2c2c2f;--or2:#f0922a;--sky:#2a2d33;--sbb:#1e1f22;--sbf:#fff;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Avenir,"Avenir Next","Nunito Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:"Adobe Garamond Pro","EB Garamond",Georgia,serif;font-weight:600;text-wrap:balance}
+.sb{position:sticky;top:0;z-index:60;background:var(--sbb);color:var(--sbf);border-bottom:3px solid var(--sbo);box-shadow:0 1px 10px rgba(0,0,0,.10);margin:0 calc(-1*max(16px,env(safe-area-inset-right,0px))) 14px calc(-1*max(16px,env(safe-area-inset-left,0px)));padding-top:env(safe-area-inset-top,0px)}
+.sbin{max-width:1360px;margin:0 auto;display:flex;align-items:center;gap:14px;min-height:56px;padding:6px 16px}
+.sbl{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--sbf);font-weight:800;font-size:16px}.sbl img{height:32px;width:auto}
+:root[data-theme=dark] .sbl img{background:#fff;padding:2px 6px;border-radius:4px}.sbsp{flex:1}
+main{max-width:980px;margin:0 auto;padding-block:8px 48px}
+h1{font-size:38px;text-align:center;margin:10px 0 6px}.sub{text-align:center;color:var(--mut);max-width:640px;margin:0 auto 22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px;min-width:0}
+.card h2{margin:0 0 10px;font-size:24px}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px 18px;margin-bottom:12px}
+.ctl label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14px}
+.ctl input[type=number],.ctl select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-height:40px}
+.ctl input[type=range]{width:100%;accent-color:var(--or);height:22px}
+.val{font-weight:800;color:var(--or2)}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:12px 0}
+.out div{background:var(--soft);border-radius:10px;padding:10px 12px}.out b{display:block;font:600 28px "EB Garamond",Georgia,serif;line-height:1.1}.out span{font-size:13px;color:var(--mut)}
+svg{width:100%;height:auto;display:block;background:var(--sky);border-radius:10px}
+svg text{font:600 12px Avenir,"Nunito Sans",system-ui,sans-serif;fill:var(--ink)}
+.msg{margin:10px 0 0;padding:10px 12px;border-left:4px solid var(--or);background:var(--soft);border-radius:0 8px 8px 0;font-size:15px}
+.msg.bad{border-color:var(--bad)}.msg.ok{border-color:var(--ok)}
+ul.k{margin:0;padding-left:20px}ul.k li{margin:4px 0}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+details{border-top:1px solid var(--line);padding:8px 0}summary{cursor:pointer;font-weight:700}
+.back{display:inline-block;margin:0 0 6px;color:var(--or2);font-weight:700;text-decoration:none}
+</style></head><body>
+<div class="sb"></div>
+<main><a class="back" href="../../hub/resources/">&larr; All resources</a>
+<h1>Crosswind Component Calculator</h1><p class="sub">Enter the runway and the wind to see the headwind and crosswind you will fly.</p>
+<div class="card"><h2>Try It</h2>
+<div class="ctl">
+<label>Runway number<input id="rw" type="number" min="1" max="36" value="17"></label>
+<label>Wind direction (&deg; magnetic)<input id="wd" type="number" min="0" max="360" value="220"></label>
+<label>Wind speed (kt)<input id="ws" type="number" min="0" value="15"></label></div>
+<div class="out"><div><b id="hw">-</b><span id="hwl">headwind (kt)</span></div><div><b id="xw">-</b><span id="xwl">crosswind (kt)</span></div><div><b id="ang">-</b><span>angle off the runway</span></div></div>
+<svg viewBox="0 0 400 300" role="img" aria-label="Runway with wind arrow"><g id="rwg" transform="translate(200 150)"><rect x="-22" y="-120" width="44" height="240" fill="#555"/><line x1="0" y1="-110" x2="0" y2="110" stroke="#fff" stroke-width="3" stroke-dasharray="14 10"/><text id="rwl" y="-124" text-anchor="middle" style="fill:var(--ink)"></text></g>
+<g id="wg" transform="translate(200 150)"><line x1="0" y1="-130" x2="0" y2="-40" stroke="#ee9232" stroke-width="5"/><polygon points="0,-30 -9,-50 9,-50" fill="#ee9232"/></g>
+<text x="12" y="20">Runway points up</text></svg>
+<div class="msg" id="msg"></div></div>
+<div class="card"><h2>How It Works</h2><ul class="k"><li>Find the angle between the wind and the runway heading.</li><li><b>Headwind = wind speed &times; cos(angle).</b> <b>Crosswind = wind speed &times; sin(angle).</b></li><li>A quick rule: 30&deg; off is about half the wind speed as crosswind, 45&deg; about 70%, and 60&deg; or more about 90%.</li><li>Compare the crosswind with the demonstrated crosswind in the airplane’s POH and with your own personal minimums. The demonstrated value is not a limit, but it is a good guide.</li></ul></div>
+<div class="card"><h2>Check Yourself</h2><details><summary>Runway 17, wind from 170° at 12 kt. How much crosswind?</summary><p>None. The wind is straight down the runway, so all 12 kt is headwind.</p></details><details><summary>Wind is 90° off the runway at 10 kt. What is the headwind?</summary><p>Zero. All 10 kt is crosswind.</p></details><details><summary>Which side does the wind come from if it is 20° to the right of the runway heading?</summary><p>The right.</p></details></div>
+<p class="note">Based on the FAA Airplane Flying Handbook, Takeoffs and Landings. Teaching aid only. Use the Piper Archer III POH/AOM and current FAA publications for real numbers.</p>
+<script>(function(){function g(i){return parseFloat(document.getElementById(i).value)}
+function run(){var r=g('rw'),d=g('wd'),s=g('ws');if([r,d,s].some(isNaN))return;var h=r*10,a=((d-h)%360+540)%360-180,rad=a*Math.PI/180,hw=s*Math.cos(rad),xw=s*Math.sin(rad);
+document.getElementById('hw').textContent=Math.abs(Math.round(hw));document.getElementById('hwl').textContent=hw>=0?'headwind (kt)':'tailwind (kt)';
+document.getElementById('xw').textContent=Math.abs(Math.round(xw));document.getElementById('xwl').textContent='crosswind from the '+(Math.abs(xw)<0.5?'front':(xw>0?'right':'left'))+' (kt)';
+document.getElementById('ang').textContent=Math.abs(Math.round(a))+'\u00b0';
+document.getElementById('rwl').textContent='Runway '+(r<10?'0'+r:r);
+document.getElementById('wg').setAttribute('transform','translate(200 150) rotate('+a+')');
+var m=document.getElementById('msg');
+if(hw<-0.5){m.className='msg bad';m.textContent='This is a tailwind. Consider landing on the opposite runway.'}
+else if(Math.abs(xw)>=15){m.className='msg bad';m.textContent='That is a strong crosswind for a student. Compare with the POH demonstrated crosswind and your personal minimums before you go.'}
+else if(Math.abs(xw)>=8){m.className='msg';m.textContent='A moderate crosswind. Plan to correct with a crab or a wing-low slip, and keep the centerline.'}
+else{m.className='msg ok';m.textContent='A light crosswind.'}}
+['rw','wd','ws'].forEach(function(i){document.getElementById(i).addEventListener('input',run)});run()})()</script></main><script src="../../site.js" data-root="../../"></script></body></html>
