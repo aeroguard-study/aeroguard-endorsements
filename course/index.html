@@ -64,7 +64,27 @@ h2.bl{font-size:20px;margin:20px 0 4px;border-left:5px solid var(--or);padding-l
 .mrow select{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px}.mrow select.good{border-color:var(--ok);background:rgba(46,158,91,.14)}.mrow select.bad{border-color:var(--bad);background:rgba(201,82,74,.14)}
 .act textarea{width:100%;min-height:60px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;background:var(--bg);color:var(--ink);resize:vertical}.act .a{display:none;margin-top:8px;padding:8px 12px;background:var(--soft);border-radius:8px;font-size:15px}.act.open .a{display:block}
 .act .sc{font-weight:700;margin-left:8px;font-size:14px}
-.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px;margin:14px 0}.figs figure{margin:0}.figs img{width:100%;height:auto;border-radius:8px;border:1px solid var(--bd,#8884)}.figs .fc{grid-column:1/-1;font-size:13px;color:var(--mut)}</style></head><body>
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px;margin:14px 0}.figs figure{margin:0}.figs img{width:100%;height:auto;border-radius:8px;border:1px solid var(--bd,#8884)}.figs .fc{grid-column:1/-1;font-size:13px;color:var(--mut)}
+/* overview: calm single column */
+.lay.ovw{grid-template-columns:minmax(0,1fr);max-width:860px;margin:0 auto}.lay.ovw .nav{display:none}
+body.ov header{text-align:center;max-width:760px;margin:0 auto}body.ov header h1{margin-top:14px}body.ov .tabs{justify-content:center;border-bottom:0}body.ov #bn{max-width:760px;margin-left:auto;margin-right:auto}
+.hero2{display:flex;gap:28px;align-items:center;flex-wrap:wrap;padding:28px 32px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(135deg,var(--card),var(--soft));box-shadow:0 10px 34px rgba(0,0,0,.07)}
+.hero2 .ring{flex:none;position:relative;width:128px;height:128px}.hero2 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}.hero2 .ring b{position:absolute;inset:0;display:grid;place-items:center;font:600 34px "EB Garamond",Georgia,serif}
+.hero2 .tx{flex:1 1 280px;min-width:0}.hero2 h2{margin:0 0 6px;border:0;padding:0;font-size:clamp(24px,3.4vw,32px)}.hero2 p{margin:0 0 14px;color:var(--mut);font-size:15.5px;line-height:1.55}
+.hero2 .cnt{font-weight:700;margin-bottom:12px;font-size:14px}
+.bk{margin:44px 0 0}.bkh{display:flex;align-items:center;gap:14px;margin:0 0 10px}.bkh .n{flex:none;width:38px;height:38px;border-radius:50%;background:var(--or);color:#1a1100;display:grid;place-items:center;font:800 16px inherit;font-family:inherit}
+.bkh h2{margin:0;border:0;padding:0;font-size:22px;flex:1;min-width:0}.bkh small{color:var(--mut);font-weight:600;font-size:13px;white-space:nowrap}
+.tl{position:relative;margin-left:19px;padding-left:34px;border-left:2px solid var(--line)}
+.lr{position:relative;display:flex;gap:14px;align-items:center;padding:14px 16px;margin:2px 0 2px -4px;border-radius:14px;color:inherit;text-decoration:none;transition:background .2s,transform .2s}
+.lr .nd{position:absolute;left:-40px;top:50%;margin-top:-10px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:2px solid var(--line);display:grid;place-items:center;font-size:11px;font-weight:800;color:#fff}
+.lr .nd.part{border-color:var(--or);background:linear-gradient(90deg,var(--or) 50%,var(--bg) 50%)}.lr .nd.done{background:var(--ok);border-color:var(--ok)}
+.lr.go:hover{background:var(--card);box-shadow:0 4px 16px rgba(0,0,0,.08);transform:translateX(3px)}
+.lr .tt{flex:1;min-width:0}.lr .tt b{display:block;font-size:17px;line-height:1.3}.lr .tt span{display:block;color:var(--mut);font-size:14px;margin-top:2px}
+.lr .st{flex:none;font-size:12.5px;font-weight:700;color:var(--mut);white-space:nowrap}.lr .st.ok{color:var(--ok)}.lr .st.pt{color:var(--or2)}.lr .ch{flex:none;color:var(--mut);font-size:20px;opacity:.5}
+.lr.soon{opacity:.6}
+.ovsrc{max-width:640px;margin:48px auto 0;text-align:center;font-size:12.5px;color:var(--mut);line-height:1.6}
+@media (max-width:640px){.hero2{padding:22px 20px}.tl{padding-left:26px}.lr .nd{left:-32px}.lr .st{display:none}}
+</style></head><body>
 <div class="sb"></div>
 <main>
 <header><h1>Private Pilot Online Course</h1><p>Work through the ground lessons from start to finish, with the Piper Archer III Aircraft Operating Manual built in.</p></header>
@@ -138,14 +158,17 @@ function drawNav(){var h='<a href="#" data-h="" class="'+(!curId&&tab==='course'
  C.blocks.forEach(function(b){h+='<h4>'+esc(b.title)+'</h4>';b.lessons.forEach(function(l){h+='<a href="#'+l.id+'" data-h="'+l.id+'" class="'+(curId===l.id?'on':'')+(l.ready&&canOpen(l.id)?'':' soon')+'">'+(l.ready?dot(l.id):'<span class="dot"></span>')+'<span>'+l.id+' '+esc(l.title)+(l.ready?(canOpen(l.id)?'':' &#128274;'):' <small>(coming soon)</small>')+'</span></a>'})});
  navEl.innerHTML=h;navEl.querySelectorAll('a').forEach(function(a){a.onclick=function(e){e.preventDefault();var id=a.dataset.h;if(id&&(!LB[id].ready||!canOpen(id)))return;tab='course';setTabs();curId=id||null;history.replaceState(null,'',id?'#'+id:location.pathname);render();drawNav();window.scrollTo(0,0)}})}
 /* ---------- views ---------- */
-function home(){var p=pctDone(),h='<div class="card"><h2 style="margin:0 0 4px;border:0;padding:0">Start to Finish</h2><p style="margin:0;color:var(--mut)">'+LESSONS.length+' lessons in six blocks. Each lesson is a short reading with FAA figures and Archer III AOM callouts, a few "think first" questions, and a check you must pass with '+C.pass+'% to complete the lesson.</p>'
- +'<div style="margin-top:10px;font-size:14px"><b>'+p.d+' of '+p.n+'</b> available lessons complete</div><div class="pbar"><i style="width:'+Math.round(100*p.d/Math.max(1,p.n))+'%"></i></div>';
+function home(){var p=pctDone(),pc=Math.round(100*p.d/Math.max(1,p.n)),R=54,Cc=2*Math.PI*R;
  var nx=LESSONS.filter(function(l){return l.ready&&lstatus(l.id)!=='done'})[0];
- h+=nx?'<a class="btn pri" href="#'+nx.id+'" data-go="'+nx.id+'">'+(lstatus(nx.id)==='part'?'Continue':'Start')+' lesson '+nx.id+'</a>':'<span class="pill gr">All available lessons complete</span>';
- h+='</div>';
- C.blocks.forEach(function(b){h+='<h2 class="bl">'+esc(b.title)+'</h2><div class="grid">'+b.lessons.map(function(l){var s=l.ready?lstatus(l.id):'';
-  var lk=l.ready&&!canOpen(l.id);return(l.ready&&!lk?'<a class="lc go" href="#'+l.id+'" data-go="'+l.id+'">':'<div class="lc soon">')+'<span class="c">LESSON '+l.id+(s==='done'?' &middot; COMPLETE':s==='part'?' &middot; IN PROGRESS':'')+'</span><b>'+esc(l.title)+'</b><span class="s">'+esc(l.sub)+'</span>'+(!l.ready?'<span class="s"><i>Coming soon</i></span>':lk?'<span class="s"><i>&#128274; Locked. Finish lesson '+prevOf(l.id).id+' first.</i></span>':'')+(l.ready&&!lk?'</a>':'</div>')}).join('')+'</div>'});
- h+='<p class="src">Lessons are built from the AeroGuard PPL PowerPoints and the Piper Archer III AOM. Figures marked (PHAK) are from the FAA Pilot\u2019s Handbook of Aeronautical Knowledge (FAA-H-8083-25C). The AOM and the airplane\u2019s approved flight manual always take priority over this course.</p>';
+ var h='<section class="hero2"><div class="ring"><svg viewBox="0 0 128 128" aria-hidden="true"><circle cx="64" cy="64" r="'+R+'" fill="none" stroke="var(--line)" stroke-width="10"/><circle cx="64" cy="64" r="'+R+'" fill="none" stroke="var(--ok)" stroke-width="10" stroke-linecap="round" stroke-dasharray="'+(pc?Cc*pc/100:0)+' '+Cc+'"/></svg><b>'+pc+'%</b></div>'
+ +'<div class="tx"><h2>Start to Finish</h2><p>'+LESSONS.length+' short lessons in six blocks, with FAA figures and Archer III callouts. Pass each check with '+C.pass+'% to move on.</p><div class="cnt">'+p.d+' of '+p.n+' available lessons complete</div>'
+ +(nx?'<a class="btn pri" href="#'+nx.id+'" data-go="'+nx.id+'">'+(lstatus(nx.id)==='part'?'Continue':'Start')+' lesson '+nx.id+'</a>':'<span class="pill gr">All available lessons complete</span>')+'</div></section>';
+ C.blocks.forEach(function(b){var dn=b.lessons.filter(function(l){return l.ready&&lstatus(l.id)==='done'}).length,nm=String(b.title).split(' \u00b7 '),num=(nm[0].match(/\d+/)||[''])[0],ttl=nm[1]||b.title;
+  h+='<section class="bk"><div class="bkh"><span class="n">'+esc(num)+'</span><h2>'+esc(ttl)+'</h2><small>'+dn+' of '+b.lessons.length+'</small></div><div class="tl">'+b.lessons.map(function(l){var s=l.ready?lstatus(l.id):'',lk=l.ready&&!canOpen(l.id),go=l.ready&&!lk;
+   var st=!l.ready?'Coming soon':lk?'&#128274; Finish '+prevOf(l.id).id+' first':s==='done'?'<span class="st ok">&#10003; Complete</span>':s==='part'?'<span class="st pt">In progress</span>':'';
+   if(st&&st.indexOf('<span')!==0)st='<span class="st">'+st+'</span>';
+   return(go?'<a class="lr go" href="#'+l.id+'" data-go="'+l.id+'">':'<div class="lr soon">')+'<span class="nd '+s+'">'+(s==='done'?'&#10003;':'')+'</span><span class="tt"><b>'+l.id+' &nbsp;'+esc(l.title)+'</b><span>'+esc(l.sub)+'</span></span>'+st+(go?'<span class="ch">&rsaquo;</span></a>':'</div>')}).join('')+'</div></section>'});
+ h+='<p class="ovsrc">Lessons are built from the AeroGuard PPL PowerPoints and the Piper Archer III AOM. Figures marked (PHAK) are from the FAA Pilot\u2019s Handbook of Aeronautical Knowledge (FAA-H-8083-25C). The AOM and the airplane\u2019s approved flight manual always take priority over this course.</p>';
  app.innerHTML=h;wireGo()}
 function wireGo(){app.querySelectorAll('[data-go]').forEach(function(a){a.onclick=function(e){e.preventDefault();open(a.dataset.go)}})}
 function open(id){curId=id;history.replaceState(null,'',(location.pathname)+'#'+id);render();drawNav();window.scrollTo(0,0)}
@@ -305,7 +328,7 @@ function classView(){var ready=LESSONS.filter(function(l){return l.ready}),by={}
  else h+='<div class="tw"><table><tr><th>Student</th><th>Done</th>'+ready.map(function(l){return'<th>'+l.id+'</th>'}).join('')+'</tr>'+rows.map(function(s){var d=ready.filter(function(l){return lstatus(l.id,s.r)==='done'}).length;
   return'<tr><td>'+esc(s.name)+'<br><small style="color:var(--mut)">'+esc(s.email)+'</small></td><td><b>'+d+'/'+ready.length+'</b></td>'+ready.map(function(l){var x=s.r[l.id],st=lstatus(l.id,s.r);return'<td>'+(st==='new'?'<span class="pill">Not started</span>':'<span class="pill '+(st==='done'?'gr':'pt')+'">'+(st==='done'?'Done':'In progress')+(x&&x.score!=null?' &middot; '+x.score+'%':'')+'</span>')+'</td>'}).join('')+'</tr>'}).join('')+'</table></div>';
  app.innerHTML=h+'</div>'}
-function render(){narStop();narShow(false);if(curId&&!canOpen(curId)){curId=null;history.replaceState(null,'',location.pathname)}if(tab==='class'&&isInst)return classView();if(curId&&LB[curId]&&LB[curId].ready)return lesson(curId);home()}
+function render(){narStop();narShow(false);(function(){var ov=!(curId&&LB[curId]&&LB[curId].ready&&canOpen(curId))&&!(tab==='class'&&isInst);document.body.classList.toggle('ov',ov);var l=document.querySelector('.lay');if(l)l.classList.toggle('ovw',ov)})();if(curId&&!canOpen(curId)){curId=null;history.replaceState(null,'',location.pathname)}if(tab==='class'&&isInst)return classView();if(curId&&LB[curId]&&LB[curId].ready)return lesson(curId);home()}
 (async function init(){
  if(preview){ME.email='preview@student';ME.name='Preview student'}else await getToken();
  await refresh();var h=location.hash.slice(1);if(h&&LB[h]&&LB[h].ready)curId=h;
