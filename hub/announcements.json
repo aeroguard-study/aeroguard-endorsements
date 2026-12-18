@@ -1,0 +1,6 @@
+{
+  "_help": "Add items to the list below. Fields: title (required), date, text, link, until (YYYY-MM-DD, the item is hidden after this day). Newest first. At most five show.",
+  "items": [
+    {"title": "Private Pilot online course is open", "date": "December 2026", "text": "All 23 lessons are ready, each with a check at the end. Lessons unlock in order.", "link": "../course/"}
+  ]
+}
