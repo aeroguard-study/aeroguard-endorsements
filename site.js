@@ -33,15 +33,15 @@ function run(){
  var sb=document.querySelector('.sb');
  if(sb){var cur=function(h){return ''};
   sb.innerHTML='<div class="sbin"><a class="sbl" href="'+ROOT+'hub/"><img src="'+ROOT+'hub/logo.png" alt="AeroGuard Flight Training Center"><b>Ground Training</b></a>'
-  +'<nav class="snav" aria-label="Main"><a class="sbhome" href="'+ROOT+'hub/">Home</a><a href="'+ROOT+'hub/#instructors">Instructors</a><a href="'+ROOT+'hub/#students">Students</a><a href="'+ROOT+'hub/resources/">Resources</a><a href="'+ROOT+'hub/contact/">Contact</a></nav><span class="sbsp"></span></div>';
-  sb.querySelector('.sbin').appendChild(toggle()); (function(){var p=location.pathname.replace(/index\.html$/,'').toLowerCase(),k=null;if(/\/(study|aom|landings|videos|course|homework)\//.test(p))k='students';else if(/\/(scores|faa-reports|signature|compliance)\//.test(p))k='instructors';else if(/left-turning-tendencies|\/library\//.test(p))k='resources';else if(/\/hub\/contact\//.test(p))k='contact';else if(/\/hub\/resources\//.test(p))k='resources';else if(!/\/hub\//.test(p)&&/\/(aeroguard-endorsements\/)?$/.test(p))k='instructors';if(!k)return;[].forEach.call(sb.querySelectorAll('.snav a'),function(a){if(a.textContent.trim().toLowerCase()===k){a.className+=' cur';a.setAttribute('aria-current','page')}})})();
+  +'<nav class="snav" aria-label="Main"><a class="sbhome" href="'+ROOT+'hub/">Home</a><a href="'+ROOT+'hub/instructors/">Instructors</a><a href="'+ROOT+'hub/students/">Students</a><a href="'+ROOT+'hub/resources/">Resources</a><a href="'+ROOT+'hub/contact/">Contact</a></nav><span class="sbsp"></span></div>';
+  sb.querySelector('.sbin').appendChild(toggle()); (function(){var p=location.pathname.replace(/index\.html$/,'').toLowerCase(),k=null;if(/\/(study|aom|landings|videos|course|homework)\//.test(p))k='students';else if(/\/(scores|faa-reports|signature|compliance)\//.test(p))k='instructors';else if(/left-turning-tendencies|\/library\//.test(p))k='resources';else if(/\/hub\/instructors\//.test(p))k='instructors';else if(/\/hub\/students\//.test(p))k='students';else if(/\/hub\/contact\//.test(p))k='contact';else if(/\/hub\/resources\//.test(p))k='resources';else if(!/\/hub\//.test(p)&&/\/(aeroguard-endorsements\/)?$/.test(p))k='instructors';if(!k)return;[].forEach.call(sb.querySelectorAll('.snav a'),function(a){if(a.textContent.trim().toLowerCase()===k){a.className+=' cur';a.setAttribute('aria-current','page')}})})();
  }
  // hub-style header bar: rename Hub button, add Home, nav links where missing
  var top=document.querySelector('.top');
  if(top){
   top.querySelectorAll('a').forEach(function(a){if(/Hub\s*$/.test(a.textContent)&&a.classList.contains('btn')){a.innerHTML='Home'}});
   if(!top.querySelector('.nav')){var brand=top.querySelector('.brand');if(brand){var n=document.createElement('nav');n.className='nav';n.setAttribute('aria-label','Main');
-   n.innerHTML='<a href="'+ROOT+'hub/#instructors">Instructors</a><a href="'+ROOT+'hub/#students">Students</a><a href="'+ROOT+'hub/resources/">Resources</a><a href="'+ROOT+'hub/contact/">Contact</a>';brand.after(n)}}
+   n.innerHTML='<a href="'+ROOT+'hub/instructors/">Instructors</a><a href="'+ROOT+'hub/students/">Students</a><a href="'+ROOT+'hub/resources/">Resources</a><a href="'+ROOT+'hub/contact/">Contact</a>';brand.after(n)}}
   if(!top.querySelector('.tgl')){var sp=top.querySelector('.sp');var t=toggle();var last=top.querySelector('.in');(sp?sp.parentNode:last).appendChild(t)}
  }
  // utility strip above the header
