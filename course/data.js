@@ -6,12 +6,12 @@
 window.COURSE={
  title:'Private Pilot Ground Course',
  blocks:[
-  {id:1,title:'Block 1 · Aircraft systems',lessons:[
+  {id:1,title:'Block 1 · Aircraft Systems',lessons:[
    {id:'1.1',title:'Aircraft Systems I',sub:'Engines, ignition, fuel, induction and oil',min:60,ready:true},
    {id:'1.2',title:'Aircraft Systems II',sub:'Controls, electrical and environmental'},
    {id:'1.3',title:'Aircraft Systems III',sub:'Pitot-static instruments',min:45,ready:true},
    {id:'1.4',title:'Aircraft Systems IV',sub:'Gyroscopic instruments and compass'}]},
-  {id:2,title:'Block 2 · Airplane, airports and airspace',lessons:[
+  {id:2,title:'Block 2 · Airplane, Airports and Airspace',lessons:[
    {id:'2.5',title:'Aircraft Airworthiness',sub:'Documents and inspections'},
    {id:'2.6',title:'Airport Operations',sub:'Signs, markings and lighting'},
    {id:'2.7',title:'National Airspace System',sub:'Classes, equipment and communications'},
@@ -21,17 +21,17 @@ window.COURSE={
    {id:'3.10',title:'Weather Theory II',sub:'Fronts, icing and thunderstorms'},
    {id:'3.11',title:'Weather Products I',sub:'Briefings, METAR and TAF'},
    {id:'3.12',title:'Weather Products II',sub:'NOTAMs, advisories and PIREPs'}]},
-  {id:4,title:'Block 4 · Aerodynamics and performance',lessons:[
+  {id:4,title:'Block 4 · Aerodynamics and Performance',lessons:[
    {id:'4.13',title:'Principles of Flight I',sub:'Lift, drag and the four forces'},
    {id:'4.14',title:'Principles of Flight II',sub:'Stability and left-turning tendencies'},
    {id:'4.15',title:'Principles of Flight III',sub:'Maneuvering forces and load factor'},
    {id:'4.16',title:'Aircraft Performance',sub:'Factors, charts and weight and balance'}]},
-  {id:5,title:'Block 5 · Regulations and the pilot',lessons:[
+  {id:5,title:'Block 5 · Regulations and the Pilot',lessons:[
    {id:'5.17',title:'Pilot Privileges and Limitations',sub:'Certificates and medicals'},
    {id:'5.18',title:'Federal Aviation Regulations',sub:'Part 91 general operating rules'},
    {id:'5.19',title:'Aeronautical Decision Making',sub:'Risk and judgment'},
    {id:'5.20',title:'Aeromedical Factors',sub:'Hypoxia, illusions and fitness'}]},
-  {id:6,title:'Block 6 · Navigation and flight planning',lessons:[
+  {id:6,title:'Block 6 · Navigation and Flight Planning',lessons:[
    {id:'6.21',title:'Aircraft Navigation',sub:'Pilotage, dead reckoning, VOR and GPS'},
    {id:'6.22',title:'Flight Planning I',sub:'The VFR navigation log'},
    {id:'6.23',title:'Flight Planning II',sub:'Completing the navigation log'}]}

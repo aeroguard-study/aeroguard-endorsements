@@ -197,7 +197,7 @@ var BL={weak:'Weak',ok:'Okay',strong:'Strong',none:'Not enough answers yet'};
 function areasHtml(cert){
   var rows=Object.keys(T[cert]).map(function(t){var s=stat(qs(cert,t));return {t:t,s:s,b:band(s)}});
   var rated=rows.filter(function(r){return r.b!=='none'}).sort(function(a,b){return a.s.pct-b.s.pct});
-  var h='<h2>Your strong and weak areas</h2><div class="card">';
+  var h='<h2>Your Strong and Weak Areas</h2><div class="card">';
   if(!rated.length){return h+'<p style="margin:0" class="mut">Answer at least 5 questions in a topic and it will show here. Take a practice test or practice a topic to start.</p></div>'}
   rated.forEach(function(r){h+='<div class="tb"><div class="top"><span class="nm">'+esc(T[cert][r.t])+'</span><span class="val b-'+r.b+'"><b>'+r.s.pct+'%</b> · '+BL[r.b]+'</span></div><div class="trk" role="img" aria-label="'+esc(T[cert][r.t])+': '+r.s.pct+' percent correct, '+BL[r.b]+'"><i class="f-'+r.b+'" style="width:'+r.s.pct+'%"></i><u style="left:70%"></u><u style="left:90%"></u></div><div class="mut" style="font-size:12px;margin-top:2px">'+r.s.c+' of '+r.s.n+' answers correct</div></div>'});
   var none=rows.filter(function(r){return r.b==='none'});
@@ -224,12 +224,12 @@ function renderHome(){
   h+='</div>';
   h+='<div class="card" style="margin-top:14px"><div class="row" style="justify-content:space-between"><div><b>'+all.length+' questions</b><div class="mut" style="font-size:14px">'+st.seen+' seen'+(st.pct!==null?' · '+st.pct+'% correct overall':'')+'</div></div></div><div class="bar'+(st.pct>=70?' g':'')+'"><i style="width:'+(st.total?Math.round(100*st.seen/st.total):0)+'%"></i></div></div>';
   h+=areasHtml(cert);
-  h+='<h2>AeroGuard required practice exam</h2><div class="card"><p style="margin-top:0"><b>You must score 90% or higher on this exam 2 times.</b> Then your instructor can sign you off.</p><ul class="mut" style="margin:8px 0 12px;padding-left:20px"><li>60 questions, picked at random.</li><li>You see your answers only at the end.</li><li>Your score is sent to your instructors by itself.</li><li>Under 90% does not count. Just take it again.</li></ul><button class="btn" id="req" type="button">Take AeroGuard required practice exam</button></div>';
-  h+='<h2>Practice test</h2><div class="card"><p style="margin-top:0" class="mut">A mixed test across every topic with no feedback until the end, like the real thing. A score of 70% or higher passes.</p><div class="row"><label for="mockn" class="mut">Questions</label><select id="mockn">';
+  h+='<h2>AeroGuard Required Practice Exam</h2><div class="card"><p style="margin-top:0"><b>You must score 90% or higher on this exam 2 times.</b> Then your instructor can sign you off.</p><ul class="mut" style="margin:8px 0 12px;padding-left:20px"><li>60 questions, picked at random.</li><li>You see your answers only at the end.</li><li>Your score is sent to your instructors by itself.</li><li>Under 90% does not count. Just take it again.</li></ul><button class="btn" id="req" type="button">Take AeroGuard required practice exam</button></div>';
+  h+='<h2>Practice Test</h2><div class="card"><p style="margin-top:0" class="mut">A mixed test across every topic with no feedback until the end, like the real thing. A score of 70% or higher passes.</p><div class="row"><label for="mockn" class="mut">Questions</label><select id="mockn">';
   var opts=[20,40,60].filter(function(n){return n<=all.length});if(opts.indexOf(all.length)<0&&all.length<60)opts.push(all.length);
   opts.forEach(function(n,i){h+='<option value="'+n+'"'+(n===(S.mockn||40)?' selected':'')+'>'+n+'</option>'});
   h+='</select><button class="btn" id="mock" type="button">Start practice test</button></div></div>';
-  h+='<h2>Practice by topic</h2><div class="grid">';
+  h+='<h2>Practice by Topic</h2><div class="grid">';
   h+='<button class="tile" data-topic="" type="button"><b>All topics</b><small>Mixed, weighted toward questions you missed or haven\'t seen</small></button>';
   Object.keys(T[cert]).forEach(function(t){var l=qs(cert,t),s=stat(l);h+='<button class="tile" data-topic="'+t+'" type="button"><b>'+esc(T[cert][t])+'</b><small>'+l.length+' questions'+(s.pct!==null?' · '+s.pct+'% correct':' · not started')+'</small><div class="bar'+(s.pct>=70?' g':'')+'"><i style="width:'+(s.pct||0)+'%"></i></div></button>'});
   h+='</div>';

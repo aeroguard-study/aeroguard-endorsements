@@ -215,7 +215,7 @@ function lessonNav(step){
   return h+'</div>'}
 function renderLesson(){
   var st=view.step||0;
-  var h='<button class="btn sec" id="bk" type="button">Back</button><h2>Section 2: Limitations, interactive</h2><div class="mut">Move the controls and watch what happens. Each step ends with a quick check.</div>'+lessonNav(st)+(st===0?planeHero():'');
+  var h='<button class="btn sec" id="bk" type="button">Back</button><h2>Section 2: Limitations, Interactive</h2><div class="mut">Move the controls and watch what happens. Each step ends with a quick check.</div>'+lessonNav(st)+(st===0?planeHero():'');
   var ctl='style="width:100%;min-height:36px"';
   if(st===0){
     h+='<div class="card"><b>'+(S.ver==='G'?'G1000 airspeed tape':'Airspeed indicator')+'</b><div class="mut" style="font-size:14px">Drag the airspeed. Set flaps and air conditions to see which limits apply.</div>'+
@@ -921,7 +921,7 @@ var PANELS={
   ['sk','MFD softkeys','Softkey buttons along the bottom, with the active page softkey labels above them.',330,392,470,18]]}};
 function renderPanel(){
   var p=view.p||'pfd',m=view.m||'explore',P=PANELS[p];
-  var h='<button class="btn sec" id="bk" type="button">Back</button><h2>G1000 panel</h2><div class="mut">Drawn from the AOM pictures and text, not a photo. The moving map and terrain are simulated. Audio panel and standby instrument are not shown.</div><div class="seg" style="margin:10px 0" role="group"><button type="button" data-p="pfd" aria-pressed="'+(p==='pfd')+'">PFD</button><button type="button" data-p="mfd" aria-pressed="'+(p==='mfd')+'">MFD</button></div><div class="seg" style="margin-bottom:12px" role="group"><button type="button" data-m="explore" aria-pressed="'+(m==='explore')+'">Explore</button><button type="button" data-m="quiz" aria-pressed="'+(m==='quiz')+'">Quiz me</button></div>';
+  var h='<button class="btn sec" id="bk" type="button">Back</button><h2>G1000 Panel</h2><div class="mut">Drawn from the AOM pictures and text, not a photo. The moving map and terrain are simulated. Audio panel and standby instrument are not shown.</div><div class="seg" style="margin:10px 0" role="group"><button type="button" data-p="pfd" aria-pressed="'+(p==='pfd')+'">PFD</button><button type="button" data-p="mfd" aria-pressed="'+(p==='mfd')+'">MFD</button></div><div class="seg" style="margin-bottom:12px" role="group"><button type="button" data-m="explore" aria-pressed="'+(m==='explore')+'">Explore</button><button type="button" data-m="quiz" aria-pressed="'+(m==='quiz')+'">Quiz me</button></div>';
   h+='<div id="pbox" style="position:relative;width:100%;max-width:900px;margin:0 auto;aspect-ratio:'+P.w+'/'+P.h+'">'+(p==='pfd'?pfdSvg():mfdSvg());
   P.s.forEach(function(s,i){h+='<button type="button" class="hs" data-i="'+i+'" aria-label="'+esc(s[1])+'" style="position:absolute;left:'+((s[3]-s[5]/2)/P.w*100).toFixed(2)+'%;top:'+((s[4]-s[6]/2)/P.h*100).toFixed(2)+'%;width:'+(s[5]/P.w*100).toFixed(2)+'%;height:'+(s[6]/P.h*100).toFixed(2)+'%"></button>'});
   h+='</div><div id="pinfo" class="card" style="margin-top:12px" role="status" aria-live="polite"></div><div class="mut" style="font-size:13px;margin-top:6px">AOM: '+esc(P.ref)+'</div>';
@@ -949,7 +949,7 @@ var BL={weak:'Weak',ok:'Okay',strong:'Strong',none:'Not enough answers yet'};
 function areasHtml(){
   var rows=Object.keys(T).map(function(t){var s=stat(qs(t));return {t:t,s:s,b:band(s)}});
   var rated=rows.filter(function(r){return r.b!=='none'}).sort(function(a,b){return a.s.pct-b.s.pct});
-  var h='<h2>Your strong and weak areas</h2><div class="card">';
+  var h='<h2>Your Strong and Weak Areas</h2><div class="card">';
   if(!rated.length)return h+'<p style="margin:0" class="mut">Answer at least 5 questions in a section and it will show here.</p></div>';
   rated.forEach(function(r){h+='<div class="tb"><div class="top"><span class="nm">'+esc(T[r.t])+'</span><span class="val b-'+r.b+'"><b>'+r.s.pct+'%</b> · '+BL[r.b]+'</span></div><div class="trk" role="img" aria-label="'+esc(T[r.t])+': '+r.s.pct+' percent, '+BL[r.b]+'"><i class="f-'+r.b+'" style="width:'+r.s.pct+'%"></i><u style="left:70%"></u><u style="left:'+PASS+'%"></u></div></div>'});
   var none=rows.filter(function(r){return r.b==='none'});
@@ -976,15 +976,15 @@ function renderHome(){
   h+='</div><div class="mut" style="font-size:13px;margin-top:6px">Questions that apply to both versions show for either choice. Version specific questions are labeled.</div>';
   h+='<div class="card" style="margin-top:14px"><b>'+all.length+' questions</b><div class="mut" style="font-size:14px">'+st.seen+' seen'+(st.pct!==null?' · '+st.pct+'% correct overall':'')+'</div><div class="bar'+(st.pct>=70?' g':'')+'"><i style="width:'+(st.total?Math.round(100*st.seen/st.total):0)+'%"></i></div></div>';
   h+=areasHtml();
-  h+='<h2>Full AOM exam</h2><div class="card"><p style="margin-top:0"><b>Score '+PASS+'% or higher to pass.</b></p><ul class="mut" style="margin:8px 0 12px;padding-left:20px"><li>60 questions from every section, picked at random for '+esc(VERS[S.ver])+'.</li><li>You see your answers only at the end.</li><li>Your score is sent to your instructors by itself when you are signed in.</li></ul><button class="btn" id="req" type="button">Start the AOM exam</button></div>';
+  h+='<h2>Full AOM Exam</h2><div class="card"><p style="margin-top:0"><b>Score '+PASS+'% or higher to pass.</b></p><ul class="mut" style="margin:8px 0 12px;padding-left:20px"><li>60 questions from every section, picked at random for '+esc(VERS[S.ver])+'.</li><li>You see your answers only at the end.</li><li>Your score is sent to your instructors by itself when you are signed in.</li></ul><button class="btn" id="req" type="button">Start the AOM exam</button></div>';
   h+='<h2>Learn</h2><div class="grid">';
   Object.keys(T).forEach(function(t){var n=CARDS.filter(function(c){return c.t===t&&okV(c.v)}).length;h+='<button class="tile" data-learn="'+t+'" type="button"><b>'+esc(T[t])+'</b><small>'+n+' study cards</small></button>'});
   h+='</div>';
-  h+='<h2>G1000 panel</h2><div class="card"><p style="margin-top:0" class="mut">See the PFD and MFD from the AOM and tap each control to learn it, then quiz yourself.</p><button class="btn" id="pnl" type="button">Open the G1000 panel</button></div>';
-  h+='<h2>Practice quiz by section</h2><div class="grid"><button class="tile" data-topic="" type="button"><b>All sections</b><small>Mixed, weighted toward questions you missed or have not seen</small></button>';
+  h+='<h2>G1000 Panel</h2><div class="card"><p style="margin-top:0" class="mut">See the PFD and MFD from the AOM and tap each control to learn it, then quiz yourself.</p><button class="btn" id="pnl" type="button">Open the G1000 panel</button></div>';
+  h+='<h2>Practice Quiz by Section</h2><div class="grid"><button class="tile" data-topic="" type="button"><b>All sections</b><small>Mixed, weighted toward questions you missed or have not seen</small></button>';
   Object.keys(T).forEach(function(t){var l=qs(t),s=stat(l);h+='<button class="tile" data-topic="'+t+'" type="button"><b>'+esc(T[t])+'</b><small>'+l.length+' questions'+(s.pct!==null?' · '+s.pct+'% correct':' · not started')+'</small><div class="bar'+(s.pct>=70?' g':'')+'"><i style="width:'+(s.pct||0)+'%"></i></div></button>'});
   h+='</div>';
-  h+='<h2>Memory drills</h2><div class="card"><p style="margin-top:0" class="mut">Speeds, limits, weights and emergency and normal flows you should know from memory.</p><button class="btn" id="drl" type="button">Open memory drills</button></div>';
+  h+='<h2>Memory Drills</h2><div class="card"><p style="margin-top:0" class="mut">Speeds, limits, weights and emergency and normal flows you should know from memory.</p><button class="btn" id="drl" type="button">Open memory drills</button></div>';
   h+='<h2>Review</h2><div class="row"><button class="btn sec" id="rev" type="button"'+(mm.length?'':' disabled')+'>Review missed questions ('+mm.length+')</button><button class="btn sec" id="reset" type="button">Reset my progress</button></div><div id="confirm"></div>';
   app.innerHTML=h;
   app.querySelectorAll('[data-ver]').forEach(function(b){b.onclick=function(){S.ver=b.getAttribute('data-ver');persist();renderHome()}});
@@ -1060,7 +1060,7 @@ function renderRes(){
 function dstat(items){var n=0,c=0;items.forEach(function(x){var h=S.d[x.id];if(h&&h.n){n+=h.n;c+=h.c}});return n?Math.round(100*c/n)+'% correct':'not started'}
 function renderDrills(){
   var nums=NUM.filter(function(x){return okV(x.v)}),fl=FLOW.filter(function(x){return okV(x.v)});
-  var h='<button class="btn sec" id="bk" type="button">Back</button><h2>Memory drills</h2><div class="mut" style="margin-bottom:10px">Showing items for '+esc(VERS[S.ver])+'. Change the aircraft on the start page.</div><div class="grid">';
+  var h='<button class="btn sec" id="bk" type="button">Back</button><h2>Memory Drills</h2><div class="mut" style="margin-bottom:10px">Showing items for '+esc(VERS[S.ver])+'. Change the aircraft on the start page.</div><div class="grid">';
   h+='<button class="tile" id="dn" type="button"><b>Speeds, limits and numbers</b><small>'+nums.length+' items · type the number · '+dstat(nums)+'</small></button>';
   h+='<button class="tile" id="df" type="button"><b>Flows and memory items</b><small>'+fl.length+' flows · recall the steps in order · '+dstat(fl)+'</small></button></div>';
   app.innerHTML=h;$('#bk').onclick=function(){go('home')};
@@ -1103,7 +1103,7 @@ function renderDrillRes(){
   var right=run.list.filter(function(i){return i.ok}).length,tot=run.list.length;
   var h='<div class="card"><div class="mut">Memory drill</div><div class="score">'+right+'/'+tot+'</div><div style="margin-top:4px"><b>'+Math.round(100*right/tot)+'% correct</b></div></div>';
   var wrong=run.list.filter(function(i){return !i.ok});
-  if(wrong.length){h+='<h2>To practice again</h2><div class="card">';wrong.forEach(function(i){var x=i.x;h+='<div class="rv"><b>'+esc(x.p)+'</b>'+(x.a!==undefined?'<div style="color:var(--ok);font-weight:600">'+x.a+' '+esc(x.u)+'</div>':'<ol style="margin:6px 0 0;padding-left:22px">'+x.s.map(function(s){return '<li>'+esc(s)+'</li>'}).join('')+'</ol>')+'<div class="mut" style="font-size:14px">AOM: '+esc(x.r)+'</div></div>'});h+='</div>'}
+  if(wrong.length){h+='<h2>To Practice Again</h2><div class="card">';wrong.forEach(function(i){var x=i.x;h+='<div class="rv"><b>'+esc(x.p)+'</b>'+(x.a!==undefined?'<div style="color:var(--ok);font-weight:600">'+x.a+' '+esc(x.u)+'</div>':'<ol style="margin:6px 0 0;padding-left:22px">'+x.s.map(function(s){return '<li>'+esc(s)+'</li>'}).join('')+'</ol>')+'<div class="mut" style="font-size:14px">AOM: '+esc(x.r)+'</div></div>'});h+='</div>'}
   h+='<div class="row" style="margin-top:16px"><button class="btn" id="home" type="button">Back to drills</button></div>';
   app.innerHTML=h;$('#home').onclick=function(){go('drills')}}
 document.addEventListener('keydown',function(e){
