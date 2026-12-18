@@ -66,7 +66,7 @@ h2.bl{font-size:20px;margin:20px 0 4px;border-left:5px solid var(--or);padding-l
 .act .sc{font-weight:700;margin-left:8px;font-size:14px}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px;margin:14px 0}.figs figure{margin:0}.figs img{width:100%;height:auto;border-radius:8px;border:1px solid var(--bd,#8884)}.figs .fc{grid-column:1/-1;font-size:13px;color:var(--mut)}
 /* overview: calm single column */
-.lay.ovw{grid-template-columns:minmax(0,1fr);max-width:860px;margin:0 auto}.lay.ovw .nav{display:none}
+.lay.ovw{grid-template-columns:minmax(0,1fr);max-width:860px;margin:0 auto}.lay.ovw .nav{display:none}.lay.ovw.wide{max-width:1100px}
 body.ov header{text-align:center;max-width:760px;margin:0 auto}body.ov header h1{margin-top:14px}body.ov .tabs{justify-content:center;border-bottom:0}body.ov #bn{max-width:760px;margin-left:auto;margin-right:auto}
 .hero2{display:flex;gap:28px;align-items:center;flex-wrap:wrap;padding:28px 32px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(135deg,var(--card),var(--soft));box-shadow:0 10px 34px rgba(0,0,0,.07)}
 .hero2 .ring{flex:none;position:relative;width:128px;height:128px}.hero2 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}.hero2 .ring b{position:absolute;inset:0;display:grid;place-items:center;font:600 34px "EB Garamond",Georgia,serif}
@@ -149,7 +149,7 @@ function banner(){var h='';
  var c=$('#clr');if(c)c.onclick=function(){try{localStorage.removeItem('aeroguard-course-preview')}catch(e){}mine={};render();drawNav()}}
 function setTabs(){var t=[['course','Course']];if(isInst)t.push(['class','Class progress']);
  tabsEl.innerHTML=t.map(function(x){return'<button type="button" role="tab" data-t="'+x[0]+'" class="'+(tab===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('');
- tabsEl.querySelectorAll('button').forEach(function(b){b.onclick=function(){tab=b.dataset.t;curId=null;if(location.hash)history.replaceState(null,'',location.pathname);render();drawNav()}})}
+ tabsEl.querySelectorAll('button').forEach(function(b){b.onclick=function(){tab=b.dataset.t;curId=null;if(location.hash)history.replaceState(null,'',location.pathname);setTabs();render();drawNav()}})}
 function dot(id){var s=lstatus(id);return'<span class="dot '+s+'">'+(s==='done'?'&#10003;':'')+'</span>'}
 function canOpen(id){if(isInst||mode==='instructor')return true;for(var i=0;i<LESSONS.length;i++){var l=LESSONS[i];if(l.id===id)return true;if(l.ready&&lstatus(l.id)!=='done')return false}return true}
 function prevOf(id){var p=null;for(var i=0;i<LESSONS.length;i++){var l=LESSONS[i];if(l.id===id)return p;if(l.ready&&lstatus(l.id)!=='done')p=l}return p}
@@ -328,7 +328,7 @@ function classView(){var ready=LESSONS.filter(function(l){return l.ready}),by={}
  else h+='<div class="tw"><table><tr><th>Student</th><th>Done</th>'+ready.map(function(l){return'<th>'+l.id+'</th>'}).join('')+'</tr>'+rows.map(function(s){var d=ready.filter(function(l){return lstatus(l.id,s.r)==='done'}).length;
   return'<tr><td>'+esc(s.name)+'<br><small style="color:var(--mut)">'+esc(s.email)+'</small></td><td><b>'+d+'/'+ready.length+'</b></td>'+ready.map(function(l){var x=s.r[l.id],st=lstatus(l.id,s.r);return'<td>'+(st==='new'?'<span class="pill">Not started</span>':'<span class="pill '+(st==='done'?'gr':'pt')+'">'+(st==='done'?'Done':'In progress')+(x&&x.score!=null?' &middot; '+x.score+'%':'')+'</span>')+'</td>'}).join('')+'</tr>'}).join('')+'</table></div>';
  app.innerHTML=h+'</div>'}
-function render(){narStop();narShow(false);(function(){var ov=!(curId&&LB[curId]&&LB[curId].ready&&canOpen(curId))&&!(tab==='class'&&isInst);document.body.classList.toggle('ov',ov);var l=document.querySelector('.lay');if(l)l.classList.toggle('ovw',ov)})();if(curId&&!canOpen(curId)){curId=null;history.replaceState(null,'',location.pathname)}if(tab==='class'&&isInst)return classView();if(curId&&LB[curId]&&LB[curId].ready)return lesson(curId);home()}
+function render(){narStop();narShow(false);(function(){var cls=tab==='class'&&isInst,ov=!(curId&&LB[curId]&&LB[curId].ready&&canOpen(curId));document.body.classList.toggle('ov',ov);var l=document.querySelector('.lay');if(l){l.classList.toggle('ovw',ov);l.classList.toggle('wide',cls)}})();if(curId&&!canOpen(curId)){curId=null;history.replaceState(null,'',location.pathname)}if(tab==='class'&&isInst)return classView();if(curId&&LB[curId]&&LB[curId].ready)return lesson(curId);home()}
 (async function init(){
  if(preview){ME.email='preview@student';ME.name='Preview student'}else await getToken();
  await refresh();var h=location.hash.slice(1);if(h&&LB[h]&&LB[h].ready)curId=h;
