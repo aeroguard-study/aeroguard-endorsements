@@ -1,9 +1,9 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>AeroGuard Ground Training</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Nunito+Sans:wght@400;600;700;800&display=swap">
 <style>
-:root{--bg:#f4f1ea;--fg:#1d1d1f;--mut:#63605a;--card:#fff;--line:#ddd6c8;--or:#e8890c;--navy:#14233b;--navfg:#fff;--soft:#faf7f0}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121416;--fg:#f0ece4;--mut:#a8a39a;--card:#1d2023;--line:#33373b;--navy:#0c1522;--soft:#181b1e;color-scheme:dark}}
-:root[data-theme=dark]{--bg:#121416;--fg:#f0ece4;--mut:#a8a39a;--card:#1d2023;--line:#33373b;--navy:#0c1522;--soft:#181b1e;color-scheme:dark}
+:root{--bg:#f2f2f3;--fg:#1d1d1f;--mut:#5f6368;--card:#fff;--line:#dcdcdf;--or:#e8890c;--navy:#2a2c30;--navfg:#fff;--soft:#f8f8f9}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121416;--fg:#f0f0f1;--mut:#a3a3a8;--card:#1d2023;--line:#33373b;--navy:#1e1f22;--soft:#181b1e;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#121416;--fg:#f0f0f1;--mut:#a3a3a8;--card:#1d2023;--line:#33373b;--navy:#1e1f22;--soft:#181b1e;color-scheme:dark}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 Avenir,"Avenir Next","Nunito Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 a{color:inherit}
@@ -16,7 +16,7 @@ a{color:inherit}
 .brand img{height:34px;background:#fff;border-radius:4px;padding:2px 6px;flex:none}
 .brand b{font-size:17px;white-space:nowrap}
 .nav{display:flex;gap:4px;margin-left:8px;flex-wrap:wrap}
-.nav a{color:#dfe6f2;text-decoration:none;padding:8px 12px;border-radius:6px;font-weight:600;font-size:14px}
+.nav a{color:#e4e4e7;text-decoration:none;padding:8px 12px;border-radius:6px;font-weight:600;font-size:14px}
 .nav a:hover,.nav a:focus-visible{background:#ffffff1f;color:#fff;outline:none}
 .sp{flex:1}
 .btn{font:600 13px system-ui,sans-serif;min-height:38px;padding:7px 14px;border-radius:19px;border:1px solid #ffffff55;background:transparent;color:#fff;cursor:pointer}
@@ -28,22 +28,22 @@ a{color:inherit}
 .who span.nm{max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* hero */
 .hero{position:relative;overflow:hidden;color:#fff;padding-block:48px 100px;min-height:min(39.5vw,667px);background:url(img/fleet.jpg) center bottom/cover no-repeat,var(--navy);border-bottom:4px solid var(--or)}
-.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(12,21,34,.94) 0%,rgba(12,21,34,.78) 38%,rgba(12,21,34,.25) 72%,rgba(12,21,34,.05) 100%),linear-gradient(180deg,rgba(12,21,34,.55) 0%,rgba(12,21,34,0) 45%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(30,31,34,.94) 0%,rgba(30,31,34,.78) 38%,rgba(30,31,34,.25) 72%,rgba(30,31,34,.05) 100%),linear-gradient(180deg,rgba(30,31,34,.55) 0%,rgba(30,31,34,0) 45%)}
 .vbg{position:absolute;inset:0;z-index:0;overflow:hidden;opacity:0;transition:opacity 1.2s ease}
 .vbg.on{opacity:1}
 .vbg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 26%;pointer-events:none}
-.vtog{position:absolute;right:max(20px,env(safe-area-inset-right,0px));bottom:14px;z-index:3;display:none;font:600 12px Avenir,"Avenir Next","Nunito Sans",system-ui,sans-serif;min-height:34px;padding:6px 12px;border-radius:17px;border:1px solid #ffffff66;background:rgba(12,21,34,.6);color:#fff;cursor:pointer}
-.vtog:hover{background:rgba(12,21,34,.85)}
+.vtog{position:absolute;right:max(20px,env(safe-area-inset-right,0px));bottom:14px;z-index:3;display:none;font:600 12px Avenir,"Avenir Next","Nunito Sans",system-ui,sans-serif;min-height:34px;padding:6px 12px;border-radius:17px;border:1px solid #ffffff66;background:rgba(30,31,34,.6);color:#fff;cursor:pointer}
+.vtog:hover{background:rgba(30,31,34,.85)}
 .hero .in{position:relative;z-index:2;width:100%}
 @media (min-width:701px){.hero{display:flex;align-items:center;padding-block:40px}}
 .hero .eyebrow{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--or);margin-bottom:10px}
 .hero h1{margin:0 0 8px;font-size:clamp(28px,4.6vw,48px);line-height:1.1;text-shadow:0 2px 14px rgba(0,0,0,.35)}
-.hero p{margin:0;color:#e6ecf6;max-width:62ch;font-size:16px}
+.hero p{margin:0;color:#ececee;max-width:62ch;font-size:16px}
 .sbox{margin-top:22px;display:flex;gap:10px;max-width:640px}
 .sbox input{flex:1;min-width:0;font:inherit;padding:12px 16px;border-radius:24px;border:0;background:#fff;color:#1d1d1f}
 .sbox input:focus-visible{outline:3px solid var(--or)}
 .quick{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-.quick a{background:rgba(12,21,34,.55);backdrop-filter:blur(4px);border:1px solid #ffffff55;color:#fff;text-decoration:none;padding:7px 14px;border-radius:18px;font-size:13px;font-weight:600}
+.quick a{background:rgba(30,31,34,.55);backdrop-filter:blur(4px);border:1px solid #ffffff55;color:#fff;text-decoration:none;padding:7px 14px;border-radius:18px;font-size:13px;font-weight:600}
 .quick a:hover{background:#ffffff33}
 /* layout */
 
@@ -72,10 +72,10 @@ section>p.d{margin:0 0 14px;color:var(--mut)}
 .lock{font-size:11px;font-weight:700;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:1px 8px;color:var(--mut);align-self:flex-start}
 .empty{display:none;padding:30px;text-align:center;color:var(--mut);background:var(--card);border:1px dashed var(--line);border-radius:12px}
 .note{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--or);border-radius:8px;padding:12px 16px;font-size:14px;color:var(--mut);display:none;margin-bottom:18px}
-footer{background:var(--navy);color:#cdd6e4;padding-block:28px 34px;margin-top:10px}
+footer{background:var(--navy);color:#d4d4d8;padding-block:28px 34px;margin-top:10px}
 footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px}
 footer h4{margin:0 0 8px;color:#fff;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
-footer a{display:block;color:#cdd6e4;text-decoration:none;padding:3px 0;font-size:14px}footer a:hover{color:#fff;text-decoration:underline}
+footer a{display:block;color:#d4d4d8;text-decoration:none;padding:3px 0;font-size:14px}footer a:hover{color:#fff;text-decoration:underline}
 footer .fine{margin-top:20px;border-top:1px solid #ffffff22;padding-top:14px;font-size:12px;color:#9fb0c8}
 .main{grid-template-columns:340px minmax(0,1fr) 290px;grid-template-areas:"l m r"}
 .left{grid-area:l}#content{grid-area:m}.right{grid-area:r;margin-top:74px;display:flex;flex-direction:column;gap:12px}
@@ -94,7 +94,7 @@ h1,h2{font-family:"Adobe Garamond Pro","EB Garamond",Georgia,serif;font-weight:6
 .btn,.nav a,.tag,.eyebrow,.go,.lock,.quick a,.side a,footer h4{font-family:Avenir,"Avenir Next","Nunito Sans",system-ui,sans-serif}
 
 :root{--tb:#fff;--tf:#1d1d1f;--tl:#0003;--th:#0000000f}
-:root[data-theme=dark]{--tb:#0c1522;--tf:#fff;--tl:#ffffff55;--th:#ffffff1f}
+:root[data-theme=dark]{--tb:#1e1f22;--tf:#fff;--tl:#ffffff55;--th:#ffffff1f}
 .top{background:var(--tb);color:var(--tf);box-shadow:0 1px 10px rgba(0,0,0,.10)}
 .brand{color:var(--tf)}
 .brand img{background:transparent;padding:0;border-radius:0}
@@ -105,7 +105,7 @@ h1,h2{font-family:"Adobe Garamond Pro","EB Garamond",Georgia,serif;font-weight:6
 .who{color:var(--tf)}
 
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
-.cta a{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 26px;border-radius:26px;font:800 15px Avenir,"Avenir Next","Nunito Sans",system-ui,sans-serif;text-decoration:none;border:2px solid #fff;color:#fff;background:rgba(12,21,34,.35);backdrop-filter:blur(3px)}
+.cta a{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 26px;border-radius:26px;font:800 15px Avenir,"Avenir Next","Nunito Sans",system-ui,sans-serif;text-decoration:none;border:2px solid #fff;color:#fff;background:rgba(30,31,34,.35);backdrop-filter:blur(3px)}
 .cta a.p{background:var(--or);border-color:var(--or);color:#1a1100}.cta a:hover{filter:brightness(1.12)}.cta a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .hero .sbox{margin-top:18px}.hero .quick{margin-top:14px}
 .stats{position:relative;z-index:3;margin-top:-52px}
@@ -114,13 +114,13 @@ h1,h2{font-family:"Adobe Garamond Pro","EB Garamond",Georgia,serif;font-weight:6
 .stats b{display:block;font:600 38px/1.1 "Adobe Garamond Pro","EB Garamond",Georgia,serif;color:var(--fg)}.stats b i{font-style:normal;color:var(--or)}
 .stats span{font-size:13px;color:var(--mut)}
 @media (max-width:760px){.stats .box{grid-template-columns:repeat(2,minmax(0,1fr))}.stats .st:nth-child(3){border-left:0}.stats .st:nth-child(n+3){border-top:1px solid var(--line)}}
-.feat{background:#011d42;color:#fff;margin-top:26px;border-top:4px solid var(--or);border-bottom:4px solid var(--or)}
+.feat{background:#2a2c30;color:#fff;margin-top:26px;border-top:4px solid var(--or);border-bottom:4px solid var(--or)}
 .feat .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:64px;align-items:center;padding-block:18px}
 .feat img{width:100%;height:auto;max-height:460px;object-fit:contain;display:block;margin:0 auto;filter:drop-shadow(0 14px 22px rgba(0,0,0,.45))}
 .feat .eyebrow{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--or)}
 .feat h2{font-size:clamp(26px,3.4vw,38px);line-height:1.12;margin:6px 0 10px;color:#fff}
-.feat p{margin:0 0 16px;color:#d6deeb;max-width:56ch;font-size:16px}
-.feat ul{margin:0 0 18px;padding:0;list-style:none;display:grid;gap:6px;color:#e6ecf6;font-size:15px}.feat li:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--or);margin-right:10px}
+.feat p{margin:0 0 16px;color:#d4d4d8;max-width:56ch;font-size:16px}
+.feat ul{margin:0 0 18px;padding:0;list-style:none;display:grid;gap:6px;color:#ececee;font-size:15px}.feat li:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--or);margin-right:10px}
 .feat a.b{display:inline-flex;align-items:center;min-height:46px;padding:11px 26px;border-radius:24px;background:var(--or);color:#1a1100;font:800 15px Avenir,"Avenir Next","Nunito Sans",system-ui,sans-serif;text-decoration:none}.feat a.b:hover{filter:brightness(1.1)}
 @media (max-width:1100px){.feat .in{gap:36px}}@media (max-width:860px){.feat .in{grid-template-columns:minmax(0,1fr);gap:18px}}
 .main{padding-top:26px!important}
@@ -249,7 +249,7 @@ function mine(){var s=tally(lsj('aeroguard-study-v1')),a=tally(lsj('aeroguard-ao
  var tp=Math.round(100*(s.c+a.c)/Math.max(1,s.n+a.n));h+='<div class="k"><div><b>'+(s.n+a.n)+'</b><span>questions answered</span></div><div><b>'+Math.round(100*(s.c+a.c)/Math.max(1,s.n+a.n))+'%</b><span>answered correctly</span></div></div>';
  h+='<div class="row"><span>Knowledge test: '+s.seen+' of '+TOT.study+' seen</span><b>'+(s.pct==null?'-':s.pct+'%')+'</b></div>'+bar(100*s.seen/TOT.study);
  h+='<div class="row"><span>Piper Archer AOM: '+a.seen+' of '+TOT.aom+' seen</span><b>'+(a.pct==null?'-':a.pct+'%')+'</b></div>'+bar(100*a.seen/TOT.aom);
- h+='<div class="ch"><h4>Accuracy</h4><div class="dn">'+donut(tp,'#2e9e5b','#e0a4a0')+'<div class="lg"><i style="background:#2e9e5b"></i>'+(s.c+a.c)+' correct<br><i style="background:#e0a4a0"></i>'+(s.n+a.n-s.c-a.c)+' missed</div></div></div>';var cov=Math.round(100*(s.seen+a.seen)/(TOT.study+TOT.aom));if(!cov&&s.seen+a.seen)cov=1;h+='<div class="ch"><h4>Question bank covered</h4><div class="dn">'+donut(cov,'#ee9232','#e8e2d6')+'<div class="lg">'+(s.seen+a.seen)+' of '+(TOT.study+TOT.aom)+'<br>questions seen</div></div></div><p>These numbers are your own and come from the practice questions you answer in this browser. Finished practice tests also count toward your instructor\'s report when you are signed in.</p>';$('pgm').innerHTML=h}
+ h+='<div class="ch"><h4>Accuracy</h4><div class="dn">'+donut(tp,'#2e9e5b','#e0a4a0')+'<div class="lg"><i style="background:#2e9e5b"></i>'+(s.c+a.c)+' correct<br><i style="background:#e0a4a0"></i>'+(s.n+a.n-s.c-a.c)+' missed</div></div></div>';var cov=Math.round(100*(s.seen+a.seen)/(TOT.study+TOT.aom));if(!cov&&s.seen+a.seen)cov=1;h+='<div class="ch"><h4>Question bank covered</h4><div class="dn">'+donut(cov,'#ee9232','#e4e4e7')+'<div class="lg">'+(s.seen+a.seen)+' of '+(TOT.study+TOT.aom)+'<br>questions seen</div></div></div><p>These numbers are your own and come from the practice questions you answer in this browser. Finished practice tests also count toward your instructor\'s report when you are signed in.</p>';$('pgm').innerHTML=h}
 function gv(r,names){var k=Object.keys(r);for(var i=0;i<names.length;i++)for(var j=0;j<k.length;j++)if(k[j].toLowerCase().replace(/[^a-z0-9]/g,'').indexOf(names[i])===0)return r[k[j]];return ''}
 function dv(d){if(typeof d==='number')return Math.round((d-25569)*86400000);var t=new Date(d).getTime();return isNaN(t)?0:t}
 function classStats(rows){var R=rows.map(function(r){var p=parseFloat(gv(r,['percent']));if(p>0&&p<=1)p*=100;var q=gv(r,['qualifies']);return{s:String(gv(r,['email'])||gv(r,['student'])).toLowerCase(),c:String(gv(r,['certificate'])).trim(),p:isNaN(p)?0:p,q:(q===1||q==='1'||q===true||/^(true|yes)$/i.test(String(q)))?1:0,t:dv(gv(r,['datetime','date']))}}).filter(function(r){return r.s});
@@ -262,7 +262,7 @@ function classStats(rows){var R=rows.map(function(r){var p=parseFloat(gv(r,['per
  Object.keys(certs).sort().forEach(function(c){var x=certs[c];h+='<div class="row"><span>'+c.replace(/[<>&]/g,'')+': '+x.who.size+(x.who.size===1?' student':' students')+'</span><b>avg '+Math.round(x.sum/x.n)+'%</b></div>'});
  var bk=[0,0,0,0];R.forEach(function(r){bk[r.p>=90?3:r.p>=80?2:r.p>=70?1:0]++});h+='<div class="ch"><h4>Score distribution (tests)</h4>'+hist(bk,['<70','70s','80s','90+'],['#c9524a','#e0a23a','#8fb85a','#2e9e5b'])+'</div>';
  var wkms=7*864e5,now=Date.now(),pts=[];for(var wi=7;wi>=0;wi--){var lo=now-(wi+1)*wkms,hi=now-wi*wkms,xs=R.filter(function(r){return r.t>lo&&r.t<=hi});if(xs.length)pts.push({v:xs.reduce(function(t,r){return t+r.p},0)/xs.length,l:wi?'-'+wi+'w':'now'})}
- h+='<div class="ch"><h4>Average score by week</h4>'+trend(pts)+'</div><div class="ch"><h4>Ready to endorse</h4><div class="dn">'+donut(G.length?100*ready/G.length:0,'#2e9e5b','#e8e2d6')+'<div class="lg"><i style="background:#2e9e5b"></i>'+ready+' ready<br><i style="background:#e8e2d6"></i>'+(G.length-ready)+' still working</div></div></div>';
+ h+='<div class="ch"><h4>Average score by week</h4>'+trend(pts)+'</div><div class="ch"><h4>Ready to endorse</h4><div class="dn">'+donut(G.length?100*ready/G.length:0,'#2e9e5b','#e4e4e7')+'<div class="lg"><i style="background:#2e9e5b"></i>'+ready+' ready<br><i style="background:#e4e4e7"></i>'+(G.length-ready)+' still working</div></div></div>';
  return h+'<p>Ready means two full practice tests at 90% or higher.</p><p><a href="../scores/">Open the full score list</a></p>'}
 async function classPanel(){var a=app(),ac=a&&a.getAllAccounts()[0];if(!ac)return;try{if(a.initialize)await a.initialize();var t=(await a.acquireTokenSilent({scopes:MS.scopes,account:ac})).accessToken;
  var res=await fetch(FLOW,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({token:t})});if(!res.ok)return;var j=await res.json();if(!j||!j.ok)return;
