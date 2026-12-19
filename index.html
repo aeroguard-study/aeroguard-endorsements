@@ -279,6 +279,7 @@ function insObj(){return DATA.instructors.find(x=>x.name===S.ins)||{name:'',cert
 function pick(){const i=$('stu').value;S.row=i===''?null:DATA.rows[+i];if(S.row){$('frm').value=FORMS[S.row.f]?S.row.f:'PPL';$('d1').value=S.row.s||'';$('d2').value=S.row.e||''}else{$('d1').value='';$('d2').value=''}render()}
 function vals(r,form){const i=insObj();return {name:r?r.n:'',start:$('d1').value,end:$('d2').value,ins:i.pname||i.name,cert:i.cert,exp:i.exp,sig:sigOK()}}
 function render(){
+ if(typeof pdfcLabel==='function')pdfcLabel();
  const cv=$('cv'),b=$('banner'),r=S.row;
  if(!md){if(!window.jspdf){b.className='banner er';b.textContent='The PDF library did not load. Check your connection and reload.';return}md=new window.jspdf.jsPDF({unit:'pt',format:'letter'})}
  const F=FORMS[$('frm').value];
