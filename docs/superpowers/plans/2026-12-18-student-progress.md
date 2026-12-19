@@ -83,6 +83,7 @@
 **Files:**
 - Modify: `hub/students/index.html`, `hub/tools/index.html`, `site.js` (search index)
 
+- [ ] **Step 0 (done):** "Schedule FAA exam (PSI)" quick link to https://faa.psiexams.com/ added to hub, Students and Instructors quick links; also link it from the My Progress page next to the exams list.
 - [ ] **Step 1:** Add "My Progress" card to the Students hub and a search entry; keep Study Tools counts correct.
 - [ ] **Step 2:** Rerun Task 4 tests plus load tests of hub/students and hub/tools (no page errors).
 - [ ] **Step 3:** Commit, `git push -q origin HEAD:main`, verify HEAD == origin/main. Tell Hayden the page needs Task 1 approvals and the first sync to show data.
