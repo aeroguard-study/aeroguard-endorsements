@@ -108,10 +108,10 @@ function plan(F,v,fs){
  const lineH=l=>cs*1.2+(l.some(w=>w.n)?1.2:0);
  const rows=[['hdr',17],['g1',2],['band1',8],['dates',9.5]];
  subs.forEach((l,i)=>rows.push(['sub'+i,l.length*L+1.5]));
- rows.push(['g2',2],['certlab',6.5],['cert',certLines.reduce((a,l)=>a+lineH(l),0)+2.5],['g3',2],['band3',8],['lab1',5.5],['val1',10.5],['lab2',5.5],['val2',13]);if(v.sig)rows.push(['ver',5.5]);
+ rows.push(['g2',2],['certlab',6.5],['cert',certLines.reduce((a,l)=>a+lineH(l),0)+2.5],['g3',2],['band3',8],['lab1',5.5],['val1',10.5],['lab2',5.5],['val2',13]);if(v.sig)rows.push(['ver',4.2]);
  return {rows,subs,certLines,lineH,sp,total:rows.reduce((a,r)=>a+r[1],0)+2*m,W,H,m,iw,L,tx,avail,fs};
 }
-function choose(F,v){let p=null;for(const fs of [6,5.5,5,4.75,4.5]){p=plan(F,v,fs);if(p.total<=p.H)return p}p.over=true;return p}
+function choose(F,v){let p=null;for(const fs of [6,5.5,5,4.75,4.5,4.25]){p=plan(F,v,fs);if(p.total<=p.H)return p}p.over=true;return p}
 function draw(g,F,v,ox,oy){
  const p=choose(F,v),{m,iw,fs,L,tx}=p,W=p.W,H=p.H;
  const extra=Math.max(0,H-p.total);
