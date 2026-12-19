@@ -59,7 +59,7 @@ canvas{background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.25);max-width:100%;heig
 <section class="card" aria-label="Choose endorsement">
 <label for="file">Class data</label><button id="signin" type="button" style="width:100%;margin-bottom:8px">Sign in with Microsoft to load class data</button><div id="prog" hidden style="height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-bottom:6px"><div id="progbar" style="height:100%;width:0;background:var(--or);transition:width .35s"></div></div><div class="note" id="anote" style="margin-bottom:8px" aria-live="polite"></div><details id="manual"><summary style="cursor:pointer;font-size:12px;opacity:.8">Or choose the workbook file manually</summary><input type="file" id="file" accept=".xlsx" style="margin-top:6px"></details><div class="note" id="fnote" style="margin-top:6px">Choose <b>AeroGuard Endorsements.xlsx</b> from your synced SharePoint folder. The file stays on your computer; nothing is uploaded.</div>
 <label for="ins">Endorsing instructor</label><select id="ins"></select>
-<label for="cls">Class</label><select id="cls"></select>
+<label for="srch">Search class or student</label><input type="text" id="srch" maxlength="60" autocomplete="off" placeholder="e.g. CAL06 or a student's name"><label for="cls">Class</label><select id="cls"></select>
 <div class="chk"><input type="checkbox" id="mine"><label for="mine" style="margin:0;text-transform:none;letter-spacing:0;font-weight:400;font-size:12.5px">Only classes I teach</label></div>
 <div class="chk" id="sigrow" hidden><input type="checkbox" id="usesig"><label for="usesig" style="margin:0;text-transform:none;letter-spacing:0;font-weight:400;font-size:12.5px">Sign these slips electronically (AC 120-78B)</label></div><div class="note" id="signote" hidden style="margin:-2px 0 8px" aria-live="polite"></div><div id="adopt" hidden style="margin:0 0 10px"><button type="button" id="adoptbtn" style="width:100%"></button><div id="adoptpanel" hidden style="margin-top:8px"><canvas id="apad" width="600" height="200" style="width:100%;height:auto;aspect-ratio:3/1;border:1px solid var(--line);border-radius:8px;background:#fff;touch-action:none;display:block"></canvas><div style="display:flex;gap:6px;margin-top:6px"><button type="button" id="aclear" style="flex:1">Clear</button><button type="button" id="adodraw" style="flex:2">Adopt drawn signature</button></div><div class="note" id="adoptmsg" aria-live="polite"></div><div class="note">Draw with your finger, mouse or pen. By adopting, I state this is my electronic signature and I intend it to be binding as my handwritten signature.</div></div></div>
 <label for="stu">Student</label><select id="stu"></select>
@@ -179,9 +179,10 @@ const S={ins:'',cls:'',row:null};
 function lsGet(k){try{return localStorage.getItem(k)||''}catch(e){return ''}}
 function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 function opt(sel,val,txt){const o=document.createElement('option');o.value=val;o.textContent=txt;sel.appendChild(o)}
-function classes(){const mine=$('mine').checked&&S.ins;const set=new Map();DATA.rows.forEach(r=>{if(mine&&!r.i.split(', ').includes(S.ins))return;set.set(r.c,(set.get(r.c)||0)+1)});return [...set.keys()].sort()}
+function q(){return ($('srch').value||'').trim().toLowerCase()}
+function classes(){const mine=$('mine').checked&&S.ins;const k=q();const set=new Map();DATA.rows.forEach(r=>{if(mine&&!r.i.split(', ').includes(S.ins))return;if(k&&!r.c.toLowerCase().includes(k)&&!r.n.toLowerCase().includes(k))return;set.set(r.c,(set.get(r.c)||0)+1)});return [...set.keys()].sort()}
 function fillClasses(){const sel=$('cls');const keep=sel.value;sel.textContent='';const cl=classes();if(!cl.length){opt(sel,'',DATA.rows.length?'No classes found':'Load the class data first');S.cls='';fillStudents();return}cl.forEach(c=>opt(sel,c,c));sel.value=cl.includes(keep)?keep:cl[0];S.cls=sel.value;fillStudents()}
-function rowsFor(c){return DATA.rows.map((r,i)=>[r,i]).filter(([r])=>r.c===c).sort((a,b)=>a[0].n.localeCompare(b[0].n)||a[0].f.localeCompare(b[0].f))}
+function rowsFor(c,all){const k=all?'':q();const byClass=c.toLowerCase().includes(k);return DATA.rows.map((r,i)=>[r,i]).filter(([r])=>r.c===c&&(!k||byClass||r.n.toLowerCase().includes(k))).sort((a,b)=>a[0].n.localeCompare(b[0].n)||a[0].f.localeCompare(b[0].f))}
 function fillStudents(){const sel=$('stu');sel.textContent='';const rs=rowsFor(S.cls);rs.forEach(([r,i])=>opt(sel,i,r.n+'  ·  '+r.f));if(rs.length){sel.value=rs[0][1]}pick()}
 // ---------- electronic signature (FAA AC 120-78B) ----------
 const ES={user:null,adopted:null,proc:null,intent:'By saving these slips with "Sign these slips electronically" checked, I intend to apply my electronic signature to each slip and to certify the endorsement on it. I understand a signed slip is locked and cannot be edited afterward.'};
@@ -311,7 +312,7 @@ function mkdoc(){return new window.jspdf.jsPDF({unit:'pt',format:'letter'})}
 $('pdf1').onclick=async()=>{if(!S.row)return;const gate=await esGate();if(gate===false)return;const F=FORMS[$('frm').value],doc=mkdoc(),v=vals(S.row),pk=[];
  if(gate){try{const o=await esSignOne(S.row,v,F);v.sig=o.sig;pk.push(o.pkg)}catch(e){$('msg').textContent='NOT SAVED. Signing failed: '+(e&&e.message||e);return}}
  sheet(doc,F,v);save($('frm').value+' Endorsement - '+safe(S.row.n)+'.pdf',doc,pk)};
-$('pdfc').onclick=async()=>{const t=$('frm').value;const rs=rowsFor(S.cls).filter(([r])=>r.f===t&&(!$('onlyc').checked||r.x));if(!rs.length){$('msg').textContent='No '+t+' students in this class'+($('onlyc').checked?' with a completed course':'')+'.';return}
+$('pdfc').onclick=async()=>{const t=$('frm').value;const rs=rowsFor(S.cls,true).filter(([r])=>r.f===t&&(!$('onlyc').checked||r.x));if(!rs.length){$('msg').textContent='No '+t+' students in this class'+($('onlyc').checked?' with a completed course':'')+'.';return}
  const gate=await esGate();if(gate===false)return;
  const F=FORMS[t],doc=mkdoc(),W=F.W*72,H=F.H*72,gap=0,gx=(612-2*W-gap)/2,gy=(792-2*H-gap)/2,g=pdfG(doc),pk=[],items=[];
  try{for(const [r] of rs){const v=vals(r);v.start=r.s;v.end=r.e;if(gate){const o=await esSignOne(r,v,F);v.sig=o.sig;pk.push(o.pkg)}items.push(v)}}catch(e){$('msg').textContent='NOT SAVED. Signing failed: '+(e&&e.message||e);return}
@@ -322,7 +323,7 @@ $('frm').addEventListener('change',pdfcLabel);pdfcLabel();
 // ---------- manual entry (student or class not in the FlightReady data) ----------
 function manOn(){return $('man').checked}
 function manRow(){const n=$('mname').value.trim();return n?{c:'Manual',n:n,f:$('frm').value,s:'',e:'',x:true,i:S.ins}:null}
-function manSync(){const on=manOn();$('manbox').hidden=!on;['cls','stu','mine'].forEach(id=>$(id).disabled=on);$('pdfc').hidden=on;$('onlyc').closest('.chk').style.display=on?'none':'';
+function manSync(){const on=manOn();$('manbox').hidden=!on;['srch','cls','stu','mine'].forEach(id=>$(id).disabled=on);$('pdfc').hidden=on;$('onlyc').closest('.chk').style.display=on?'none':'';
  $('pdf1').textContent=on?'Save this slip (PDF)':'Save this student\u2019s slips (PDF)';
  if(on){S.row=manRow();$('d1').value='';$('d2').value='';render();$('mname').focus()}else pick()}
 $('man').addEventListener('change',manSync);
@@ -414,7 +415,7 @@ $('signin').onclick=()=>loadMs(true);
 window.addEventListener('load',()=>{setTimeout(()=>loadMs(false),0)});
 $('usesig').onchange=()=>{lsSet('ag-esig',$('usesig').checked?'1':'0');render()};
 $('ins').onchange=()=>{S.ins=$('ins').value;lsSet('ag-ins',S.ins);sigUI();if($('mine').checked)fillClasses();else render()};
-$('mine').onchange=fillClasses;$('cls').onchange=()=>{S.cls=$('cls').value;fillStudents()};$('stu').onchange=pick;
+$('mine').onchange=fillClasses;$('srch').oninput=fillClasses;$('cls').onchange=()=>{S.cls=$('cls').value;fillStudents()};$('stu').onchange=pick;
 ['d1','d2'].forEach(id=>$(id).onchange=render);
 $('frm').onchange=()=>{const f=$('frm').value,r=S.row;
  if(r&&r.f!==f){const j=DATA.rows.findIndex(x=>x.c===r.c&&x.n===r.n&&x.f===f);
