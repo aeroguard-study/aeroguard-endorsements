@@ -36,7 +36,7 @@ header p{margin:0;color:var(--mut);font-size:12.5px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
 label{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:12px 0 4px}
 label:first-child{margin-top:0}
-select,input[type=date],input[type=file]{width:100%;box-sizing:border-box;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:8px 9px;min-height:38px}
+select,input[type=date],input[type=text],input[type=file]{width:100%;box-sizing:border-box;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:8px 9px;min-height:38px}
 select:focus,input:focus,button:focus-visible{outline:2px solid var(--or);outline-offset:1px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .chk{display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--mut);margin-top:10px}
@@ -63,6 +63,7 @@ canvas{background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.25);max-width:100%;heig
 <div class="chk"><input type="checkbox" id="mine"><label for="mine" style="margin:0;text-transform:none;letter-spacing:0;font-weight:400;font-size:12.5px">Only classes I teach</label></div>
 <div class="chk" id="sigrow" hidden><input type="checkbox" id="usesig"><label for="usesig" style="margin:0;text-transform:none;letter-spacing:0;font-weight:400;font-size:12.5px">Sign these slips electronically (AC 120-78B)</label></div><div class="note" id="signote" hidden style="margin:-2px 0 8px" aria-live="polite"></div><div id="adopt" hidden style="margin:0 0 10px"><button type="button" id="adoptbtn" style="width:100%"></button><div id="adoptpanel" hidden style="margin-top:8px"><canvas id="apad" width="600" height="200" style="width:100%;height:auto;aspect-ratio:3/1;border:1px solid var(--line);border-radius:8px;background:#fff;touch-action:none;display:block"></canvas><div style="display:flex;gap:6px;margin-top:6px"><button type="button" id="aclear" style="flex:1">Clear</button><button type="button" id="adodraw" style="flex:2">Adopt drawn signature</button></div><div class="note" id="adoptmsg" aria-live="polite"></div><div class="note">Draw with your finger, mouse or pen. By adopting, I state this is my electronic signature and I intend it to be binding as my handwritten signature.</div></div></div>
 <label for="stu">Student</label><select id="stu"></select>
+<div class="chk"><input type="checkbox" id="man"><label for="man" style="margin:0;text-transform:none;letter-spacing:0;font-weight:400;font-size:12.5px">Fill one in manually (student or class not in the list)</label></div><div id="manbox" hidden><label for="mname">Student name</label><input type="text" id="mname" maxlength="60" autocomplete="off" placeholder="First Last"></div>
 <label for="frm">Endorsement type</label><select id="frm"><option value="PPL">PPL &middot; 104.XX/105.XX</option><option value="IR">IR &middot; 204.XX/205.XX</option><option value="CPL">CPL &middot; 306.XX/309.XX</option></select>
 <div class="two"><div><label for="d1">Course start</label><input type="date" id="d1"></div><div><label for="d2">Course end</label><input type="date" id="d2"></div></div>
 <div class="btns"><button id="pdf1">Save this student&rsquo;s slips (PDF)</button><button id="pdfc" class="sec">Save the whole class (PDF)</button></div>
@@ -286,6 +287,7 @@ function render(){
  const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#fff';ctx.fillRect(0,0,Wp,Hp);
  const p=draw(canG(ctx,S_),F,vals(r),0,0);
  const formMatch=r&&r.f===$('frm').value;
+ if(manOn()){if(!r){b.className='banner in';b.textContent='Manual entry: type the student\u2019s name, then set the course start and end dates.'}else{b.className='banner wn';b.textContent='Manual entry. This is not checked against FlightReady. Confirm '+r.n+' finished the '+$('frm').value+' course and check the dates before you sign.'}if(!S.ins){b.textContent='Choose the endorsing instructor so your name and certificate are filled in. '+b.textContent}return}
  if(!r){b.className='banner in';b.textContent=DATA.rows.length?'Choose a class and student.':'Load the class data file to begin.'}
  else if(p.over){b.className='banner er';b.textContent='This slip does not fit the logbook size. Tell Hayden.'}
  else if(!formMatch){b.className='banner wn';b.textContent=r.n+' is enrolled in '+r.f+', not '+$('frm').value+' (no '+$('frm').value+' course in FlightReady), so the dates are blank. Check the endorsement type before signing.'}
@@ -317,6 +319,15 @@ $('pdfc').onclick=async()=>{const t=$('frm').value;const rs=rowsFor(S.cls).filte
  save(t+' Endorsements - '+safe(S.cls)+' ('+rs.length+' students).pdf',doc,pk)};
 function pdfcLabel(){$('pdfc').textContent='Save the whole class ('+$('frm').value+' only) (PDF)'}
 $('frm').addEventListener('change',pdfcLabel);pdfcLabel();
+// ---------- manual entry (student or class not in the FlightReady data) ----------
+function manOn(){return $('man').checked}
+function manRow(){const n=$('mname').value.trim();return n?{c:'Manual',n:n,f:$('frm').value,s:'',e:'',x:true,i:S.ins}:null}
+function manSync(){const on=manOn();$('manbox').hidden=!on;['cls','stu','mine'].forEach(id=>$(id).disabled=on);$('pdfc').hidden=on;$('onlyc').closest('.chk').style.display=on?'none':'';
+ $('pdf1').textContent=on?'Save this slip (PDF)':'Save this student\u2019s slips (PDF)';
+ if(on){S.row=manRow();$('d1').value='';$('d2').value='';render();$('mname').focus()}else pick()}
+$('man').addEventListener('change',manSync);
+$('mname').addEventListener('input',()=>{S.row=manRow();render()});
+$('frm').addEventListener('change',()=>{if(manOn()){S.row=manRow();render()}});
 // ---------- init ----------
 function iso(v){v=String(v||'').trim();let m;if(/^\d{4}-\d{2}-\d{2}$/.test(v))return v;
  if(m=v.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/)){const y=m[3].length===2?'20'+m[3]:m[3];return y+'-'+m[1].padStart(2,'0')+'-'+m[2].padStart(2,'0')}return ''}
