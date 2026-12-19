@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Flashcards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Nunito+Sans:wght@400;600;700;800&display=swap">
+<link rel="icon" href="../../hub/favicon.ico?v=2" sizes="any">
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("aeroguard-aom-theme")||"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<style>
+:root{--bg:#f2f2f3;--card:#fff;--ink:#1c1c1e;--mut:#5b5b60;--line:#dcdcdf;--or:#ee9232;--or2:#b9650a;--soft:#f1f1f3;--ok:#2e9e5b;--bad:#c9524a;--sky:#e9eef4;--sbb:#fff;--sbf:#1d1d1f;--sbo:#e8890c}
+:root[data-theme=dark]{--bg:#161617;--card:#232325;--ink:#f3f1ee;--mut:#a3a3a8;--line:#3a3a3d;--soft:#2c2c2f;--or2:#f0922a;--sky:#2a2d33;--sbb:#1e1f22;--sbf:#fff;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Avenir,"Avenir Next","Nunito Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:"Adobe Garamond Pro","EB Garamond",Georgia,serif;font-weight:600;text-wrap:balance}
+.sb{position:sticky;top:0;z-index:60;background:var(--sbb);color:var(--sbf);border-bottom:3px solid var(--sbo);box-shadow:0 1px 10px rgba(0,0,0,.10);margin:0 calc(-1*max(16px,env(safe-area-inset-right,0px))) 14px calc(-1*max(16px,env(safe-area-inset-left,0px)));padding-top:env(safe-area-inset-top,0px)}
+.sbin{max-width:1360px;margin:0 auto;display:flex;align-items:center;gap:14px;min-height:56px;padding:6px 16px}
+.sbl{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--sbf);font-weight:800;font-size:16px}.sbl img{height:32px;width:auto}
+:root[data-theme=dark] .sbl img{background:#fff;padding:2px 6px;border-radius:4px}.sbsp{flex:1}
+main{max-width:980px;margin:0 auto;padding-block:8px 48px}
+h1{font-size:38px;text-align:center;margin:10px 0 6px}.sub{text-align:center;color:var(--mut);max-width:640px;margin:0 auto 22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px;min-width:0}
+.card h2{margin:0 0 10px;font-size:24px}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px 18px;margin-bottom:12px}
+.ctl label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14px}
+.ctl input[type=number],.ctl select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-height:40px}
+.ctl input[type=range]{width:100%;accent-color:var(--or);height:22px}
+.val{font-weight:800;color:var(--or2)}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:12px 0}
+.out div{background:var(--soft);border-radius:10px;padding:10px 12px}.out b{display:block;font:600 28px "EB Garamond",Georgia,serif;line-height:1.1}.out span{font-size:13px;color:var(--mut)}
+svg{width:100%;height:auto;display:block;background:var(--sky);border-radius:10px}
+svg text{font:600 12px Avenir,"Nunito Sans",system-ui,sans-serif;fill:var(--ink)}
+.msg{margin:10px 0 0;padding:10px 12px;border-left:4px solid var(--or);background:var(--soft);border-radius:0 8px 8px 0;font-size:15px}
+.msg.bad{border-color:var(--bad)}.msg.ok{border-color:var(--ok)}
+ul.k{margin:0;padding-left:20px}ul.k li{margin:4px 0}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+details{border-top:1px solid var(--line);padding:8px 0}summary{cursor:pointer;font-weight:700}
+.tabsx{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.tabx{font:700 14px inherit;padding:8px 16px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:40px}.tabx[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#1a1100}
+.back{display:inline-block;margin:0 0 6px;color:var(--or2);font-weight:700;text-decoration:none}
+</style></head><body>
+<div class="sb"></div>
+<main><a class="back" href="../../hub/resources/">&larr; All resources</a>
+<h1>Flashcards</h1><p class="sub">Study the questions you miss most. Cards you miss come back sooner. Progress stays in this browser.</p>
+<style>
+.tabsx{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.tabx{font:700 14px inherit;padding:8px 16px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:40px}.tabx[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#1a1100}
+.btn{font:700 14px inherit;padding:9px 18px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:40px}.btn.p{background:var(--or);border-color:var(--or);color:#1a1100}.btn:hover{box-shadow:0 0 0 2px var(--or)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.chip{display:inline-block;font-weight:800;border-radius:999px;padding:3px 14px;color:#fff}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}.tbl td,.tbl th{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.tbl th{width:34%;color:var(--mut);font-weight:700}
+textarea.mono,input.mono{width:100%;font:600 15px ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start}
+</style><style>
+.q{font:600 20px/1.35 "EB Garamond",Georgia,serif;margin:6px 0 12px}
+.opt{display:block;width:100%;text-align:left;font:600 15px inherit;padding:11px 14px;margin:7px 0;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer;min-height:44px}
+.opt:hover{border-color:var(--or)}.opt.ok{background:#2e9e5b22;border-color:var(--ok)}.opt.no{background:#c9524a22;border-color:var(--bad)}
+.fc{min-height:210px;display:flex;flex-direction:column;justify-content:center;border:1px dashed var(--line);border-radius:14px;padding:18px;background:var(--soft)}
+.tag{display:inline-block;font:800 12px inherit;letter-spacing:.06em;text-transform:uppercase;color:var(--or2);margin-bottom:6px}
+.bar{height:16px;border-radius:8px;background:var(--soft);overflow:hidden}.bar i{display:block;height:100%;background:var(--or)}
+.stat{display:flex;gap:10px;align-items:center;margin:8px 0}.stat b{min-width:120px}.stat .bar{flex:1}.stat span{min-width:84px;text-align:right;font-size:13px;color:var(--mut)}
+.good{background:var(--ok)!important}.warn{background:var(--bad)!important}
+label.ck{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}label.ck input{margin-top:4px;width:20px;height:20px;accent-color:var(--or)}
+.msg:empty{display:none}
+main a:not(.btn):not(.back):not(.card){color:var(--or2)}
+.bmk{opacity:.92}
+@media print{.sb,.back,.btn,.noprint,footer{display:none!important}body{background:#fff;color:#000}.card{border:1px solid #999;break-inside:avoid}}
+</style><div class="card"><div class="ctl"><label>Topic<select id="tp"></select></label><label>Deck<select id="dk"><option value="all">All cards (smart order)</option><option value="missed">Only cards I have missed</option></select></label></div>
+<div class="fc"><span class="tag" id="ct"></span><div class="q" id="cq">Loading</div><div id="ca" hidden></div></div>
+<div class="row"><button class="btn p" id="show" type="button">Show answer</button><button class="btn" id="miss" type="button" hidden>I missed it</button><button class="btn p" id="got" type="button" hidden>I knew it</button><span class="note" id="cnt"></span></div></div>
+<div class="card"><h2>How the Deck Works</h2><ul class="k"><li>Every card has a box from 1 to 5. Cards you miss drop to box 1 and show up often.</li><li>Cards you know move up and appear less. Box 5 cards are nearly mastered.</li><li>Your results feed the <a href="../weak-areas/">Weak-Area Dashboard</a>.</li></ul></div>
+<script src="../progress.js"></script><script src="../bank.js"></script><script>(function(){var $=function(i){return document.getElementById(i)},B=window.AGQ,cur=null,topics=['All topics'];
+B.forEach(function(q){if(topics.indexOf(q.t)<0)topics.push(q.t)});
+topics.forEach(function(t){var o=document.createElement('option');o.value=t;o.textContent=t;$('tp').appendChild(o)});
+var h=decodeURIComponent((location.hash||'').slice(1));if(h==='missed')$('dk').value='missed';else if(topics.indexOf(h)>0)$('tp').value=h;
+function pool(){var t=$('tp').value,m=$('dk').value==='missed',p=AGP.get(),a=B.filter(function(q){return(t==='All topics'||q.t===t)&&(!m||p.missed[q.id])});return a}
+function next(){var a=pool();$('ca').hidden=true;$('show').hidden=false;$('miss').hidden=$('got').hidden=true;
+ if(!a.length){cur=null;$('ct').textContent='';$('cq').textContent=$('dk').value==='missed'?'No missed cards. Nice work.':'No cards.';$('show').hidden=true;$('cnt').textContent='';return}
+ var w=a.map(function(q){return 6-AGP.box(q.id)}),s=w.reduce(function(x,y){return x+y},0),r=Math.random()*s,i=0;while(r>w[i]){r-=w[i];i++}
+ if(a.length>1&&cur&&a[i].id===cur.id)i=(i+1)%a.length;cur=a[i];$('ct').textContent=cur.t+' \u00b7 box '+AGP.box(cur.id);$('cq').textContent=cur.q;$('cnt').textContent=a.length+' cards in this deck'}
+$('show').onclick=function(){if(!cur)return;$('ca').hidden=false;$('ca').innerHTML='<p><b></b></p><p class="note"></p>';$('ca').querySelector('b').textContent=cur.c;$('ca').querySelector('.note').textContent=cur.y;$('show').hidden=true;$('miss').hidden=$('got').hidden=false};
+$('got').onclick=function(){AGP.rec(cur.id,cur.t,true);AGP.setBox(cur.id,AGP.box(cur.id)+1);next()};
+$('miss').onclick=function(){AGP.rec(cur.id,cur.t,false);AGP.setBox(cur.id,1);next()};
+$('tp').onchange=$('dk').onchange=next;next()})();</script></main><script src="../../site.js" data-root="../../"></script></body></html>

@@ -1,0 +1,96 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Preflight Weather Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Nunito+Sans:wght@400;600;700;800&display=swap">
+<link rel="icon" href="../../hub/favicon.ico?v=2" sizes="any">
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("aeroguard-aom-theme")||"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<style>
+:root{--bg:#f2f2f3;--card:#fff;--ink:#1c1c1e;--mut:#5b5b60;--line:#dcdcdf;--or:#ee9232;--or2:#b9650a;--soft:#f1f1f3;--ok:#2e9e5b;--bad:#c9524a;--sky:#e9eef4;--sbb:#fff;--sbf:#1d1d1f;--sbo:#e8890c}
+:root[data-theme=dark]{--bg:#161617;--card:#232325;--ink:#f3f1ee;--mut:#a3a3a8;--line:#3a3a3d;--soft:#2c2c2f;--or2:#f0922a;--sky:#2a2d33;--sbb:#1e1f22;--sbf:#fff;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Avenir,"Avenir Next","Nunito Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:"Adobe Garamond Pro","EB Garamond",Georgia,serif;font-weight:600;text-wrap:balance}
+.sb{position:sticky;top:0;z-index:60;background:var(--sbb);color:var(--sbf);border-bottom:3px solid var(--sbo);box-shadow:0 1px 10px rgba(0,0,0,.10);margin:0 calc(-1*max(16px,env(safe-area-inset-right,0px))) 14px calc(-1*max(16px,env(safe-area-inset-left,0px)));padding-top:env(safe-area-inset-top,0px)}
+.sbin{max-width:1360px;margin:0 auto;display:flex;align-items:center;gap:14px;min-height:56px;padding:6px 16px}
+.sbl{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--sbf);font-weight:800;font-size:16px}.sbl img{height:32px;width:auto}
+:root[data-theme=dark] .sbl img{background:#fff;padding:2px 6px;border-radius:4px}.sbsp{flex:1}
+main{max-width:980px;margin:0 auto;padding-block:8px 48px}
+h1{font-size:38px;text-align:center;margin:10px 0 6px}.sub{text-align:center;color:var(--mut);max-width:640px;margin:0 auto 22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px;min-width:0}
+.card h2{margin:0 0 10px;font-size:24px}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px 18px;margin-bottom:12px}
+.ctl label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14px}
+.ctl input[type=number],.ctl select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-height:40px}
+.ctl input[type=range]{width:100%;accent-color:var(--or);height:22px}
+.val{font-weight:800;color:var(--or2)}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:12px 0}
+.out div{background:var(--soft);border-radius:10px;padding:10px 12px}.out b{display:block;font:600 28px "EB Garamond",Georgia,serif;line-height:1.1}.out span{font-size:13px;color:var(--mut)}
+svg{width:100%;height:auto;display:block;background:var(--sky);border-radius:10px}
+svg text{font:600 12px Avenir,"Nunito Sans",system-ui,sans-serif;fill:var(--ink)}
+.msg{margin:10px 0 0;padding:10px 12px;border-left:4px solid var(--or);background:var(--soft);border-radius:0 8px 8px 0;font-size:15px}
+.msg.bad{border-color:var(--bad)}.msg.ok{border-color:var(--ok)}
+ul.k{margin:0;padding-left:20px}ul.k li{margin:4px 0}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+details{border-top:1px solid var(--line);padding:8px 0}summary{cursor:pointer;font-weight:700}
+.tabsx{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.tabx{font:700 14px inherit;padding:8px 16px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:40px}.tabx[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#1a1100}
+.back{display:inline-block;margin:0 0 6px;color:var(--or2);font-weight:700;text-decoration:none}
+</style></head><body>
+<div class="sb"></div>
+<main><a class="back" href="../../hub/resources/">&larr; All resources</a>
+<h1>Preflight Weather Practice</h1><p class="sub">Decode a random METAR, find the flight category and crosswind, then make the go or no-go call.</p>
+<style>
+.tabsx{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.tabx{font:700 14px inherit;padding:8px 16px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:40px}.tabx[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#1a1100}
+.btn{font:700 14px inherit;padding:9px 18px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:40px}.btn.p{background:var(--or);border-color:var(--or);color:#1a1100}.btn:hover{box-shadow:0 0 0 2px var(--or)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.chip{display:inline-block;font-weight:800;border-radius:999px;padding:3px 14px;color:#fff}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}.tbl td,.tbl th{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.tbl th{width:34%;color:var(--mut);font-weight:700}
+textarea.mono,input.mono{width:100%;font:600 15px ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start}
+</style><style>
+.q{font:600 20px/1.35 "EB Garamond",Georgia,serif;margin:6px 0 12px}
+.opt{display:block;width:100%;text-align:left;font:600 15px inherit;padding:11px 14px;margin:7px 0;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer;min-height:44px}
+.opt:hover{border-color:var(--or)}.opt.ok{background:#2e9e5b22;border-color:var(--ok)}.opt.no{background:#c9524a22;border-color:var(--bad)}
+.fc{min-height:210px;display:flex;flex-direction:column;justify-content:center;border:1px dashed var(--line);border-radius:14px;padding:18px;background:var(--soft)}
+.tag{display:inline-block;font:800 12px inherit;letter-spacing:.06em;text-transform:uppercase;color:var(--or2);margin-bottom:6px}
+.bar{height:16px;border-radius:8px;background:var(--soft);overflow:hidden}.bar i{display:block;height:100%;background:var(--or)}
+.stat{display:flex;gap:10px;align-items:center;margin:8px 0}.stat b{min-width:120px}.stat .bar{flex:1}.stat span{min-width:84px;text-align:right;font-size:13px;color:var(--mut)}
+.good{background:var(--ok)!important}.warn{background:var(--bad)!important}
+label.ck{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}label.ck input{margin-top:4px;width:20px;height:20px;accent-color:var(--or)}
+.msg:empty{display:none}
+main a:not(.btn):not(.back):not(.card){color:var(--or2)}
+.bmk{opacity:.92}
+@media print{.sb,.back,.btn,.noprint,footer{display:none!important}body{background:#fff;color:#000}.card{border:1px solid #999;break-inside:avoid}}
+</style><div class="card"><div class="row"><span class="tag" id="wn"></span><span class="chip" style="background:var(--or2)" id="ws">0 correct</span><button class="btn" id="wnew" type="button">New weather</button></div>
+<p class="mono" id="wm" style="font:700 17px ui-monospace,Menlo,Consolas,monospace;padding:12px;background:var(--soft);border-radius:10px;word-break:break-word"></p>
+<p class="note" id="wr"></p>
+<div id="w1"><div class="q">1. What is the flight category?</div><div class="row" id="wc"></div></div>
+<div id="w2" hidden><div class="q" id="w2q"></div><div class="row"><input class="mono" id="wx" type="number" step="any" style="max-width:160px" aria-label="Crosswind in knots"><span>kt</span><button class="btn p" id="wxb" type="button">Check</button></div></div>
+<div id="w3" hidden><div class="q">3. With these personal minimums, do you go?</div><p class="note" id="wmin"></p><div class="row"><button class="btn p" id="wg" type="button">Go</button><button class="btn" id="wnog" type="button">No-go</button></div></div>
+<div class="msg" id="wmsg"></div><div class="row"><button class="btn p" id="wnx" type="button" hidden>Next weather</button></div></div>
+<div class="card"><h2>Category Cheat Sheet</h2><table class="tbl"><tr><th>VFR</th><td>Ceiling above 3,000 ft and visibility more than 5 SM</td></tr><tr><th>MVFR</th><td>Ceiling 1,000 to 3,000 and/or visibility 3 to 5 SM</td></tr><tr><th>IFR</th><td>Ceiling 500 to below 1,000 and/or visibility 1 to below 3 SM</td></tr><tr><th>LIFR</th><td>Ceiling below 500 and/or visibility below 1 SM</td></tr></table><p class="note">Ceiling is the lowest broken or overcast layer. The worse of ceiling and visibility sets the category.</p></div>
+<script src="../progress.js"></script><script>(function(){var $=function(i){return document.getElementById(i)},R=Math.PI/180,m,n=0,sc=0,step;
+function ri(a,b,s){s=s||1;return a+s*Math.floor(Math.random()*((b-a)/s+1))}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+var MIN={ceil:3000,vis:5,xw:12,gust:25};
+function gen(){var good=Math.random();var rw=ri(1,36),wd=ri(0,350,10),ws=ri(3,22),g=Math.random()<.35?ws+ri(5,12):0,vis,ceil,cl=[],wx='';
+ var kind=pick(['vfr','vfr','mvfr','ifr','lifr']);
+ if(kind==='vfr'){vis=pick([10,10,7,6]);ceil=pick([0,0,4500,5000,8000]);}
+ if(kind==='mvfr'){vis=pick([3,4,5]);ceil=pick([1500,2000,2500]);}
+ if(kind==='ifr'){vis=pick([1,2,2.5]);ceil=pick([600,800,900]);}
+ if(kind==='lifr'){vis=pick([.5,.75,.25]);ceil=pick([100,200,300]);}
+ if(vis<=3)wx=pick(['BR','-RA','RA','FG']);if(vis<=.75)wx='FG';
+ if(!ceil){cl=[['FEW',ri(40,70,10)*100]];if(Math.random()<.5)cl.push(['SCT',ri(80,120,10)*100])}
+ else{if(Math.random()<.6)cl.push(['SCT',Math.max(100,ceil-ri(5,10)*100)]);cl.push([pick(['BKN','OVC']),ceil])}
+ var T=ri(8,30),D=T-ri(1,12);if(vis<=3)D=T-ri(0,2);
+ var wdir=wd===0?360:wd,wstr=(ws<3?'VRB0'+ws:('00'+wdir).slice(-3)+('0'+ws).slice(-2))+(g?'G'+g:'')+'KT';
+ var vs=vis===.25?'1/4':vis===.5?'1/2':vis===.75?'3/4':vis===2.5?'2 1/2':String(vis);
+ var cs=cl.map(function(c){return c[0]+('00'+Math.round(c[1]/100)).slice(-3)}).join(' ');
+ var raw='K'+pick(['ABC','XYZ','GTU','SAM'])+' '+('0'+ri(1,28)).slice(-2)+('0'+ri(0,23)).slice(-2)+'53Z '+wstr+' '+vs+'SM '+(wx?wx+' ':'')+(cs||'CLR')+' '+('0'+T).slice(-2)+'/'+('0'+Math.max(D,0)).slice(-2)+' A'+(2980+ri(0,40))+' RMK AO2';
+ var bk=cl.filter(function(c){return c[0]==='BKN'||c[0]==='OVC'}).map(function(c){return c[1]});var cg=bk.length?Math.min.apply(null,bk):99999;
+ var cat=(vis<1||cg<500)?'LIFR':(vis<3||cg<1000)?'IFR':(vis<=5||cg<=3000)?'MVFR':'VFR';
+ var ang=Math.abs(((wd-rw*10+540)%360)-180),xw=Math.abs((g||ws)*Math.sin(ang*R)),xs=Math.abs(ws*Math.sin(ang*R));
+ return{raw:raw,rw:rw,wd:wd,ws:ws,g:g,vis:vis,cg:cg,cat:cat,xw:xs,xwg:xw,ang:ang,vrb:ws<3}}
+function go(){var r=[];if(m.cg<MIN.ceil)r.push('ceiling '+(m.cg>=99999?'':m.cg)+' ft is below your '+MIN.ceil+' ft minimum');if(m.vis<MIN.vis)r.push('visibility '+m.vis+' SM is below your '+MIN.vis+' SM minimum');if(m.xwg>MIN.xw)r.push('crosswind '+Math.round(m.xwg)+' kt (with gusts) exceeds your '+MIN.xw+' kt limit');if(m.g&&m.g>MIN.gust)r.push('gusts to '+m.g+' kt exceed '+MIN.gust+' kt');return r}
+function newW(){m=gen();step=1;n++;$('wn').textContent='Weather '+n;$('wm').textContent=m.raw;$('wr').textContent='Runway in use: '+m.rw+'. Winds are given in degrees from.';$('w1').hidden=false;$('w2').hidden=$('w3').hidden=true;$('wmsg').textContent='';$('wmsg').className='msg';$('wnx').hidden=true;$('wx').value='';
+ $('wc').innerHTML='';['VFR','MVFR','IFR','LIFR'].forEach(function(c){var b=document.createElement('button');b.type='button';b.className='btn';b.textContent=c;b.onclick=function(){var ok=c===m.cat;AGP.rec(null,'Weather',ok);if(ok)sc++;$('ws').textContent=sc+' correct';$('wmsg').className='msg '+(ok?'ok':'bad');$('wmsg').textContent=(ok?'Correct. ':'Not quite. ')+'This is '+m.cat+' (ceiling '+(m.cg>=99999?'none':m.cg+' ft')+', visibility '+m.vis+' SM).';$('w1').hidden=true;$('w2').hidden=false;$('w2q').textContent='2. What is the crosswind component for runway '+m.rw+' (sustained wind, not gusts)?'};$('wc').appendChild(b)})}
+$('wxb').onclick=function(){var v=parseFloat($('wx').value);if(isNaN(v))return;var ok=Math.abs(v-m.xw)<=1.5;AGP.rec(null,'Weather',ok);if(ok)sc++;$('ws').textContent=sc+' correct';$('wmsg').className='msg '+(ok?'ok':'bad');$('wmsg').textContent=(ok?'Correct. ':'Not quite. ')+'Angle off the runway is '+Math.round(m.ang)+'\u00b0. Crosswind = '+m.ws+' x sin('+Math.round(m.ang)+'\u00b0) = '+m.xw.toFixed(1)+' kt'+(m.vrb?' (variable winds, treat as the full speed).':'.');$('w2').hidden=true;$('w3').hidden=false;$('wmin').textContent='Your minimums: ceiling '+MIN.ceil+' ft, visibility '+MIN.vis+' SM, crosswind '+MIN.xw+' kt, gusts '+MIN.gust+' kt.'};
+function dec(g){var r=go(),ok=g===!r.length;AGP.rec(null,'Weather',ok);if(ok)sc++;$('ws').textContent=sc+' correct';$('wmsg').className='msg '+(ok?'ok':'bad');$('wmsg').textContent=(ok?'Good call. ':'Reconsider. ')+(r.length?'No-go: '+r.join('; ')+'.':'Go: every item is within your minimums.');$('w3').hidden=true;$('wnx').hidden=false}
+$('wg').onclick=function(){dec(true)};$('wnog').onclick=function(){dec(false)};$('wnx').onclick=newW;$('wnew').onclick=newW;newW()})();</script></main><script src="../../site.js" data-root="../../"></script></body></html>

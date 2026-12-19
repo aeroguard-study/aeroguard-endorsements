@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Flight Computer Drills</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Nunito+Sans:wght@400;600;700;800&display=swap">
+<link rel="icon" href="../../hub/favicon.ico?v=2" sizes="any">
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("aeroguard-aom-theme")||"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<style>
+:root{--bg:#f2f2f3;--card:#fff;--ink:#1c1c1e;--mut:#5b5b60;--line:#dcdcdf;--or:#ee9232;--or2:#b9650a;--soft:#f1f1f3;--ok:#2e9e5b;--bad:#c9524a;--sky:#e9eef4;--sbb:#fff;--sbf:#1d1d1f;--sbo:#e8890c}
+:root[data-theme=dark]{--bg:#161617;--card:#232325;--ink:#f3f1ee;--mut:#a3a3a8;--line:#3a3a3d;--soft:#2c2c2f;--or2:#f0922a;--sky:#2a2d33;--sbb:#1e1f22;--sbf:#fff;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Avenir,"Avenir Next","Nunito Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:"Adobe Garamond Pro","EB Garamond",Georgia,serif;font-weight:600;text-wrap:balance}
+.sb{position:sticky;top:0;z-index:60;background:var(--sbb);color:var(--sbf);border-bottom:3px solid var(--sbo);box-shadow:0 1px 10px rgba(0,0,0,.10);margin:0 calc(-1*max(16px,env(safe-area-inset-right,0px))) 14px calc(-1*max(16px,env(safe-area-inset-left,0px)));padding-top:env(safe-area-inset-top,0px)}
+.sbin{max-width:1360px;margin:0 auto;display:flex;align-items:center;gap:14px;min-height:56px;padding:6px 16px}
+.sbl{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--sbf);font-weight:800;font-size:16px}.sbl img{height:32px;width:auto}
+:root[data-theme=dark] .sbl img{background:#fff;padding:2px 6px;border-radius:4px}.sbsp{flex:1}
+main{max-width:980px;margin:0 auto;padding-block:8px 48px}
+h1{font-size:38px;text-align:center;margin:10px 0 6px}.sub{text-align:center;color:var(--mut);max-width:640px;margin:0 auto 22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px;min-width:0}
+.card h2{margin:0 0 10px;font-size:24px}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px 18px;margin-bottom:12px}
+.ctl label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14px}
+.ctl input[type=number],.ctl select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-height:40px}
+.ctl input[type=range]{width:100%;accent-color:var(--or);height:22px}
+.val{font-weight:800;color:var(--or2)}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:12px 0}
+.out div{background:var(--soft);border-radius:10px;padding:10px 12px}.out b{display:block;font:600 28px "EB Garamond",Georgia,serif;line-height:1.1}.out span{font-size:13px;color:var(--mut)}
+svg{width:100%;height:auto;display:block;background:var(--sky);border-radius:10px}
+svg text{font:600 12px Avenir,"Nunito Sans",system-ui,sans-serif;fill:var(--ink)}
+.msg{margin:10px 0 0;padding:10px 12px;border-left:4px solid var(--or);background:var(--soft);border-radius:0 8px 8px 0;font-size:15px}
+.msg.bad{border-color:var(--bad)}.msg.ok{border-color:var(--ok)}
+ul.k{margin:0;padding-left:20px}ul.k li{margin:4px 0}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+details{border-top:1px solid var(--line);padding:8px 0}summary{cursor:pointer;font-weight:700}
+.tabsx{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.tabx{font:700 14px inherit;padding:8px 16px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:40px}.tabx[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#1a1100}
+.back{display:inline-block;margin:0 0 6px;color:var(--or2);font-weight:700;text-decoration:none}
+</style></head><body>
+<div class="sb"></div>
+<main><a class="back" href="../../hub/resources/">&larr; All resources</a>
+<h1>Flight Computer Drills</h1><p class="sub">Ten quick checkride-style math problems. Type your answer and check it. Scores feed your dashboard.</p>
+<style>
+.tabsx{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.tabx{font:700 14px inherit;padding:8px 16px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:40px}.tabx[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#1a1100}
+.btn{font:700 14px inherit;padding:9px 18px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:40px}.btn.p{background:var(--or);border-color:var(--or);color:#1a1100}.btn:hover{box-shadow:0 0 0 2px var(--or)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.chip{display:inline-block;font-weight:800;border-radius:999px;padding:3px 14px;color:#fff}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}.tbl td,.tbl th{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.tbl th{width:34%;color:var(--mut);font-weight:700}
+textarea.mono,input.mono{width:100%;font:600 15px ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start}
+</style><style>
+.q{font:600 20px/1.35 "EB Garamond",Georgia,serif;margin:6px 0 12px}
+.opt{display:block;width:100%;text-align:left;font:600 15px inherit;padding:11px 14px;margin:7px 0;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer;min-height:44px}
+.opt:hover{border-color:var(--or)}.opt.ok{background:#2e9e5b22;border-color:var(--ok)}.opt.no{background:#c9524a22;border-color:var(--bad)}
+.fc{min-height:210px;display:flex;flex-direction:column;justify-content:center;border:1px dashed var(--line);border-radius:14px;padding:18px;background:var(--soft)}
+.tag{display:inline-block;font:800 12px inherit;letter-spacing:.06em;text-transform:uppercase;color:var(--or2);margin-bottom:6px}
+.bar{height:16px;border-radius:8px;background:var(--soft);overflow:hidden}.bar i{display:block;height:100%;background:var(--or)}
+.stat{display:flex;gap:10px;align-items:center;margin:8px 0}.stat b{min-width:120px}.stat .bar{flex:1}.stat span{min-width:84px;text-align:right;font-size:13px;color:var(--mut)}
+.good{background:var(--ok)!important}.warn{background:var(--bad)!important}
+label.ck{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}label.ck input{margin-top:4px;width:20px;height:20px;accent-color:var(--or)}
+.msg:empty{display:none}
+main a:not(.btn):not(.back):not(.card){color:var(--or2)}
+.bmk{opacity:.92}
+@media print{.sb,.back,.btn,.noprint,footer{display:none!important}body{background:#fff;color:#000}.card{border:1px solid #999;break-inside:avoid}}
+</style><div class="card"><div class="row"><span class="tag" id="dn"></span><span class="chip" style="background:var(--or2)" id="dsc">0 correct</span><span class="note" id="tm"></span></div>
+<div class="q" id="dq"></div><div class="row"><input class="mono" id="da" type="number" step="any" inputmode="decimal" style="max-width:200px" aria-label="Your answer"><span id="du"></span><button class="btn p" id="chk" type="button">Check</button><button class="btn" id="nx" type="button" hidden>Next</button></div><div class="msg" id="dm"></div></div>
+<div class="card"><h2>Shortcuts to Know</h2><ul class="k"><li><b>60 kt = 1 NM per minute.</b> Groundspeed divided by 60 gives NM per minute.</li><li><b>3 to 1 descent:</b> altitude to lose in thousands, times 3, gives the NM to start down for a 3 degree path.</li><li><b>Density altitude</b> is about pressure altitude + 120 x (OAT - ISA temperature in C).</li><li>Crosswind: sine of the angle off the runway, times wind speed. Rule of thumb: 30 degrees is half, 45 is 70%, 60 is 90%.</li></ul></div>
+<script src="../progress.js"></script><script>(function(){var $=function(i){return document.getElementById(i)},R=Math.PI/180,n=0,sc=0,cur,t0;
+function ri(a,b,s){s=s||1;return a+s*Math.floor(Math.random()*((b-a)/s+1))}
+var G=[
+function(){var g=ri(90,160,10),d=ri(20,120,5);return{q:'Groundspeed is '+g+' kt. How many minutes to fly '+d+' NM?',u:'min',a:d/g*60,tol:.7,w:'Time = distance / speed x 60 = '+(d/g*60).toFixed(1)+' min.'}},
+function(){var g=ri(80,150,10),t=ri(10,50,5);return{q:'Groundspeed is '+g+' kt. How far will you fly in '+t+' minutes?',u:'NM',a:g*t/60,tol:1,w:'Distance = speed x time / 60 = '+(g*t/60).toFixed(1)+' NM.'}},
+function(){var f=ri(8,12),t=ri(60,240,15);return{q:'Fuel flow is '+f+' gal/hr. How many gallons for '+t+' minutes?',u:'gal',a:f*t/60,tol:.4,w:'Fuel = flow x time / 60 = '+(f*t/60).toFixed(1)+' gal.'}},
+function(){var u=ri(30,48,2),f=ri(8,12);return{q:'You have '+u+' gallons usable and burn '+f+' gal/hr. How many hours of endurance? (one decimal)',u:'hr',a:u/f,tol:.1,w:'Endurance = fuel / flow = '+(u/f).toFixed(2)+' hr.'}},
+function(){var rw=ri(5,32),wd=ri(0,350,10),ws=ri(8,25),ang=Math.abs(((wd-rw*10+540)%360)-180);var x=Math.abs(ws*Math.sin(ang*R));return{q:'Runway '+rw+', wind '+('00'+wd).slice(-3)+' at '+ws+' kt. What is the crosswind component?',u:'kt',a:x,tol:1.5,w:'Angle off the runway is '+ang+'\u00b0. Crosswind = '+ws+' x sin('+ang+'\u00b0) = '+x.toFixed(1)+' kt.'}},
+function(){var rw=ri(5,32),wd=ri(0,350,10),ws=ri(8,25),ang=Math.abs(((wd-rw*10+540)%360)-180);var x=ws*Math.cos(ang*R);return{q:'Runway '+rw+', wind '+('00'+wd).slice(-3)+' at '+ws+' kt. What is the headwind component? (negative if tailwind)',u:'kt',a:x,tol:1.5,w:'Angle off the runway is '+ang+'\u00b0. Headwind = '+ws+' x cos('+ang+'\u00b0) = '+x.toFixed(1)+' kt.'}},
+function(){var tc=ri(10,350,10),v=ri(1,14),e=Math.random()<.5;return{q:'True course '+tc+'\u00b0. Variation is '+v+'\u00b0 '+(e?'East':'West')+'. What is the magnetic course?',u:'\u00b0',a:(tc+(e?-v:v)+360)%360,tol:.5,w:'East is least, west is best: magnetic = true '+(e?'-':'+')+' '+v+' = '+((tc+(e?-v:v)+360)%360)+'\u00b0.'}},
+function(){var a=ri(3,10);return{q:'You need to descend '+a*1000+' ft on a 3\u00b0 path. How many NM before the airport should you start down? (3 x thousands)',u:'NM',a:a*3,tol:.5,w:'Altitude to lose in thousands x 3 = '+a*3+' NM.'}},
+function(){var pa=ri(1000,6000,500),oat=ri(10,38,2),isa=15-2*pa/1000;var d=pa+120*(oat-isa);return{q:'Pressure altitude '+pa+' ft and OAT '+oat+'\u00b0C. Estimate the density altitude (ft).',u:'ft',a:d,tol:150,w:'ISA at '+pa+' ft is '+isa.toFixed(0)+'\u00b0C. DA \u2248 '+pa+' + 120 x ('+oat+' - '+isa.toFixed(0)+') = '+Math.round(d)+' ft.'}},
+function(){var d=ri(60,240,10),g=ri(90,130,10),f=ri(8,12);var a=d/g*f;return{q:'Trip is '+d+' NM at '+g+' kt groundspeed with a fuel flow of '+f+' gal/hr. How many gallons will you burn?',u:'gal',a:a,tol:.6,w:'Time = '+(d/g).toFixed(2)+' hr; fuel = '+(d/g).toFixed(2)+' x '+f+' = '+a.toFixed(1)+' gal.'}}
+];
+function ask(){if(n>=10){$('dq').textContent='Done! You got '+sc+' of 10.';$('da').hidden=$('chk').hidden=$('du').hidden=true;$('nx').hidden=false;$('nx').textContent='Try again';$('dm').textContent='';$('dn').textContent='';$('tm').textContent='';return}
+ cur=G[Math.floor(Math.random()*G.length)]();n++;$('dn').textContent='Problem '+n+' of 10';$('dq').textContent=cur.q;$('du').textContent=cur.u;$('da').value='';$('da').hidden=$('chk').hidden=$('du').hidden=false;$('nx').hidden=true;$('dm').textContent='';$('dm').className='msg';$('da').focus();t0=Date.now()}
+function check(){var v=parseFloat($('da').value);if(isNaN(v))return;var ok=Math.abs(v-cur.a)<=cur.tol;if(ok)sc++;AGP.rec(null,'Flight computer',ok);$('dm').className='msg '+(ok?'ok':'bad');$('dm').textContent=(ok?'Correct. ':'Not quite. ')+cur.w;$('dsc').textContent=sc+' correct';$('tm').textContent=Math.round((Date.now()-t0)/1000)+' s';$('chk').hidden=true;$('nx').hidden=false;$('nx').textContent=n>=10?'See score':'Next'}
+$('chk').onclick=check;$('da').onkeydown=function(e){if(e.key==='Enter'){if(!$('chk').hidden)check()}};$('nx').onclick=function(){if(n>=10&&$('nx').textContent==='Try again'){n=0;sc=0;$('dsc').textContent='0 correct'}ask()};ask()})();</script></main><script src="../../site.js" data-root="../../"></script></body></html>

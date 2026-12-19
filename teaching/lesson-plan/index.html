@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Lesson Plan Generator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Nunito+Sans:wght@400;600;700;800&display=swap">
+<link rel="icon" href="../../hub/favicon.ico?v=2" sizes="any">
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("aeroguard-aom-theme")||"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<style>
+:root{--bg:#f2f2f3;--card:#fff;--ink:#1c1c1e;--mut:#5b5b60;--line:#dcdcdf;--or:#ee9232;--or2:#b9650a;--soft:#f1f1f3;--ok:#2e9e5b;--bad:#c9524a;--sky:#e9eef4;--sbb:#fff;--sbf:#1d1d1f;--sbo:#e8890c}
+:root[data-theme=dark]{--bg:#161617;--card:#232325;--ink:#f3f1ee;--mut:#a3a3a8;--line:#3a3a3d;--soft:#2c2c2f;--or2:#f0922a;--sky:#2a2d33;--sbb:#1e1f22;--sbf:#fff;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Avenir,"Avenir Next","Nunito Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:"Adobe Garamond Pro","EB Garamond",Georgia,serif;font-weight:600;text-wrap:balance}
+.sb{position:sticky;top:0;z-index:60;background:var(--sbb);color:var(--sbf);border-bottom:3px solid var(--sbo);box-shadow:0 1px 10px rgba(0,0,0,.10);margin:0 calc(-1*max(16px,env(safe-area-inset-right,0px))) 14px calc(-1*max(16px,env(safe-area-inset-left,0px)));padding-top:env(safe-area-inset-top,0px)}
+.sbin{max-width:1360px;margin:0 auto;display:flex;align-items:center;gap:14px;min-height:56px;padding:6px 16px}
+.sbl{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--sbf);font-weight:800;font-size:16px}.sbl img{height:32px;width:auto}
+:root[data-theme=dark] .sbl img{background:#fff;padding:2px 6px;border-radius:4px}.sbsp{flex:1}
+main{max-width:980px;margin:0 auto;padding-block:8px 48px}
+h1{font-size:38px;text-align:center;margin:10px 0 6px}.sub{text-align:center;color:var(--mut);max-width:640px;margin:0 auto 22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px;min-width:0}
+.card h2{margin:0 0 10px;font-size:24px}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px 18px;margin-bottom:12px}
+.ctl label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14px}
+.ctl input[type=number],.ctl select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-height:40px}
+.ctl input[type=range]{width:100%;accent-color:var(--or);height:22px}
+.val{font-weight:800;color:var(--or2)}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:12px 0}
+.out div{background:var(--soft);border-radius:10px;padding:10px 12px}.out b{display:block;font:600 28px "EB Garamond",Georgia,serif;line-height:1.1}.out span{font-size:13px;color:var(--mut)}
+svg{width:100%;height:auto;display:block;background:var(--sky);border-radius:10px}
+svg text{font:600 12px Avenir,"Nunito Sans",system-ui,sans-serif;fill:var(--ink)}
+.msg{margin:10px 0 0;padding:10px 12px;border-left:4px solid var(--or);background:var(--soft);border-radius:0 8px 8px 0;font-size:15px}
+.msg.bad{border-color:var(--bad)}.msg.ok{border-color:var(--ok)}
+ul.k{margin:0;padding-left:20px}ul.k li{margin:4px 0}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+details{border-top:1px solid var(--line);padding:8px 0}summary{cursor:pointer;font-weight:700}
+.tabsx{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.tabx{font:700 14px inherit;padding:8px 16px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:40px}.tabx[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#1a1100}
+.back{display:inline-block;margin:0 0 6px;color:var(--or2);font-weight:700;text-decoration:none}
+</style></head><body>
+<div class="sb"></div>
+<main><a class="back" href="../../hub/instructors/">&larr; Instructor tools</a>
+<h1>Lesson Plan Generator</h1><p class="sub">Pick a course lesson and class length. Get a one-page plan with a time outline, teaching aids and check questions. Print it or copy it.</p>
+<style>
+.tabsx{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.tabx{font:700 14px inherit;padding:8px 16px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:40px}.tabx[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#1a1100}
+.btn{font:700 14px inherit;padding:9px 18px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:40px}.btn.p{background:var(--or);border-color:var(--or);color:#1a1100}.btn:hover{box-shadow:0 0 0 2px var(--or)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.chip{display:inline-block;font-weight:800;border-radius:999px;padding:3px 14px;color:#fff}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}.tbl td,.tbl th{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.tbl th{width:34%;color:var(--mut);font-weight:700}
+textarea.mono,input.mono{width:100%;font:600 15px ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start}
+</style><style>
+.q{font:600 20px/1.35 "EB Garamond",Georgia,serif;margin:6px 0 12px}
+.opt{display:block;width:100%;text-align:left;font:600 15px inherit;padding:11px 14px;margin:7px 0;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer;min-height:44px}
+.opt:hover{border-color:var(--or)}.opt.ok{background:#2e9e5b22;border-color:var(--ok)}.opt.no{background:#c9524a22;border-color:var(--bad)}
+.fc{min-height:210px;display:flex;flex-direction:column;justify-content:center;border:1px dashed var(--line);border-radius:14px;padding:18px;background:var(--soft)}
+.tag{display:inline-block;font:800 12px inherit;letter-spacing:.06em;text-transform:uppercase;color:var(--or2);margin-bottom:6px}
+.bar{height:16px;border-radius:8px;background:var(--soft);overflow:hidden}.bar i{display:block;height:100%;background:var(--or)}
+.stat{display:flex;gap:10px;align-items:center;margin:8px 0}.stat b{min-width:120px}.stat .bar{flex:1}.stat span{min-width:84px;text-align:right;font-size:13px;color:var(--mut)}
+.good{background:var(--ok)!important}.warn{background:var(--bad)!important}
+label.ck{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}label.ck input{margin-top:4px;width:20px;height:20px;accent-color:var(--or)}
+.msg:empty{display:none}
+main a:not(.btn):not(.back):not(.card){color:var(--or2)}
+.bmk{opacity:.92}
+@media print{.sb,.back,.btn,.noprint,footer{display:none!important}body{background:#fff;color:#000}.card{border:1px solid #999;break-inside:avoid}}
+</style><div class="card noprint"><div class="ctl"><label>Lesson<select id="ls"></select></label><label>Class length (minutes)<input id="ln" type="number" min="20" max="240" step="5" value="60"></label><label>Questions to include<input id="lq" type="number" min="0" max="10" value="4"></label></div><div class="row"><button class="btn" id="lr" type="button">New questions</button><button class="btn p" id="lp" type="button">Print</button><button class="btn" id="lc" type="button">Copy as text</button><span class="note" id="lm"></span></div></div>
+<div class="card" id="plan"></div>
+<script src="../progress.js"></script><script src="../bank.js"></script><script>var L=[["1.1", "Aircraft Systems I", "Engines, ignition, fuel, induction and oil"], ["1.2", "Aircraft Systems II", "Controls, electrical and environmental"], ["1.3", "Aircraft Systems III", "Pitot-static instruments"], ["1.4", "Aircraft Systems IV", "Gyroscopic instruments and compass"], ["2.5", "Aircraft Airworthiness", "Documents and inspections"], ["2.6", "Airport Operations", "Signs, markings and lighting"], ["2.7", "National Airspace System", "Classes, equipment and communications"], ["2.8", "Use of Aeronautical Charts", "Sectional charts"], ["3.9", "Weather Theory I", "Atmosphere, wind and clouds"], ["3.10", "Weather Theory II", "Fronts, icing and thunderstorms"], ["3.11", "Weather Products I", "Briefings, METAR and TAF"], ["3.12", "Weather Products II", "NOTAMs, advisories and PIREPs"], ["4.13", "Principles of Flight I", "Lift, drag and the four forces"], ["4.14", "Principles of Flight II", "Stability and left-turning tendencies"], ["4.15", "Principles of Flight III", "Maneuvering forces and load factor"], ["4.16", "Aircraft Performance", "Factors, charts and weight and balance"], ["5.17", "Pilot Privileges and Limitations", "Certificates and medicals"], ["5.18", "Federal Aviation Regulations", "Part 91 general operating rules"], ["5.19", "Aeronautical Decision Making", "Risk and judgment"], ["5.20", "Aeromedical Factors", "Hypoxia, illusions and fitness"], ["6.21", "Aircraft Navigation", "Pilotage, dead reckoning, VOR and GPS"], ["6.22", "Flight Planning I", "The VFR navigation log"], ["6.23", "Flight Planning II", "Completing the navigation log"]];var TOP={"1": "Systems", "2.5": "Regulations", "2.6": "Operations", "2.7": "Airspace", "2.8": "Navigation", "3": "Weather", "4.13": "Aerodynamics", "4.14": "Aerodynamics", "4.15": "Aerodynamics", "4.16": "Performance", "5.17": "Regulations", "5.18": "Regulations", "5.19": "Human factors", "5.20": "Human factors", "6": "Navigation"};var AIDS={"Systems": [["systems-explorer", "Aircraft Systems Explorer"], ["pitot-static", "Pitot-static simulator"]], "Regulations": [["flashcards", "Flashcards"], ["checkride", "Checkride readiness checklist"]], "Operations": [["airport-quiz", "Airport diagram quiz"], ["radio-sim", "Radio call practice"]], "Airspace": [["airspace", "Airspace explorer"], ["sectional-trainer", "Sectional symbol trainer"]], "Weather": [["metar", "METAR decoder"], ["preflight-wx", "Preflight weather practice"]], "Aerodynamics": [["stall-aoa", "Angle of attack and stalls"], ["crosswind", "Crosswind calculator"], ["landing-game", "Crosswind landing challenge"]], "Performance": [["density-altitude", "Density altitude explorer"], ["weight-balance", "Weight and balance practice"], ["e6b-drills", "Flight computer drills"]], "Human factors": [["oral-prep", "Oral exam prep"], ["flashcards", "Flashcards"]], "Navigation": [["e6b", "Flight computer (E6B)"], ["vor-cdi", "VOR and CDI trainer"], ["holding", "Holding entry trainer"], ["sectional-trainer", "Sectional symbol trainer"]]};(function(){var $=function(i){return document.getElementById(i)},B=window.AGQ,sel=$('ls');
+L.forEach(function(l,i){var o=document.createElement('option');o.value=i;o.textContent='Lesson '+l[0]+': '+l[1];sel.appendChild(o)});
+var h=(location.hash||'').slice(1);L.forEach(function(l,i){if(l[0]===h)sel.value=i});
+function top(id){return TOP[id]||TOP[id.split('.')[0]]||TOP[id.split('.')[0]+'.']||'Regulations'}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function build(){var l=L[+sel.value],t=top(l[0]),len=+$('ln').value||60,nq=Math.max(0,Math.min(10,+$('lq').value||0));
+ var m=function(p){return Math.max(1,Math.round(len*p/5)*5)},a=m(.1),c=m(.2),r=m(.12),b=len-a-c-r,topics=l[2].split(/, | and /).filter(Boolean);
+ var qs=AGP.shuffle(B.filter(function(q){return q.t===t})).slice(0,nq);
+ var aids=(AIDS[t]||[]).map(function(x){return '<li><a href="../'+x[0]+'/">'+esc(x[1])+'</a></li>'}).join('');
+ var html='<h2>Lesson '+esc(l[0])+': '+esc(l[1])+'</h2><p class="note">'+len+' minutes \u00b7 Topic area: '+esc(t)+'</p>'
+ +'<h3>Objective</h3><p>Students will be able to explain and apply: '+esc(l[2].toLowerCase())+'.</p>'
+ +'<h3>Time Outline</h3><table class="tbl"><tr><th>'+a+' min</th><td>Opening: review last lesson, state the objective, why it matters for flying</td></tr><tr><th>'+b+' min</th><td>Instruction: '+topics.map(esc).join('; ')+'</td></tr><tr><th>'+c+' min</th><td>Activity: use a tool below or work an example with the class</td></tr><tr><th>'+r+' min</th><td>Review: check questions, homework and assignments, next lesson</td></tr></table>'
+ +'<h3>Course Material</h3><p><a href="../../course/#'+esc(l[0])+'">Open lesson '+esc(l[0])+' in the online course</a>. Check the <a href="../../homework/">homework</a> for this lesson.</p>'
+ +(aids?'<h3>Teaching Aids</h3><ul class="k">'+aids+'</ul>':'')
+ +(qs.length?'<h3>Check Questions</h3><ol class="k">'+qs.map(function(q){return '<li>'+esc(q.q)+'<details><summary>Answer</summary><p>'+esc(q.c)+'. '+esc(q.y)+'</p></details></li>'}).join('')+'</ol>':'')
+ +'<h3>Notes</h3><textarea class="mono" rows="5" aria-label="Notes" placeholder="Your notes for this class"></textarea>';
+ $('plan').innerHTML=html;try{history.replaceState(null,'','#'+l[0])}catch(e){}}
+['ls','ln','lq'].forEach(function(i){$(i).addEventListener('change',build)});$('lr').onclick=build;$('lp').onclick=function(){window.print()};
+$('lc').onclick=function(){var t=$('plan').innerText;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$('lm').textContent='Copied.'},function(){$('lm').textContent='Select the plan and copy it manually.'})};build()})();</script></main><script src="../../site.js" data-root="../../"></script></body></html>
