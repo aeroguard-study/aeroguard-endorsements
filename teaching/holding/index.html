@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Holding Pattern Entry Trainer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Nunito+Sans:wght@400;600;700;800&display=swap">
+<link rel="icon" href="../../hub/favicon.ico" sizes="any">
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("aeroguard-aom-theme")||"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<style>
+:root{--bg:#f2f2f3;--card:#fff;--ink:#1c1c1e;--mut:#5b5b60;--line:#dcdcdf;--or:#ee9232;--or2:#b9650a;--soft:#f1f1f3;--ok:#2e9e5b;--bad:#c9524a;--sky:#e9eef4;--sbb:#fff;--sbf:#1d1d1f;--sbo:#e8890c}
+:root[data-theme=dark]{--bg:#161617;--card:#232325;--ink:#f3f1ee;--mut:#a3a3a8;--line:#3a3a3d;--soft:#2c2c2f;--or2:#f0922a;--sky:#2a2d33;--sbb:#1e1f22;--sbf:#fff;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Avenir,"Avenir Next","Nunito Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:"Adobe Garamond Pro","EB Garamond",Georgia,serif;font-weight:600;text-wrap:balance}
+.sb{position:sticky;top:0;z-index:60;background:var(--sbb);color:var(--sbf);border-bottom:3px solid var(--sbo);box-shadow:0 1px 10px rgba(0,0,0,.10);margin:0 calc(-1*max(16px,env(safe-area-inset-right,0px))) 14px calc(-1*max(16px,env(safe-area-inset-left,0px)));padding-top:env(safe-area-inset-top,0px)}
+.sbin{max-width:1360px;margin:0 auto;display:flex;align-items:center;gap:14px;min-height:56px;padding:6px 16px}
+.sbl{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--sbf);font-weight:800;font-size:16px}.sbl img{height:32px;width:auto}
+:root[data-theme=dark] .sbl img{background:#fff;padding:2px 6px;border-radius:4px}.sbsp{flex:1}
+main{max-width:980px;margin:0 auto;padding-block:8px 48px}
+h1{font-size:38px;text-align:center;margin:10px 0 6px}.sub{text-align:center;color:var(--mut);max-width:640px;margin:0 auto 22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px;min-width:0}
+.card h2{margin:0 0 10px;font-size:24px}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px 18px;margin-bottom:12px}
+.ctl label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14px}
+.ctl input[type=number],.ctl select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-height:40px}
+.ctl input[type=range]{width:100%;accent-color:var(--or);height:22px}
+.val{font-weight:800;color:var(--or2)}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:12px 0}
+.out div{background:var(--soft);border-radius:10px;padding:10px 12px}.out b{display:block;font:600 28px "EB Garamond",Georgia,serif;line-height:1.1}.out span{font-size:13px;color:var(--mut)}
+svg{width:100%;height:auto;display:block;background:var(--sky);border-radius:10px}
+svg text{font:600 12px Avenir,"Nunito Sans",system-ui,sans-serif;fill:var(--ink)}
+.msg{margin:10px 0 0;padding:10px 12px;border-left:4px solid var(--or);background:var(--soft);border-radius:0 8px 8px 0;font-size:15px}
+.msg.bad{border-color:var(--bad)}.msg.ok{border-color:var(--ok)}
+ul.k{margin:0;padding-left:20px}ul.k li{margin:4px 0}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+details{border-top:1px solid var(--line);padding:8px 0}summary{cursor:pointer;font-weight:700}
+.tabsx{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.tabx{font:700 14px inherit;padding:8px 16px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:40px}.tabx[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#1a1100}
+.back{display:inline-block;margin:0 0 6px;color:var(--or2);font-weight:700;text-decoration:none}
+</style></head><body>
+<div class="sb"></div>
+<main><a class="back" href="../../hub/resources/">&larr; All resources</a>
+<h1>Holding Pattern Entry Trainer</h1><p class="sub">Pick the holding course and the way you are heading, and see whether the entry is direct, parallel or teardrop.</p>
+<style>
+.tabsx{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.tabx{font:700 14px inherit;padding:8px 16px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:40px}.tabx[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#1a1100}
+.btn{font:700 14px inherit;padding:9px 18px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:40px}.btn.p{background:var(--or);border-color:var(--or);color:#1a1100}.btn:hover{box-shadow:0 0 0 2px var(--or)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.chip{display:inline-block;font-weight:800;border-radius:999px;padding:3px 14px;color:#fff}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}.tbl td,.tbl th{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.tbl th{width:34%;color:var(--mut);font-weight:700}
+textarea.mono,input.mono{width:100%;font:600 15px ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start}
+</style><div class="card"><h2>Try It</h2><div class="two"><div><div class="ctl"><label>Inbound holding course: <span class="val" id="iv">360&deg;</span><input id="i" type="range" min="0" max="359" value="0"></label><label>Your heading to the fix: <span class="val" id="hv">270&deg;</span><input id="h" type="range" min="0" max="359" value="270"></label><label>Turns<select id="tn"><option value="R">Right (standard)</option><option value="L">Left (nonstandard)</option></select></label></div><div class="out"><div><b id="en">-</b><span>entry</span></div></div><div class="msg" id="msg"></div></div>
+<div><svg id="sv" viewBox="-200 -200 400 400" role="img" aria-label="Holding pattern entry sectors"></svg><p class="note">The diagram is turned so the inbound course points up. The airplane flies toward the fix from the side shown.</p></div></div></div>
+<div class="card"><h2>Practice</h2><p>Test yourself on random holds.</p><div class="row"><button class="btn p" id="np" type="button">New question</button></div><p id="pq"></p><div class="row" id="pb" hidden><button class="btn" data-a="Direct" type="button">Direct</button><button class="btn" data-a="Parallel" type="button">Parallel</button><button class="btn" data-a="Teardrop" type="button">Teardrop</button></div><div class="msg" id="pr" hidden></div></div>
+<div class="card"><h2>How It Works</h2><ul class="k"><li>Standard holds use <b>right turns</b>. The pattern sits on the right side of the inbound course.</li><li>Your <b>heading when you reach the fix</b> picks the entry. The sectors are <b>direct (180&deg; wide)</b>, <b>parallel (110&deg;)</b> and <b>teardrop (70&deg;)</b>.</li><li><b>Direct:</b> turn the way of the pattern and fly outbound. <b>Parallel:</b> fly outbound on the side away from the pattern, then turn toward the pattern and return. <b>Teardrop:</b> fly outbound about 30&deg; off the outbound course toward the pattern side, then turn to intercept the inbound course.</li><li>Fly outbound for 1 minute at or below 14,000 ft MSL and 1&frac12; minutes above. Use the instructions in the chart and from ATC for the real times and legs.</li></ul></div>
+<div class="card"><h2>Check Yourself</h2><details><summary>Inbound course 360, right turns, you arrive on heading 090. Which entry?</summary><p>Direct. A right turn at the fix takes you straight into the outbound leg.</p></details><details><summary>Inbound course 360, right turns, you arrive on heading 270. Which entry?</summary><p>Parallel. You come from the pattern side, so you fly outbound on the other side and turn back.</p></details></div>
+<p class="note">Based on the FAA Instrument Flying Handbook. Teaching aid only. Entries near a sector line are judgment calls, so fly the one your instructor teaches and follow ATC and the chart.</p>
+<script>(function(){var $=function(i){return document.getElementById(i)},R=Math.PI/180,n=function(a){return((a%360)+360)%360};
+function entry(I,H,t){var rel=n(H-I);if(t==='L')rel=n(360-rel);if(rel<=110||rel>=290)return'Direct';if(rel<=180)return'Teardrop';return'Parallel'}
+var TXT={Direct:'Cross the fix and turn in the direction of the pattern onto the outbound heading. Time the outbound leg and turn back to the fix.',Parallel:'Cross the fix and turn to the outbound heading on the side away from the pattern. Fly one minute, turn toward the pattern side through 180\u00b0, and return to the fix.',Teardrop:'Cross the fix and turn to a heading about 30\u00b0 off the outbound course toward the pattern side. Fly one minute, then turn toward the pattern to intercept the inbound course.'};
+function wedge(a1,a2,col,lab,mid){var p=function(a,r){return[r*Math.sin(a*R),-r*Math.cos(a*R)]},s=p(a1,150),e=p(a2,150),big=((a2-a1+360)%360)>180?1:0,m=p(mid,95);return'<path d="M0,0 L'+s[0]+','+s[1]+' A150,150 0 '+big+' 1 '+e[0]+','+e[1]+' Z" fill="'+col+'" opacity=".28"/><text x="'+m[0]+'" y="'+m[1]+'" text-anchor="middle" style="font-size:13px;font-weight:800">'+lab+'</text>'}
+function draw(){var I=+$('i').value,H=+$('h').value,t=$('tn').value,e=entry(I,H,t),f=t==='L'?-1:1;
+ $('iv').textContent=(I===0?360:I)+'\u00b0';$('hv').textContent=(H===0?360:H)+'\u00b0';$('en').textContent=e;
+ var b=(n(H-I)+180);if(t==='L')b=n(360-n(H-I)+180);b=n(b);var ax=160*Math.sin(b*R),ay=-160*Math.cos(b*R);
+ var w=wedge(110,290,'#ee9232','Direct',200)+wedge(290,360,'#5b8bd6','Teardrop',325)+wedge(0,110,'#2e9e5b','Parallel',55);
+ var track='<path d="M0,120 L0,0 A24,24 0 0 1 48,0 L48,120 A24,24 0 0 1 0,120" fill="none" stroke="var(--ink)" stroke-width="4"/><polygon points="0,60 -6,76 6,76" fill="var(--ink)" transform="rotate(180 0 68) rotate(180 0 68)"/>';
+ $('sv').innerHTML='<g transform="scale('+f+' 1)">'+w+track+'</g><circle r="6" fill="#c9524a"/><text x="10" y="-8">Fix</text><g transform="rotate('+(b)+')"><g transform="translate(0 -160) rotate(180)"><path d="M0,-14 L5,-2 L15,4 L15,7 L5,4 L4,12 L8,15 L8,17 L0,16 L-8,17 L-8,15 L-4,12 L-5,4 L-15,7 L-15,4 L-5,-2 Z" fill="#c9524a" stroke="#6b1f1a"/></g></g><line x1="'+ax*.9+'" y1="'+ay*.9+'" x2="'+ax*.25+'" y2="'+ay*.25+'" stroke="#c9524a" stroke-width="3" stroke-dasharray="6 4"/>';
+ $('msg').className='msg';$('msg').textContent=e+' entry. '+TXT[e]}
+['i','h','tn'].forEach(function(x){$(x).addEventListener('input',draw)});draw();
+var q=null;$('np').onclick=function(){var I=Math.round(Math.random()*35)*10,H=Math.round(Math.random()*35)*10,t=Math.random()<.75?'R':'L';q={a:entry(I,H,t)};$('pq').innerHTML='Hold with <b>'+(t==='R'?'right':'left')+' turns</b>, inbound course <b>'+(I||360)+'&deg;</b>. You arrive at the fix on heading <b>'+(H||360)+'&deg;</b>. Which entry?';$('pb').hidden=false;$('pr').hidden=true};
+[].forEach.call($('pb').children,function(b){b.onclick=function(){if(!q)return;var ok=b.dataset.a===q.a;$('pr').hidden=false;$('pr').className='msg '+(ok?'ok':'bad');$('pr').textContent=(ok?'Correct. ':'Not quite. It is '+q.a+'. ')+TXT[q.a]}})})()</script></main><script src="../../site.js" data-root="../../"></script></body></html>

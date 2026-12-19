@@ -1,0 +1,70 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>VOR and CDI Trainer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Nunito+Sans:wght@400;600;700;800&display=swap">
+<link rel="icon" href="../../hub/favicon.ico" sizes="any">
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("aeroguard-aom-theme")||"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<style>
+:root{--bg:#f2f2f3;--card:#fff;--ink:#1c1c1e;--mut:#5b5b60;--line:#dcdcdf;--or:#ee9232;--or2:#b9650a;--soft:#f1f1f3;--ok:#2e9e5b;--bad:#c9524a;--sky:#e9eef4;--sbb:#fff;--sbf:#1d1d1f;--sbo:#e8890c}
+:root[data-theme=dark]{--bg:#161617;--card:#232325;--ink:#f3f1ee;--mut:#a3a3a8;--line:#3a3a3d;--soft:#2c2c2f;--or2:#f0922a;--sky:#2a2d33;--sbb:#1e1f22;--sbf:#fff;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Avenir,"Avenir Next","Nunito Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:"Adobe Garamond Pro","EB Garamond",Georgia,serif;font-weight:600;text-wrap:balance}
+.sb{position:sticky;top:0;z-index:60;background:var(--sbb);color:var(--sbf);border-bottom:3px solid var(--sbo);box-shadow:0 1px 10px rgba(0,0,0,.10);margin:0 calc(-1*max(16px,env(safe-area-inset-right,0px))) 14px calc(-1*max(16px,env(safe-area-inset-left,0px)));padding-top:env(safe-area-inset-top,0px)}
+.sbin{max-width:1360px;margin:0 auto;display:flex;align-items:center;gap:14px;min-height:56px;padding:6px 16px}
+.sbl{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--sbf);font-weight:800;font-size:16px}.sbl img{height:32px;width:auto}
+:root[data-theme=dark] .sbl img{background:#fff;padding:2px 6px;border-radius:4px}.sbsp{flex:1}
+main{max-width:980px;margin:0 auto;padding-block:8px 48px}
+h1{font-size:38px;text-align:center;margin:10px 0 6px}.sub{text-align:center;color:var(--mut);max-width:640px;margin:0 auto 22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px;min-width:0}
+.card h2{margin:0 0 10px;font-size:24px}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px 18px;margin-bottom:12px}
+.ctl label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14px}
+.ctl input[type=number],.ctl select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-height:40px}
+.ctl input[type=range]{width:100%;accent-color:var(--or);height:22px}
+.val{font-weight:800;color:var(--or2)}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:12px 0}
+.out div{background:var(--soft);border-radius:10px;padding:10px 12px}.out b{display:block;font:600 28px "EB Garamond",Georgia,serif;line-height:1.1}.out span{font-size:13px;color:var(--mut)}
+svg{width:100%;height:auto;display:block;background:var(--sky);border-radius:10px}
+svg text{font:600 12px Avenir,"Nunito Sans",system-ui,sans-serif;fill:var(--ink)}
+.msg{margin:10px 0 0;padding:10px 12px;border-left:4px solid var(--or);background:var(--soft);border-radius:0 8px 8px 0;font-size:15px}
+.msg.bad{border-color:var(--bad)}.msg.ok{border-color:var(--ok)}
+ul.k{margin:0;padding-left:20px}ul.k li{margin:4px 0}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+details{border-top:1px solid var(--line);padding:8px 0}summary{cursor:pointer;font-weight:700}
+.tabsx{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.tabx{font:700 14px inherit;padding:8px 16px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:40px}.tabx[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#1a1100}
+.back{display:inline-block;margin:0 0 6px;color:var(--or2);font-weight:700;text-decoration:none}
+</style></head><body>
+<div class="sb"></div>
+<main><a class="back" href="../../hub/resources/">&larr; All resources</a>
+<h1>VOR and CDI Trainer</h1><p class="sub">Drag the airplane around the station, turn the OBS, and watch the needle and the TO/FROM flag respond.</p>
+<style>
+.tabsx{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.tabx{font:700 14px inherit;padding:8px 16px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:40px}.tabx[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#1a1100}
+.btn{font:700 14px inherit;padding:9px 18px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:40px}.btn.p{background:var(--or);border-color:var(--or);color:#1a1100}.btn:hover{box-shadow:0 0 0 2px var(--or)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.chip{display:inline-block;font-weight:800;border-radius:999px;padding:3px 14px;color:#fff}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}.tbl td,.tbl th{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.tbl th{width:34%;color:var(--mut);font-weight:700}
+textarea.mono,input.mono{width:100%;font:600 15px ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start}
+</style><div class="card"><h2>Try It</h2><div class="two"><div><svg id="map" viewBox="0 0 400 400" role="img" aria-label="Map with VOR station and airplane" style="touch-action:none;cursor:grab"><g id="rose"></g><g id="selc"></g><g id="stn"><circle cx="200" cy="200" r="9" fill="#2e9e5b"/><text x="200" y="182" text-anchor="middle">VOR</text></g><g id="ac"></g></svg><p class="note">Drag the airplane anywhere. North is up.</p></div>
+<div><svg id="cdi" viewBox="0 0 260 260" role="img" aria-label="VOR indicator"></svg><div class="ctl"><label>OBS course: <span class="val" id="obsv">360&deg;</span><input id="obs" type="range" min="0" max="359" value="0"></label></div>
+<div class="out"><div><b id="rad">-</b><span>radial you are on</span></div><div><b id="fl">-</b><span>flag</span></div><div><b id="dev">-</b><span>needle</span></div></div></div></div>
+<div class="msg" id="msg"></div><div class="row"><button class="btn p" id="pz" type="button">New puzzle</button><button class="btn" id="chk" type="button" hidden>Check my answer</button><span id="pzm"></span></div></div>
+<div class="card"><h2>How It Works</h2><ul class="k"><li>A VOR sends out 360 <b>radials</b> like spokes. A radial is a line <b>from</b> the station. You are on the 090 radial if you are due east of the station.</li><li>The <b>OBS</b> sets the course you want. The needle shows if that course line is left or right of you. <b>Steer toward the needle.</b></li><li><b>FROM</b> means the course you set leads away from the station. <b>TO</b> means it leads toward the station. The flag follows your position, not your heading.</li><li>Full needle deflection is 10&deg; off the course. Each dot is 2&deg;. Far from the station, 10&deg; covers many miles, and close in it covers very little.</li></ul></div>
+<div class="card"><h2>Check Yourself</h2><details><summary>You are due south of the station. Which radial are you on?</summary><p>The 180 radial.</p></details><details><summary>You are on the 270 radial and the OBS is set to 270. What does the indicator show?</summary><p>A centered needle with a FROM flag.</p></details><details><summary>The OBS is 360 and you are east of the course line. Which way is the needle?</summary><p>To the left. The course line is to your left, so you turn left to reach it.</p></details></div>
+<p class="note">Teaching aid only. It shows the idea of a VOR, not the exact behavior of your airplane's instrument. Cone of confusion and signal reception are not modeled.</p>
+<script>(function(){var $=function(i){return document.getElementById(i)},R=Math.PI/180,n=function(a){return((a%360)+360)%360},cx=200,cy=200,pos={x:290,y:120},puz=null,svg=$('map');
+var rose='<circle cx="200" cy="200" r="170" fill="none" stroke="var(--line)" stroke-width="2"/><circle cx="200" cy="200" r="85" fill="none" stroke="var(--line)" stroke-dasharray="4 4"/>';for(var a=0;a<360;a+=30){var x1=200+170*Math.sin(a*R),y1=200-170*Math.cos(a*R),x2=200+158*Math.sin(a*R),y2=200-158*Math.cos(a*R),tx=200+185*Math.sin(a*R),ty=204-185*Math.cos(a*R);rose+='<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="var(--mut)"/><text x="'+tx+'" y="'+ty+'" text-anchor="middle" style="font-size:11px">'+(a===0?'360':a)+'</text>'}$('rose').innerHTML=rose;
+function calc(){var dx=pos.x-cx,dy=pos.y-cy,r=n(Math.atan2(dx,-dy)/R),C=+$('obs').value,d=((r-C)+540)%360-180,from=Math.abs(d)<=90,dev=from?-d:(d>0?d-180:d+180);return{r:r,C:C,from:from,dev:dev,dist:Math.sqrt(dx*dx+dy*dy)}}
+function gauge(s){var dots='';for(var i=-5;i<=5;i++){if(i)dots+='<circle cx="'+(130+i*22)+'" cy="130" r="4" fill="var(--mut)"/>'}
+ var nx=130+Math.max(-1,Math.min(1,s.dev/10))*110,col=s.from?'#2e9e5b':'#5b8bd6';
+ $('cdi').innerHTML='<circle cx="130" cy="130" r="122" fill="#1d1d1f" stroke="#555" stroke-width="4"/><g style="fill:#fff">'+dots.replace(/var\(--mut\)/g,'#bbb')+'</g><rect x="'+(nx-3)+'" y="50" width="6" height="160" fill="#ee9232" rx="2"/><circle cx="130" cy="130" r="9" fill="none" stroke="#fff" stroke-width="2"/><rect x="170" y="226" width="56" height="26" rx="5" fill="'+col+'"/><text x="198" y="183" text-anchor="middle" style="fill:#fff;font-size:14px;font-weight:800">'+(s.from?'FROM':'TO')+'</text><text x="130" y="36" text-anchor="middle" style="fill:#fff;font-size:20px;font-weight:800">'+Math.round(s.C||360)+'\u00b0</text>'}
+function draw(){var s=calc();$('obsv').textContent=(s.C===0?360:s.C)+'\u00b0';$('rad').textContent=Math.round(s.r===0?360:s.r)+'\u00b0';$('fl').textContent=s.from?'FROM':'TO';
+ var ad=Math.abs(s.dev);$('dev').textContent=ad<1?'centered':(ad>=10?'full ':Math.round(ad/2*10)/10+' dot ')+(ad<1?'':(s.dev>0?'right':'left'));
+ gauge(s);var sa=s.C;$('selc').innerHTML='<line x1="'+(cx-170*Math.sin(sa*R))+'" y1="'+(cy+170*Math.cos(sa*R))+'" x2="'+(cx+170*Math.sin(sa*R))+'" y2="'+(cy-170*Math.cos(sa*R))+'" stroke="#ee9232" stroke-width="3" stroke-dasharray="8 5"/><text x="'+(cx+150*Math.sin(sa*R)+10)+'" y="'+(cy-150*Math.cos(sa*R))+'" style="fill:#ee9232">course</text>';
+ $('ac').innerHTML='<g transform="translate('+pos.x+' '+pos.y+')"><circle r="16" fill="#ee9232" opacity=".25"/><path d="M0,-12 L4,-2 L12,3 L12,6 L4,3 L3,10 L6,12 L6,14 L0,13 L-6,14 L-6,12 L-3,10 L-4,3 L-12,6 L-12,3 L-4,-2 Z" fill="#ee9232" stroke="#7a4300"/></g>';
+ var m=$('msg');if(Math.abs(s.dev)<1){m.className='msg ok';m.textContent='You are on the '+Math.round(s.from?s.C:n(s.C+180))+' radial'+(s.from?', flying away from the station.':' reciprocal, with the course leading to the station.')}else{m.className='msg';m.textContent='The needle is '+(s.dev>0?'right':'left')+', so the OBS course line is to your '+(s.dev>0?'right':'left')+'. Turn '+(s.dev>0?'right':'left')+' to intercept it.'}}
+function move(e){var b=svg.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*400,y=(e.clientY-b.top)/b.height*400;pos.x=Math.max(20,Math.min(380,x));pos.y=Math.max(20,Math.min(380,y));draw()}
+var down=false;svg.addEventListener('pointerdown',function(e){down=true;svg.setPointerCapture(e.pointerId);svg.style.cursor='grabbing';move(e)});svg.addEventListener('pointermove',function(e){if(down)move(e)});svg.addEventListener('pointerup',function(){down=false;svg.style.cursor='grab'});
+$('obs').addEventListener('input',draw);
+$('pz').onclick=function(){var r=Math.floor(Math.random()*360),d=40+Math.random()*120,w=Math.random()<.5?'FROM':'TO';puz=w;pos.x=Math.max(25,Math.min(375,cx+d*Math.sin(r*R)));pos.y=Math.max(25,Math.min(375,cy-d*Math.cos(r*R)));$('obs').value=Math.floor(Math.random()*360);$('chk').hidden=false;$('pzm').textContent='Set the OBS to center the needle with a '+w+' flag.';draw()};
+$('chk').onclick=function(){var s=calc(),ok=Math.abs(s.dev)<2&&((puz==='FROM')===s.from);$('pzm').textContent=ok?'Correct. Needle centered with '+puz+'.':'Not yet. Turn the OBS until the needle centers, then check the flag.'};
+draw()})()</script></main><script src="../../site.js" data-root="../../"></script></body></html>

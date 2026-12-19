@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Flight Computer (E6B)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Nunito+Sans:wght@400;600;700;800&display=swap">
+<link rel="icon" href="../../hub/favicon.ico" sizes="any">
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("aeroguard-aom-theme")||"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<style>
+:root{--bg:#f2f2f3;--card:#fff;--ink:#1c1c1e;--mut:#5b5b60;--line:#dcdcdf;--or:#ee9232;--or2:#b9650a;--soft:#f1f1f3;--ok:#2e9e5b;--bad:#c9524a;--sky:#e9eef4;--sbb:#fff;--sbf:#1d1d1f;--sbo:#e8890c}
+:root[data-theme=dark]{--bg:#161617;--card:#232325;--ink:#f3f1ee;--mut:#a3a3a8;--line:#3a3a3d;--soft:#2c2c2f;--or2:#f0922a;--sky:#2a2d33;--sbb:#1e1f22;--sbf:#fff;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Avenir,"Avenir Next","Nunito Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:"Adobe Garamond Pro","EB Garamond",Georgia,serif;font-weight:600;text-wrap:balance}
+.sb{position:sticky;top:0;z-index:60;background:var(--sbb);color:var(--sbf);border-bottom:3px solid var(--sbo);box-shadow:0 1px 10px rgba(0,0,0,.10);margin:0 calc(-1*max(16px,env(safe-area-inset-right,0px))) 14px calc(-1*max(16px,env(safe-area-inset-left,0px)));padding-top:env(safe-area-inset-top,0px)}
+.sbin{max-width:1360px;margin:0 auto;display:flex;align-items:center;gap:14px;min-height:56px;padding:6px 16px}
+.sbl{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--sbf);font-weight:800;font-size:16px}.sbl img{height:32px;width:auto}
+:root[data-theme=dark] .sbl img{background:#fff;padding:2px 6px;border-radius:4px}.sbsp{flex:1}
+main{max-width:980px;margin:0 auto;padding-block:8px 48px}
+h1{font-size:38px;text-align:center;margin:10px 0 6px}.sub{text-align:center;color:var(--mut);max-width:640px;margin:0 auto 22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px;min-width:0}
+.card h2{margin:0 0 10px;font-size:24px}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px 18px;margin-bottom:12px}
+.ctl label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14px}
+.ctl input[type=number],.ctl select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-height:40px}
+.ctl input[type=range]{width:100%;accent-color:var(--or);height:22px}
+.val{font-weight:800;color:var(--or2)}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:12px 0}
+.out div{background:var(--soft);border-radius:10px;padding:10px 12px}.out b{display:block;font:600 28px "EB Garamond",Georgia,serif;line-height:1.1}.out span{font-size:13px;color:var(--mut)}
+svg{width:100%;height:auto;display:block;background:var(--sky);border-radius:10px}
+svg text{font:600 12px Avenir,"Nunito Sans",system-ui,sans-serif;fill:var(--ink)}
+.msg{margin:10px 0 0;padding:10px 12px;border-left:4px solid var(--or);background:var(--soft);border-radius:0 8px 8px 0;font-size:15px}
+.msg.bad{border-color:var(--bad)}.msg.ok{border-color:var(--ok)}
+ul.k{margin:0;padding-left:20px}ul.k li{margin:4px 0}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+details{border-top:1px solid var(--line);padding:8px 0}summary{cursor:pointer;font-weight:700}
+.tabsx{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.tabx{font:700 14px inherit;padding:8px 16px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:40px}.tabx[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#1a1100}
+.back{display:inline-block;margin:0 0 6px;color:var(--or2);font-weight:700;text-decoration:none}
+</style></head><body>
+<div class="sb"></div>
+<main><a class="back" href="../../hub/resources/">&larr; All resources</a>
+<h1>Flight Computer (E6B)</h1><p class="sub">Time, speed and distance, fuel, the wind triangle and descent planning. Change any number and the answer updates.</p>
+<style>
+.tabsx{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.tabx{font:700 14px inherit;padding:8px 16px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:40px}.tabx[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#1a1100}
+.btn{font:700 14px inherit;padding:9px 18px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:40px}.btn.p{background:var(--or);border-color:var(--or);color:#1a1100}.btn:hover{box-shadow:0 0 0 2px var(--or)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.chip{display:inline-block;font-weight:800;border-radius:999px;padding:3px 14px;color:#fff}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}.tbl td,.tbl th{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.tbl th{width:34%;color:var(--mut);font-weight:700}
+textarea.mono,input.mono{width:100%;font:600 15px ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start}
+</style><div class="card"><div class="tabsx" id="tb"></div>
+<div id="p0"><h2>Time, Speed and Distance</h2><div class="ctl"><label>Solve for<select id="t_s"><option value="t">Time</option><option value="g">Groundspeed</option><option value="d">Distance</option></select></label><label>Groundspeed (kt)<input id="t_g" type="number" value="110"></label><label>Distance (NM)<input id="t_d" type="number" value="55"></label><label>Time (min)<input id="t_t" type="number" value="30"></label></div><div class="msg" id="t_m"></div></div>
+<div id="p1" hidden><h2>Fuel</h2><div class="ctl"><label>Solve for<select id="f_s"><option value="f">Fuel needed</option><option value="t">Endurance</option><option value="r">Fuel flow</option></select></label><label>Fuel flow (gal/hr)<input id="f_r" type="number" value="10"></label><label>Time (min)<input id="f_t" type="number" value="90"></label><label>Fuel (gal)<input id="f_f" type="number" value="15"></label></div><div class="msg" id="f_m"></div><p class="note">Use the fuel flow from your POH or AOM for the power setting and altitude you plan. Fuel weighs 6 lb per gallon for avgas.</p></div>
+<div id="p2" hidden><h2>Wind Triangle</h2><div class="ctl"><label>True course (&deg;)<input id="w_c" type="number" value="90"></label><label>True airspeed (kt)<input id="w_a" type="number" value="115"></label><label>Wind from (&deg; true)<input id="w_d" type="number" value="140"></label><label>Wind speed (kt)<input id="w_w" type="number" value="20"></label><label>Variation (&deg;)<input id="w_v" type="number" value="3" min="0"></label><label>Variation direction<select id="w_e"><option value="E">East</option><option value="W">West</option></select></label></div>
+<div class="out"><div><b id="w_wca">-</b><span>wind correction angle</span></div><div><b id="w_th">-</b><span>true heading</span></div><div><b id="w_mh">-</b><span>magnetic heading</span></div><div><b id="w_gs">-</b><span>groundspeed (kt)</span></div></div>
+<svg viewBox="0 0 400 260" role="img" aria-label="Wind triangle"><g id="w_svg"></g></svg><div class="msg" id="w_m"></div><p class="note">Remember "east is least, west is best": subtract easterly variation and add westerly variation when going from true to magnetic.</p></div>
+<div id="p3" hidden><h2>Descent Planning</h2><div class="ctl"><label>Altitude to lose (ft)<input id="d_a" type="number" value="6000"></label><label>Groundspeed (kt)<input id="d_g" type="number" value="110"></label><label>Descent rate (ft/min)<input id="d_r" type="number" value="500"></label></div><div class="out"><div><b id="d_t">-</b><span>minutes to descend</span></div><div><b id="d_d">-</b><span>nautical miles needed</span></div><div><b id="d_ang">-</b><span>descent angle</span></div><div><b id="d_3">-</b><span>NM at a 3&deg; path</span></div></div><div class="msg" id="d_m"></div></div></div>
+<div class="card"><h2>How It Works</h2><ul class="k"><li><b>Distance = speed &times; time.</b> At 60 kt you fly 1 NM every minute, which makes the 60-minute scale easy to picture.</li><li>The <b>wind triangle</b> joins three lines: where you point (heading and airspeed), where the wind pushes you, and where you actually go (course and groundspeed).</li><li>A wind from the right makes you point <b>right</b> of the course. Wind from the left means point left.</li><li>A <b>3&deg; descent</b> loses about 300 ft per nautical mile. Divide the altitude to lose by 300 to find the distance.</li></ul></div>
+<div class="card"><h2>Check Yourself</h2><details><summary>Groundspeed 120 kt. How long to fly 30 NM?</summary><p>15 minutes. 30 NM &divide; 120 kt = 0.25 hr = 15 min.</p></details><details><summary>Course 360, wind from 090 at 20 kt. Which way do you point?</summary><p>Into the wind, so to the right of the course. The heading is greater than 360 (a number like 010 to 020, depending on airspeed).</p></details><details><summary>You are at 5,500 ft and want to cross a fix at 1,500 ft. How far out do you start a 3&deg; descent?</summary><p>4,000 ft to lose &divide; 300 = about 13 NM.</p></details></div>
+<p class="note">Teaching aid only. Use your POH or AOM and current charts for real flight planning.</p>
+<script>(function(){var $=function(i){return document.getElementById(i)},v=function(i){return parseFloat($(i).value)},R=Math.PI/180,r1=function(x){return Math.round(x*10)/10},n=function(a){return((a%360)+360)%360};
+var names=['Time and Distance','Fuel','Wind Triangle','Descent'];names.forEach(function(t,i){var b=document.createElement('button');b.type='button';b.className='tabx';b.textContent=t;b.onclick=function(){show(i)};$('tb').appendChild(b)});
+function show(k){names.forEach(function(_,i){$('p'+i).hidden=i!==k;$('tb').children[i].setAttribute('aria-pressed',i===k)})}show(0);
+function tsd(){var s=$('t_s').value,g=v('t_g'),d=v('t_d'),t=v('t_t'),m=$('t_m');$('t_g').disabled=s==='g';$('t_d').disabled=s==='d';$('t_t').disabled=s==='t';
+ if(s==='t'&&g>0)m.textContent='Time: '+r1(d/g*60)+' minutes ('+Math.floor(d/g)+' h '+Math.round((d/g-Math.floor(d/g))*60)+' min).';
+ else if(s==='g'&&t>0)m.textContent='Groundspeed: '+r1(d/t*60)+' knots.';
+ else if(s==='d')m.textContent='Distance: '+r1(g*t/60)+' nautical miles.';else m.textContent='Enter positive numbers.'}
+function fuel(){var s=$('f_s').value,r=v('f_r'),t=v('f_t'),f=v('f_f'),m=$('f_m');$('f_r').disabled=s==='r';$('f_t').disabled=s==='t';$('f_f').disabled=s==='f';
+ if(s==='f')m.textContent='Fuel needed: '+r1(r*t/60)+' gallons ('+Math.round(r*t/60*6)+' lb).';
+ else if(s==='t'&&r>0){var h=f/r;m.textContent='Endurance: '+Math.floor(h)+' h '+Math.round((h-Math.floor(h))*60)+' min.'}
+ else if(s==='r'&&t>0)m.textContent='Fuel flow: '+r1(f/t*60)+' gallons per hour.';else m.textContent='Enter positive numbers.'}
+function wind(){var c=v('w_c'),a=v('w_a'),wd=v('w_d'),ws=v('w_w'),va=v('w_v')*($('w_e').value==='E'?1:-1),m=$('w_m');if([c,a,wd,ws,va].some(isNaN)||a<=0)return;
+ var wa=(wd-c)*R,s=ws*Math.sin(wa)/a;if(Math.abs(s)>1){m.className='msg bad';m.textContent='The wind is too strong for this airspeed. You cannot hold that course.';return}
+ var wca=Math.asin(s),th=n(c+wca/R),gs=a*Math.cos(wca)-ws*Math.cos(wa),mh=n(th-va);
+ $('w_wca').textContent=(Math.abs(wca/R)<.5?'0':Math.round(Math.abs(wca/R))+(wca>0?'\u00b0 R':'\u00b0 L'));$('w_th').textContent=Math.round(th)+'\u00b0';$('w_mh').textContent=Math.round(mh)+'\u00b0';$('w_gs').textContent=Math.round(gs);
+ m.className=gs<a?'msg':'msg ok';m.textContent=(gs<a?'A net headwind slows you: ':'A net tailwind helps you: ')+Math.abs(Math.round(gs-a))+' kt '+(gs<a?'slower':'faster')+' than your airspeed over the ground.';
+ var sc=Math.min(150/Math.max(a,gs,ws),1.6),ox=200-0,oy=215,P=function(L,d){return[ox+L*sc*Math.sin(d*R),oy-L*sc*Math.cos(d*R)]},h=P(a,th),cc=P(gs,c);
+ $('w_svg').innerHTML='<line x1="'+ox+'" y1="'+oy+'" x2="'+cc[0]+'" y2="'+cc[1]+'" stroke="#2e9e5b" stroke-width="4"/><line x1="'+ox+'" y1="'+oy+'" x2="'+h[0]+'" y2="'+h[1]+'" stroke="#ee9232" stroke-width="4"/><line x1="'+h[0]+'" y1="'+h[1]+'" x2="'+cc[0]+'" y2="'+cc[1]+'" stroke="#5b8bd6" stroke-width="4" stroke-dasharray="6 4"/><circle cx="'+ox+'" cy="'+oy+'" r="5" fill="var(--ink)"/><text x="12" y="20" style="fill:#ee9232">Heading and airspeed</text><text x="12" y="38" style="fill:#2e9e5b">Course and groundspeed</text><text x="12" y="56" style="fill:#5b8bd6">Wind (blows toward the dashes)</text><text x="'+(ox+8)+'" y="'+(oy+16)+'">Start</text>'}
+function desc(){var a=v('d_a'),g=v('d_g'),r=v('d_r'),m=$('d_m');if(!(a>=0&&g>0&&r>0))return;var t=a/r,d=g*t/60,ang=Math.atan((a/6076)/d)/R;
+ $('d_t').textContent=r1(t);$('d_d').textContent=r1(d);$('d_ang').textContent=r1(ang)+'\u00b0';$('d_3').textContent=r1(a/318);
+ m.textContent='At '+Math.round(g)+' kt a descent rate of about '+Math.round(g*5.3)+' ft/min gives a 3\u00b0 path. Yours gives '+r1(ang)+'\u00b0.'}
+[['t_s','t_g','t_d','t_t'],['f_s','f_r','f_t','f_f'],['w_c','w_a','w_d','w_w','w_v','w_e'],['d_a','d_g','d_r']].forEach(function(ids,k){ids.forEach(function(i){$(i).addEventListener('input',[tsd,fuel,wind,desc][k])})});tsd();fuel();wind();desc()})()</script></main><script src="../../site.js" data-root="../../"></script></body></html>

@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>METAR Decoder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Nunito+Sans:wght@400;600;700;800&display=swap">
+<link rel="icon" href="../../hub/favicon.ico" sizes="any">
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("aeroguard-aom-theme")||"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<style>
+:root{--bg:#f2f2f3;--card:#fff;--ink:#1c1c1e;--mut:#5b5b60;--line:#dcdcdf;--or:#ee9232;--or2:#b9650a;--soft:#f1f1f3;--ok:#2e9e5b;--bad:#c9524a;--sky:#e9eef4;--sbb:#fff;--sbf:#1d1d1f;--sbo:#e8890c}
+:root[data-theme=dark]{--bg:#161617;--card:#232325;--ink:#f3f1ee;--mut:#a3a3a8;--line:#3a3a3d;--soft:#2c2c2f;--or2:#f0922a;--sky:#2a2d33;--sbb:#1e1f22;--sbf:#fff;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Avenir,"Avenir Next","Nunito Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:"Adobe Garamond Pro","EB Garamond",Georgia,serif;font-weight:600;text-wrap:balance}
+.sb{position:sticky;top:0;z-index:60;background:var(--sbb);color:var(--sbf);border-bottom:3px solid var(--sbo);box-shadow:0 1px 10px rgba(0,0,0,.10);margin:0 calc(-1*max(16px,env(safe-area-inset-right,0px))) 14px calc(-1*max(16px,env(safe-area-inset-left,0px)));padding-top:env(safe-area-inset-top,0px)}
+.sbin{max-width:1360px;margin:0 auto;display:flex;align-items:center;gap:14px;min-height:56px;padding:6px 16px}
+.sbl{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--sbf);font-weight:800;font-size:16px}.sbl img{height:32px;width:auto}
+:root[data-theme=dark] .sbl img{background:#fff;padding:2px 6px;border-radius:4px}.sbsp{flex:1}
+main{max-width:980px;margin:0 auto;padding-block:8px 48px}
+h1{font-size:38px;text-align:center;margin:10px 0 6px}.sub{text-align:center;color:var(--mut);max-width:640px;margin:0 auto 22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px;min-width:0}
+.card h2{margin:0 0 10px;font-size:24px}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px 18px;margin-bottom:12px}
+.ctl label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14px}
+.ctl input[type=number],.ctl select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-height:40px}
+.ctl input[type=range]{width:100%;accent-color:var(--or);height:22px}
+.val{font-weight:800;color:var(--or2)}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:12px 0}
+.out div{background:var(--soft);border-radius:10px;padding:10px 12px}.out b{display:block;font:600 28px "EB Garamond",Georgia,serif;line-height:1.1}.out span{font-size:13px;color:var(--mut)}
+svg{width:100%;height:auto;display:block;background:var(--sky);border-radius:10px}
+svg text{font:600 12px Avenir,"Nunito Sans",system-ui,sans-serif;fill:var(--ink)}
+.msg{margin:10px 0 0;padding:10px 12px;border-left:4px solid var(--or);background:var(--soft);border-radius:0 8px 8px 0;font-size:15px}
+.msg.bad{border-color:var(--bad)}.msg.ok{border-color:var(--ok)}
+ul.k{margin:0;padding-left:20px}ul.k li{margin:4px 0}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+details{border-top:1px solid var(--line);padding:8px 0}summary{cursor:pointer;font-weight:700}
+.tabsx{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.tabx{font:700 14px inherit;padding:8px 16px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:40px}.tabx[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#1a1100}
+.back{display:inline-block;margin:0 0 6px;color:var(--or2);font-weight:700;text-decoration:none}
+</style></head><body>
+<div class="sb"></div>
+<main><a class="back" href="../../hub/resources/">&larr; All resources</a>
+<h1>METAR Decoder</h1><p class="sub">Paste a METAR or tap an example. See each part translated, plus the flight category.</p>
+<style>
+.tabsx{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.tabx{font:700 14px inherit;padding:8px 16px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:40px}.tabx[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#1a1100}
+.btn{font:700 14px inherit;padding:9px 18px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:40px}.btn.p{background:var(--or);border-color:var(--or);color:#1a1100}.btn:hover{box-shadow:0 0 0 2px var(--or)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.chip{display:inline-block;font-weight:800;border-radius:999px;padding:3px 14px;color:#fff}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}.tbl td,.tbl th{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.tbl th{width:34%;color:var(--mut);font-weight:700}
+textarea.mono,input.mono{width:100%;font:600 15px ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start}
+</style><div class="card"><h2>Try It</h2><p class="note" style="margin:0 0 6px">Type or paste a METAR, or choose an example.</p><textarea class="mono" id="mi" rows="2" spellcheck="false"></textarea><div class="row" id="ex"></div>
+<div id="fc" style="margin:8px 0"></div><table class="tbl" id="tb"></table><div class="msg" id="msg"></div></div>
+<div class="card"><h2>How It Works</h2><ul class="k"><li>A METAR is an hourly weather report. The groups come in a fixed order: station, time, wind, visibility, weather, clouds, temperature and dew point, altimeter, remarks.</li><li><b>Time</b> is in UTC ("Zulu"), shown as day, hour and minute.</li><li><b>Sky cover:</b> FEW 1&ndash;2 oktas, SCT 3&ndash;4, BKN 5&ndash;7, OVC 8. The <b>ceiling</b> is the lowest broken or overcast layer, or vertical visibility (VV).</li><li><b>Flight category:</b> VFR is ceiling above 3,000 ft and visibility over 5 SM. MVFR is 1,000 to 3,000 ft or 3 to 5 SM. IFR is 500 to below 1,000 ft or 1 to below 3 SM. LIFR is below 500 ft or below 1 SM. The lower of ceiling and visibility sets the category.</li><li>When the <b>temperature and dew point</b> are within about 3&deg;C, expect fog or low cloud to form.</li></ul></div>
+<div class="card"><h2>Check Yourself</h2><details><summary>BKN008 and 6SM. What is the flight category?</summary><p>IFR. The ceiling of 800 ft is below 1,000 ft, even though the visibility is good.</p></details><details><summary>A2992 means what?</summary><p>An altimeter setting of 29.92 inches of mercury.</p></details></div>
+<p class="note">Teaching aid only. Get real weather from an official briefing (1-800-WX-BRIEF, Leidos, or an approved source) and check the full report and remarks yourself.</p>
+<script>(function(){var $=function(i){return document.getElementById(i)},E=function(s){return String(s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})};
+var SAMPLES=[['Clear day','KGTU 181753Z 18008KT 10SM FEW040 SCT250 24/11 A3002 RMK AO2 SLP158'],['Low ceiling','KGTU 181653Z 09012G20KT 4SM BR BKN008 OVC015 12/11 A2985 RMK AO2'],['Fog','KGTU 180953Z 00000KT 1/4SM FG VV002 08/08 A3010 RMK AO2'],['Storms','KGTU 182053Z 21015G30KT 3SM +TSRA BKN025CB OVC040 22/20 A2978 RMK AO2 LTG DSNT W'],['Winter','KGTU 181453Z VRB03KT 10SM CLR M02/M06 A3021 RMK AO2']];
+var WX={MI:'shallow',PR:'partial',BC:'patches',DR:'low drifting',BL:'blowing',SH:'showers',TS:'thunderstorm',FZ:'freezing',DZ:'drizzle',RA:'rain',SN:'snow',SG:'snow grains',IC:'ice crystals',PL:'ice pellets',GR:'hail',GS:'small hail',UP:'unknown precipitation',BR:'mist',FG:'fog',FU:'smoke',VA:'volcanic ash',DU:'dust',SA:'sand',HZ:'haze',PY:'spray',PO:'dust whirls',SQ:'squalls',FC:'funnel cloud',SS:'sandstorm',DS:'duststorm'};
+var SKY={FEW:'few clouds',SCT:'scattered',BKN:'broken',OVC:'overcast'};
+function wx(t){var m=t.match(/^([-+]|VC)?((?:MI|PR|BC|DR|BL|SH|TS|FZ|DZ|RA|SN|SG|IC|PL|GR|GS|UP|BR|FG|FU|VA|DU|SA|HZ|PY|PO|SQ|FC|SS|DS)+)$/);if(!m)return null;var i=m[1]==='-'?'light ':m[1]==='+'?'heavy ':m[1]==='VC'?'in the vicinity: ':'',p=m[2].match(/../g).map(function(c){return WX[c]});return i+p.join(' ')}
+function dec(s){var T=s.trim().toUpperCase().replace(/=$/,'').split(/\s+/),r=[],i=0,vis=null,ceil=null,rmk='',t;
+ if(T[i]==='METAR'||T[i]==='SPECI'){r.push(['Type',T[i]==='SPECI'?'Special report (issued when conditions change)':'Routine hourly report']);i++}
+ if(/^[A-Z]{4}$/.test(T[i]))r.push(['Station',T[i++]]);
+ if(t=(T[i]||'').match(/^(\d\d)(\d\d)(\d\d)Z$/)){r.push(['Time','Day '+t[1]+' at '+t[2]+':'+t[3]+' UTC']);i++}
+ if(T[i]==='AUTO'||T[i]==='COR'){r.push(['Report',T[i]==='AUTO'?'Automated, no human observer':'Corrected']);i++}
+ if(t=(T[i]||'').match(/^(\d{3}|VRB)(\d{2,3})(?:G(\d{2,3}))?KT$/)){r.push(['Wind',(t[1]==='VRB'?'Variable':'From '+t[1]+'\u00b0')+(+t[2]===0?' (calm)':' at '+ +t[2]+' kt')+(t[3]?', gusting '+ +t[3]+' kt':'')]);i++}
+ if(/^\d{3}V\d{3}$/.test(T[i])){r.push(['Wind varies',T[i].replace('V','\u00b0 to ')+'\u00b0']);i++}
+ var vs=T[i]||'';if(/^(P|M)?(\d+|\d+\/\d+)SM$/.test(vs)||/^\d$/.test(vs)&&/^\d\/\dSM$/.test(T[i+1]||'')){var raw=vs;if(/^\d$/.test(vs)){raw=vs+' '+T[i+1];i++}var num=raw.replace('SM','').replace(/^[PM]/,''),val=num.split(' ').reduce(function(a,x){return a+(x.indexOf('/')>0?x.split('/')[0]/x.split('/')[1]:+x)},0);vis=raw.charAt(0)==='M'?Math.max(0,val-.01):val;r.push(['Visibility',(raw.charAt(0)==='P'?'More than ':raw.charAt(0)==='M'?'Less than ':'')+num+' statute mile'+(val===1?'':'s')]);i++}
+ else if(/^\d{4}$/.test(vs)){vis=vs==='9999'?10:+vs/1609.34;r.push(['Visibility',vs==='9999'?'10 km or more':(+vs)+' meters']);i++}
+ for(;i<T.length;i++){var x=T[i];if(x==='RMK'){rmk=T.slice(i+1).join(' ');break}
+  if(t=x.match(/^(FEW|SCT|BKN|OVC)(\d{3})(CB|TCU)?$/)){var h=+t[2]*100;r.push(['Clouds',SKY[t[1]]+' at '+h.toLocaleString()+' ft AGL'+(t[3]==='CB'?', cumulonimbus':t[3]==='TCU'?', towering cumulus':'')]);if((t[1]==='BKN'||t[1]==='OVC')&&(ceil==null||h<ceil))ceil=h}
+  else if(t=x.match(/^VV(\d{3})$/)){var h2=+t[1]*100;r.push(['Sky','Sky obscured, vertical visibility '+h2.toLocaleString()+' ft']);if(ceil==null||h2<ceil)ceil=h2}
+  else if(x==='CLR'||x==='SKC')r.push(['Clouds','Clear skies']);
+  else if(x==='CAVOK'){r.push(['Clouds','Ceiling and visibility OK']);vis=vis==null?10:vis}
+  else if(t=x.match(/^(M?\d\d)\/(M?\d\d)?$/)){var a=+t[1].replace('M','-'),b=t[2]==null?null:+t[2].replace('M','-');r.push(['Temperature',a+'\u00b0C ('+Math.round(a*9/5+32)+'\u00b0F)']);if(b!=null){r.push(['Dew point',b+'\u00b0C ('+Math.round(b*9/5+32)+'\u00b0F), spread '+(a-b)+'\u00b0C'+(a-b<=3?', fog or cloud likely':'')])}}
+  else if(t=x.match(/^A(\d{4})$/))r.push(['Altimeter',t[1].slice(0,2)+'.'+t[1].slice(2)+' inHg']);
+  else if(t=x.match(/^Q(\d{4})$/))r.push(['Altimeter',+t[1]+' hPa']);
+  else if(wx(x))r.push(['Weather',wx(x)]);
+  else r.push(['Other',x])}
+ if(rmk)r.push(['Remarks',rmk+' (remarks add detail; look up any code you do not know)']);
+ var cat=null;if(vis!=null||ceil!=null){var v=vis==null?99:vis,c=ceil==null?99999:ceil;cat=(v<1||c<500)?['LIFR','#c026d3']:(v<3||c<1000)?['IFR','#c9524a']:(v<=5||c<=3000)?['MVFR','#3b6fd6']:['VFR','#2e9e5b']}
+ return{rows:r,cat:cat,vis:vis,ceil:ceil}}
+function show(){var d=dec($('mi').value);$('tb').innerHTML=d.rows.map(function(x){return'<tr><th>'+E(x[0])+'</th><td>'+E(x[1])+'</td></tr>'}).join('');
+ $('fc').innerHTML=d.cat?'<span class="chip" style="background:'+d.cat[1]+'">'+d.cat[0]+'</span> <span class="note">ceiling '+(d.ceil==null?'none':d.ceil.toLocaleString()+' ft')+', visibility '+(d.vis==null?'not reported':Math.round(d.vis*100)/100+' SM')+'</span>':'';
+ var m=$('msg');if(!d.cat){m.className='msg';m.textContent='Type a METAR to decode it.'}else if(d.cat[0]==='VFR'){m.className='msg ok';m.textContent='VFR by the numbers. Still check the forecast, winds, and your own minimums.'}else if(d.cat[0]==='MVFR'){m.className='msg';m.textContent='Marginal VFR. Plan carefully and keep an out.'}else{m.className='msg bad';m.textContent=d.cat[0]+' conditions. VFR flight is not legal in most airspace below VFR minimums, so plan on IFR or stay on the ground.'}}
+SAMPLES.forEach(function(s){var b=document.createElement('button');b.type='button';b.className='btn';b.textContent=s[0];b.onclick=function(){$('mi').value=s[1];show()};$('ex').appendChild(b)});
+$('mi').value=SAMPLES[0][1];$('mi').addEventListener('input',show);show()})()</script></main><script src="../../site.js" data-root="../../"></script></body></html>

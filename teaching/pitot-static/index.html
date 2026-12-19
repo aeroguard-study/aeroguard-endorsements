@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Pitot-Static System Simulator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Nunito+Sans:wght@400;600;700;800&display=swap">
+<link rel="icon" href="../../hub/favicon.ico" sizes="any">
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("aeroguard-aom-theme")||"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<style>
+:root{--bg:#f2f2f3;--card:#fff;--ink:#1c1c1e;--mut:#5b5b60;--line:#dcdcdf;--or:#ee9232;--or2:#b9650a;--soft:#f1f1f3;--ok:#2e9e5b;--bad:#c9524a;--sky:#e9eef4;--sbb:#fff;--sbf:#1d1d1f;--sbo:#e8890c}
+:root[data-theme=dark]{--bg:#161617;--card:#232325;--ink:#f3f1ee;--mut:#a3a3a8;--line:#3a3a3d;--soft:#2c2c2f;--or2:#f0922a;--sky:#2a2d33;--sbb:#1e1f22;--sbf:#fff;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Avenir,"Avenir Next","Nunito Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:"Adobe Garamond Pro","EB Garamond",Georgia,serif;font-weight:600;text-wrap:balance}
+.sb{position:sticky;top:0;z-index:60;background:var(--sbb);color:var(--sbf);border-bottom:3px solid var(--sbo);box-shadow:0 1px 10px rgba(0,0,0,.10);margin:0 calc(-1*max(16px,env(safe-area-inset-right,0px))) 14px calc(-1*max(16px,env(safe-area-inset-left,0px)));padding-top:env(safe-area-inset-top,0px)}
+.sbin{max-width:1360px;margin:0 auto;display:flex;align-items:center;gap:14px;min-height:56px;padding:6px 16px}
+.sbl{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--sbf);font-weight:800;font-size:16px}.sbl img{height:32px;width:auto}
+:root[data-theme=dark] .sbl img{background:#fff;padding:2px 6px;border-radius:4px}.sbsp{flex:1}
+main{max-width:980px;margin:0 auto;padding-block:8px 48px}
+h1{font-size:38px;text-align:center;margin:10px 0 6px}.sub{text-align:center;color:var(--mut);max-width:640px;margin:0 auto 22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px;min-width:0}
+.card h2{margin:0 0 10px;font-size:24px}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px 18px;margin-bottom:12px}
+.ctl label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14px}
+.ctl input[type=number],.ctl select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-height:40px}
+.ctl input[type=range]{width:100%;accent-color:var(--or);height:22px}
+.val{font-weight:800;color:var(--or2)}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:12px 0}
+.out div{background:var(--soft);border-radius:10px;padding:10px 12px}.out b{display:block;font:600 28px "EB Garamond",Georgia,serif;line-height:1.1}.out span{font-size:13px;color:var(--mut)}
+svg{width:100%;height:auto;display:block;background:var(--sky);border-radius:10px}
+svg text{font:600 12px Avenir,"Nunito Sans",system-ui,sans-serif;fill:var(--ink)}
+.msg{margin:10px 0 0;padding:10px 12px;border-left:4px solid var(--or);background:var(--soft);border-radius:0 8px 8px 0;font-size:15px}
+.msg.bad{border-color:var(--bad)}.msg.ok{border-color:var(--ok)}
+ul.k{margin:0;padding-left:20px}ul.k li{margin:4px 0}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+details{border-top:1px solid var(--line);padding:8px 0}summary{cursor:pointer;font-weight:700}
+.tabsx{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.tabx{font:700 14px inherit;padding:8px 16px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:40px}.tabx[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#1a1100}
+.back{display:inline-block;margin:0 0 6px;color:var(--or2);font-weight:700;text-decoration:none}
+</style></head><body>
+<div class="sb"></div>
+<main><a class="back" href="../../hub/resources/">&larr; All resources</a>
+<h1>Pitot-Static System Simulator</h1><p class="sub">Block the pitot tube or the static port and see what each instrument does.</p>
+<style>
+.tabsx{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.tabx{font:700 14px inherit;padding:8px 16px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:40px}.tabx[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#1a1100}
+.btn{font:700 14px inherit;padding:9px 18px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:40px}.btn.p{background:var(--or);border-color:var(--or);color:#1a1100}.btn:hover{box-shadow:0 0 0 2px var(--or)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.chip{display:inline-block;font-weight:800;border-radius:999px;padding:3px 14px;color:#fff}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}.tbl td,.tbl th{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.tbl th{width:34%;color:var(--mut);font-weight:700}
+textarea.mono,input.mono{width:100%;font:600 15px ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start}
+</style><div class="card"><h2>Try It</h2><div class="ctl"><label>Failure<select id="fl"><option value="none">No failure</option><option value="ram">Pitot ram air blocked, drain hole open</option><option value="both">Pitot ram air and drain hole blocked</option><option value="static">Static port blocked</option><option value="alt">Static blocked, alternate static source on</option></select></label>
+<label>Airplane altitude: <span class="val" id="av">4,000 ft</span><input id="a" type="range" min="0" max="12000" step="100" value="4000"></label><label>True airspeed: <span class="val" id="sv">100 kt</span><input id="s" type="range" min="40" max="160" value="100"></label><label>Climb or descent: <span class="val" id="vv">0 fpm</span><input id="v" type="range" min="-1000" max="1000" step="100" value="0"></label></div>
+<svg id="g" viewBox="0 0 520 256" role="img" aria-label="Airspeed indicator, altimeter and vertical speed indicator"></svg>
+<div class="msg" id="msg"></div><div class="row"><button class="btn" id="rs" type="button">Reset failure point</button></div></div>
+<div class="card"><h2>How It Works</h2><ul class="k"><li>The <b>pitot tube</b> catches ram air for the airspeed indicator. The <b>static port</b> senses outside air pressure for the airspeed indicator, the altimeter and the vertical speed indicator.</li><li><b>Pitot blocked, drain open:</b> the pressure leaks out and the airspeed falls toward zero.</li><li><b>Pitot and drain blocked:</b> the trapped pressure turns the airspeed indicator into an altimeter. It reads higher in a climb and lower in a descent, and it does not react to changes in power or pitch alone.</li><li><b>Static blocked:</b> the altimeter freezes, the vertical speed reads zero, and the airspeed reads low in a climb and high in a descent.</li><li><b>Alternate static</b> (cabin air) gives small errors. Check your POH for the corrections.</li></ul></div>
+<div class="card"><h2>What To Do</h2><ul class="k"><li>Cross-check the airspeed against attitude, power and GPS groundspeed.</li><li>Turn on the pitot heat if there is any chance of ice.</li><li>If the altimeter and vertical speed look frozen, try the alternate static source.</li><li>Fly attitude and power for the phase of flight, and tell ATC if you need help.</li></ul></div>
+<div class="card"><h2>Check Yourself</h2><details><summary>The altimeter does not move in a descent and the vertical speed reads zero. Which part is blocked?</summary><p>The static port.</p></details><details><summary>The airspeed indicator reads higher and higher in a climb at constant power. What is blocked?</summary><p>The pitot ram air opening and the drain hole. The instrument is reading trapped pressure against changing static pressure.</p></details></div>
+<p class="note">Teaching aid only. The errors shown are simple estimates, not real calibration. Use the Piper Archer III POH or AOM for its procedures.</p>
+<script>(function(){var $=function(i){return document.getElementById(i)},R=Math.PI/180,mode='none',a0=4000,s0=100,drift=0;
+function dial(cx,lab,min,max,val,ticks,unit,a1,a2){var o='<circle cx="'+cx+'" cy="125" r="78" fill="#1d1d1f" stroke="#666" stroke-width="4"/>';ticks.forEach(function(t){var an=a1+(t-min)/(max-min)*(a2-a1),x1=cx+70*Math.sin(an*R),y1=125-70*Math.cos(an*R),x2=cx+60*Math.sin(an*R),y2=125-60*Math.cos(an*R),tx=cx+48*Math.sin(an*R),ty=129-48*Math.cos(an*R);o+='<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#ddd" stroke-width="2"/><text x="'+tx+'" y="'+ty+'" text-anchor="middle" style="fill:#ddd;font-size:11px">'+t+'</text>'});
+ var v=Math.max(min,Math.min(max,val)),an=a1+(v-min)/(max-min)*(a2-a1);return o+'<line x1="'+cx+'" y1="125" x2="'+(cx+58*Math.sin(an*R))+'" y2="'+(125-58*Math.cos(an*R))+'" stroke="#ee9232" stroke-width="4" stroke-linecap="round"/><circle cx="'+cx+'" cy="125" r="5" fill="#ee9232"/><text x="'+cx+'" y="226" text-anchor="middle" style="fill:#fff;font-size:15px;font-weight:800">'+Math.round(val)+' '+unit+'</text><text x="'+cx+'" y="246" text-anchor="middle" style="font-size:13px">'+lab+'</text>'}
+function alt(cx,val){var o='<circle cx="'+cx+'" cy="125" r="78" fill="#1d1d1f" stroke="#666" stroke-width="4"/>';for(var i=0;i<10;i++){var an=i*36,x1=cx+70*Math.sin(an*R),y1=125-70*Math.cos(an*R),x2=cx+60*Math.sin(an*R),y2=125-60*Math.cos(an*R),tx=cx+48*Math.sin(an*R),ty=129-48*Math.cos(an*R);o+='<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#ddd" stroke-width="2"/><text x="'+tx+'" y="'+ty+'" text-anchor="middle" style="fill:#ddd;font-size:12px">'+i+'</text>'}
+ var h=(val%1000)/1000*360,t=(val%10000)/10000*360;return o+'<line x1="'+cx+'" y1="125" x2="'+(cx+62*Math.sin(h*R))+'" y2="'+(125-62*Math.cos(h*R))+'" stroke="#fff" stroke-width="3" stroke-linecap="round"/><line x1="'+cx+'" y1="125" x2="'+(cx+38*Math.sin(t*R))+'" y2="'+(125-38*Math.cos(t*R))+'" stroke="#ee9232" stroke-width="5" stroke-linecap="round"/><circle cx="'+cx+'" cy="125" r="5" fill="#fff"/><text x="'+cx+'" y="226" text-anchor="middle" style="fill:#fff;font-size:15px;font-weight:800">'+Math.round(val/10)*10+' ft</text><text x="'+cx+'" y="246" text-anchor="middle" style="font-size:13px">Altimeter</text>'}
+function draw(){var A=+$('a').value,S=+$('s').value,V=+$('v').value,f=$('fl').value;
+ if(f!==mode){mode=f;a0=A;s0=S}
+ $('av').textContent=A.toLocaleString()+' ft';$('sv').textContent=S+' kt';$('vv').textContent=V+' fpm';
+ var ias=S*(1-A/12000*.0),al=A,vs=V,m='Everything reads correctly.',cls='msg ok';
+ if(f==='ram'){ias=0;m='The pitot ram air is blocked and the drain hole is open, so the pressure leaks out. The airspeed indicator falls to zero while the altimeter and vertical speed still work.';cls='msg bad'}
+ else if(f==='both'){ias=s0+(A-a0)*.01;m='Trapped pressure makes the airspeed indicator act like an altimeter. Climb and it reads higher, descend and it reads lower. Change the airspeed and it does not follow.';cls='msg bad'}
+ else if(f==='static'){al=a0;vs=0;ias=S*(1-(A-a0)/10000*.25);m='The static port is blocked. The altimeter is frozen at '+Math.round(a0/10)*10+' ft, the vertical speed reads zero, and the airspeed reads '+(A>a0?'low in the climb':A<a0?'high in the descent':'normally while you stay level')+'.';cls='msg bad'}
+ else if(f==='alt'){al=A+60;vs=V+(Math.abs(V)>0?0:0);ias=S+3;m='The alternate static source uses cabin air. Expect small errors, here the altimeter and airspeed read a little high. The POH gives the corrections.';cls='msg'}
+ ias=Math.max(0,ias);
+ $('g').innerHTML=dial(90,'Airspeed',0,160,ias,[0,40,80,120,160],'kt',-130,130)+alt(260,al)+dial(430,'Vertical speed',-2000,2000,vs,[-2,-1,0,1,2].map(function(x){return x*1000}),'fpm',-120,120).replace(/>(-?\d+)000</g,function(_,x){return'>'+x+'<'}).replace(/>(-?\d+)<\/text><text x="430" y="246"/,'>$1 </text><text x="430" y="246"');
+ $('msg').className=cls;$('msg').textContent=m}
+['fl','a','s','v'].forEach(function(i){$(i).addEventListener('input',draw)});$('rs').onclick=function(){a0=+$('a').value;s0=+$('s').value;draw()};draw()})()</script></main><script src="../../site.js" data-root="../../"></script></body></html>
