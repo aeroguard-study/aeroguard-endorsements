@@ -1,0 +1,91 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ACS Code Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Nunito+Sans:wght@400;600;700;800&display=swap">
+<link rel="icon" href="../../hub/favicon.ico?v=2" sizes="any">
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("aeroguard-aom-theme")||"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<style>
+:root{--bg:#f2f2f3;--card:#fff;--ink:#1c1c1e;--mut:#5b5b60;--line:#dcdcdf;--or:#ee9232;--or2:#b9650a;--soft:#f1f1f3;--ok:#2e9e5b;--bad:#c9524a;--sky:#e9eef4;--sbb:#fff;--sbf:#1d1d1f;--sbo:#e8890c}
+:root[data-theme=dark]{--bg:#161617;--card:#232325;--ink:#f3f1ee;--mut:#a3a3a8;--line:#3a3a3d;--soft:#2c2c2f;--or2:#f0922a;--sky:#2a2d33;--sbb:#1e1f22;--sbf:#fff;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Avenir,"Avenir Next","Nunito Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:"Adobe Garamond Pro","EB Garamond",Georgia,serif;font-weight:600;text-wrap:balance}
+.sb{position:sticky;top:0;z-index:60;background:var(--sbb);color:var(--sbf);border-bottom:3px solid var(--sbo);box-shadow:0 1px 10px rgba(0,0,0,.10);margin:0 calc(-1*max(16px,env(safe-area-inset-right,0px))) 14px calc(-1*max(16px,env(safe-area-inset-left,0px)));padding-top:env(safe-area-inset-top,0px)}
+.sbin{max-width:1360px;margin:0 auto;display:flex;align-items:center;gap:14px;min-height:56px;padding:6px 16px}
+.sbl{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--sbf);font-weight:800;font-size:16px}.sbl img{height:32px;width:auto}
+:root[data-theme=dark] .sbl img{background:#fff;padding:2px 6px;border-radius:4px}.sbsp{flex:1}
+main{max-width:980px;margin:0 auto;padding-block:8px 48px}
+h1{font-size:38px;text-align:center;margin:10px 0 6px}.sub{text-align:center;color:var(--mut);max-width:640px;margin:0 auto 22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px;min-width:0}
+.card h2{margin:0 0 10px;font-size:24px}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px 18px;margin-bottom:12px}
+.ctl label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14px}
+.ctl input[type=number],.ctl select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-height:40px}
+.ctl input[type=range]{width:100%;accent-color:var(--or);height:22px}
+.val{font-weight:800;color:var(--or2)}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:12px 0}
+.out div{background:var(--soft);border-radius:10px;padding:10px 12px}.out b{display:block;font:600 28px "EB Garamond",Georgia,serif;line-height:1.1}.out span{font-size:13px;color:var(--mut)}
+svg{width:100%;height:auto;display:block;background:var(--sky);border-radius:10px}
+svg text{font:600 12px Avenir,"Nunito Sans",system-ui,sans-serif;fill:var(--ink)}
+.msg{margin:10px 0 0;padding:10px 12px;border-left:4px solid var(--or);background:var(--soft);border-radius:0 8px 8px 0;font-size:15px}
+.msg.bad{border-color:var(--bad)}.msg.ok{border-color:var(--ok)}
+ul.k{margin:0;padding-left:20px}ul.k li{margin:4px 0}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+details{border-top:1px solid var(--line);padding:8px 0}summary{cursor:pointer;font-weight:700}
+.tabsx{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.tabx{font:700 14px inherit;padding:8px 16px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:40px}.tabx[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#1a1100}
+.back{display:inline-block;margin:0 0 6px;color:var(--or2);font-weight:700;text-decoration:none}
+</style></head><body>
+<div class="sb"></div>
+<main><a class="back" href="../../hub/resources/">&larr; All resources</a>
+<h1>ACS Code Tracker</h1><p class="sub">Track every Private Pilot Airplane ACS task, paste the codes from your knowledge test report, and see where to study. Saved in this browser.</p>
+<style>
+.tabsx{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.tabx{font:700 14px inherit;padding:8px 16px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:40px}.tabx[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#1a1100}
+.btn{font:700 14px inherit;padding:9px 18px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:40px}.btn.p{background:var(--or);border-color:var(--or);color:#1a1100}.btn:hover{box-shadow:0 0 0 2px var(--or)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.chip{display:inline-block;font-weight:800;border-radius:999px;padding:3px 14px;color:#fff}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}.tbl td,.tbl th{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.tbl th{width:34%;color:var(--mut);font-weight:700}
+textarea.mono,input.mono{width:100%;font:600 15px ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start}
+</style><style>
+.q{font:600 20px/1.35 "EB Garamond",Georgia,serif;margin:6px 0 12px}
+.opt{display:block;width:100%;text-align:left;font:600 15px inherit;padding:11px 14px;margin:7px 0;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer;min-height:44px}
+.opt:hover{border-color:var(--or)}.opt.ok{background:#2e9e5b22;border-color:var(--ok)}.opt.no{background:#c9524a22;border-color:var(--bad)}
+.fc{min-height:210px;display:flex;flex-direction:column;justify-content:center;border:1px dashed var(--line);border-radius:14px;padding:18px;background:var(--soft)}
+.tag{display:inline-block;font:800 12px inherit;letter-spacing:.06em;text-transform:uppercase;color:var(--or2);margin-bottom:6px}
+.bar{height:16px;border-radius:8px;background:var(--soft);overflow:hidden}.bar i{display:block;height:100%;background:var(--or)}
+.stat{display:flex;gap:10px;align-items:center;margin:8px 0}.stat b{min-width:120px}.stat .bar{flex:1}.stat span{min-width:84px;text-align:right;font-size:13px;color:var(--mut)}
+.good{background:var(--ok)!important}.warn{background:var(--bad)!important}
+label.ck{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}label.ck input{margin-top:4px;width:20px;height:20px;accent-color:var(--or)}
+.msg:empty{display:none}
+main a:not(.btn):not(.back):not(.card){color:var(--or2)}
+.bmk{opacity:.92}
+@media print{.sb,.back,.btn,.noprint,footer{display:none!important}body{background:#fff;color:#000}.card{border:1px solid #999;break-inside:avoid}}
+</style><div class="card"><div class="tabsx" id="tb"></div>
+<div id="v0"><div class="stat"><b>Ready</b><div class="bar"><i id="ob" class="good"></i></div><span id="op"></span></div><div class="row noprint"><label class="note" style="display:flex;gap:6px;align-items:center">Show <select id="fl" style="font:inherit;padding:6px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)"><option value="">all tasks</option><option value="flag">tasks flagged on my test report</option><option value="nr">tasks not yet ready</option></select></label><button class="btn" id="cp" type="button">Copy my status</button><button class="btn" id="pr" type="button">Print</button><span class="note" id="cm"></span></div><div id="lst"></div></div>
+<div id="v1" hidden><p>Your knowledge test report (AKTR) lists the ACS codes you missed, such as <b>PA.I.D.K4</b>. Paste them here, in any order. Extra text is ignored.</p><textarea class="mono" id="kt" rows="5" aria-label="ACS codes from the knowledge test report" placeholder="PA.I.D.K4, PA.V.A.K5 ..."></textarea><div class="row"><button class="btn p" id="ks" type="button">Save codes</button><button class="btn" id="kc" type="button">Clear codes</button><button class="btn" id="kn" type="button">Mark flagged tasks "Needs work"</button><span class="note" id="km"></span></div><div id="kr"></div></div></div>
+<div class="card"><h2>Reading an ACS Code</h2><p><b>PA.I.D.K4</b> means: PA (Private Pilot Airplane), I (Area of Operation: Preflight Preparation), D (Task: Cross-Country Flight Planning), K4 (Knowledge element 4). K is knowledge, R is risk management and S is skill.</p><p class="note">This tracker lists the single-engine land airplane tasks from the FAA Private Pilot for Airplane Category ACS (FAA-S-ACS-6C). Practice questions are linked to tasks by AeroGuard, at the task level only. The ACS and your instructor are the final authority.</p></div>
+<script src="../progress.js"></script><script src="../bank.js"></script><script>var ACS=[["I", "Preflight Preparation", [["A", "Pilot Qualifications"], ["B", "Airworthiness Requirements"], ["C", "Weather Information"], ["D", "Cross-Country Flight Planning"], ["E", "National Airspace System"], ["F", "Performance and Limitations"], ["G", "Operation of Systems"], ["H", "Human Factors"]]], ["II", "Preflight Procedures", [["A", "Preflight Assessment"], ["B", "Flight Deck Management"], ["C", "Engine Starting"], ["D", "Taxiing"], ["F", "Before Takeoff Check"]]], ["III", "Airport and Seaplane Base Operations", [["A", "Communications, Light Signals, and Runway Lighting Systems"], ["B", "Traffic Patterns"]]], ["IV", "Takeoffs, Landings, and Go-Arounds", [["A", "Normal Takeoff and Climb"], ["B", "Normal Approach and Landing"], ["C", "Soft-Field Takeoff and Climb"], ["D", "Soft-Field Approach and Landing"], ["E", "Short-Field Takeoff and Maximum Performance Climb"], ["F", "Short-Field Approach and Landing"], ["M", "Forward Slip to a Landing"], ["N", "Go-Around/Rejected Landing"]]], ["V", "Performance Maneuvers and Ground Reference Maneuvers", [["A", "Steep Turns"], ["B", "Ground Reference Maneuvers"]]], ["VI", "Navigation", [["A", "Pilotage and Dead Reckoning"], ["B", "Navigation Systems and Radar Services"], ["C", "Diversion"], ["D", "Lost Procedures"]]], ["VII", "Slow Flight and Stalls", [["A", "Maneuvering During Slow Flight"], ["B", "Power-Off Stalls"], ["C", "Power-On Stalls"], ["D", "Spin Awareness"]]], ["VIII", "Basic Instrument Maneuvers", [["A", "Straight-and-Level Flight"], ["B", "Constant Airspeed Climbs"], ["C", "Constant Airspeed Descents"], ["D", "Turns to Headings"], ["E", "Recovery from Unusual Flight Attitudes"], ["F", "Radio Communications, Navigation Systems/Facilities, and Radar Services"]]], ["IX", "Emergency Operations", [["A", "Emergency Descent"], ["B", "Emergency Approach and Landing (Simulated)"], ["C", "Systems and Equipment Malfunctions"], ["D", "Emergency Equipment and Survival Gear"]]], ["XI", "Night Operations", [["A", "Night Operations"]]], ["XII", "Postflight Procedures", [["A", "After Landing, Parking, and Securing"]]]];var LES={"I.A": "5.17", "I.B": "2.5", "I.C": "3.11", "I.D": "6.22", "I.E": "2.7", "I.F": "4.16", "I.G": "1.1", "I.H": "5.19", "II.D": "2.6", "III.A": "2.7", "III.B": "2.6", "V.A": "4.15", "VI.A": "6.21", "VI.B": "6.21", "VII.A": "4.13", "VII.B": "4.13", "VII.C": "4.13", "IX.C": "1.2", "XI.A": "5.20"};(function(){var $=function(i){return document.getElementById(i)},B=window.AGQ,ST=[['','Not started'],['learn','Learning'],['work','Needs work'],['ready','Ready']];
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+['Tracker','Knowledge test report'].forEach(function(t,i){var b=el('button','tabx',t);b.type='button';b.setAttribute('aria-pressed',i===0);b.onclick=function(){[].forEach.call($('tb').children,function(x,j){x.setAttribute('aria-pressed',j===i)});$('v0').hidden=i!==0;$('v1').hidden=i!==1;if(i===1)rep()};$('tb').appendChild(b)});
+function codes(){return AGP.get().kt||[]}
+function taskKey(c){var m=/^PA\.([IVX]+)\.([A-Z])/.exec(c);return m?m[1]+'.'+m[2]:null}
+function flagged(){var o={};codes().forEach(function(c){var k=taskKey(c);if(k)(o[k]=o[k]||[]).push(c)});return o}
+function draw(){var p=AGP.get(),fg=flagged(),f=$('fl').value,tot=0,rd=0;$('lst').innerHTML='';
+ ACS.forEach(function(a){var tasks=a[2].filter(function(t){var k=a[0]+'.'+t[0],s=p.acsStatus[k]||'';if(f==='flag')return !!fg[k];if(f==='nr')return s!=='ready';return true});
+  a[2].forEach(function(t){tot++;if(p.acsStatus[a[0]+'.'+t[0]]==='ready')rd++});
+  if(!tasks.length)return;var d=el('details','card');d.open=!!f||a[0]==='I';var sm=el('summary',null);var done=a[2].filter(function(t){return p.acsStatus[a[0]+'.'+t[0]]==='ready'}).length;sm.appendChild(el('b',null,'Area '+a[0]+': '+a[1]));sm.appendChild(el('span','note','  '+done+' of '+a[2].length+' ready'));d.appendChild(sm);
+  tasks.forEach(function(t){var k=a[0]+'.'+t[0],code='PA.'+k,s=p.acsStatus[k]||'',row=el('div',null);row.style.cssText='padding:10px 0;border-top:1px solid var(--line)';
+   var h=el('div',null);h.style.cssText='display:flex;gap:8px;flex-wrap:wrap;align-items:center';h.appendChild(el('b',null,code));h.appendChild(el('span',null,t[1]));if(fg[k]){var fl=el('span','chip','Missed on test: '+fg[k].length);fl.style.background='var(--bad)';fl.style.fontSize='12px';h.appendChild(fl)}row.appendChild(h);
+   var r=el('div','row');var sel=el('select');sel.setAttribute('aria-label','Status for '+code);sel.style.cssText='font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)';ST.forEach(function(x){var o=el('option',null,x[1]);o.value=x[0];if(x[0]===s)o.selected=true;sel.appendChild(o)});
+   sel.onchange=function(){var q=AGP.get();if(sel.value)q.acsStatus[k]=sel.value;else delete q.acsStatus[k];AGP.save(q);draw()};r.appendChild(sel);
+   var qs=B.filter(function(q){return q.a===code}).length,x=p.acs[code];if(qs){var a1=el('a',null,'Practice ('+qs+' question'+(qs>1?'s':'')+')');a1.href='../flashcards/#acs='+code;r.appendChild(a1);if(x)r.appendChild(el('span','note',Math.round(100*x.c/x.a)+'% ('+x.c+'/'+x.a+')'))}
+   if(LES[k]){var a2=el('a',null,'Lesson '+LES[k]);a2.href='../../course/#'+LES[k];r.appendChild(a2)}row.appendChild(r);
+   var n=el('input');n.type='text';n.placeholder='Notes';n.value=p.acsNote[k]||'';n.setAttribute('aria-label','Notes for '+code);n.style.cssText='width:100%;font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);margin-top:4px';n.onchange=function(){var q=AGP.get();if(n.value)q.acsNote[k]=n.value;else delete q.acsNote[k];AGP.save(q)};row.appendChild(n);d.appendChild(row)});
+  $('lst').appendChild(d)});
+ $('ob').style.width=Math.round(100*rd/tot)+'%';$('op').textContent=rd+' of '+tot+' tasks'}
+function rep(){var c=codes();$('kt').value=c.join(', ');var fg=flagged(),ks=Object.keys(fg);$('kr').innerHTML='';if(!ks.length){$('kr').appendChild(el('p','note','No codes saved yet.'));return}
+ ks.sort().forEach(function(k){var d=el('div','card');d.style.marginTop='12px';var a=k.split('.'),t='';ACS.forEach(function(x){if(x[0]===a[0])x[2].forEach(function(y){if(y[0]===a[1])t=y[1]})});d.appendChild(el('h3',null,'PA.'+k+' '+(t||'')));d.appendChild(el('p',null,'Missed elements: '+fg[k].map(function(c){return c.replace(/^PA\.[IVX]+\.[A-Z]\./,'')}).join(', ')));var r=el('div','row');var qn=B.filter(function(q){return q.a==='PA.'+k}).length;if(qn){var l=el('a',null,'Practice questions');l.href='../flashcards/#acs=PA.'+k;r.appendChild(l)}if(LES[k]){var l2=el('a',null,'Review lesson '+LES[k]);l2.href='../../course/#'+LES[k];r.appendChild(l2)}d.appendChild(r);$('kr').appendChild(d)})}
+$('ks').onclick=function(){var m=($('kt').value.toUpperCase().match(/PA\.[IVX]+\.[A-Z]\.[KRS]\d+[A-Z]?/g)||[]).filter(function(v,i,a){return a.indexOf(v)===i});var q=AGP.get();q.kt=m;AGP.save(q);$('km').textContent=m.length+' code'+(m.length===1?'':'s')+' saved.';rep();draw()};
+$('kc').onclick=function(){var q=AGP.get();q.kt=[];AGP.save(q);$('km').textContent='Cleared.';rep();draw()};
+$('kn').onclick=function(){var q=AGP.get(),fg=flagged();Object.keys(fg).forEach(function(k){if(q.acsStatus[k]!=='ready')q.acsStatus[k]='work'});AGP.save(q);$('km').textContent='Flagged tasks marked.';draw()};
+$('fl').onchange=draw;$('pr').onclick=function(){window.print()};
+$('cp').onclick=function(){var p=AGP.get(),L=[];ACS.forEach(function(a){a[2].forEach(function(t){var k=a[0]+'.'+t[0],s=p.acsStatus[k];if(s)L.push('PA.'+k+' '+t[1]+': '+(ST.filter(function(x){return x[0]===s})[0]||[0,s])[1]+(p.acsNote[k]?' ('+p.acsNote[k]+')':''))})});var tx=L.length?L.join('\n'):'No tasks marked yet.';(navigator.clipboard?navigator.clipboard.writeText(tx):Promise.reject()).then(function(){$('cm').textContent='Copied.'},function(){$('cm').textContent='Copy not available here.'})};
+draw()})();</script></main><script src="../../site.js" data-root="../../"></script></body></html>

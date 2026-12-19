@@ -65,12 +65,12 @@ main a:not(.btn):not(.back):not(.card){color:var(--or2)}
 <script src="../progress.js"></script><script src="../bank.js"></script><script>(function(){var $=function(i){return document.getElementById(i)},B=window.AGQ,cur=null,topics=['All topics'];
 B.forEach(function(q){if(topics.indexOf(q.t)<0)topics.push(q.t)});
 topics.forEach(function(t){var o=document.createElement('option');o.value=t;o.textContent=t;$('tp').appendChild(o)});
-var h=decodeURIComponent((location.hash||'').slice(1));if(h==='missed')$('dk').value='missed';else if(topics.indexOf(h)>0)$('tp').value=h;
-function pool(){var t=$('tp').value,m=$('dk').value==='missed',p=AGP.get(),a=B.filter(function(q){return(t==='All topics'||q.t===t)&&(!m||p.missed[q.id])});return a}
+var ac=null,h=decodeURIComponent((location.hash||'').slice(1));if(h.indexOf('acs=')===0){ac=h.slice(4)}else if(h==='missed')$('dk').value='missed';else if(topics.indexOf(h)>0)$('tp').value=h;
+function pool(){var t=$('tp').value,m=$('dk').value==='missed',p=AGP.get(),a=B.filter(function(q){return(t==='All topics'||q.t===t)&&(!m||p.missed[q.id])&&(!ac||q.a===ac)});return a}
 function next(){var a=pool();$('ca').hidden=true;$('show').hidden=false;$('miss').hidden=$('got').hidden=true;
  if(!a.length){cur=null;$('ct').textContent='';$('cq').textContent=$('dk').value==='missed'?'No missed cards. Nice work.':'No cards.';$('show').hidden=true;$('cnt').textContent='';return}
  var w=a.map(function(q){return 6-AGP.box(q.id)}),s=w.reduce(function(x,y){return x+y},0),r=Math.random()*s,i=0;while(r>w[i]){r-=w[i];i++}
- if(a.length>1&&cur&&a[i].id===cur.id)i=(i+1)%a.length;cur=a[i];$('ct').textContent=cur.t+' \u00b7 box '+AGP.box(cur.id);$('cq').textContent=cur.q;$('cnt').textContent=a.length+' cards in this deck'}
+ if(a.length>1&&cur&&a[i].id===cur.id)i=(i+1)%a.length;cur=a[i];$('ct').textContent=cur.t+(cur.a?' \u00b7 '+cur.a:'')+' \u00b7 box '+AGP.box(cur.id);$('cq').textContent=cur.q;$('cnt').textContent=a.length+' cards in this deck'}
 $('show').onclick=function(){if(!cur)return;$('ca').hidden=false;$('ca').innerHTML='<p><b></b></p><p class="note"></p>';$('ca').querySelector('b').textContent=cur.c;$('ca').querySelector('.note').textContent=cur.y;$('show').hidden=true;$('miss').hidden=$('got').hidden=false};
 $('got').onclick=function(){AGP.rec(cur.id,cur.t,true);AGP.setBox(cur.id,AGP.box(cur.id)+1);next()};
 $('miss').onclick=function(){AGP.rec(cur.id,cur.t,false);AGP.setBox(cur.id,1);next()};
