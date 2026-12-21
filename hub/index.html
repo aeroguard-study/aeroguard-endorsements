@@ -128,6 +128,7 @@ section h2{border-left:5px solid var(--or);padding-left:12px}.feat h2{border-lef
 
 .wb{padding:4px 14px 14px;font-size:13.5px}.wb .m{color:var(--mut);margin:6px 0 0}.wb a{color:var(--or2,#c96f10);font-weight:700;text-decoration:none}.wb a:hover{text-decoration:underline}
 .wx .fc{display:inline-block;font:800 12px Avenir,"Nunito Sans",system-ui,sans-serif;letter-spacing:.06em;color:#fff;padding:3px 9px;border-radius:12px;margin-right:6px}.wx .big{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:2px 0 6px}.wx .big b{font:600 30px/1 "EB Garamond",Georgia,serif}.wx dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:8px 0 0}.wx dt{color:var(--mut)}.wx dd{margin:0;font-weight:600}.wx code{display:block;margin-top:10px;font:11.5px/1.4 ui-monospace,Menlo,Consolas,monospace;color:var(--mut);word-break:break-word}
+.wx .wxs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}.wx .wxchip{font:700 12px system-ui,sans-serif;min-height:32px;padding:5px 11px;border-radius:16px;border:1px solid var(--line);background:var(--soft);color:var(--fg);cursor:pointer}.wx .wxchip[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#1a1100}.wx .wxo{display:flex;gap:6px;margin:0 0 10px}.wx .wxo input{flex:1;min-width:0;min-height:34px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);font:13px system-ui,sans-serif;text-transform:uppercase}.wx .wxo input::placeholder{text-transform:none}.wx .wxo button{min-height:34px;padding:6px 14px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--fg);font:700 12px system-ui,sans-serif;cursor:pointer}.wx .wxn{font-size:12.5px;color:var(--mut);margin-bottom:2px}.wx .wxn b{color:var(--fg)}.wx .big .m{margin:0}.wx .wxage{font-size:12px;color:var(--mut);margin-bottom:10px}.wx .wxold{color:#c9402f}.wx .wxw{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.wx .dial{width:56px;height:56px;flex:none;fill:none;stroke:var(--mut);stroke-width:1.4}.wx .dial text{fill:var(--mut);stroke:none}.wx .dial line{stroke:var(--or);stroke-width:2.4;stroke-linecap:round}.wx .dial .tip{fill:var(--or);stroke:none}.wx .wxnote{font:600 11px system-ui,sans-serif;color:var(--mut);margin-left:4px}.wx .wxfoot{font-size:12px;line-height:1.7}.wx .lnk{font:inherit;font-weight:700;padding:0;border:0;background:none;color:var(--or2,#c96f10);cursor:pointer;text-decoration:underline}
 .ann .it{padding:8px 0;border-top:1px solid var(--line)}.ann .it:first-child{border-top:0;padding-top:2px}.ann .it b{display:block}.ann .it span{color:var(--mut);font-size:12px}.ann .it p{margin:3px 0 0}
 .ql2{display:flex;flex-wrap:wrap;gap:8px}.ql2 a{border:1px solid var(--line);border-radius:16px;padding:5px 11px;font-size:13px;background:var(--soft)}.ql2 a:hover{border-color:var(--or);text-decoration:none}
 .pg .resume{display:inline-block;margin-top:10px;background:var(--or);color:#1a1100;padding:7px 14px;border-radius:18px;font-weight:800}.pg .resume:hover{filter:brightness(1.08);text-decoration:none}
@@ -186,7 +187,7 @@ section h2{border-left:5px solid var(--or);padding-left:12px}.feat h2{border-lef
 </div></div></div>
 <section class="feat pad" aria-label="Featured"><div class="in"><img src="img/feature-plane.png" alt="AeroGuard Piper Archer N404AG landing" loading="lazy"><div><span class="eyebrow">Featured</span><h2>Normal Landings, Start to Finish</h2><p>Watch the full normal landing procedures video with a live transcript, answer a checkpoint question as you go, then finish with a short quiz.</p><ul><li>Pattern, configuration and callouts for the Piper Archer III</li><li>Questions that pause the video at the key points</li><li>Transcript you can click to jump to any part</li></ul><a class="b" href="../landings/">Watch and take the quiz</a></div></div></section>
 <div class="main in pad">
-<div class="left"><aside class="ig wx" aria-label="Weather at KGTU" id="wx"><h3>Today at KGTU</h3><div class="wb" id="wxb"><p class="m">Loading the latest METAR...</p></div></aside><aside class="ig ann" aria-label="Announcements" id="ann"><h3>Announcements</h3><div class="wb" id="annb"><p class="m">No announcements right now.</p></div></aside></div>
+<div class="left"><aside class="ig wx" aria-label="Weather (METAR)" id="wx"><h3>Weather (METAR)</h3><div class="wb" id="wxb"><p class="m">Loading the latest METAR...</p></div></aside><aside class="ig ann" aria-label="Announcements" id="ann"><h3>Announcements</h3><div class="wb" id="annb"><p class="m">No announcements right now.</p></div></aside></div>
 <main id="content">
 <div class="note" id="msg" role="status"></div>
 <h2 class="intro-h">Welcome</h2>
@@ -303,11 +304,64 @@ async function sideCards(){
   var avg=sc.length?Math.round(sc.reduce(function(a,b){return a+b},0)/sc.length):null;
   hb.innerHTML='<h3>Homework</h3>'+(sub?'<div class="k"><div><b>'+sub+'</b><span>submitted</span></div><div><b>'+gr+'</b><span>graded</span></div></div>'+(avg!=null?'<div class="row"><span>Average grade</span><b>'+avg+'%</b></div>':'')+'<p>'+(sub-gr>0?(sub-gr)+' waiting for your instructor.':'All of your homework is graded.')+'</p><p><a href="../homework/">Open homework</a></p>':'<h2 class="big2">Nothing Submitted Yet</h2><p>Fill in a PPL or IR worksheet and your grades show up here.</p><p><a href="../homework/">Open homework</a></p>');hb.hidden=false}}
 /* weather: latest METAR for KGTU from the FAA Aviation Weather Center (public API) */
-function wxCard(){var b=$('wxb'),link='<p class="m"><a href="https://aviationweather.gov/data/metar/?ids=KGTU" target="_blank" rel="noopener">Open KGTU on Aviation Weather</a></p>';
- fetch('https://aviationweather.gov/api/data/metar?ids=KGTU&format=json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){var m=j&&j[0];if(!m)throw 0;
-  var cat=m.fltCat||m.flightCategory||'',col={VFR:'#2e8b57',MVFR:'#2f6fd0',IFR:'#c9402f',LIFR:'#9b3aa8'}[cat]||'#666',f=function(c){return c==null?'-':Math.round(c*9/5+32)},wd=m.wdir==null?'-':(m.wdir==='VRB'?'Variable':String(m.wdir).padStart(3,'0')+'°'),sp=m.wspd==null?'-':m.wspd,g=m.wgst?' gusting '+m.wgst:'',vis=m.visib==null?'-':m.visib,alt=m.altim?(m.altim/33.8639).toFixed(2):'-';
-  var cl=(m.clouds||[]).map(function(c){return c.cover+(c.base!=null?' '+c.base:'')}).join(', ')||'Clear';
-  b.innerHTML='<div class="big"><span class="fc" style="background:'+col+'">'+(cat||'METAR')+'</span><b>'+f(m.temp)+'°F</b></div><dl><dt>Wind</dt><dd>'+wd+' at '+sp+' kt'+g+'</dd><dt>Visibility</dt><dd>'+vis+' SM</dd><dt>Sky</dt><dd>'+esc2(cl)+'</dd><dt>Altimeter</dt><dd>'+alt+' inHg</dd></dl><code>'+esc2(m.rawOb||'')+'</code>'+link}).catch(function(){b.innerHTML=link})}
+/* METAR panel: uses the National Weather Service observations feed (it allows browser requests, unlike aviationweather.gov) and decodes the raw METAR here */
+var WX={stns:['KGTU','KDVT','KAUS','KPHX'],cur:'KGTU',info:{},seq:0,t0:0,tm:0};
+try{var s0=localStorage.getItem('aeroguard-wx-stn');if(s0&&/^[A-Z0-9]{3,4}$/.test(s0))WX.cur=s0}catch(e){}
+var WXW={MI:'shallow',PR:'partial',BC:'patches of',DR:'drifting',BL:'blowing',SH:'showers of',TS:'thunderstorm with',FZ:'freezing',DZ:'drizzle',RA:'rain',SN:'snow',SG:'snow grains',IC:'ice crystals',PL:'ice pellets',GR:'hail',GS:'small hail',UP:'unknown precipitation',BR:'mist',FG:'fog',FU:'smoke',VA:'volcanic ash',DU:'dust',SA:'sand',HZ:'haze',PY:'spray',PO:'dust whirls',SQ:'squalls',FC:'funnel cloud',SS:'sandstorm',DS:'duststorm'},
+ WXC={FEW:'Few',SCT:'Scattered',BKN:'Broken',OVC:'Overcast'},WXK={VFR:'#2e8b57',MVFR:'#2f6fd0',IFR:'#c9402f',LIFR:'#9b3aa8'};
+function wxParse(raw){var o={raw:raw,wd:null,vrb:false,ws:null,wg:null,vis:null,wxs:[],sky:[],ceil:null,t:null,d:null,alt:null,clr:false},
+ tk=raw.replace(/\s+RMK[\s\S]*$/,'').trim().split(/\s+/),whole=0,i,w,m;
+ for(i=1;i<tk.length;i++){w=tk[i];
+  if(m=w.match(/^(VRB|\d{3})(\d{2,3})(?:G(\d{2,3}))?KT$/)){o.vrb=m[1]==='VRB';o.wd=o.vrb?null:+m[1];o.ws=+m[2];o.wg=m[3]?+m[3]:null}
+  else if(/^\d$/.test(w)&&/^\d\/\dSM$/.test(tk[i+1]||'')){whole=+w}
+  else if(m=w.match(/^([PM])?(\d+)SM$/)){o.vis={v:+m[2],p:m[1]||''}}
+  else if(m=w.match(/^([PM])?(\d)\/(\d+)SM$/)){o.vis={v:whole+(+m[2])/(+m[3]),p:m[1]||''}}
+  else if(m=w.match(/^(\+|-|VC)?((?:MI|PR|BC|DR|BL|SH|TS|FZ)?)((?:DZ|RA|SN|SG|IC|PL|GR|GS|UP|BR|FG|FU|VA|DU|SA|HZ|PY|PO|SQ|FC|SS|DS)+)$/)){
+   var ph=m[3].match(/../g).map(function(c){return WXW[c]}).join(' and '),de=m[2]?WXW[m[2]]+' ':'',pre=m[1]==='+'?'Heavy ':m[1]==='-'?'Light ':'';
+   var s=(pre+de+ph).trim();if(m[1]==='VC')s='Nearby: '+s;o.wxs.push(s.charAt(0).toUpperCase()+s.slice(1))}
+  else if(m=w.match(/^(FEW|SCT|BKN|OVC)(\d{3})(CB|TCU)?$/)){var b=+m[2]*100;o.sky.push({c:m[1],b:b,x:m[3]||''});if((m[1]==='BKN'||m[1]==='OVC')&&(o.ceil==null||b<o.ceil))o.ceil=b}
+  else if(m=w.match(/^VV(\d{3})$/)){var v=+m[1]*100;o.sky.push({c:'VV',b:v,x:''});if(o.ceil==null||v<o.ceil)o.ceil=v}
+  else if(/^(CLR|SKC|NSC|CAVOK)$/.test(w)){o.clr=true}
+  else if(m=w.match(/^(M?\d{2})\/(M?\d{2})?$/)){var n=function(x){return x==null?null:(x.charAt(0)==='M'?-1:1)*(+x.replace('M',''))};o.t=n(m[1]);o.d=n(m[2])}
+  else if(m=w.match(/^A(\d{4})$/)){o.alt=+m[1]/100}
+  else if(m=w.match(/^Q(\d{4})$/)){o.alt=+m[1]*0.02953}}
+ var vv=o.vis?o.vis.v:null,cl=o.ceil,c='VFR';
+ if(vv!=null||cl!=null){if((vv!=null&&vv<1)||(cl!=null&&cl<500))c='LIFR';else if((vv!=null&&vv<3)||(cl!=null&&cl<1000))c='IFR';else if((vv!=null&&vv<=5)||(cl!=null&&cl<=3000))c='MVFR'}
+ o.cat=c;return o}
+function wxFmt(n){return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,',')}
+function wxF(c){return Math.round(c*9/5+32)}
+function wxDial(o){var cx=24,cy=24,r=18,x,y;
+ if(o.wd==null)return '<svg class="dial" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><text x="24" y="28" text-anchor="middle" font-size="11" font-weight="800">'+(o.ws?'VRB':'CALM')+'</text></svg>';
+ x=cx+r*Math.sin(o.wd*Math.PI/180);y=cy-r*Math.cos(o.wd*Math.PI/180);
+ return '<svg class="dial" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><text x="24" y="10" text-anchor="middle" font-size="7" font-weight="800">N</text><line x1="24" y1="24" x2="'+x.toFixed(1)+'" y2="'+y.toFixed(1)+'"/><circle class="tip" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="3.2"/></svg>'}
+function wxShell(){var b=$('wxb'),L=WX.stns.slice();if(L.indexOf(WX.cur)<0)L.unshift(WX.cur);
+ b.innerHTML='<div class="wxs" role="group" aria-label="Choose an airport">'+L.map(function(s){return '<button type="button" class="wxchip" data-s="'+s+'" aria-pressed="'+(s===WX.cur)+'">'+s+'</button>'}).join('')+'</div><form class="wxo" id="wxf"><input id="wxi" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Other airport (ICAO)" aria-label="Other airport ICAO code"><button type="submit">Go</button></form><div id="wxc" aria-live="polite"><p class="m">Loading the latest METAR...</p></div><p class="m wxfoot"><button type="button" class="lnk" id="wxr">Refresh</button> &middot; updates every 5 minutes &middot; <a id="wxa" target="_blank" rel="noopener" href="https://aviationweather.gov/data/metar/?ids='+WX.cur+'&amp;taf=1">Forecast (TAF) on Aviation Weather</a></p>';
+ Array.prototype.forEach.call(b.querySelectorAll('.wxchip'),function(x){x.onclick=function(){wxSet(x.getAttribute('data-s'))}});
+ $('wxr').onclick=function(){wxLoad()};
+ $('wxf').onsubmit=function(e){e.preventDefault();var v=$('wxi').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(v.length===3)v='K'+v;if(v.length!==4){$('wxc').innerHTML='<p class="m">Enter a 4-letter airport code such as KGTU.</p>';return}wxSet(v)}}
+function wxSet(s){WX.cur=s;wxShell();wxLoad()}
+function wxLoad(){WX.t0=Date.now();var id=WX.cur,my=++WX.seq,c=$('wxc'),a=$('wxa');if(!c)return;if(a)a.href='https://aviationweather.gov/data/metar/?ids='+id+'&taf=1';
+ var fail=function(msg){if(my!==WX.seq)return;$('wxc').innerHTML='<p class="m">'+esc2(msg)+'</p>'};
+ var info=WX.info[id]?Promise.resolve(WX.info[id]):fetch('https://api.weather.gov/stations/'+id).then(function(r){if(!r.ok)throw 404;return r.json()}).then(function(j){var p=j.properties||{};return WX.info[id]={name:p.name||id,elev:p.elevation&&p.elevation.value!=null?p.elevation.value*3.28084:null}});
+ info.then(function(inf){return fetch('https://api.weather.gov/stations/'+id+'/observations/latest').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){return [inf,j.properties||{}]})}).then(function(x){if(my!==WX.seq)return;var inf=x[0],p=x[1];if(!p.rawMessage)throw 0;wxDraw(id,inf,p)}).catch(function(e){fail(e===404?'No weather station found for '+id+'. Try a code like KGTU, KDVT or KAUS.':'Could not load the latest METAR for '+id+' right now. Use the Aviation Weather link below.')})}
+function wxDraw(id,inf,p){try{localStorage.setItem('aeroguard-wx-stn',id)}catch(e){}var o=wxParse(p.rawMessage),ts=p.timestamp?new Date(p.timestamp):null,mins=ts?Math.max(0,Math.round((Date.now()-ts)/60000)):null,
+ tl=ts?ts.toLocaleTimeString([],{hour:'numeric',minute:'2-digit',timeZoneName:'short'}):'',zt=(p.rawMessage.match(/\b(\d{6})Z\b/)||[])[1],
+ age=mins==null?'':mins<60?mins+' min ago':Math.floor(mins/60)+' h '+(mins%60)+' min ago',stale=mins!=null&&mins>90?' <b class="wxold">Old report</b>':'',
+ col=WXK[o.cat]||'#666',tF=o.t==null?'-':wxF(o.t),dF=o.d==null?'-':wxF(o.d),
+ wind=o.ws===0?'Calm':(o.wd==null?'Variable':String(o.wd).padStart(3,'0')+'&deg;')+' at '+o.ws+' kt'+(o.wg?', gusting '+o.wg:''),
+ vis=o.vis?(o.vis.p==='P'?'More than ':o.vis.p==='M'?'Less than ':'')+(o.vis.v%1?o.vis.v.toFixed(2).replace(/0$/,''):o.vis.v)+' SM':'-',
+ sky=o.sky.length?o.sky.map(function(s){return s.c==='VV'?'Vertical visibility '+wxFmt(s.b)+' ft':WXC[s.c]+' '+wxFmt(s.b)+' ft'+(s.x?' ('+s.x+')':'')}).join('<br>'):(o.clr?'Clear':'-'),
+ ceil=o.ceil!=null?wxFmt(o.ceil)+' ft AGL':'None (no broken or overcast layer)',
+ sp=o.t!=null&&o.d!=null?o.t-o.d:null,fog=sp!=null&&sp<=2?' <span class="wxnote">Fog or low cloud possible</span>':'',
+ alt=o.alt!=null?o.alt.toFixed(2)+' inHg':'-',da='';
+ if(o.alt!=null&&o.t!=null&&inf.elev!=null){var pa=inf.elev+(29.92-o.alt)*1000,isa=15-1.98*pa/1000,dA=pa+120*(o.t-isa);da='<dt>Pressure alt.</dt><dd>'+wxFmt(pa)+' ft</dd><dt>Density alt.</dt><dd>'+wxFmt(dA)+' ft <span class="wxnote">approx.</span></dd>'}
+ $('wxc').innerHTML='<div class="wxn"><b>'+esc2(id)+'</b> &middot; '+esc2(inf.name)+(inf.elev!=null?' &middot; elev. '+wxFmt(inf.elev)+' ft':'')+'</div>'
+ +'<div class="big"><span class="fc" style="background:'+col+'">'+o.cat+'</span><b>'+tF+'&deg;F</b><span class="m">'+(o.t==null?'':o.t+'&deg;C')+'</span></div>'
+ +'<div class="wxage">Observed '+esc2(tl)+(zt?' ('+zt.slice(0,4)+'Z)':'')+' &middot; '+age+stale+'</div>'
+ +'<div class="wxw">'+wxDial(o)+'<div><b>Wind</b><br>'+wind+'</div></div>'
+ +'<dl><dt>Visibility</dt><dd>'+vis+'</dd>'+(o.wxs.length?'<dt>Weather</dt><dd>'+esc2(o.wxs.map(function(x,i){return i?x.toLowerCase():x}).join(', '))+'</dd>':'')+'<dt>Sky</dt><dd>'+sky+'</dd><dt>Ceiling</dt><dd>'+ceil+'</dd><dt>Temp / dew</dt><dd>'+tF+' / '+dF+'&deg;F'+fog+'</dd><dt>Altimeter</dt><dd>'+alt+'</dd>'+da+'</dl>'
+ +'<code>'+esc2(p.rawMessage)+'</code>'}
+function wxCard(){wxShell();wxLoad();clearInterval(WX.tm);WX.tm=setInterval(function(){if(!document.hidden)wxLoad()},300000);document.addEventListener('visibilitychange',function(){if(!document.hidden&&Date.now()-WX.t0>300000)wxLoad()})}
 /* announcements: edit hub/announcements.json */
 function annCard(){fetch('announcements.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(j){var a=(j&&j.items||[]).filter(function(x){return x&&x.title&&(!x.until||new Date(x.until+'T23:59:59')>=new Date())});if(!a.length)return;
  $('annb').innerHTML=a.slice(0,5).map(function(x){return '<div class="it"><b>'+esc2(x.title)+'</b>'+(x.date?'<span>'+esc2(x.date)+'</span>':'')+(x.text?'<p>'+esc2(x.text)+'</p>':'')+(x.link?'<p><a href="'+esc2(x.link)+'">More</a></p>':'')+'</div>'}).join('')}).catch(function(){})}
