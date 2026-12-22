@@ -98,9 +98,10 @@ function loadS(src){return new Promise(function(res,rej){var s=document.createEl
 function autoRead(src){var m=$('kfm'),st=$('kst');st.innerHTML='';m.textContent='Reading the codes from the picture... this takes a few seconds the first time.';
  var full=document.createElement('canvas');full.width=src.naturalWidth||src.width;full.height=src.naturalHeight||src.height;full.getContext('2d').drawImage(src,0,0);
  (window.ACSOCR?Promise.resolve():loadS('acsocr.js')).then(function(){return ACSOCR.read(full,{base:'../../vendor/tesseract/',valid:acsValid})}).then(function(r){
-  var good=r.codes.filter(function(c){return c.ok}).map(function(c){return c.code}).filter(function(v,i,a){return a.indexOf(v)===i}),bad=r.codes.filter(function(c){return !c.ok}).length;
+  var other=r.codes.filter(function(c){return c.code&&c.code.indexOf('PA.')!==0}).map(function(c){return c.code});var good=r.codes.filter(function(c){return c.ok&&c.code.indexOf('PA.')===0}).map(function(c){return c.code}).filter(function(v,i,a){return a.indexOf(v)===i}),bad=r.codes.filter(function(c){return !c.code}).length;
   r.strips.forEach(function(sc){sc.style.cssText='display:block;max-width:100%;border:1px solid var(--line);border-radius:6px;margin-top:6px;background:#fff';st.appendChild(sc)});
   if(good.length){var n=addCodes(good);m.textContent='Read '+good.length+' code'+(good.length===1?'':'s')+' from the picture and saved them ('+n+' saved in total): '+good.join(', ')+'. Check them against your report below.'+(bad?' '+bad+' more could not be read clearly. Type those in the box.':'')}
+  else if(other.length)m.textContent='This looks like a report for another rating ('+other.join(', ')+'). This tracker covers the Private Pilot ACS only, so nothing was saved.';
   else m.textContent='Could not read the codes automatically. Read them from the page below and type them in.';
  }).catch(function(){m.textContent='Could not read the codes automatically. Read them from the page below and type them in.'})}
 function noText(){$('kfm').textContent='This looks like a photo or a scan, so the codes cannot be read automatically.';return}
