@@ -2,6 +2,11 @@
  "_help": "Newest first. Fields: t (ISO time with offset), title, text. Add a new entry at the top whenever the site changes.",
  "items": [
   {
+   "t": "2026-12-21T21:45:14-06:00",
+   "title": "Lesson 1.2: a picture for every term in the helpers section",
+   "text": "The \"Words used in this section\" box in the helpers section now has a diagram under each word (critical angle of attack, tab, high-lift device, stall, separation, slot and slat, lift coefficient, STOL), and a new first term, Critical angle of attack."
+  },
+  {
    "t": "2026-12-21T21:45:00-06:00",
    "title": "Lesson 1.2: stall warning section stresses the critical angle of attack",
    "text": "Explains that the wing stalls at its critical angle of attack at any speed, and that the Archer's lift-detector vane warns just before it. Tap the new bold term for a definition."
