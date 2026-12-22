@@ -119,7 +119,7 @@ async function go(){busy=true;note('');var ok=0,bad=0;
  for(var i=0;i<q.length;i++){var f=q[i];if(f.s==='done'||f.s==='bad')continue;f.m='Uploading...';draw();
   try{await send(f);f.s='done';f.m='Uploaded';ok++}catch(e){f.s='err';f.m=e.message||'Failed';bad++}draw()}
  busy=false;draw();
- if(ok&&!bad){note('Done. Your instructors can now see '+(ok>1?'these reports.':'this report.'));offerAcs()}
+ if(ok&&!bad){note('Done. Your instructors can now see '+(ok>1?'these reports.':'this report.'));try{localStorage.setItem('aeroguard-fbn-popup',String(Date.now()+90*864e5))}catch(e){}offerAcs()}
  else if(bad)note(bad+' file'+(bad>1?'s were':' was')+' not uploaded. Fix the problem and press Upload again.',1)}
 $('si').onclick=async function(){try{await tok(true)}catch(e){note('Sign-in failed: '+(e.message||e),1)}};
 $('so').onclick=function(){var a=app(),ac=a&&a.getAllAccounts()[0];who=null;q=[];if(a&&ac){try{a.logoutRedirect({account:ac,postLogoutRedirectUri:location.origin+location.pathname})}catch(e){}}draw()};

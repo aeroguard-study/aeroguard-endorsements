@@ -2,6 +2,11 @@
  "_help": "Newest first. Fields: t (ISO time with offset), title, text. Add a new entry at the top whenever the site changes.",
  "items": [
   {
+   "t": "2026-12-22T17:09:10-06:00",
+   "title": "Easier ways to submit a score report",
+   "text": "There is now a Submit score report button in the top bar, a bigger Submit FAA score report button on the hub front page, a banner on the front page and Student Tools, and a small popup in the bottom right that students can close."
+  },
+  {
    "t": "2026-12-22T17:02:56-06:00",
    "title": "Clear steps for submitting FAA score reports",
    "text": "The FAA score reports page now starts with a four step guide (sign in, pick your report, press Upload, see what to study) that highlights the step you are on. The Student Tools page has a banner at the top that links to it."

@@ -61,6 +61,7 @@ section h2{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;font-si
 section h2 small{font-family:Avenir,"Avenir Next","Nunito Sans",system-ui,sans-serif;font-size:13px;font-weight:500;color:var(--mut)}
 section>p.d{margin:0 0 14px;color:var(--mut)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:14px}
+.fbw{padding-top:18px}.fbn{margin:0!important;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:2px solid var(--or);border-radius:12px;background:var(--card);padding:14px 18px;margin:0 0 18px}.fbn div{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 280px}.fbn b{font-size:18px}.fbn span{color:var(--mut);font-size:14px}.fbn .btn{white-space:nowrap;text-decoration:none}
 .card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;color:inherit;text-decoration:none;min-width:0;transition:transform .12s,box-shadow .12s}
 .card:hover,.card:focus-visible{border-color:var(--or);outline:none;box-shadow:0 0 0 2px var(--or);transform:translateY(-2px)}
 .card img{width:100%;aspect-ratio:2/1;object-fit:cover;display:block}
@@ -176,8 +177,8 @@ section h2{border-left:5px solid var(--or);padding-left:12px}.feat h2{border-lef
 <div class="hero pad"><div class="vbg" id="vbg" aria-hidden="true"></div><button class="vtog" id="vtog" type="button" aria-pressed="false">Pause video</button><div class="in">
 <span class="eyebrow">AeroGuard Flight Training Center</span><h1>AeroGuard Ground Training</h1>
 <p>Study tools, endorsement slips, score tracking and teaching pages for AeroGuard ground school.</p>
-<div class="cta"><a class="p" href="../aom/">Start studying the Archer AOM</a><a href="../study/">Take a practice test</a><a href="../landings/">Watch the landings video</a></div>
-<div class="quick"><a href="../faa-reports/">Upload FAA score report</a><a href="../">Endorsement slips</a><a href="resources/">FAA references</a></div>
+<div class="cta"><a class="p" href="../aom/">Start studying the Archer AOM</a><a href="../study/">Take a practice test</a><a href="../landings/">Watch the landings video</a><a href="../faa-reports/">Submit FAA score report</a></div>
+<div class="quick"><a href="../">Endorsement slips</a><a href="resources/">FAA references</a></div>
 </div></div>
 
 <div class="stats pad"><div class="in"><div class="box">
@@ -187,6 +188,8 @@ section h2{border-left:5px solid var(--or);padding-left:12px}.feat h2{border-lef
 <div class="st"><b>3</b><span>AeroGuard locations: Phoenix, Chandler and Austin</span></div>
 </div></div></div>
 <section class="feat pad" aria-label="Featured"><div class="in"><img src="img/feature-plane.png" alt="AeroGuard Piper Archer N404AG landing" loading="lazy"><div><span class="eyebrow">Featured</span><h2>Normal Landings, Start to Finish</h2><p>Watch the full normal landing procedures video with a live transcript, answer a checkpoint question as you go, then finish with a short quiz.</p><ul><li>Pattern, configuration and callouts for the Piper Archer III</li><li>Questions that pause the video at the key points</li><li>Transcript you can click to jump to any part</li></ul><a class="b" href="../landings/">Watch and take the quiz</a></div></div></section>
+<div class="in pad fbw" style="padding-bottom:0"><section class="fbn" aria-label="Submit your FAA written score report"><div><b>Took your FAA written exam?</b><span>Submit your score report in about a minute. Sign in, add a photo or PDF of the report, and press Upload.</span></div><a class="btn pri" href="../faa-reports/">Submit my score report</a></section>
+</div>
 <div class="main in pad">
 <div class="left"><aside class="ig wx" aria-label="Weather (METAR)" id="wx"><h3>Weather (METAR)</h3><div class="wb" id="wxb"><p class="m">Loading the latest METAR...</p></div></aside><aside class="ig taf" aria-label="Terminal forecast (TAF)" id="taf"><h3>Forecast (TAF)</h3><div class="wb" id="tafb"><p class="m">Loading the forecast...</p></div></aside><aside class="ig ann" aria-label="Announcements" id="ann"><h3>Announcements</h3><div class="wb" id="annb"><p class="m">No announcements right now.</p></div></aside></div>
 <main id="content">
