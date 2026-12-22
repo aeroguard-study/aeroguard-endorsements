@@ -2,6 +2,11 @@
  "_help": "Newest first. Fields: t (ISO time with offset), title, text. Add a new entry at the top whenever the site changes.",
  "items": [
   {
+   "t": "2026-12-22T16:49:48-06:00",
+   "title": "Top bar alignment on every page",
+   "text": "Fixed the Contact tab and Home button sitting out of line on the front page and a few other pages."
+  },
+  {
    "t": "2026-12-22T16:46:35-06:00",
    "title": "One upload for score reports",
    "text": "After a student uploads a score report on FAA score reports, a button reads the ACS codes from the same file and opens the ACS tracker with them. The tracker also points back to the upload page."
