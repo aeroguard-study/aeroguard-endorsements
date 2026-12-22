@@ -2,6 +2,11 @@
  "_help": "Newest first. Fields: t (ISO time with offset), title, text. Add a new entry at the top whenever the site changes.",
  "items": [
   {
+   "t": "2026-12-22T02:02:35-06:00",
+   "title": "Narration re-recorded: 6.21",
+   "text": "Lessons 6.21 now play recorded narration of the new wording."
+  },
+  {
    "t": "2026-12-22T01:52:48-06:00",
    "title": "Narration re-recorded: 5.18",
    "text": "Lessons 5.18 now play recorded narration of the new wording."
