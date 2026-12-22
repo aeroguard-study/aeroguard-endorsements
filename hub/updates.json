@@ -2,6 +2,11 @@
  "_help": "Newest first. Fields: t (ISO time with offset), title, text. Add a new entry at the top whenever the site changes.",
  "items": [
   {
+   "t": "2026-12-21T21:56:45-06:00",
+   "title": "Lesson 1.2: STOL removed from the helpers section",
+   "text": "The STOL term and its picture are gone, and the leading-edge devices sentence now says they are found mostly on larger aircraft."
+  },
+  {
    "t": "2026-12-21T21:54:54-06:00",
    "title": "Lesson 1.2: clearer definition of a stall",
    "text": "The Stall term now says a stall happens when the angle of attack passes the critical angle of attack, and the airflow separates because of that."
