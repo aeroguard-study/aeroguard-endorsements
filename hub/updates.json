@@ -2,6 +2,11 @@
  "_help": "Newest first. Fields: t (ISO time with offset), title, text. Add a new entry at the top whenever the site changes.",
  "items": [
   {
+   "t": "2026-12-21T22:36:04-06:00",
+   "title": "Lesson 6.23: plainer wording and word pop-ups",
+   "text": "Lesson 6.23 (cross-country planning, part 2) now uses plainer wording, with pop-ups for the flight-side navlog columns, TOC and TOD, fuel reserve and compass deviation."
+  },
+  {
    "t": "2026-12-21T22:35:25-06:00",
    "title": "Lesson 6.22: plainer wording and word pop-ups",
    "text": "Lesson 6.22 (cross-country planning, part 1) now uses plainer wording, with pop-ups for the navlog, TOC and TOD, true and magnetic course, variation, interpolation and the wind correction angle."
