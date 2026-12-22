@@ -2,6 +2,11 @@
  "_help": "Newest first. Fields: t (ISO time with offset), title, text. Add a new entry at the top whenever the site changes.",
  "items": [
   {
+   "t": "2026-12-22T17:17:50-06:00",
+   "title": "Example score report photo",
+   "text": "The FAA score reports page now shows an example of a good score report photo with the text blurred, and marks where the ACS codes line is."
+  },
+  {
    "t": "2026-12-22T17:11:33-06:00",
    "title": "Submit button under the Instagram feed",
    "text": "The hub front page now has a Submit FAA score report button right under the Instagram feed."
