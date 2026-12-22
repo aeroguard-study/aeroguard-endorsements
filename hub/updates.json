@@ -1,0 +1,170 @@
+{
+ "_help": "Newest first. Fields: t (ISO time with offset), title, text. Add a new entry at the top whenever the site changes.",
+ "items": [
+  {
+   "t": "2026-12-21T21:19:27-06:00",
+   "title": "Lesson 1.2: clearer stabilator explanation",
+   "text": "Rewrote the paragraph to say why the stabilator is so powerful and why it carries an anti-servo tab."
+  },
+  {
+   "t": "2026-12-21T21:18:09-06:00",
+   "title": "Lesson 1.2: removed an off-topic AOM card",
+   "text": "The elevator and stabilator AOM popup no longer shows the static wicks fact, which the lesson does not cover."
+  },
+  {
+   "t": "2026-12-21T20:51:30-06:00",
+   "title": "Course accuracy pass",
+   "text": "Corrected the LAHSO wind and glidepath wording, TRSA chart lines, high cloud range, SIGWX turbulence color and the Archer forward CG limit (88.6 in)."
+  },
+  {
+   "t": "2026-12-21T20:32:50-06:00",
+   "title": "Lesson 1.2 fact-check fixes",
+   "text": "Main strut extension 4.50 in, 28 V system with 24 V battery, 32 V overvoltage, ammeter acts as a loadmeter, softer canard wording."
+  },
+  {
+   "t": "2026-12-21T20:24:16-06:00",
+   "title": "Lesson 1.2: AOM badges beside each system",
+   "text": "A small AOM badge opens what the Archer III AOM says for that system, for both the Standard 6-pack and the G1000."
+  },
+  {
+   "t": "2026-12-21T20:18:00-06:00",
+   "title": "Lesson 1.2: sharper figures and pop-up definitions",
+   "text": "Bold terms show a definition with an FAA figure on tap or hover. Figures are crisp vector drawings from the PHAK, with labeled photos."
+  },
+  {
+   "t": "2026-12-21T19:23:00-06:00",
+   "title": "Lesson 1.2: rewritten for the Archer",
+   "text": "Simple-to-complex rewrite, and Cessna figures replaced with low-wing Archer-style diagrams."
+  },
+  {
+   "t": "2026-12-21T19:12:00-06:00",
+   "title": "Terms to know boxes in every lesson",
+   "text": "Plain-language definitions with airplane and airfoil diagrams at the start of each lesson."
+  },
+  {
+   "t": "2026-12-21T13:28:00-06:00",
+   "title": "Homework PPL 1.2 correction",
+   "text": "The question now says three primary flight controls, not four."
+  },
+  {
+   "t": "2026-12-21T13:23:00-06:00",
+   "title": "Hub weather fix",
+   "text": "The METAR panel uses the newest observation that has METAR text, and the Zulu time is corrected."
+  },
+  {
+   "t": "2026-12-20T19:15:00-06:00",
+   "title": "Forecast (TAF) panel on the home page",
+   "text": "Flight-category timeline, TEMPO and PROB stripes and decoded periods. KGTU falls back to KAUS."
+  },
+  {
+   "t": "2026-12-20T18:43:00-06:00",
+   "title": "New weather (METAR) panel",
+   "text": "Decoded wind, sky and density altitude with station chips, from the NWS feed."
+  },
+  {
+   "t": "2026-12-19T16:11:00-06:00",
+   "title": "Endorsement slips: layout and labels",
+   "text": "Slimmer e-signature line so signed CPL slips fit the logbook size, a whole-class button label that follows the endorsement type, and 306.XX/309.XX/316.XX labeling."
+  },
+  {
+   "t": "2026-12-19T15:58:00-06:00",
+   "title": "Endorsement slips: manual entry and search",
+   "text": "Search by class or student, and a manual option for students or classes not in the data, with several students per entry."
+  },
+  {
+   "t": "2026-12-18T21:03:00-06:00",
+   "title": "My Progress and FlightReady link",
+   "text": "Added a My Progress page and a quick link to FlightReady."
+  },
+  {
+   "t": "2026-12-18T20:11:00-06:00",
+   "title": "Study Tools page",
+   "text": "Study tools are grouped into one page, with more compact sections on the student, instructor and resources pages."
+  },
+  {
+   "t": "2026-12-18T19:47:00-06:00",
+   "title": "ACS code tracker",
+   "text": "Track ACS tasks and read missed ACS codes from a knowledge test report PDF in your browser."
+  },
+  {
+   "t": "2026-12-18T18:46:00-06:00",
+   "title": "Power BI reports viewer",
+   "text": "Embedded Academics reports viewable on the site."
+  },
+  {
+   "t": "2026-12-18T18:22:00-06:00",
+   "title": "Interactive tools",
+   "text": "E6B, VOR/CDI trainer, holding entry trainer, METAR decoder and pitot-static simulator."
+  },
+  {
+   "t": "2026-12-18T17:15:00-06:00",
+   "title": "Site-wide search",
+   "text": "Search from the header or with the / key."
+  },
+  {
+   "t": "2026-12-18T16:01:00-06:00",
+   "title": "New home page and tool pages",
+   "text": "Introduction home page, with separate Instructor Tools and Student Tools pages."
+  },
+  {
+   "t": "2026-12-18T15:32:00-06:00",
+   "title": "FAA Handbook Library",
+   "text": "The handbooks we use, with the key figures and study questions."
+  },
+  {
+   "t": "2026-12-17T17:01:22-06:00",
+   "title": "Recorded narration for all lessons",
+   "text": "Natural-voice audio for all 23 Private Pilot lessons, with highlight sync and speed control."
+  },
+  {
+   "t": "2026-12-17T13:36:00-06:00",
+   "title": "Lessons unlock in order",
+   "text": "A lesson opens after every earlier lesson is complete. Instructors are exempt."
+  },
+  {
+   "t": "2026-12-17T13:01:57-06:00",
+   "title": "Private Pilot online course",
+   "text": "All 23 lessons with figures, AOM callouts, matching activities, look-ups and checks."
+  },
+  {
+   "t": "2026-12-17T11:47:00-06:00",
+   "title": "Homework: figure-based questions",
+   "text": "Questions from the FAA testing supplements, with multiple-choice and numeric auto-marking."
+  },
+  {
+   "t": "2026-12-16T17:45:53-06:00",
+   "title": "Homework system",
+   "text": "Fillable PPL and IR worksheets, an instructor grading queue and class dashboards."
+  },
+  {
+   "t": "2026-12-16T17:26:38-06:00",
+   "title": "New landings video",
+   "text": "PA28-181 video with a transcript, 24 quiz questions and 12 checkpoints."
+  },
+  {
+   "t": "2026-12-16T16:45:45-06:00",
+   "title": "Videos page",
+   "text": "AeroGuard YouTube videos in one place."
+  },
+  {
+   "t": "2026-12-14T10:37:47-06:00",
+   "title": "E-signature for endorsements",
+   "text": "Electronic signatures under AC 120-78B, with signed records and a verify tab."
+  },
+  {
+   "t": "2026-12-10T15:28:18-06:00",
+   "title": "Hub home page launched",
+   "text": "One page linking all AeroGuard ground training tools."
+  },
+  {
+   "t": "2026-12-09T16:18:11-06:00",
+   "title": "Piper Archer III AOM study app",
+   "text": "Interactive lessons, cockpit flows and a tap-to-learn G1000 trainer."
+  },
+  {
+   "t": "2026-12-08T21:00:54-06:00",
+   "title": "Practice test scores page",
+   "text": "Instructors can see student practice test scores."
+  }
+ ]
+}
