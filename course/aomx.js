@@ -21,11 +21,6 @@ var D=[
 "v": "B",
 "x": "The stabilator trim tab is an anti-servo tab, meaning it moves in the same direction as the stabilator.",
 "r": "Sec 4.1, p. 17"
-},
-{
-"v": "B",
-"x": "There are nine static wicks: two on each aileron, one on each flap, one on the rudder and two on the stabilator.",
-"r": "Sec 4.1, p. 17"
 }
 ]
 },
