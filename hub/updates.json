@@ -2,6 +2,11 @@
  "_help": "Newest first. Fields: t (ISO time with offset), title, text. Add a new entry at the top whenever the site changes.",
  "items": [
   {
+   "t": "2026-12-21T22:23:57-06:00",
+   "title": "Lessons 2.7 and 2.8: plainer wording and word pop-ups",
+   "text": "Lesson 2.7 (airspace) and 2.8 (charts) now lead with the plain idea before the regulation number, and have new pop-ups for special use airspace, chart symbols and the maximum elevation figure. Lesson 2.8 also fixes a paragraph that split mid-sentence."
+  },
+  {
    "t": "2026-12-21T22:22:44-06:00",
    "title": "Lesson 2.6: plainer wording and word pop-ups",
    "text": "Lesson 2.6 (airports) now explains markings, signs, lights and the traffic pattern in plainer language, with a pop-up for each sign, light and marking term."
