@@ -83,7 +83,7 @@ var CERT={ppl:'Private Pilot (PPL)',ir:'Instrument Rating (IR)'};
 var ALL=[];Object.keys(HW).forEach(function(c){HW[c].forEach(function(w){w.cert=c;ALL.push(w)})});
 var W={};ALL.forEach(function(w){W[w.id]=w});
 var ME={name:'',email:''},preview=!HW_FLOW,isInst=false,mode='student',tab='ws',cur=null;
-var items=[],all=[],pca=null,token=null;
+var items=[],all=[],pca=null,token=null,loadErr='';
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function lsGet(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
@@ -102,7 +102,7 @@ function band(p){return p>=90?'#2e9e5b':p>=70?'#d9962b':'#c9524a'}
 function pv(){return lsGet('aeroguard-hw-preview',{subs:[]})}
 function pvSave(o){lsSet('aeroguard-hw-preview',o)}
 async function msal(){if(pca)return pca;if(!window.msal)return null;pca=new window.msal.PublicClientApplication({auth:{clientId:MS.cid,authority:'https://login.microsoftonline.com/'+MS.tid,redirectUri:location.origin+location.pathname},cache:{cacheLocation:'localStorage'}});if(pca.initialize)await pca.initialize();return pca}
-async function getToken(){var a=await msal();if(!a)return null;await a.handleRedirectPromise().catch(function(){});var ac=a.getAllAccounts()[0];if(!ac)return null;ME.name=ac.name||ac.username||'';ME.email=(ac.username||'').toLowerCase();try{return (await a.acquireTokenSilent({scopes:MS.scopes,account:ac})).accessToken}catch(e){return null}}
+async function getToken(force){var a=await msal();if(!a)return null;await a.handleRedirectPromise().catch(function(){});var ac=a.getAllAccounts()[0];if(!ac)return null;ME.name=ac.name||ac.username||'';ME.email=(ac.username||'').toLowerCase();try{return (await a.acquireTokenSilent({scopes:MS.scopes,account:ac,forceRefresh:!!force})).accessToken}catch(e){return null}}
 async function call(action,payload){
  if(preview){var o=pv(),me=ME.email||'preview@student';
   if(action==='mine')return{ok:true,items:o.subs.filter(function(s){return s.email===me})};
@@ -110,13 +110,19 @@ async function call(action,payload){
   if(action==='submit'){var id=me+'|'+payload.ws,i=o.subs.findIndex(function(s){return s.id===id}),s=i>=0?o.subs[i]:{id:id,ws:payload.ws,cert:payload.cert,student:ME.name||'Preview student',email:me};s.answers=payload.answers;s.status='Submitted';s.submittedAt=new Date().toISOString();s.marks=null;s.comments=null;s.overall='';s.score=null;if(i>=0)o.subs[i]=s;else o.subs.push(s);pvSave(o);return{ok:true}}
   if(action==='grade'){var t=o.subs.find(function(s){return s.id===payload.id});if(!t)return{ok:false,error:'Not found'};t.marks=payload.marks;t.comments=payload.comments;t.overall=payload.overall;t.status=payload.status;t.score=payload.score;t.gradedAt=new Date().toISOString();t.gradedBy=ME.name||'Instructor';pvSave(o);return{ok:true}}
   return{ok:false}}
- var t=token||await getToken();token=t;if(!t)return{ok:false,error:'signin'};
- var body=Object.assign({token:t,action:action},payload||{});
- try{var r=await fetch(HW_FLOW,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(body)});if(!r.ok)return{ok:false,error:'Service error '+r.status};var j=await r.json();return j}catch(e){return{ok:false,error:'Could not reach the homework service'}}}
+ var out={ok:false,error:'Could not reach the homework service'};
+ for(var tries=0;tries<2;tries++){
+  var t=await getToken(tries>0);token=t;if(!t)return{ok:false,error:'signin'};
+  var body=Object.assign({token:t,action:action},payload||{});
+  try{var r=await fetch(HW_FLOW,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(body)});
+   if(!r.ok){out={ok:false,error:'Service error '+r.status};continue}
+   var j=await r.json();if(j&&j.ok===false&&/token|unauthor/i.test(String(j.error||''))&&tries===0){out=j;continue}return j}
+  catch(e){out={ok:false,error:'Could not reach the homework service'}}}
+ return out}
 function norm(r){var g=function(k){return r[k]!=null?r[k]:r[k.toLowerCase()]};var j=function(v){if(!v)return null;if(typeof v==='object')return v;try{return JSON.parse(v)}catch(e){return null}};
  var gr=j(g('Grade'))||{};return{id:g('id')||g('Title'),ws:g('Worksheet')||g('ws'),cert:g('Cert')||g('cert'),student:g('StudentName')||g('student'),email:String(g('StudentEmail')||g('email')||'').toLowerCase(),status:g('Status')||g('status')||'Submitted',score:g('Score')!=null&&g('Score')!==''?+g('Score'):(g('score')!=null?+g('score'):null),submittedAt:g('SubmittedAt')||g('submittedAt'),answers:j(g('Answers'))||g('answers')||{},marks:gr.marks||g('marks')||null,comments:gr.comments||g('comments')||null,overall:gr.overall||g('overall')||'',gradedAt:g('GradedAt')||g('gradedAt'),gradedBy:g('GradedBy')||g('gradedBy')}}
 async function refresh(){
- var m=await call('mine');if(m.ok)items=(m.items||[]).map(norm);else if(m.error==='signin')items=[];
+ var m=await call('mine');loadErr=m.ok?'':(m.error==='signin'?'signin':(m.error||'error'));if(m.ok)items=(m.items||[]).map(norm);else if(m.error==='signin')items=[];
  var l=await call('list');isInst=!!l.ok;all=l.ok?(l.items||[]).map(norm):[];
  if(preview&&mode==='instructor'){isInst=true;all=pv().subs.map(norm)}}
 /* ---------- charts ---------- */
@@ -131,6 +137,7 @@ function banner(){var h='';
  if(preview)h+='<div class="banner"><span><b>Preview mode.</b> Homework is saved in this browser only until the AeroGuard homework service is connected.</span><label>View as <select id="rl"><option value="student"'+(mode==='student'?' selected':'')+'>Student</option><option value="instructor"'+(mode==='instructor'?' selected':'')+'>Instructor</option></select></label><button type="button" class="btn sm" id="smp">Add sample class data</button><button type="button" class="btn sm" id="clr">Clear preview data</button></div>';
  else if(!ME.email)h+='<div class="banner"><span><b>Sign in to start.</b> Use your AeroGuard Microsoft account so your homework and grades are saved to you.</span><a class="btn pri sm" href="../hub/?signin=1" style="text-decoration:none">Sign in</a></div>';
  else h+='<div class="banner"><span>Signed in as <b>'+esc(ME.name||ME.email)+'</b>'+(isInst?' (instructor)':'')+'</span></div>';
+ if(!preview&&ME.email&&loadErr)h+='<div class="banner" style="border-color:#c9524a"><span><b>We could not load your saved homework just now.</b> Nothing has been deleted. Your worksheets may show as not started until this loads, so please do not resubmit yet. Reload the page'+(loadErr==='signin'?' or sign in again':'')+' to try again.</span><button type="button" class="btn sm" onclick="location.reload()">Reload</button></div>';
  bn.innerHTML=h;var rl=$('#rl');if(rl)rl.onchange=async function(){mode=rl.value;ME.email=mode==='instructor'?'instructor@preview':'preview@student';ME.name=mode==='instructor'?'Preview instructor':'Preview student';await boot(true)};
  var sm=$('#smp');if(sm)sm.onclick=function(){sample();boot(true)};var cl=$('#clr');if(cl)cl.onclick=function(){pvSave({subs:[]});boot(true)}}
 function sample(){var o=pv(),names=['Alex Carter','Jordan Lee','Sam Patel','Riley Nguyen','Casey Brooks','Morgan Diaz'],st=['Graded','Graded','Submitted','Needs revision','Graded'],W1=HW.ppl.slice(0,6);
