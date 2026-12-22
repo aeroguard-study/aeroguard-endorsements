@@ -122,6 +122,71 @@ e:{
 }
 }};
 
+V['1.3']={
+S:{
+a:{
+5:`<b>How the altimeter works.</b> Inside the case are sealed, air-tight <b>wafers</b> (aneroid wafers) set to 29.92 in. Hg. As you climb, the static pressure around them falls, the wafers expand and the pointers show a higher altitude. The long pointer reads hundreds of feet, the short pointer thousands of feet and the thin needle or triangle tens of thousands. Each small mark is 20 ft. A crosshatch flag appears below 10,000 ft on some altimeters. The <b>Kollsman window</b> shows the altimeter setting, and the knob sets it to the current value.`,
+9:`<b>Altimeter errors.</b> The altimeter assumes a standard atmosphere: 29.92 in. Hg and 15°C at sea level, dropping about 2°C per 1,000 ft. The real atmosphere is rarely standard. Memory aid: <b>"High to low, hot to cold, look out below."</b> Flying from a high setting to a low one, or from hot air to cold air, puts you closer to the ground than the altimeter says.`,
+13:`Temperature error rule of thumb: about <b>4% of your height above the station for every 10°C colder than standard</b>. Example: at 4,000 ft above the station and 20°C colder than standard, the error is 8% of 4,000, about 320 ft, so you are 320 ft lower than the altimeter shows. The altimeter setting fixes the pressure error but not the temperature error, so add terrain margin on cold days.`,
+16:`Memory aid for the five altitudes: <b>I-TAPD</b> (Indicated, True, Absolute, Pressure, Density). The one to watch is density altitude. On a hot day it is higher than pressure altitude, so the airplane performs as if it were higher.`
+},
+b:{
+0:`<b>The VSI.</b> It measures how fast the static pressure is changing. A diaphragm connected directly to the static line sits in a case that gets static pressure only through a small <b>calibrated leak</b>. In a climb, pressure in the diaphragm drops at once while the case pressure lags, and the difference moves the pointer. That is why the VSI shows a <b>trend</b> immediately but takes <b>6 to 9 seconds</b> to show a stable rate. If it does not read zero on the ground, that reading becomes your zero.`,
+3:`<b>The airspeed indicator</b> compares two pressures, so it is a differential pressure gauge. Pitot (ram) pressure goes into a diaphragm and static pressure fills the case around it. The faster you fly, the harder the air rams in and the more the diaphragm expands.`,
+5:`Remember the pattern. A <b>wafer</b> is sealed and reacts only to the pressure around it (altimeter). A <b>diaphragm</b> is open to a line and reacts to the <i>difference</i> between the pressure inside and the pressure around it (VSI and airspeed indicator).`
+},
+c:{
+0:`<b>Pitot blockage</b> affects only the airspeed indicator, and there are two ways it can fail. Which one you get depends on whether the drain hole is also blocked.`,
+6:`<b>Static blockage</b> affects all three instruments, because all three use static pressure.`
+},
+d:{
+0:`In a G1000 airplane an <b>air data computer (ADC)</b> does the pitot-static job electronically. It takes pitot pressure, static pressure and outside air temperature and computes airspeed, altitude, vertical speed and OAT. It sends digital data to the PFD, the autopilot and the transponder. It is more accurate than steam gauges, has fewer moving parts and monitors itself.`
+}
+}};
+
+V['1.4']={
+intro:`Four instruments tell you which way the airplane is pointing and turning: the attitude indicator, the heading indicator, the turn coordinator and the magnetic compass. The first three are built around spinning gyros, and the compass is the one instrument that needs no power at all. Knowing how each one works tells you how it fails and how to catch the failure. This lesson covers the gyro principles, the vacuum and electrical systems that spin the gyros, and the compass errors you must know.`,
+S:{
+a:{
+0:`Start with the gyroscope itself. It is a spinning wheel with two odd habits, and every gyro instrument is built on them.`,
+1:`<b>Rigidity in Space and Precession.</b> A <b>gyroscope</b> is a spinning wheel or disk with its weight concentrated at the rim, usually mounted in gimbals so it can rotate freely (PHAK). Its first property is <b>rigidity in space</b>: a spinning gyro stays fixed in the plane in which it is spinning, and the faster and heavier the rotor, the more rigid it is. A bicycle wheel is a good picture. At speed, it resists being tipped.`,
+4:`The second property is <b>precession</b>. When a force pushes on a spinning gyro, the reaction shows up not where the force was applied but 90° later in the direction of rotation. Rate gyros, like the one in the turn coordinator, use precession to sense the rate of turn. It also causes unwanted drift, because friction in the bearings slowly precesses the heading indicator. In short: the attitude indicator and heading indicator use rigidity, and the turn coordinator uses precession.`,
+7:`<b>The Vacuum System.</b> In steam-gauge airplanes like the Archer, air spins the attitude and heading gyros (PHAK). An engine-driven vacuum pump pulls air through a filter into the attitude and heading indicators, where it spins the rotors, then out through the pump. A vacuum relief valve (regulator) lets air in to hold the suction at the correct value. A suction gauge shows it. In the Archer the normal range is 4.8 to 5.2 in. Hg (AOM).`,
+8:`The turn coordinator is electric, and that is deliberate. Two power sources give redundancy: if the vacuum pump fails, the turn coordinator still works, and if the electrical system fails, the attitude and heading indicators still work. Dry vacuum pumps use carbon vanes that are self-lubricating as they wear, and they tend to fail suddenly without warning. Some airplanes add a standby vacuum system, for example one that uses engine intake manifold suction.`,
+9:`G1000 airplanes have no vacuum system. Attitude and heading come from the AHRS, with an electric or vacuum standby attitude indicator depending on the installation.`
+},
+b:{
+0:`Now each instrument in turn, starting with the one you look at most.`,
+1:`<b>The Attitude Indicator.</b> The miniature airplane and horizon bar show the airplane's attitude relative to the real horizon, instantly (PHAK). The gyro spins in a horizontal plane (a vertical spin axis) and relies on rigidity in space. The horizon bar is attached to the gyro, so the airplane and the instrument case move around it. The bank index at the top has marks at 10, 20, 30, 60 and 90°.`,
+2:`It has limits and errors. Older attitude indicators have bank limits of about 100 to 110° and pitch limits of about 60 to 70°, and going past them can tumble the gyro. You may see a slight pitch-up indication during acceleration and pitch-down during deceleration, and after a 180° turn a small error in bank and pitch that corrects itself. In VFR flying the real horizon is your primary attitude reference. Use the attitude indicator to confirm it, and do not stare at it.`,
+4:`<b>The Heading Indicator.</b> It exists because the magnetic compass is hard to use, with errors in turns, acceleration and turbulence (PHAK). Its gyro spins in a vertical plane and relies on rigidity in space. The compass card is geared to the gyro, so as the airplane turns around the gyro, the card shows the heading. It has no magnet, so you must set it to the magnetic compass in straight-and-level, unaccelerated flight.`,
+5:`It drifts. Friction in worn or dirty bearings causes precession, and because the gyro holds its direction in space while the Earth rotates 15° per hour, it can show up to 15° per hour of apparent error. Check it against the compass and reset it about every 15 minutes.`,
+7:`<b>The Turn Coordinator.</b> It has two independent parts (PHAK). The first is the miniature airplane, driven by a gyro on a canted gimbal (about 30°), so it senses both rate of roll and rate of yaw. It shows the direction and rate of turn. With the wing on the index mark, the airplane is in a standard-rate turn: 3° per second, or 360° in 2 minutes. A fast roll rate briefly makes the miniature airplane bank more steeply.`,
+8:`The miniature airplane gives no pitch information, and despite how it looks it does not show bank angle. The second part is the inclinometer, a ball in a curved, liquid-filled tube that shows coordination. Ball centered: coordinated. Ball toward the inside of the turn: slip (not enough rudder, or too much bank). Ball toward the outside: skid (too much rudder). The rule is "step on the ball". Older turn-and-slip indicators use a needle and sense only the rate of turn.`,
+9:`The turn coordinator is typically electrically powered.`
+},
+c:{
+0:`The magnetic compass is the simplest of the four instruments, and it has the longest list of errors.`,
+1:`<b>The Magnetic Compass.</b> Two small magnets are attached to a float, sealed in a bowl of fluid similar to kerosene, which damps oscillation (PHAK). A card marked in degrees is wrapped around the float and read against the lubber line through a window. The magnets line up with Earth's magnetic field. The pilot looks at the card from the back side, so it can look backwards: east is on the left when you face north.`,
+2:`It needs no electrical or vacuum power, so it is the one completely independent heading reference. Its errors make it reliable only in straight, level, unaccelerated flight. The errors are remembered as <b>VDMONA</b>: Variation, Deviation, Magnetic dip, Oscillation, Northerly turning error and Acceleration error.`,
+4:`<b>Variation and Deviation.</b> <b>Variation</b> is the angle between true north and magnetic north, because the poles are in different places. It changes with location. On sectional charts, isogonic lines (dashed magenta) show variation, and the agonic line is zero variation. True course ± variation = magnetic course. The memory aid is "east is least, west is best": subtract easterly variation and add westerly.`,
+5:`<b>Deviation</b> comes from the airplane itself. The compass is deflected by the airplane's own magnetic fields (electrical current, radios, magnetized steel parts), and the error varies with heading and electrical load.`,
+7:`<b>Magnetic Dip and Northerly Turning Error.</b> Earth's magnetic field lines point down toward the surface as they approach the magnetic poles. This is <b>magnetic dip</b> (PHAK). The compass float's center of gravity is below its pivot, which keeps it reasonably level, but dip still pulls on it and causes turning and acceleration errors. <b>Oscillation</b> is the float swinging in turbulence or with rough control inputs. Read the average.`,
+8:`<b>Northerly turning error</b> (Northern Hemisphere): in a turn, dip tilts the float. Turning toward north, the compass lags behind the actual heading, so roll out before the compass reaches the desired heading (<b>UNOS</b>: Undershoot North). Turning toward south, the compass leads the actual heading, so roll out after it passes the desired heading (Overshoot South).`,
+9:`The error is largest near north and south headings and roughly equal to your latitude (add half the bank angle as a rule of thumb). It is zero when turning through east or west. An easier way is to use timed turns (standard rate, 3° per second) for compass-only heading changes.`,
+11:`<b>Acceleration Error: ANDS.</b> On east or west headings, magnetic dip and inertia make the compass show a turn when you speed up or slow down (PHAK). Because the float is mounted like a pendulum, the card tilts when you accelerate or decelerate. Accelerating, it shows a turn toward north. Decelerating, it shows a turn toward south. The memory aid is <b>ANDS</b>: Accelerate North, Decelerate South. There is no error on north or south headings.`
+},
+d:{
+0:`Now the modern way: how the G1000 gets attitude and heading with no spinning gyros at all.`,
+1:`<b>AHRS: Attitude Without a Spinning Gyro.</b> Electronic flight displays replace spinning gyros with solid-state sensors (PHAK). The <b>AHRS</b> (attitude and heading reference system) uses rate sensors and accelerometers (MEMS, micro-electromechanical systems) that measure motion about all three axes. Because nothing spins in gimbals, an AHRS cannot tumble and works in any attitude.`,
+2:`The AHRS sends pitch and bank to the PFD for the attitude display. It combines its rate sensors with magnetic heading from the magnetometer to produce a stable heading for the HSI. It needs a short alignment after power-up, so keep the airplane still. A failure shows as a red X over attitude and heading. The advantages are better reliability and accuracy, no vacuum system and a longer service life.`,
+4:`<b>The Magnetometer.</b> It senses Earth's magnetic field electronically and gives magnetic heading to the AHRS (PHAK), so the HSI does not drift the way a gyro heading indicator does.`,
+5:`The classic version is the flux valve (flux gate): a small segmented ring of soft iron with a coil wound around each of its three legs. An alternating current in an excitation coil periodically saturates the frame, so it alternately accepts and rejects Earth's flux lines. That induces currents in the pickup coils, and their pattern shows the direction of magnetic north.`,
+6:`Modern G1000 magnetometers (for example the GMU 44) use solid-state sensors that do the same job. They are mounted in a wingtip or tail area, away from the airplane's electrical and magnetic interference.`,
+7:`<b>Summary:</b> gyros give attitude and direction, and they are spun by vacuum or electricity for redundancy. Electronic displays use an AHRS instead, which improves accuracy and service life. The magnetic compass is fully independent but reliable only in straight, level, unaccelerated flight.`
+}
+}};
+
 Object.keys(V).forEach(function(id){var L=C.L[id],v=V[id];if(!L)return;
  if(v.intro)L.intro=v.intro;
  Object.keys(v.S||{}).forEach(function(sid){var s=L.sections.filter(function(x){return x.id===sid})[0],m=v.S[sid];
