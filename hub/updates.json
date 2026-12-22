@@ -2,6 +2,11 @@
  "_help": "Newest first. Fields: t (ISO time with offset), title, text. Add a new entry at the top whenever the site changes.",
  "items": [
   {
+   "t": "2026-12-21T22:34:37-06:00",
+   "title": "Lesson 6.21: plainer wording and word pop-ups",
+   "text": "Lesson 6.21 (pilotage, dead reckoning, VOR and GPS) now uses plainer wording, with pop-ups for the navigation terms, VOR parts, GPS integrity and the five Cs."
+  },
+  {
    "t": "2026-12-21T22:34:04-06:00",
    "title": "Lesson 5.20: plainer wording and word pop-ups",
    "text": "Lesson 5.20 (human factors, hypoxia, illusions and altitude effects) now uses plainer wording, with pop-ups for the four types of hypoxia, the illusions, the eye terms and decompression sickness."
