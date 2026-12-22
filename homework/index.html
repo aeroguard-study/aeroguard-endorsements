@@ -130,9 +130,9 @@ function donut(p,c1,c2,lab){var r=34,C=2*Math.PI*r,d=C*Math.max(0,Math.min(100,p
 function bars(vals,labels,cols,mx){mx=mx||Math.max.apply(null,vals.concat([1]));var w=300,H=80,bw=w/vals.length,o='<svg viewBox="0 0 '+w+' '+(H+22)+'">';vals.forEach(function(v,i){var bh=Math.round((H-14)*v/mx);o+='<rect x="'+(i*bw+8)+'" y="'+(H-bh)+'" width="'+(bw-16)+'" height="'+bh+'" rx="3" fill="'+(Array.isArray(cols)?cols[i]:cols)+'"/><text x="'+(i*bw+bw/2)+'" y="'+(H-bh-3)+'" text-anchor="middle">'+v+'</text><text x="'+(i*bw+bw/2)+'" y="'+(H+14)+'" text-anchor="middle">'+labels[i]+'</text>'});return o+'</svg>'}
 function hbars(rows){return rows.map(function(r){return'<div style="margin:6px 0"><div style="display:flex;justify-content:space-between;font-size:13px"><span>'+esc(r[0])+'</span><b>'+r[1]+'</b></div><div style="height:8px;background:var(--line);border-radius:5px;overflow:hidden"><i style="display:block;height:100%;width:'+Math.max(0,Math.min(100,r[2]))+'%;background:'+r[3]+'"></i></div></div>'}).join('')}
 /* ---------- tabs ---------- */
-function setTabs(){var t=[['ws','Worksheets'],['grades','My grades']];if(isInst){t.push(['queue','Grade homework'],['class','Class dashboard'])}
+function setTabs(){var t=[['ws','Worksheets'],['grades','My grades']];if(isInst){t.push(['queue','Grade homework'],['graded','Graded homework'],['class','Class dashboard'])}
  tabsEl.innerHTML=t.map(function(x){return'<button type="button" role="tab" data-t="'+x[0]+'" class="'+(tab===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('');
- tabsEl.querySelectorAll('button').forEach(function(b){b.onclick=function(){tab=b.dataset.t;cur=null;go()}})}
+ tabsEl.querySelectorAll('button').forEach(function(b){b.onclick=function(){tab=b.dataset.t;cur=null;try{history.replaceState(null,'','#'+tab)}catch(e){}go()}})}
 function banner(){var h='';
  if(preview)h+='<div class="banner"><span><b>Preview mode.</b> Homework is saved in this browser only until the AeroGuard homework service is connected.</span><label>View as <select id="rl"><option value="student"'+(mode==='student'?' selected':'')+'>Student</option><option value="instructor"'+(mode==='instructor'?' selected':'')+'>Instructor</option></select></label><button type="button" class="btn sm" id="smp">Add sample class data</button><button type="button" class="btn sm" id="clr">Clear preview data</button></div>';
  else if(!ME.email)h+='<div class="banner"><span><b>Sign in to start.</b> Use your AeroGuard Microsoft account so your homework and grades are saved to you.</span><a class="btn pri sm" href="../hub/?signin=1" style="text-decoration:none">Sign in</a></div>';
@@ -204,6 +204,16 @@ function queueView(){var rows=all.filter(function(s){return(!QF.cert||s.cert===Q
  else h+='<div class="card tw"><table><thead><tr><th>Student</th><th>Worksheet</th><th>Submitted</th><th>Status</th><th>Grade</th></tr></thead><tbody>'+rows.map(function(s){var w=W[s.ws]||{code:s.ws,title:''},p=pct(s);return'<tr class="k" data-i="'+esc(s.id)+'"><td><b>'+esc(s.student)+'</b><div style="font-size:12px;color:var(--mut)">'+esc(s.email)+'</div></td><td>'+esc(w.code)+' '+esc(w.title)+'</td><td>'+(s.submittedAt?esc(new Date(s.submittedAt).toLocaleDateString()):'')+'</td><td><span class="pill '+pcls(s.status)+'">'+s.status+'</span></td><td><b>'+(p!=null?p+'%':'-')+'</b></td></tr>'}).join('')+'</tbody></table></div>';
  app.innerHTML=h;$('#fc').onchange=function(e){QF.cert=e.target.value;queueView()};$('#fs').onchange=function(e){QF.st=e.target.value;queueView()};var fq=$('#fq');fq.oninput=function(e){QF.q=e.target.value;var p=e.target.selectionStart;queueView();var n=$('#fq');n.focus();try{n.setSelectionRange(p,p)}catch(x){}};
  app.querySelectorAll('tr.k').forEach(function(r){r.onclick=function(){cur={view:'grade',id:r.dataset.i};go()}})}
+var GF={cert:'',ws:'',st:'Graded',q:''};
+function gradedView(){var done=all.filter(function(s){return s.status==='Graded'||s.status==='Needs revision'});
+ var rows=done.filter(function(s){return(!GF.cert||s.cert===GF.cert)&&(!GF.ws||s.ws===GF.ws)&&(!GF.st||s.status===GF.st)&&(!GF.q||(s.student+' '+s.email).toLowerCase().indexOf(GF.q.toLowerCase())>=0)}).sort(function(a,b){return new Date(b.gradedAt||b.submittedAt||0)-new Date(a.gradedAt||a.submittedAt||0)});
+ var scs=done.filter(function(s){return s.status==='Graded'&&pct(s)!=null}).map(pct),avg=scs.length?Math.round(scs.reduce(function(a,b){return a+b},0)/scs.length):null;
+ var h='<div class="stats"><div class="stat"><b>'+done.filter(function(s){return s.status==='Graded'}).length+'</b><span>graded</span></div><div class="stat"><b>'+done.filter(function(s){return s.status==='Needs revision'}).length+'</b><span>sent back for revision</span></div><div class="stat"><b>'+(avg==null?'-':avg+'%')+'</b><span>average grade</span></div><div class="stat"><b>'+new Set(done.map(function(s){return s.email})).size+'</b><span>students graded</span></div></div>';
+ h+='<div class="sel"><select id="gc"><option value="">All certificates</option><option value="ppl"'+(GF.cert==='ppl'?' selected':'')+'>PPL</option><option value="ir"'+(GF.cert==='ir'?' selected':'')+'>IR</option></select><select id="gw"><option value="">All worksheets</option>'+ALL.filter(function(w){return!GF.cert||w.cert===GF.cert}).map(function(w){return'<option value="'+w.id+'"'+(GF.ws===w.id?' selected':'')+'>'+esc(w.code+' '+w.title)+'</option>'}).join('')+'</select><select id="gs">'+[['Graded','Graded'],['Needs revision','Sent back for revision'],['','Graded and sent back']].map(function(x){return'<option value="'+x[0]+'"'+(GF.st===x[0]?' selected':'')+'>'+x[1]+'</option>'}).join('')+'</select><input id="gq" type="search" placeholder="Search student" value="'+esc(GF.q)+'"></div>';
+ if(!rows.length)h+='<div class="empty"><b>No graded homework matches</b><br>Graded worksheets appear here, newest first.</div>';
+ else h+='<div class="card tw"><table><thead><tr><th>Student</th><th>Worksheet</th><th>Graded</th><th>Status</th><th>Grade</th><th>By</th></tr></thead><tbody>'+rows.map(function(s){var w=W[s.ws]||{code:s.ws,title:''},p=pct(s);return'<tr class="k" data-i="'+esc(s.id)+'"><td><b>'+esc(s.student)+'</b><div style="font-size:12px;color:var(--mut)">'+esc(s.email)+'</div></td><td>'+esc(w.code)+' '+esc(w.title)+'</td><td>'+(s.gradedAt?esc(new Date(s.gradedAt).toLocaleDateString()):'')+'</td><td><span class="pill '+pcls(s.status)+'">'+s.status+'</span></td><td><b style="color:'+(p!=null?band(p):'inherit')+'">'+(p!=null?p+'%':'-')+'</b></td><td>'+esc(s.gradedBy||'')+'</td></tr>'}).join('')+'</tbody></table></div>';
+ app.innerHTML=h;$('#gc').onchange=function(e){GF.cert=e.target.value;GF.ws='';gradedView()};$('#gw').onchange=function(e){GF.ws=e.target.value;gradedView()};$('#gs').onchange=function(e){GF.st=e.target.value;gradedView()};var gq=$('#gq');gq.oninput=function(e){GF.q=e.target.value;var p=e.target.selectionStart;gradedView();var n=$('#gq');n.focus();try{n.setSelectionRange(p,p)}catch(x){}};
+ app.querySelectorAll('tr.k').forEach(function(r){r.onclick=function(){cur={view:'grade',id:r.dataset.i};go()}})}
 function gradeView(id){var s=all.find(function(x){return x.id===id});if(!s){cur=null;return queueView()}var w=W[s.ws],marks=Object.assign({},s.marks||{}),cms=Object.assign({},s.comments||{}),ov=s.overall||'';
  w.q.forEach(function(q){if(!marks[q.n]){var am=autoMark(q,(s.answers||{})[q.n]);if(am)marks[q.n]=am}});
  function pr(){var t=0,g=0;w.q.forEach(function(q){var m=marks[q.n];if(m){g++;t+=m==='c'?1:m==='p'?.5:0}});return{g:g,p:g?Math.round(100*t/w.q.length):null,all:g===w.q.length}}
@@ -217,7 +227,7 @@ function gradeView(id){var s=all.find(function(x){return x.id===id});if(!s){cur=
  $('#bk').onclick=function(){cur=null;go()};
  async function save(status){var p=pr();if(status==='Graded'&&!p.all){$('#gm').innerHTML='<div class="msg">Mark every question before saving the grade, or use Return for revision.</div>';return}
   var sc=p.all?p.p:null;var r=await call('grade',{id:s.id,marks:marks,comments:cms,overall:ov,status:status,score:sc});if(!r.ok){$('#gm').innerHTML='<div class="msg">'+esc(r.error||'Could not save the grade')+'</div>';return}
-  await boot(true,{view:'queue'})}
+  await boot(true,{view:tab==='graded'?'graded':'queue'})}
  $('#gv').onclick=function(){save('Graded')};$('#rv').onclick=function(){save('Needs revision')}}
 /* instructor class dashboard */
 function classView(){var certs=['ppl','ir'].filter(function(c){return all.some(function(s){return s.cert===c})});if(!certs.length){app.innerHTML='<div class="empty"><b>No submissions yet</b><br>The class dashboard fills in as students submit worksheets.</div>';return}
@@ -238,12 +248,14 @@ function go(){setTabs();window.scrollTo(0,0);
  if(tab==='ws')return cur&&cur.view==='ws'?wsView(cur.id):listView();
  if(tab==='grades')return cur&&cur.view==='ws'?wsView(cur.id):gradesView();
  if(tab==='queue')return cur&&cur.view==='grade'?gradeView(cur.id):queueView();
+ if(tab==='graded')return cur&&cur.view==='grade'?gradeView(cur.id):gradedView();
  if(tab==='class')return classView()}
 async function boot(again,to){if(!preview||again){await refresh()}
  if(!preview){var t=token||await getToken();if(!t){isInst=false}}
- banner();if(to){if(to.view==='queue'){tab='queue';cur=null}else{tab=tab==='grades'?'grades':'ws';cur=to}}
- if(!isInst&&(tab==='queue'||tab==='class')){tab='ws';cur=null}go()}
+ banner();if(to){if(to.view==='queue'||to.view==='graded'){tab=to.view;cur=null}else{tab=tab==='grades'?'grades':'ws';cur=to}}
+ if(!isInst&&(tab==='queue'||tab==='graded'||tab==='class')){tab='ws';cur=null}go()}
 (async function init(){
+ var hh=(location.hash||'').replace('#','');if(hh==='graded'||hh==='queue'||hh==='class'||hh==='grades')tab=hh;
  if(preview){ME.email='preview@student';ME.name='Preview student';await boot(true);return}
  await getToken();await boot(true)})();
 })();
