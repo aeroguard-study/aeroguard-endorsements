@@ -441,7 +441,7 @@ function wxCard(){wxShell();wxLoad();clearInterval(WX.tm);WX.tm=setInterval(func
 /* site updates: edit hub/updates.json (newest first) */
 (function(){var box=document.getElementById('upd');if(!box)return;var N=6;
 function e(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function fmt(t){var d=new Date(t);if(isNaN(d))return '';try{return new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'}).format(d).replace(',',',').replace(/ (\d+:\d+ [AP]M)$/,' at $1')+' CT'}catch(x){return d.toLocaleString()}}
+function fmt(t){var d=new Date(t);if(isNaN(d))return '';try{return new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'}).format(d).replace(/,? (\d+:\d+ [AP]M)$/,' at $1')+' CT'}catch(x){return d.toLocaleString()}}
 fetch('updates.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(j){var a=(j&&j.items||[]).filter(function(x){return x&&x.title&&x.t});
 if(!a.length){box.innerHTML='<p class="intro" style="color:var(--mut)">No updates yet.</p>';return}
 var all=false;function draw(){var v=all?a:a.slice(0,N);box.innerHTML='<ul class="ul">'+v.map(function(x){return '<li><time datetime="'+e(x.t)+'">'+e(fmt(x.t))+'</time><b>'+e(x.title)+'</b>'+(x.text?'<span>'+e(x.text)+'</span>':'')+'</li>'}).join('')+'</ul>'+(a.length>N?'<button type="button" id="updm">'+(all?'Show fewer':'Show all '+a.length+' updates')+'</button>':'');var b=document.getElementById('updm');if(b)b.onclick=function(){all=!all;draw()}}
