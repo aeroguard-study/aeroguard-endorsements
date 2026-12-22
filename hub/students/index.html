@@ -61,6 +61,7 @@ section h2{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;font-si
 section h2 small{font-family:Avenir,"Avenir Next","Nunito Sans",system-ui,sans-serif;font-size:13px;font-weight:500;color:var(--mut)}
 section>p.d{margin:0 0 14px;color:var(--mut)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:14px}
+.fbw{padding-top:18px}.fbn{margin:0!important;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:2px solid var(--or);border-radius:12px;background:var(--card);padding:14px 18px;margin:0 0 18px}.fbn div{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 280px}.fbn b{font-size:18px}.fbn span{color:var(--mut);font-size:14px}.fbn .btn{white-space:nowrap;text-decoration:none}
 .card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;color:inherit;text-decoration:none;min-width:0;transition:transform .12s,box-shadow .12s}
 .card:hover,.card:focus-visible{border-color:var(--or);outline:none;box-shadow:0 0 0 2px var(--or);transform:translateY(-2px)}
 .card img{width:100%;aspect-ratio:2/1;object-fit:cover;display:block}
@@ -173,6 +174,8 @@ section h2{border-left:5px solid var(--or);padding-left:12px}.feat h2{border-lef
 
 <div class="phead pad"><div class="in"><h1>Student Tools</h1><p>Study, practice and paperwork, from the first lesson to the written exam.</p><div class="sbox"><input id="q" type="search" placeholder="Search student tools" aria-label="Search tools" autocomplete="off"></div></div></div>
 <div hidden><div id="vbg"></div><button id="vtog" type="button"></button></div>
+<div class="in pad fbw" style="padding-bottom:0"><section class="fbn" aria-label="Submit your FAA written score report"><div><b>Took your FAA written exam?</b><span>Submit your score report in about a minute. Sign in, add a photo or PDF of the report, and press Upload.</span></div><a class="btn pri" href="../../faa-reports/">Submit my score report</a></section>
+</div>
 <div class="main in pad subp">
 <div class="left"><aside class="side" aria-label="Directory"><h3>Directory</h3>
 <a href="../">Home</a>

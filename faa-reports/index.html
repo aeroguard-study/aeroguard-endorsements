@@ -24,6 +24,14 @@ ul.f .n{min-width:0;overflow-wrap:anywhere}
 .msg{border-radius:10px;padding:12px 14px;margin:12px 0;border:1.5px solid var(--line)}
 .msg.bad{background:var(--badbg);border-color:var(--bad)}.msg.ok{background:var(--okbg);border-color:var(--ok)}
 a{color:var(--or)}
+.how{border:2px solid var(--or);border-radius:14px;padding:18px 18px 14px;margin:0 0 16px;background:var(--card)}
+.how h2{margin:0 0 4px;font-size:26px}.how .lead{margin:0 0 14px;color:var(--mut)}
+.how ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:12px}
+.how li{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg)}
+.how .n{flex:none;width:38px;height:38px;border-radius:50%;background:var(--or);color:#1a1100;font-weight:800;font-size:20px;display:flex;align-items:center;justify-content:center}
+.how li b{display:block;font-size:16px;margin-bottom:2px}.how li span.t{font-size:14px;color:var(--mut);line-height:1.35}
+.how li.cur{border-color:var(--or);box-shadow:0 0 0 2px var(--or)}.how li.done{opacity:.75}.how li.done .n{background:var(--ok,#2e9e5b);color:#fff}
+.how .tip{margin:12px 0 0;font-size:14px}
 </style><script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("aeroguard-aom-theme")||"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Nunito+Sans:wght@400;600;700;800&display=swap"><style id="sitebar">
 :root{--sbb:#fff;--sbf:#1d1d1f;--sbo:#e8890c}
 :root[data-theme=dark]{--sbb:#0c1522;--sbf:#fff}
@@ -42,6 +50,12 @@ header{border-bottom:1px solid var(--line)!important}
 @media print{.sb{display:none}}
 </style><link rel="icon" href="../hub/favicon.ico?v=2" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="../hub/favicon-32.png?v=2"><link rel="icon" type="image/png" sizes="16x16" href="../hub/favicon-16.png?v=2"><link rel="apple-touch-icon" href="../hub/apple-touch-icon.png?v=2"></head><body><div class="sb"><div class="sbin"><a class="sbl" href="../hub/"><img src="../hub/logo.png" alt="AeroGuard Flight Training Center"><b>Ground Training</b></a><span class="sbsp"></span><a class="sbb" href="../hub/">&larr; Hub</a></div></div><div class="wrap">
 <header><h1>FAA Written Score Reports</h1></header>
+<section class="how" id="how" aria-label="How to submit your score report"><h2>How to submit your score report</h2><p class="lead">It takes about a minute. Do this after you take your FAA written exam.</p>
+<ol><li id="h1" class="cur"><span class="n">1</span><div><b>Sign in</b><span class="t">Press the orange Sign in button below and use your AeroGuard Microsoft account.</span></div></li>
+<li id="h2"><span class="n">2</span><div><b>Pick your report</b><span class="t">Take a clear photo of the whole page, or choose the PDF you were emailed. Drag it in or press Choose files.</span></div></li>
+<li id="h3"><span class="n">3</span><div><b>Press Upload</b><span class="t">Wait for the green Done message. Your instructors can now see your report.</span></div></li>
+<li id="h4"><span class="n">4</span><div><b>See what to study</b><span class="t">Press Read my ACS codes to find the areas you missed.</span></div></li></ol>
+<p class="tip"><b>Tip:</b> use the same Microsoft account you use for AeroGuard so your instructors know whose report it is. Lay the paper flat in good light. Make sure the line of codes that starts with PA. is in the picture.</p></section>
 <div class="card" id="in"><b id="who">Sign in to upload</b><div class="mut" id="sub">Use your AeroGuard Microsoft account so your instructors know whose report this is.</div><div style="margin-top:12px"><button class="b" id="si" type="button">Sign in with Microsoft</button> <button class="b s" id="so" type="button" hidden>Sign out</button></div></div>
 <div class="card" id="up" hidden>
 <b>Upload your Airman Knowledge Test report</b>
@@ -70,12 +84,16 @@ async function tok(interactive){var a=app();if(!a)throw new Error('Microsoft sig
  if(ac){try{return (await a.acquireTokenSilent({scopes:MS.scopes,account:ac})).accessToken}catch(e){}}
  if(!interactive)return null;await a.acquireTokenRedirect({scopes:MS.scopes,account:ac});return null}
 function note(t,bad){$('msg').innerHTML=t?'<div class="msg '+(bad?'bad':'ok')+'">'+esc(t)+'</div>':''}
+
+function stepUI(){var st=!who?1:q.some(function(f){return f.s==='done'})?4:q.some(function(f){return f.s!=='bad'})?3:2;
+ for(var i=1;i<=4;i++){var e=document.getElementById('h'+i);if(!e)continue;e.className=i<st?'done':i===st?'cur':''}}
 function draw(){
  $('who').textContent=who?('Signed in as '+who.name):'Sign in to upload';
  $('sub').textContent=who?who.email:'Use your AeroGuard Microsoft account so your instructors know whose report this is.';
  $('si').hidden=!!who;$('so').hidden=!who;$('up').hidden=!who;
  if(who&&!MS.flow)note('Uploads are not switched on yet. Tell your instructor.',1);
  $('lst').innerHTML=q.map(function(f,i){return '<li><span class="n">'+esc(f.file.name)+' <span class="mut">('+(f.file.size/1048576).toFixed(1)+' MB)</span></span><span class="st '+(f.s==='done'?'ok':(f.s==='err'||f.s==='bad')?'bad':'')+'">'+esc(f.m||'Ready')+'</span></li>'}).join('');
+ stepUI();
  $('go').disabled=busy||!MS.flow||!q.some(function(f){return f.s!=='done'&&f.s!=='bad'})}
 function add(files){note('');Array.prototype.forEach.call(files,function(f){
   if(!OKX.test(f.name)){q.push({file:f,s:'bad',m:'File type not accepted'});return}
