@@ -8,7 +8,7 @@
 (function(){
 var C=window.COURSE;if(!C||!C.L)return;
 C.NOREC=C.NOREC||{};
-var V={},REC={'3.9':1,'3.10':1,'2.8':1,'2.7':1,'2.6':1,'2.5':1,'1.4':1,'1.3':1,'1.1':1,'1.2':1};
+var V={},REC={'3.11':1,'3.9':1,'3.10':1,'2.8':1,'2.7':1,'2.6':1,'2.5':1,'1.4':1,'1.3':1,'1.1':1,'1.2':1};
 
 V['1.2']={
 intro:`Lesson 1.1 covered the engine. This lesson covers everything else that makes the Archer fly and keeps its pilot safe: the flight controls, flaps and trim, the landing gear and brakes, the electrical system, cabin heat (and the carbon monoxide risk that comes with it) and supplemental oxygen. Each system starts with the simple picture and builds toward the harder details and the failures. A pilot needs to know how each one works, and what it looks like when it fails.`,
