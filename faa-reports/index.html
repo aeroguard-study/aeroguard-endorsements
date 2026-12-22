@@ -90,11 +90,18 @@ async function send(f){
   if(res.ok)return;if(res.status<500&&res.status!==429)throw new Error('Not saved (error '+res.status+')');
   await new Promise(function(r){setTimeout(r,1500*(i+1))})}
  throw new Error('Server busy. Try again in a minute.')}
+
+var firstDone=null;
+function offerAcs(){var d=q.filter(function(f){return f.s==='done'})[0];firstDone=d&&d.file;if(!firstDone)return;
+ var box=$('msg');box.insertAdjacentHTML('beforeend','<div class="msg ok"><b>Next: see what to study.</b><div style="margin:4px 0 8px">We can read the ACS codes from your report and show which areas to review. The report is read in your browser.</div><button class="b" id="acsgo" type="button">Read my ACS codes</button></div>');
+ $('acsgo').onclick=function(){var btn=this;btn.disabled=true;btn.textContent='Opening...';var f=firstDone,go=function(){location.href='../teaching/acs-tracker/?from=upload'};
+  try{var rq=indexedDB.open('aeroguard-handoff',1);rq.onupgradeneeded=function(){rq.result.createObjectStore('f')};
+   rq.onsuccess=function(){var tx=rq.result.transaction('f','readwrite');tx.objectStore('f').put({blob:f,name:f.name,type:f.type},'report');tx.oncomplete=go;tx.onerror=go};rq.onerror=go}catch(e){go()}}}
 async function go(){busy=true;note('');var ok=0,bad=0;
  for(var i=0;i<q.length;i++){var f=q[i];if(f.s==='done'||f.s==='bad')continue;f.m='Uploading...';draw();
   try{await send(f);f.s='done';f.m='Uploaded';ok++}catch(e){f.s='err';f.m=e.message||'Failed';bad++}draw()}
  busy=false;draw();
- if(ok&&!bad)note('Done. Your instructors can now see '+(ok>1?'these reports.':'this report.'));
+ if(ok&&!bad){note('Done. Your instructors can now see '+(ok>1?'these reports.':'this report.'));offerAcs()}
  else if(bad)note(bad+' file'+(bad>1?'s were':' was')+' not uploaded. Fix the problem and press Upload again.',1)}
 $('si').onclick=async function(){try{await tok(true)}catch(e){note('Sign-in failed: '+(e.message||e),1)}};
 $('so').onclick=function(){var a=app(),ac=a&&a.getAllAccounts()[0];who=null;q=[];if(a&&ac){try{a.logoutRedirect({account:ac,postLogoutRedirectUri:location.origin+location.pathname})}catch(e){}}draw()};
