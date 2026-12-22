@@ -2,6 +2,11 @@
  "_help": "Newest first. Fields: t (ISO time with offset), title, text. Add a new entry at the top whenever the site changes.",
  "items": [
   {
+   "t": "2026-12-21T21:53:53-06:00",
+   "title": "Lesson 1.2: Tab picture shows the Archer's anti-servo tab",
+   "text": "The Tab diagram now shows the Archer's stabilator with its anti-servo tab, labeled, moving the same way as the trailing edge."
+  },
+  {
    "t": "2026-12-21T21:51:06-06:00",
    "title": "Lesson 1.2: term pictures open on click",
    "text": "In the \"Words used in this section\" box, each diagram is now hidden until you click its word. Click the word again to hide it."
