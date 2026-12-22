@@ -2,6 +2,11 @@
  "_help": "Newest first. Fields: t (ISO time with offset), title, text. Add a new entry at the top whenever the site changes.",
  "items": [
   {
+   "t": "2026-12-21T22:07:17-06:00",
+   "title": "Lesson 1.2: demand oxygen system pictures",
+   "text": "The oxygen section now shows photos of a diluter-demand regulator, a pressure-demand regulator and a portable pulse-demand system."
+  },
+  {
    "t": "2026-12-21T22:00:41-06:00",
    "title": "Lesson 1.2: removed the oil, grease and smoking line from Oxygen Systems",
    "text": "The Oxygen Systems and Equipment paragraph no longer includes the sentence about oil, grease and smoking near oxygen fittings."
