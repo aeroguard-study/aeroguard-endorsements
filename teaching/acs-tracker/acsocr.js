@@ -17,8 +17,9 @@ async function ocr(wk,c,psm,wl){if(c.width<8||c.height<8)return '';try{var dd=c.
  try{var r=await Promise.race([(async function(){await w.setParameters({tessedit_pageseg_mode:String(psm),tessedit_char_whitelist:wl,preserve_interword_spaces:'1'});return await w.recognize(c)})(),new Promise(function(_,rej){to=setTimeout(function(){dead=true;rej(new Error('ocr timeout'))},4000)})]);return (r.data.text||'').replace(/\s+/g,'')}
  catch(e){if(dead){try{w.terminate()}catch(_){}TW=null}return ''}finally{clearTimeout(to)}}
 /* read one line (canvas region) into tokens */
-async function readLine1(wk,page,box,valid,pre,bias,sk){var pad=Math.round((box.y1-box.y0)*.35),X0=Math.max(0,box.x0-6),Y0=Math.max(0,box.y0-pad),X1=Math.min(page.width-1,box.x1+6),Y1=Math.min(page.height-1,box.y1+pad),w=X1-X0+1,h=Y1-Y0+1;
- var lc=crop(page,X0,Y0,X1,Y1,1),g=gray(lc),b=binar(g,lc.width,lc.height,bias),pw=lc.width,ph=lc.height;
+function lscale(box){return Math.max(1,Math.min(3,44/Math.max(1,box.y1-box.y0)))}
+async function readLine1(wk,page,box,valid,pre,bias,sk,side){var pad=Math.round((box.y1-box.y0)*.35),X0=Math.max(0,box.x0-6),Y0=Math.max(0,box.y0-pad),X1=Math.min(page.width-1,box.x1+6),Y1=Math.min(page.height-1,box.y1+pad),w=X1-X0+1,h=Y1-Y0+1;
+ var SC=lscale(box),lc=crop(page,X0,Y0,X1,Y1,SC),g=gray(lc),b=binar(g,lc.width,lc.height,bias),pw=lc.width,ph=lc.height;
  // text band = longest run of rows with ink
  var rows=[];for(var y=0;y<ph;y++){var n=0;for(var x=0;x<pw;x++)n+=b[y*pw+x];rows.push(n)}var mx=Math.max.apply(null,rows),th=Math.max(2,mx*.18),best=[0,-1],s=-1;for(y=0;y<=ph;y++){var on=y<ph&&rows[y]>=th;if(on&&s<0)s=y;if(!on&&s>=0){if(y-1-s>best[1]-best[0])best=[s,y-1];s=-1}}
  var by0=Math.max(0,best[0]-Math.round(ph*.1)),by1=Math.min(ph-1,best[1]+Math.round(ph*.1));
@@ -28,27 +29,27 @@ async function readLine1(wk,page,box,valid,pre,bias,sk){var pad=Math.round((box.
  var toks=[],t=[];all.forEach(function(c,i){if(i&&c.x0-all[i-1].x1>.95*cap){toks.push(t);t=[]}t.push(c)});if(t.length)toks.push(t);
  var out=[];
  for(var ti=0;ti<toks.length;ti++){var tk=toks[ti];if(tk.length<7)continue;var tx=tk[0].x0;
-  var tk2=[];tk.forEach(function(c){if(c.h>=.7*cap&&c.w>sk*cap){var gw=Math.round(.88*cap);tk2.push({x0:c.x0,y0:c.y0,x1:c.x0+gw-1,y1:c.y1,w:gw,h:c.h,a:c.a});tk2.push({x0:c.x1-3,y0:c.y1-3,x1:c.x1,y1:c.y1,w:4,h:4,a:12})}else tk2.push(c)});tk=tk2;
+  var tk2=[];tk.forEach(function(c){if(c.h>=.7*cap&&c.w>sk*cap){var gw=Math.round(.88*cap);if(side==='l'){tk2.push({x0:c.x0,y0:c.y1-3,x1:c.x0+3,y1:c.y1,w:4,h:4,a:12});tk2.push({x0:c.x0+5,y0:c.y0,x1:c.x1,y1:c.y1,w:c.w-5,h:c.h,a:c.a})}else{tk2.push({x0:c.x0,y0:c.y0,x1:c.x0+gw-1,y1:c.y1,w:gw,h:c.h,a:c.a});tk2.push({x0:c.x1-3,y0:c.y1-3,x1:c.x1,y1:c.y1,w:4,h:4,a:12})}}else tk2.push(c)});tk=tk2;
   var fields=[[]];tk.forEach(function(c){var dot=c.h<.35*cap&&c.w<.4*cap;if(dot){fields.push([])}else fields[fields.length-1].push(c)});
   while(fields.length>4&&!fields[fields.length-1].length)fields.pop();
   var raw='';
   if(fields.length!==4||fields[0].length!==2){out.push({x:tx,code:null,raw:'?',dbg:tk.map(function(c){return c.x0+':'+c.w+'x'+c.h}).join(' ')+' || '+fields.map(function(f){return f.map(function(c){return c.w+'x'+c.h}).join(',')}).join(' / ')+' cap'+cap});continue}
   var bb=function(f){var x0=1e9,y0=1e9,x1=0,y1=0;f.forEach(function(c){x0=Math.min(x0,c.x0);y0=Math.min(y0,c.y0);x1=Math.max(x1,c.x1);y1=Math.max(y1,c.y1)});return[x0,y0,x1,y1]};
   // roman
-  var rom='';for(var k=0;k<fields[1].length;k++){var c=fields[1][k];if(c.h>=.75*cap&&c.w<=.3*cap)rom+='I';else{var cc=crop(lc,c.x0,c.y0,c.x1,c.y1,4);var r1=await ocr(wk,cc,10,'VX');rom+=(r1||'?')[0]}}
+  var rom='';for(var k=0;k<fields[1].length;k++){var c=fields[1][k];if(c.h>=.75*cap&&c.w<=.3*cap)rom+='I';else{var cc=crop(lc,c.x0,c.y0,c.x1,c.y1,4/SC);var r1=await ocr(wk,cc,10,'VX');rom+=(r1||'?')[0]}}
   var TRY=[[4,10],[6,10],[3,8],[6,8],[8,10]];
   var f2=bb(fields[2]),task='?';
-  for(var q=0;q<TRY.length&&task==='?';q++){var tv=(await ocr(wk,crop(lc,f2[0],f2[1],f2[2],f2[3],TRY[q][0]),TRY[q][1],'ABCDEFGHJKL'))[0];if(tv&&/^[A-L]$/.test(tv)&&(!rom||valid(rom,tv)))task=tv}
-  if(task==='?'){var tv2=(await ocr(wk,crop(lc,f2[0],f2[1],f2[2],f2[3],4),10,'ABCDEFGHJKL'))[0];if(tv2)task=tv2}
+  for(var q=0;q<TRY.length&&task==='?';q++){var tv=(await ocr(wk,crop(lc,f2[0],f2[1],f2[2],f2[3],TRY[q][0]/SC),TRY[q][1],'ABCDEFGHJKL'))[0];if(tv&&/^[A-L]$/.test(tv)&&(!rom||valid(rom,tv)))task=tv}
+  if(task==='?'){var tv2=(await ocr(wk,crop(lc,f2[0],f2[1],f2[2],f2[3],4/SC),10,'ABCDEFGHJKL'))[0];if(tv2)task=tv2}
   var f3=bb(fields[3]),tail='',m=null;f3[2]=Math.min(toks[ti+1]?toks[ti+1][0].x0-2:pw-1,f3[2]+Math.round(.9*cap));
-  for(q=0;q<TRY.length&&!m;q++){tail=await ocr(wk,crop(lc,f3[0],f3[1],f3[2],f3[3],TRY[q][0]),TRY[q][1]===10?7:TRY[q][1],'KRS0123456789abcdefgh');m=tail.match(/^([KRS])(\d{1,2})([a-h])?$/)}
+  for(q=0;q<TRY.length&&!m;q++){tail=await ocr(wk,crop(lc,f3[0],f3[1],f3[2],f3[3],TRY[q][0]/SC),TRY[q][1]===10?7:TRY[q][1],'KRS0123456789abcdefgh');m=tail.match(/^([KRS])(\d{1,2})([a-h])?$/)}
   var code=(ROM.test(rom)&&rom&&/^[A-L]$/.test(task)&&m)?pre+'.'+rom+'.'+task+'.'+m[1]+m[2]+(m[3]||''):null;
   out.push({x:tx,code:code,raw:pre+'.'+rom+'.'+task+'.'+tail,ok:!!(code&&valid(rom,task))})}
- return {codes:out,strip:crop(lc,0,Math.max(0,by0),pw-1,by1,2)}}
+ return {codes:out,strip:crop(lc,0,Math.max(0,by0),pw-1,by1,2/SC)}}
 async function readLine(wk,page,box,valid,pre){pre=pre||'PA';
- var combos=[[18,1.12],[18,1.0],[10,1.12],[10,1.0],[6,1.0]],best=[],strip=null;
- var tb=Date.now();for(var i=0;i<combos.length;i++){if(i&&Date.now()-tb>9000)break;var t0=Date.now();var o=await readLine1(wk,page,box,valid,pre,combos[i][0],combos[i][1]);if(!o||!o.codes)continue;if(!strip)strip=o.strip;
-  o.codes.forEach(function(c){var j=-1;for(var k=0;k<best.length;k++)if(Math.abs(best[k].x-c.x)<30){j=k;break}
+ var combos=[[18,1.12,'r'],[18,0.95,'l'],[18,1.0,'r'],[10,0.95,'l'],[10,1.0,'r'],[6,1.0,'r'],[6,0.95,'l']],best=[],strip=null;
+ var tb=Date.now();for(var i=0;i<combos.length;i++){if(i&&Date.now()-tb>9000)break;var t0=Date.now();var o=await readLine1(wk,page,box,valid,pre,combos[i][0],combos[i][1],combos[i][2]);if(!o||!o.codes)continue;if(!strip)strip=o.strip;
+  o.codes.forEach(function(c){var j=-1;for(var k=0;k<best.length;k++)if(Math.abs(best[k].x-c.x)<30*lscale(box)){j=k;break}
    if(j<0)best.push(c);else{var a=best[j],sc=function(z){return z.ok?2:(z.code?1:0)};if(sc(c)>sc(a))best[j]=c}});
   if(best.length&&best.every(function(c){return c.ok}))break}
  best.sort(function(a,b){return a.x-b.x});return {codes:best,strip:strip}}
