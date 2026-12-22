@@ -2,6 +2,11 @@
  "_help": "Newest first. Fields: t (ISO time with offset), title, text. Add a new entry at the top whenever the site changes.",
  "items": [
   {
+   "t": "2026-12-21T22:29:17-06:00",
+   "title": "Lesson 4.14: plainer wording and word pop-ups",
+   "text": "Lesson 4.14 (stability and left-turning tendencies) now uses plainer wording, with pop-ups for the axes, stability types and left-turning tendencies. A leftover editing note in the weight-shift section was replaced with a proper explanation of w x d = W x change in CG."
+  },
+  {
    "t": "2026-12-21T22:28:36-06:00",
    "title": "Lesson 4.13: plainer wording and word pop-ups",
    "text": "Lesson 4.13 (aerodynamics) now explains lift, drag, stalls, spins and wake turbulence in plainer wording, with pop-ups for the four forces, airfoil terms, each kind of drag and the spin phases."
