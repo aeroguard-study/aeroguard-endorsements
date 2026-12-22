@@ -2,6 +2,11 @@
  "_help": "Newest first. Fields: t (ISO time with offset), title, text. Add a new entry at the top whenever the site changes.",
  "items": [
   {
+   "t": "2026-12-21T22:27:48-06:00",
+   "title": "Lesson 3.12: plainer wording and word pop-ups",
+   "text": "Lesson 3.12 (NOTAMs, advisories, PIREPs, winds aloft, radar and satellite) now uses plainer wording, with pop-ups for each NOTAM and advisory type, the AIRMET letters, charts and imagery. PIREP and weather examples were left as they were."
+  },
+  {
    "t": "2026-12-21T22:26:59-06:00",
    "title": "Lesson 3.11: plainer wording and word pop-ups",
    "text": "Lesson 3.11 (weather reports and forecasts) now uses plainer wording, with pop-ups for the briefing types, METAR and SPECI, ATIS, ASOS/AWOS, flight categories, TAF change groups and the GFA."
