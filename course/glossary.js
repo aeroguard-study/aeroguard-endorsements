@@ -7,6 +7,7 @@
 var C=window.COURSE;if(!C)return;
 var F='FAA Pilot\u2019s Handbook of Aeronautical Knowledge';
 C.G=(C.G||[]).concat([
+{k:['critical angle of attack'],t:'Critical angle of attack',d:'The angle of attack where the wing makes its most lift. Go past it and the air breaks away from the top of the wing and the wing stalls. It is the same angle at any airspeed, weight or bank, which is why a stall can happen at many different speeds. The stall warning sounds just before the wing reaches it.'},
 {k:['ailerons','aileron'],t:'Ailerons',d:'The two control surfaces on the back edge of the wings, near the tips. The pilot moves them with the yoke. They go in opposite directions: one goes up, one goes down, and the airplane rolls toward the wing whose aileron is up.',img:'img/l12-05.jpg',cap:'One aileron deflects up, the other down. '+F},
 {k:['elevator'],t:'Elevator',d:'The hinged surface on the back of the horizontal tail. Pulling back raises it, the tail is pushed down and the nose goes up. Pushing forward does the opposite.',img:'img/l12-15-hi.jpg',cap:'Tail parts. '+F},
 {k:['rudder'],t:'Rudder',d:'The hinged surface on the back of the vertical fin. It is moved with the rudder pedals. It swings the nose left or right (yaw), and it keeps turns coordinated.',img:'img/l12-15-hi.jpg',cap:'Tail parts. '+F},

@@ -2,6 +2,11 @@
  "_help": "Newest first. Fields: t (ISO time with offset), title, text. Add a new entry at the top whenever the site changes.",
  "items": [
   {
+   "t": "2026-12-21T21:45:00-06:00",
+   "title": "Lesson 1.2: stall warning section stresses the critical angle of attack",
+   "text": "Explains that the wing stalls at its critical angle of attack at any speed, and that the Archer's lift-detector vane warns just before it. Tap the new bold term for a definition."
+  },
+  {
    "t": "2026-12-21T21:19:27-06:00",
    "title": "Lesson 1.2: clearer stabilator explanation",
    "text": "Rewrote the paragraph to say why the stabilator is so powerful and why it carries an anti-servo tab."
