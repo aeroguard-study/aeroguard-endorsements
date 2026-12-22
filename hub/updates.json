@@ -2,6 +2,11 @@
  "_help": "Newest first. Fields: t (ISO time with offset), title, text. Add a new entry at the top whenever the site changes.",
  "items": [
   {
+   "t": "2026-12-22T16:40:57-06:00",
+   "title": "Top bar tabs realigned",
+   "text": "Fixed the top bar tabs sitting higher than Contact after the dropdowns were added."
+  },
+  {
    "t": "2026-12-22T16:35:01-06:00",
    "title": "Dropdowns for Instructors and Resources",
    "text": "The Instructors and Resources tabs in the top bar now open dropdown menus on hover, like Students."
