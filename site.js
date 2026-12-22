@@ -13,6 +13,9 @@ var css='.tgl{flex:none;position:relative;width:58px;height:30px;border-radius:1
 +'.top .nav{display:flex;gap:4px;margin-left:8px;flex-wrap:wrap}.top .nav a{color:var(--tf,inherit);text-decoration:none;padding:8px 12px;border-radius:6px;font-weight:600;font-size:14px}.top .nav a:hover{background:#8883}'
 +'.sbin{flex-wrap:wrap}.sbhome{display:inline-flex;align-items:center;min-height:36px;padding:6px 16px;border-radius:18px;background:var(--sbo,#e8890c);color:#1a1100!important;text-decoration:none;font-weight:700;font-size:14px}.sbhome:hover{filter:brightness(1.08)}'
 +'@media (max-width:760px){.snav{order:5;width:100%;margin:0;overflow-x:auto;flex-wrap:nowrap}.snav a{white-space:nowrap}}'
++'.dd{position:relative;display:inline-block}.ddm{display:none;position:absolute;left:0;top:100%;min-width:250px;padding:6px;border-radius:10px;border:1px solid #8884;box-shadow:0 12px 30px rgba(0,0,0,.28);z-index:90;flex-direction:column;gap:1px}.dd:hover>.ddm,.dd:focus-within>.ddm,.dd.open>.ddm{display:flex}.ddm a{display:block!important;white-space:nowrap;padding:9px 12px!important;border-radius:7px!important;font-weight:600!important;font-size:14px!important;text-decoration:none}.ddm a.ddh{border-bottom:1px solid #8883;border-radius:7px 7px 0 0!important;margin-bottom:3px}.ddm a:hover,.ddm a:focus-visible{background:#e8890c33!important;outline:none}.ddc{display:inline-block;margin-left:5px;width:0;height:0;border:4px solid transparent;border-top-color:currentColor;border-bottom:0;vertical-align:middle;opacity:.7}'
++':root[data-theme=dark] .ddm{background:#1c2331}:root[data-theme=dark] .ddm a{color:#fff!important}:root:not([data-theme=dark]) .ddm{background:#fff}:root:not([data-theme=dark]) .ddm a{color:#1d1d1f!important}'
++'@media (max-width:760px){.ddm,.ddc{display:none!important}}'
 
 +'.ub{background:#0a1220;color:#b9c6da;font-size:12.5px;font-family:Avenir,"Avenir Next","Nunito Sans",system-ui,sans-serif}.ubi{max-width:1360px;margin:0 auto;padding:6px 16px;display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}.ubs{display:flex;gap:16px}.ub a{color:#dbe4f2;text-decoration:none}.ub a:hover{text-decoration:underline;color:#fff}@media (max-width:640px){.ubi>span:first-child{display:none}.ubs{margin-left:auto}}@media print{.ub,.sfoot{display:none}}'
 +'.sfoot{background:#0c1522;color:#cdd6e4;margin:30px calc(-1*max(16px,env(safe-area-inset-right,0px))) -40px calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:28px max(16px,env(safe-area-inset-right,0px)) 30px max(16px,env(safe-area-inset-left,0px));border-top:4px solid #e8890c;font-family:Avenir,"Avenir Next","Nunito Sans",system-ui,sans-serif;font-size:14px;line-height:1.5}.sfi{max-width:1360px;margin:0 auto}.sfc{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:24px}.sfoot h4{margin:0 0 8px;color:#fff;font-size:13px;letter-spacing:.06em;text-transform:uppercase}.sfoot a{display:block;color:#cdd6e4;text-decoration:none;padding:3px 0}.sfoot a:hover{color:#fff;text-decoration:underline}.sff{margin-top:20px;border-top:1px solid #ffffff22;padding-top:14px;font-size:12px;color:#9fb0c8}'
@@ -44,6 +47,18 @@ function run(){
    n.innerHTML='<a href="'+ROOT+'hub/instructors/">Instructors</a><a href="'+ROOT+'hub/students/">Students</a><a href="'+ROOT+'hub/resources/">Resources</a><a href="'+ROOT+'hub/contact/">Contact</a>';brand.after(n)}}
   if(!top.querySelector('.tgl')){var sp=top.querySelector('.sp');var t=toggle();var last=top.querySelector('.in');(sp?sp.parentNode:last).appendChild(t)}
  }
+ // Students dropdown on hover/focus
+ (function(){var items=[['hub/students/','Student home',1],['aom/','Archer AOM study app'],['study/','Knowledge test practice'],['course/','Private Pilot online course'],['homework/','Homework and grades'],['landings/','Landings video and quiz'],['videos/','AeroGuard videos'],['faa-reports/','FAA score reports']];
+  document.querySelectorAll('.snav a,.top .nav a').forEach(function(a){if(a.textContent.trim()!=='Students'||a.parentNode.classList.contains('dd'))return;
+   var w=document.createElement('span');w.className='dd';a.parentNode.insertBefore(w,a);w.appendChild(a);
+   a.insertAdjacentHTML('beforeend','<i class="ddc" aria-hidden="true"></i>');a.setAttribute('aria-haspopup','true');
+   var m=document.createElement('div');m.className='ddm';m.setAttribute('aria-label','Student pages');
+   m.innerHTML=items.map(function(i){return '<a'+(i[2]?' class="ddh"':'')+' href="'+ROOT+i[0]+'">'+i[1]+'</a>'}).join('');w.appendChild(m);
+   var touch=window.matchMedia&&matchMedia('(hover:none)').matches;
+   a.addEventListener('click',function(e){if(touch&&!w.classList.contains('open')){e.preventDefault();w.classList.add('open')}});
+   document.addEventListener('click',function(e){if(!w.contains(e.target))w.classList.remove('open')});
+   w.addEventListener('keydown',function(e){if(e.key==='Escape'){w.classList.remove('open');a.blur&&document.activeElement&&document.activeElement.blur();}});
+  })})();
  // utility strip above the header
  var hdr=document.querySelector('.sb')||document.querySelector('.top');
  if(hdr&&!document.querySelector('.ub')){var ub=document.createElement('div');ub.className='ub';
