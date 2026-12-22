@@ -76,45 +76,45 @@ var T={
   ['Normally aspirated','An engine that breathes air at the outside pressure, with no turbocharger or supercharger to boost it.']]}}
 ],
 '1.2':[
- {sec:'a',after:"I'll start with the simplest idea",box:{title:'Words I use in this section',items:[
-  ['Control surface','A hinged part of the wing or tail that you move to change how the airplane flies. Everything in this section is one of these.'],
+ {sec:'a',after:"The simplest idea in flying comes first",box:{title:'Words used in this section',items:[
+  ['Control surface','A hinged part of the wing or tail that the pilot moves to change how the airplane flies. Everything in this section is one of these.'],
   ['Roll, pitch, yaw','The three ways an airplane can turn. <b>Roll</b> tips one wing down. <b>Pitch</b> raises or lowers the nose. <b>Yaw</b> swings the nose left or right, like a door turning on its hinges.'],
   ['Aileron','A control surface on the back edge of each wing, near the tip. The two move in opposite directions to roll the airplane.'],
   ['Elevator','A control surface on the back edge of the horizontal tail. It raises or lowers the nose.'],
   ['Rudder','A control surface on the back edge of the vertical fin. It swings the nose left or right.'],
-  ['Deflect','To move a control surface away from its neutral position. I say \u201cdeflect\u201d a lot.'],
+  ['Deflect','To move a control surface away from its neutral position. The word comes up a lot.'],
   ['Lift and drag','<b>Lift</b> is the force a wing makes that holds the airplane up. <b>Drag</b> is the force that resists the airplane\u2019s motion through the air.'],
   ['Camber','The curve of the wing. Bending it more makes more lift and more drag. (Leading edge, trailing edge and camber are shown in Lesson 1.1.)']]}},
- {sec:'a',before:'That tail sits right in',box:{title:'Words I use in this section',items:[
+ {sec:'a',before:'That tail sits right in',box:{title:'Words used in this section',items:[
   ['Horizontal stabilizer, vertical fin','The fixed surfaces of the tail that keep the airplane steady. The elevator and rudder are hinged to them.'],
-  ['Center of gravity (CG)','The balance point of the airplane. How you load it decides where it is.'],
+  ['Center of gravity (CG)','The balance point of the airplane. Loading decides where it is.'],
   ['Downwash','Air pushed downward behind a wing as it makes lift.'],
   ['Slipstream','The spiraling stream of air the propeller blows back over the airplane.'],
   ['Wake','The disturbed, turbulent air left behind a surface. A surface sitting in it is \u201cblanketed\u201d and works poorly.'],
   ['Angle of attack','The angle between the wing\u2019s chord line and the oncoming air. More angle makes more lift, up to the point where the wing stalls.']]}},
- {sec:'b',after:'Now that you know the primary controls',box:{title:'Words I use in this section',items:[
-  ['Tab','A small hinged surface on the back edge of a larger control surface. I use it to trim the airplane or to change how the controls feel.'],
+ {sec:'b',after:'Next come the helpers',box:{title:'Words used in this section',items:[
+  ['Tab','A small hinged surface on the back edge of a larger control surface. It is used to trim the airplane or to change how the controls feel.'],
   ['High-lift device','Anything that adds lift at low speed: flaps, slats and similar parts.'],
-  ['Stall','The wing\u2019s angle of attack gets so high that the smooth airflow breaks away from the top of the wing and lift drops sharply. I want you to remember that a stall is about angle of attack, not engine power.'],
+  ['Stall','The wing\u2019s angle of attack gets so high that the smooth airflow breaks away from the top of the wing and lift drops sharply. The key point to remember: a stall is about angle of attack, not engine power.'],
   ['Separation','Airflow peeling away from a surface instead of following it smoothly. It is what causes a stall.'],
   ['Slot, slat','A slot is a gap near the leading edge that lets air flow through. A slat is a movable leading-edge section that opens to make that gap.'],
   ['Lift coefficient','A number that describes how much lift a wing makes at a given angle of attack and shape. A higher maximum means the wing can fly slower before it stalls.'],
   ['STOL','Short takeoff and landing. STOL airplanes can use very short runways.']]}},
- {sec:'c',after:'Landing gear is easy to picture',box:{title:'Words I use in this section',items:[
+ {sec:'c',after:'Landing gear is easy to picture',box:{title:'Words used in this section',items:[
   ['Tricycle gear','Two main wheels under the airplane and a third wheel under the nose, like the Archer.'],
   ['Tailwheel (conventional) gear','Two main wheels forward of the center of gravity and a small wheel at the tail.'],
   ['Oleo strut','A landing gear leg that uses oil and compressed air to absorb the shock of landing.'],
   ['Directional stability','The tendency to keep going straight on its own, on the ground or in the air.'],
   ['Ground loop','A sharp, uncontrolled turn on the ground, usually in a tailwheel airplane, that can swing a wingtip into the pavement.'],
-  ['Endorsement','A signed logbook entry by an instructor saying you have received training or are qualified to do something.'],
+  ['Endorsement','A signed logbook entry by an instructor saying a student has received training or is qualified to do something.'],
   ['Firewall','The fire-resistant wall between the engine and the cabin.']]}},
- {sec:'d',after:'I find electrical systems easiest',box:{title:'Words I use in this section',items:[
+ {sec:'d',after:'Electrical systems are easiest',box:{title:'Words used in this section',items:[
   ['Circuit','A complete loop that electricity can flow around, from the source, through the equipment and back.'],
   ['Load','Anything that uses electricity: lights, radios, pumps.'],
   ['Direct current (DC), alternating current (AC)','DC flows one way, like from a battery. AC reverses direction many times a second. Airplane equipment runs on DC.'],
   ['Master switch','The main switch that connects the battery to the rest of the electrical system.'],
   ['Avionics','The aircraft\u2019s electronics: radios, GPS, transponder and displays.']]}},
- {sec:'e',after:'This last section is about keeping you alive',box:{title:'Words I use in this section',items:[
+ {sec:'e',after:'This last section covers staying alive',box:{title:'Words used in this section',items:[
   ['MSL','Mean sea level. An altitude \u201cMSL\u201d is measured above sea level, not above the ground.'],
   ['Cabin pressure altitude','The altitude the cabin air pressure matches. In an unpressurized airplane like the Archer it is the same as the airplane\u2019s altitude.'],
   ['Flight level (FL)','A high altitude given in hundreds of feet with the altimeter set to 29.92. FL180 means 18,000 ft.'],
