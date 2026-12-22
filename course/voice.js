@@ -8,7 +8,7 @@
 (function(){
 var C=window.COURSE;if(!C||!C.L)return;
 C.NOREC=C.NOREC||{};
-var V={};
+var V={},REC={};
 
 V['1.2']={
 intro:`Lesson 1.1 covered the engine. This lesson covers everything else that makes the Archer fly and keeps its pilot safe: the flight controls, flaps and trim, the landing gear and brakes, the electrical system, cabin heat (and the carbon monoxide risk that comes with it) and supplemental oxygen. Each system starts with the simple picture and builds toward the harder details and the failures. A pilot needs to know how each one works, and what it looks like when it fails.`,
@@ -93,6 +93,35 @@ e:{
 10:`<b>Diluter-demand</b> supplies oxygen only on inhalation, mixing cabin air with oxygen depending on altitude. It needs a good mask seal (beards are a problem) and is usable up to about 40,000 ft. <b>Pressure-demand</b> is like diluter-demand but supplies oxygen under positive pressure above about 34,000 ft, and it is usable above 40,000 ft. A pulse oximeter checks saturation.`
 }}};
 
+V['1.1']={
+S:{
+a:{
+0:[`The simplest picture first: the Archer's engine is a four-cylinder engine laid flat, with two cylinders on each side, cooled by the air flowing past it and turning the propeller directly.`,
+`Piper Archer III engines are <b>four-cylinder, horizontally opposed, air-cooled, direct-drive</b> Lycomings rated at <b>180 horsepower at 2,700 RPM</b>, turning a fixed-pitch propeller. You can read an engine's name from left to right. In <b>O-360</b>, the <b>O</b> means opposed and <b>360</b> is the total displacement in cubic inches, about 90 per cylinder. An <b>I</b> in front of the O (IO-360) means the engine is fuel injected.`],
+3:`<b>The four-stroke cycle</b> is easy to remember as "suck, squeeze, bang, blow". The piston moves down to pull the mixture in (intake), moves up to squeeze it (compression), the spark lights it and the burn pushes the piston down (power), and the piston moves up again to push the burned gas out (exhaust). Each cylinder fires once every two turns of the crankshaft, so a four-cylinder engine delivers two power strokes per turn.`,
+7:`<b>Cooling.</b> Air does the job a radiator does in a car. Fins add surface area to shed heat, and baffles and seals force the air around every cylinder. Oil carries internal heat to the oil cooler. The pilot helps with airspeed in the climb, a rich mixture and short ground runs. Cooling is worst at full power and low airspeed on a hot day, which is exactly when detonation is most likely.`
+},
+b:{
+0:`Start with the idea that the Archer has two ignition systems working together. Archer engines use <b>spark ignition</b>: two spark plugs per cylinder, each fed by a different <b>magneto</b>. If one fails the other keeps the engine running, and with both working the two flame fronts burn the mixture more completely.`,
+1:`A magneto is an engine-driven generator with its own rotating magnet, so it works with <b>no help from the battery or alternator</b>. If the electrical system fails completely, the engine keeps running. The ignition switch has five positions: OFF (both magnetos grounded), R (right magneto only), L (left magneto only), BOTH (normal operation) and START (starter engaged).`,
+6:`A small drop is normal. It proves the other magneto is grounded and this one works. A big drop or a rough engine means a fouled plug or a magneto problem. Clear it per the POH or do not fly.`,
+8:`<b>Abnormal combustion.</b> The burn is supposed to spread smoothly from the spark. <b>Detonation</b> is an explosive, uncontrolled burn of the mixture that creates extreme heat and pressure and can destroy a piston, cylinder or valve. <b>Pre-ignition</b> is the mixture lighting early from a hot spot (carbon or a cracked plug) before the spark. Detonation comes from a fuel grade that is too low, running lean at high power, high manifold pressure with low RPM, and steep climbs or long ground operations. If you suspect it (high cylinder head temperature, rough running): <b>mixture rich, nose down, airspeed up, power back.</b>`
+},
+c:{
+0:`Fuel has to get from the tanks to the engine. The Archer is a low-wing airplane, so the tanks sit below the engine and gravity cannot do the job: an <b>engine-driven pump</b> does the work and an <b>electric auxiliary pump</b> backs it up. A high-wing airplane can use gravity feed instead.`,
+4:`<b>Fuel grades.</b> The two approved fuels are <b>100LL (blue)</b> and <b>100 (green)</b>. If the right grade is not available, use the next higher grade, never lower, and never Jet-A. Jet-A in a spark-ignition piston engine causes detonation and engine failure.`,
+6:`<b>Water is the number one contaminant.</b> It sinks to the bottom of the tank, so sample every drain. Smell the fuel, look at it and check the color: fuel that is clear or the wrong color in a piston airplane is a no-go. Filling the tanks after the last flight limits condensation.`
+},
+d:{
+0:`Air and fuel have to be mixed before they burn. In a <b>float-type carburetor</b>, a float and needle valve keep the fuel level steady. Air speeds up through the venturi, its pressure drops (Bernoulli), and fuel is drawn out of the nozzle. The throttle valve controls power and the mixture needle meters the fuel.`,
+7:`<b>Why RPM drops:</b> carb heat sends warm, less dense, unfiltered air through a shroud around the exhaust, so the mixture gets richer. If ice was present, the melting ice can make the engine run rougher before it gets better, so give it time.`,
+8:`<b>Fuel injection</b> is the other way to do the job: fuel is sent directly to the cylinders. It brings far less induction icing, even fuel distribution and easy cold starts, but harder hot starts and vapor lock on hot days. Fuel injection is not ice-proof. If the filter ices over, the <b>alternate air</b> control opens to unfiltered air inside the cowling. The alternate air source is heated but not filtered, so always use the primary source for takeoff.`
+},
+e:{
+5:`A <b>supercharger</b> and a <b>turbocharger</b> both compress the intake air so an engine can make sea-level power at altitude. A supercharger is driven by the engine and costs power. A turbocharger is driven by exhaust gas and is more efficient. The <b>critical altitude</b> is the highest altitude where the engine still makes its rated power. The Archer is <b>normally aspirated</b>, so it begins losing power the moment you leave the ground.`
+}
+}};
+
 Object.keys(V).forEach(function(id){var L=C.L[id],v=V[id];if(!L)return;
  if(v.intro)L.intro=v.intro;
  Object.keys(v.S||{}).forEach(function(sid){var s=L.sections.filter(function(x){return x.id===sid})[0],m=v.S[sid];
@@ -102,5 +131,5 @@ Object.keys(V).forEach(function(id){var L=C.L[id],v=V[id];if(!L)return;
    var r=m[i];if(r===null)return;
    (Array.isArray(r)?r:[r]).forEach(function(x){out.push(typeof x==='string'?{t:'p',x:x}:x)})});
   s.blocks=out});
- C.NOREC[id]=1});
+ if(!REC[id])C.NOREC[id]=1});
 })();

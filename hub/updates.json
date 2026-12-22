@@ -2,6 +2,11 @@
  "_help": "Newest first. Fields: t (ISO time with offset), title, text. Add a new entry at the top whenever the site changes.",
  "items": [
   {
+   "t": "2026-12-21T22:18:15-06:00",
+   "title": "Lesson 1.1: plainer wording and word pop-ups",
+   "text": "Lesson 1.1 now follows the same simple-to-complex style as 1.2, with new pop-up definitions for magneto, detonation, pre-ignition, fuel injection, turbocharger and more. Narration for 1.1 uses the browser voice until it is re-recorded."
+  },
+  {
    "t": "2026-12-21T22:09:51-06:00",
    "title": "Lesson 1.2: oxygen system pictures now in the word pop-ups",
    "text": "Pulse-demand, diluter-demand and pressure-demand each show their picture when you click the word in the oxygen paragraph."

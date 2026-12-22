@@ -7,6 +7,22 @@
 var C=window.COURSE;if(!C)return;
 var F='FAA Pilot\u2019s Handbook of Aeronautical Knowledge';
 C.G=(C.G||[]).concat([
+{k:['magneto','magnetos'],t:'Magneto',d:'A small engine-driven generator with its own magnet. It makes the spark for the plugs with no help from the battery or alternator, which is why the engine keeps running if the electrical system fails.',img:'img/l11-mag.jpg',cap:'A magneto. '+F},
+{k:['spark ignition'],t:'Spark ignition',d:'A way of lighting the fuel and air mixture with an electric spark from a spark plug. Piston airplane engines like the Archer\u2019s use it.'},
+{k:['detonation'],t:'Detonation',d:'The mixture bursts into flame all at once instead of burning smoothly from the spark. It makes extreme heat and pressure and can destroy a piston, cylinder or valve.',img:'img/l11-deton.jpg',cap:'Normal burn compared with detonation. '+F},
+{k:['pre-ignition'],t:'Pre-ignition',d:'The mixture lights too early, before the spark, because something inside the cylinder is glowing hot, such as a bit of carbon or a cracked plug.'},
+{k:['engine-driven pump'],t:'Engine-driven fuel pump',d:'The main fuel pump. The engine turns it, so it only works while the engine is turning.'},
+{k:['electric auxiliary pump'],t:'Electric auxiliary fuel pump',d:'A backup pump run by electricity. It is used for starting, for takeoff and landing, and if the engine-driven pump fails.',img:'img/l11-pump.jpg',cap:'A fuel pump system. '+F},
+{k:['100ll (blue)','100 (green)'],t:'Avgas grades',d:'The two approved Archer fuels: 100LL is dyed blue and 100 is dyed green. The color helps you catch the wrong fuel.'},
+{k:['float-type carburetor'],t:'Float-type carburetor',d:'A device that mixes air and fuel. A float keeps the fuel level steady, and air rushing through a narrow part pulls fuel out into the airstream.',img:'img/l11-carb.jpg',cap:'A float-type carburetor. '+F},
+{k:['fuel injection'],t:'Fuel injection',d:'A system that sprays fuel directly into the cylinders (or intake ports) instead of mixing it in a carburetor.',img:'img/l11-fi.jpg',cap:'A fuel injection system. '+F},
+{k:['alternate air'],t:'Alternate air',d:'A backup air source for a fuel-injected engine. If the normal air filter ices over or clogs, this opens to let air in from inside the cowling, but that air is not filtered.'},
+{k:['supercharger'],t:'Supercharger',d:'A pump driven by the engine that squeezes the intake air so the engine can make more power at altitude. It costs some engine power to run.'},
+{k:['turbocharger'],t:'Turbocharger',d:'A pump driven by the exhaust gas that squeezes the intake air so the engine keeps its power at altitude. It uses energy that would be wasted, so it is more efficient than a supercharger.',img:'img/l11-turbo.jpg',cap:'A turbocharger system. '+F},
+{k:['critical altitude'],t:'Critical altitude',d:'The highest altitude where a supercharged or turbocharged engine can still make its full rated power.'},
+{k:['normally aspirated'],t:'Normally aspirated',d:'An engine that takes in air at the outside pressure, with no boost. It loses power as it climbs.'},
+{k:['service ceiling'],t:'Service ceiling',d:'The altitude where the airplane can still climb only 100 feet per minute at its best-rate speed.'},
+{k:['absolute ceiling'],t:'Absolute ceiling',d:'The altitude where the airplane cannot climb at all.'},
 {k:['critical angle of attack'],t:'Critical angle of attack',d:'The angle of attack where the wing makes its most lift. Go past it and the air breaks away from the top of the wing and the wing stalls. It is the same angle at any airspeed, weight or bank, which is why a stall can happen at many different speeds. The stall warning sounds just before the wing reaches it.'},
 {k:['ailerons','aileron'],t:'Ailerons',d:'The two control surfaces on the back edge of the wings, near the tips. The pilot moves them with the yoke. They go in opposite directions: one goes up, one goes down, and the airplane rolls toward the wing whose aileron is up.',img:'img/l12-05.jpg',cap:'One aileron deflects up, the other down. '+F},
 {k:['elevator'],t:'Elevator',d:'The hinged surface on the back of the horizontal tail. Pulling back raises it, the tail is pushed down and the nose goes up. Pushing forward does the opposite.',img:'img/l12-15-hi.jpg',cap:'Tail parts. '+F},
