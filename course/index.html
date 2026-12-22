@@ -109,6 +109,7 @@ body.ov header{text-align:center;max-width:900px;margin:0 auto}body.ov header h1
 </main>
 <script src="data.js"></script>
 <script src="lessons.js"></script>
+<script src="voice.js"></script>
 <script src="terms.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@azure/msal-browser@2.38.3/lib/msal-browser.min.js"></script>
 <script>
@@ -304,7 +305,7 @@ function narUI(){var pl=$('#nplay'),st=$('#nstop');if(!pl)return;pl.innerHTML=!N
 function narStop(){N.tok++;N.on=false;N.paused=false;clearTimeout(N.timer);clearInterval(N.iv);try{au.pause()}catch(e){}if(SYN)try{SYN.cancel()}catch(e){}narHl(null);narUI()}
 function narStart(u){if(!curId)return;N.tok++;clearTimeout(N.timer);clearInterval(N.iv);try{au.pause()}catch(e){}if(SYN)try{SYN.cancel()}catch(e){}
  var us=narUnits(curId);N.id=curId;N.on=true;N.paused=false;narUI();narBegin(Math.max(0,us.indexOf(u)),0)}
-function recOK(u){var m=N.man&&N.man.units&&N.man.units[u];return(m&&(N.voice===''||N.voice==='__rec')&&m.n===chunksOf(u).length)?m:null}
+function recOK(u){var m=N.man&&N.man.units&&N.man.units[u];return(m&&(N.voice===''||N.voice==='__rec')&&m.n===chunksOf(u).length&&!(window.COURSE.NOREC&&window.COURSE.NOREC[N.id]))?m:null}
 function narBegin(ui,ci){var u=narUnits(N.id)[ui],m=recOK(u);N.ui=ui;N.chunks=chunksOf(u);N.i=ci||0;
  if(m){N.mode='rec';N.m=m;recPlay(m,N.i)}else{N.mode='tts';narSpeak(0)}}
 function recPlay(m,ci){var tok=N.tok,st=(ci&&m.cues[ci])?m.cues[ci][0]:0;
