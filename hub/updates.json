@@ -2,6 +2,11 @@
  "_help": "Newest first. Fields: t (ISO time with offset), title, text. Add a new entry at the top whenever the site changes.",
  "items": [
   {
+   "t": "2026-12-22T15:41:54-06:00",
+   "title": "ACS tracker: photo reader no longer freezes",
+   "text": "Fixed a rare freeze in the photo reader. It now reads all the codes on my test photos in about 5 seconds each."
+  },
+  {
    "t": "2026-12-22T15:39:52-06:00",
    "title": "ACS tracker: photo reader fix for dots touching letters",
    "text": "The photo reader now handles letters that touch the dot in front of them, and upscales small text. On my test photos it reads every code in about 5 seconds."

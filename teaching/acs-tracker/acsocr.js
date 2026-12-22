@@ -13,7 +13,7 @@ function comps(b,w,h){var seen=new Uint8Array(w*h),out=[],st=[];for(var i=0;i<w*
 function med(a){a=a.slice().sort(function(x,y){return x-y});return a[a.length>>1]}
 function crop(src,x0,y0,x1,y1,sc){var pad=10,w=x1-x0+1,h=y1-y0+1,c=cv(Math.round((w+2*pad)*sc),Math.round((h+2*pad)*sc)),x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.imageSmoothingQuality='high';x.drawImage(src,x0,y0,w,h,pad*sc,pad*sc,w*sc,h*sc);return c}
 var BASEG='';
-async function ocr(wk,c,psm,wl){if(c.width<8||c.height<8)return '';try{var dd=c.getContext('2d').getImageData(0,0,c.width,c.height).data,mn=255,mxv=0;for(var z=0;z<dd.length;z+=16){var v=dd[z];if(v<mn)mn=v;if(v>mxv)mxv=v}if(mxv-mn<45)return ''}catch(e){}var w=await worker(BASEG),to,dead=false,t0=Date.now();
+async function ocr(wk,c,psm,wl){if(c.width<8||c.height<8||c.width>1600||c.height>800||!(c.width>0))return '';try{var dd=c.getContext('2d').getImageData(0,0,c.width,c.height).data,mn=255,mxv=0;for(var z=0;z<dd.length;z+=16){var v=dd[z];if(v<mn)mn=v;if(v>mxv)mxv=v}if(mxv-mn<45)return ''}catch(e){}var w=await worker(BASEG),to,dead=false,t0=Date.now();
  try{var r=await Promise.race([(async function(){await w.setParameters({tessedit_pageseg_mode:String(psm),tessedit_char_whitelist:wl,preserve_interword_spaces:'1'});return await w.recognize(c)})(),new Promise(function(_,rej){to=setTimeout(function(){dead=true;rej(new Error('ocr timeout'))},4000)})]);return (r.data.text||'').replace(/\s+/g,'')}
  catch(e){if(dead){try{w.terminate()}catch(_){}TW=null}return ''}finally{clearTimeout(to)}}
 /* read one line (canvas region) into tokens */
@@ -33,7 +33,7 @@ async function readLine1(wk,page,box,valid,pre,bias,sk,side){var pad=Math.round(
   var fields=[[]];tk.forEach(function(c){var dot=c.h<.35*cap&&c.w<.4*cap;if(dot){fields.push([])}else fields[fields.length-1].push(c)});
   while(fields.length>4&&!fields[fields.length-1].length)fields.pop();
   var raw='';
-  if(fields.length!==4||fields[0].length!==2){out.push({x:tx,code:null,raw:'?',dbg:tk.map(function(c){return c.x0+':'+c.w+'x'+c.h}).join(' ')+' || '+fields.map(function(f){return f.map(function(c){return c.w+'x'+c.h}).join(',')}).join(' / ')+' cap'+cap});continue}
+  if(fields.length!==4||fields[0].length!==2||!fields[1].length||!fields[2].length||!fields[3].length){out.push({x:tx,code:null,raw:'?',dbg:tk.map(function(c){return c.x0+':'+c.w+'x'+c.h}).join(' ')+' || '+fields.map(function(f){return f.map(function(c){return c.w+'x'+c.h}).join(',')}).join(' / ')+' cap'+cap});continue}
   var bb=function(f){var x0=1e9,y0=1e9,x1=0,y1=0;f.forEach(function(c){x0=Math.min(x0,c.x0);y0=Math.min(y0,c.y0);x1=Math.max(x1,c.x1);y1=Math.max(y1,c.y1)});return[x0,y0,x1,y1]};
   // roman
   var rom='';for(var k=0;k<fields[1].length;k++){var c=fields[1][k];if(c.h>=.75*cap&&c.w<=.3*cap)rom+='I';else{var cc=crop(lc,c.x0,c.y0,c.x1,c.y1,4/SC);var r1=await ocr(wk,cc,10,'VX');rom+=(r1||'?')[0]}}
@@ -47,7 +47,7 @@ async function readLine1(wk,page,box,valid,pre,bias,sk,side){var pad=Math.round(
   out.push({x:tx,code:code,raw:pre+'.'+rom+'.'+task+'.'+tail,ok:!!(code&&valid(rom,task))})}
  return {codes:out,strip:crop(lc,0,Math.max(0,by0),pw-1,by1,2/SC)}}
 async function readLine(wk,page,box,valid,pre){pre=pre||'PA';
- var combos=[[18,1.12,'r'],[18,0.95,'l'],[18,1.0,'r'],[10,0.95,'l'],[10,1.0,'r'],[6,1.0,'r'],[6,0.95,'l']],best=[],strip=null;
+ var combos=[[18,1.12,'r'],[18,1.0,'r'],[18,0.95,'l'],[10,1.0,'r'],[10,0.95,'l'],[6,1.0,'r'],[6,0.95,'l']],best=[],strip=null;
  var tb=Date.now();for(var i=0;i<combos.length;i++){if(i&&Date.now()-tb>9000)break;var t0=Date.now();var o=await readLine1(wk,page,box,valid,pre,combos[i][0],combos[i][1],combos[i][2]);if(!o||!o.codes)continue;if(!strip)strip=o.strip;
   o.codes.forEach(function(c){var j=-1;for(var k=0;k<best.length;k++)if(Math.abs(best[k].x-c.x)<30*lscale(box)){j=k;break}
    if(j<0)best.push(c);else{var a=best[j],sc=function(z){return z.ok?2:(z.code?1:0)};if(sc(c)>sc(a))best[j]=c}});
