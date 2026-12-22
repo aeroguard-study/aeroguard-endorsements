@@ -2,6 +2,11 @@
  "_help": "Newest first. Fields: t (ISO time with offset), title, text. Add a new entry at the top whenever the site changes.",
  "items": [
   {
+   "t": "2026-12-21T22:30:55-06:00",
+   "title": "Lesson 4.16: plainer wording and word pop-ups",
+   "text": "Lesson 4.16 (performance and weight and balance) now uses plainer wording, with pop-ups for density altitude, hydroplaning types, Vx and Vy, ceilings and the weight and balance terms."
+  },
+  {
    "t": "2026-12-21T22:30:03-06:00",
    "title": "Lesson 4.15: plainer wording and word pop-ups",
    "text": "Lesson 4.15 (climbs, turns, load factor and maneuvering speed) now uses plainer wording, with pop-ups for the force components, slipping and skidding turns, load factor, category limits and Va."
