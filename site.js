@@ -47,17 +47,19 @@ function run(){
    n.innerHTML='<a href="'+ROOT+'hub/instructors/">Instructors</a><a href="'+ROOT+'hub/students/">Students</a><a href="'+ROOT+'hub/resources/">Resources</a><a href="'+ROOT+'hub/contact/">Contact</a>';brand.after(n)}}
   if(!top.querySelector('.tgl')){var sp=top.querySelector('.sp');var t=toggle();var last=top.querySelector('.in');(sp?sp.parentNode:last).appendChild(t)}
  }
- // Students dropdown on hover/focus
- (function(){var items=[['hub/students/','Student home',1],['aom/','Archer AOM study app'],['study/','Knowledge test practice'],['course/','Private Pilot online course'],['homework/','Homework and grades'],['landings/','Landings video and quiz'],['videos/','AeroGuard videos'],['faa-reports/','FAA score reports']];
-  document.querySelectorAll('.snav a,.top .nav a').forEach(function(a){if(a.textContent.trim()!=='Students'||a.parentNode.classList.contains('dd'))return;
+ // Dropdowns on hover/focus for Instructors, Students and Resources
+ (function(){var MENUS={Instructors:[['hub/instructors/','Instructor home',1],['','Endorsement slips'],['scores/','Practice test scores'],['faa-reports/','FAA score reports'],['signature/','E-signature'],['teaching/acs-tracker/','ACS tracker'],['hub/reports/','Power BI reports']],
+  Students:[['hub/students/','Student home',1],['aom/','Archer AOM study app'],['study/','Knowledge test practice'],['course/','Private Pilot online course'],['homework/','Homework and grades'],['landings/','Landings video and quiz'],['videos/','AeroGuard videos'],['faa-reports/','FAA score reports']],
+  Resources:[['hub/resources/','All resources',1],['hub/tools/','All study tools'],['library/','FAA handbook library'],['left-turning-tendencies.html','Left-turning tendencies'],['teaching/e6b/','Flight computer (E6B)'],['teaching/sectional-trainer/','Sectional chart trainer']]};
+  var touch=window.matchMedia&&matchMedia('(hover:none)').matches;
+  document.querySelectorAll('.snav a,.top .nav a').forEach(function(a){var items=MENUS[a.textContent.trim()];if(!items||a.parentNode.classList.contains('dd'))return;
    var w=document.createElement('span');w.className='dd';a.parentNode.insertBefore(w,a);w.appendChild(a);
    a.insertAdjacentHTML('beforeend','<i class="ddc" aria-hidden="true"></i>');a.setAttribute('aria-haspopup','true');
-   var m=document.createElement('div');m.className='ddm';m.setAttribute('aria-label','Student pages');
+   var m=document.createElement('div');m.className='ddm';m.setAttribute('aria-label',a.textContent.trim()+' pages');
    m.innerHTML=items.map(function(i){return '<a'+(i[2]?' class="ddh"':'')+' href="'+ROOT+i[0]+'">'+i[1]+'</a>'}).join('');w.appendChild(m);
-   var touch=window.matchMedia&&matchMedia('(hover:none)').matches;
-   a.addEventListener('click',function(e){if(touch&&!w.classList.contains('open')){e.preventDefault();w.classList.add('open')}});
+   a.addEventListener('click',function(e){if(touch&&!w.classList.contains('open')){document.querySelectorAll('.dd.open').forEach(function(x){x.classList.remove('open')});e.preventDefault();w.classList.add('open')}});
    document.addEventListener('click',function(e){if(!w.contains(e.target))w.classList.remove('open')});
-   w.addEventListener('keydown',function(e){if(e.key==='Escape'){w.classList.remove('open');a.blur&&document.activeElement&&document.activeElement.blur();}});
+   w.addEventListener('keydown',function(e){if(e.key==='Escape'){w.classList.remove('open');if(document.activeElement)document.activeElement.blur()}});
   })})();
  // utility strip above the header
  var hdr=document.querySelector('.sb')||document.querySelector('.top');
