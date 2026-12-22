@@ -2,6 +2,11 @@
  "_help": "Newest first. Fields: t (ISO time with offset), title, text. Add a new entry at the top whenever the site changes.",
  "items": [
   {
+   "t": "2026-12-21T22:22:44-06:00",
+   "title": "Lesson 2.6: plainer wording and word pop-ups",
+   "text": "Lesson 2.6 (airports) now explains markings, signs, lights and the traffic pattern in plainer language, with a pop-up for each sign, light and marking term."
+  },
+  {
    "t": "2026-12-21T22:21:31-06:00",
    "title": "Lesson 2.5: plainer wording and word pop-ups",
    "text": "Lesson 2.5 (airworthiness and maintenance) now explains each rule in plain words first, then gives the regulation number. New pop-ups cover ADs, the inspections, ELT, MEL, KOEL, preventive maintenance and the memory aids."
