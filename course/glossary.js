@@ -16,7 +16,7 @@ C.G=(C.G||[]).concat([
 {k:['coupled ailerons and rudder'],t:'Coupled ailerons and rudder',d:'Springs link the aileron and rudder controls so the rudder moves a little whenever the ailerons are used. It does part of the coordinating automatically.'},
 {k:['t-tail'],t:'T-tail',d:'A tail with the horizontal surface mounted on top of the fin, up out of the propeller\u2019s slipstream and most of the wing\u2019s downwash.',img:'img/l12-09.jpg',cap:'A T-tail on a Piper. '+F},
 {k:['stabilator'],t:'Stabilator',d:'A horizontal tail that is one piece. The <b>whole</b> tail pivots instead of just a hinged elevator on the back. The Archer has one.',img:'img/l12-10.jpg',cap:'A stabilator with its anti-servo tab. '+F},
-{k:['canard'],t:'Canard',d:'An airplane with its small horizontal surface at the <b>front</b>, ahead of the main wing, instead of at the tail. It is built to stall first.',img:'img/l12-11.jpg',cap:'A canard design. '+F},
+{k:['canard'],t:'Canard',d:'An airplane with its small horizontal surface at the <b>front</b>, ahead of the main wing, instead of at the tail. It is usually built so the canard stalls first.',img:'img/l12-11.jpg',cap:'A canard design. '+F},
 {k:['plain'],t:'Plain flap',d:'The simplest flap: just the back part of the wing, hinged so it can swing down.',img:'img/gl/flap-plain.jpg',cap:'Plain flap. '+F},
 {k:['split'],t:'Split flap',d:'Only the bottom surface of the wing hinges down. It makes a lot of drag and not much change in pitch.',img:'img/gl/flap-split.jpg',cap:'Split flap. '+F},
 {k:['slotted'],t:'Slotted flap',d:'A flap that leaves a gap when it is down. Fast air flows through the gap over the top of the flap and keeps the airflow attached longer.',img:'img/gl/flap-slotted.jpg',cap:'Slotted flap. '+F},
