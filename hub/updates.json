@@ -2,6 +2,11 @@
  "_help": "Newest first. Fields: t (ISO time with offset), title, text. Add a new entry at the top whenever the site changes.",
  "items": [
   {
+   "t": "2026-12-21T22:25:02-06:00",
+   "title": "Lesson 3.9: plainer wording and word pop-ups",
+   "text": "Lesson 3.9 (atmosphere, wind and clouds) now explains each idea in plain words first, with pop-ups for the atmospheric layers, circulation cells, local winds, cloud families, precipitation types and fog types."
+  },
+  {
    "t": "2026-12-21T22:23:57-06:00",
    "title": "Lessons 2.7 and 2.8: plainer wording and word pop-ups",
    "text": "Lesson 2.7 (airspace) and 2.8 (charts) now lead with the plain idea before the regulation number, and have new pop-ups for special use airspace, chart symbols and the maximum elevation figure. Lesson 2.8 also fixes a paragraph that split mid-sentence."
