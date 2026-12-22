@@ -16,7 +16,7 @@ V['1.2']={
 intro:`Lesson 1.1 covered the engine. In this lesson I take you through everything else that makes the Archer fly and keeps you safe in it: the flight controls, flaps and trim, the landing gear and brakes, the electrical system, cabin heat (and the carbon monoxide risk that comes with it) and supplemental oxygen. For each system I start with the simple picture and then build toward the harder details and the failures. Learn how each one works, and what it looks like when it fails.`,
 S:{
 a:{
-3:{t:'svg',x:SVG_AXES,cap:'Three axes, three primary controls (low-wing airplane like the Archer)'},
+3:{t:'fig',src:'img/l12-axes.jpg',cap:'Three axes, three primary controls (FAA Pilot\'s Handbook of Aeronautical Knowledge)'},
 11:{t:'figs',srcs:['img/l12-09.jpg','img/l12-10.jpg','img/l12-11.jpg'],cap:'Elevator, T-Tail, Stabilator, Canard'},
 15:[{t:'svg',x:SVG_PITCH,cap:'How the elevator pitches the nose'},{t:'figs',srcs:['img/l12-15.jpg'],cap:'How Pitch and Yaw Work'}],
 0:`I'll start with the simplest idea in flying: the airplane can turn around three imaginary lines, and you get one control for each. Then we'll work up to the harder questions, like why the nose swings the wrong way when you roll into a turn, and why not every airplane has the same kind of tail.`,
