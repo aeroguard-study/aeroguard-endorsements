@@ -132,7 +132,7 @@ var MS={cid:'172b7e73-62e2-42e1-bdb7-8fd2c7494556',tid:'08e61745-5193-422e-b98f-
 var C=window.COURSE,$=function(s,r){return (r||document).querySelector(s)};
 var app=$('#app'),navEl=$('#nav'),tabsEl=$('#tabs'),bn=$('#bn');
 var ME={name:'',email:''},preview=!CRS_FLOW,isInst=false,mode='student',tab='course',pca=null,token=null;
-var mine={},roster=[],curId=null,chk={};
+var mine={},roster=[],curId=null,chk={},loadErr='';
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function lsGet(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
@@ -150,7 +150,7 @@ function lstatus(id,r){var x=rec(id,r);if(!x)return'new';var all=secIds(id),rd=(
 /* ---------- storage: preview (browser) or flow ---------- */
 function pv(){return lsGet('aeroguard-course-preview',{recs:[]})}
 async function msal(){if(pca)return pca;if(!window.msal)return null;pca=new window.msal.PublicClientApplication({auth:{clientId:MS.cid,authority:'https://login.microsoftonline.com/'+MS.tid,redirectUri:location.origin+location.pathname},cache:{cacheLocation:'localStorage'}});if(pca.initialize)await pca.initialize();return pca}
-async function getToken(){var a=await msal();if(!a)return null;await a.handleRedirectPromise().catch(function(){});var ac=a.getAllAccounts()[0];if(!ac)return null;ME.name=ac.name||ac.username||'';ME.email=(ac.username||'').toLowerCase();try{return (await a.acquireTokenSilent({scopes:MS.scopes,account:ac})).accessToken}catch(e){return null}}
+async function getToken(force){var a=await msal();if(!a)return null;await a.handleRedirectPromise().catch(function(){});var ac=a.getAllAccounts()[0];if(!ac)return null;ME.name=ac.name||ac.username||'';ME.email=(ac.username||'').toLowerCase();try{return (await a.acquireTokenSilent({scopes:MS.scopes,account:ac,forceRefresh:!!force})).accessToken}catch(e){return null}}
 async function call(action,payload){
  if(preview){var o=pv(),me=ME.email||'preview@student';
   if(action==='mine')return{ok:true,items:o.recs.filter(function(r){return r.email===me})};
@@ -158,22 +158,30 @@ async function call(action,payload){
   if(action==='save'){var i=o.recs.findIndex(function(r){return r.email===me&&r.lesson===payload.lesson}),r=i>=0?o.recs[i]:{email:me,student:ME.name||'Preview student',lesson:payload.lesson,attempts:0,sections:[],score:null,passed:false};
    if(payload.sections)r.sections=payload.sections;if(payload.score!=null){r.score=payload.score;r.passed=!!payload.passed;r.attempts=(r.attempts||0)+1}r.at=new Date().toISOString();if(i>=0)o.recs[i]=r;else o.recs.push(r);lsSet('aeroguard-course-preview',o);return{ok:true}}
   return{ok:false}}
- var t=token||await getToken();token=t;if(!t)return{ok:false,error:'signin'};
- var fa=action==='roster'?'list':action==='save'?'submit':action,fp=payload||{};
- if(action==='save'){var x=mine[fp.lesson]||{sections:[],attempts:0};var sec=fp.sections||x.sections||[],att=(x.attempts||0)+(fp.score!=null?1:0);fp={ws:'course-'+fp.lesson,cert:'PPL',answers:{sections:sec,score:fp.score!=null?fp.score:x.score,passed:fp.score!=null?!!fp.passed:!!x.passed,attempts:att}}}
- try{var r=await fetch(CRS_FLOW,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(Object.assign({token:t,action:fa},fp))});if(!r.ok)return{ok:false,error:'Service error '+r.status};return await r.json()}catch(e){return{ok:false,error:'Could not reach the course service'}}}
+ if(action==='save'&&loadErr){await refresh();if(loadErr)return{ok:false,error:'noload'}}
+ var fa=action==='roster'?'list':action==='save'?'submit':action,fp0=payload||{},out={ok:false,error:'Could not reach the course service'};
+ for(var tries=0;tries<2;tries++){
+  var t=await getToken(tries>0);token=t;if(!t)return{ok:false,error:'signin'};
+  var fp=fp0;
+  if(action==='save'){var x=mine[fp0.lesson]||{sections:[],attempts:0};var sec=fp0.sections||x.sections||[],att=(x.attempts||0)+(fp0.score!=null?1:0);fp={ws:'course-'+fp0.lesson,cert:'PPL',answers:{sections:sec,score:fp0.score!=null?fp0.score:x.score,passed:fp0.score!=null?!!fp0.passed:!!x.passed,attempts:att}}}
+  try{var r=await fetch(CRS_FLOW,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(Object.assign({token:t,action:fa},fp))});
+   if(!r.ok){out={ok:false,error:'Service error '+r.status};continue}
+   var j=await r.json();if(j&&j.ok===false&&/token|unauthor/i.test(String(j.error||''))&&tries===0){out=j;continue}return j}
+  catch(e){out={ok:false,error:'Could not reach the course service'}}}
+ return out}
 function norm(r){var g=function(k){return r[k]!=null?r[k]:r[k.toLowerCase()]};
  if(r.lesson&&!r.Worksheet)return r;
  var ws=String(g('Worksheet')||'');if(ws.indexOf('course-')!==0)return null;var a=g('Answers');if(typeof a==='string'){try{a=JSON.parse(a)}catch(e){a={}}}a=a||{};
  return{email:String(g('StudentEmail')||'').toLowerCase(),student:g('StudentName'),lesson:ws.slice(7),sections:a.sections||[],score:a.score!=null&&a.score!==''?+a.score:null,passed:!!a.passed,attempts:+(a.attempts||0),at:g('SubmittedAt')}}
-async function refresh(){var m=await call('mine');mine={};if(m.ok)(m.items||[]).map(norm).filter(Boolean).forEach(function(r){mine[r.lesson]=r});
+async function refresh(){var m=await call('mine');loadErr=m.ok?'':(m.error==='signin'?'signin':(m.error||'error'));mine=m.ok?{}:mine;if(m.ok)(m.items||[]).map(norm).filter(Boolean).forEach(function(r){mine[r.lesson]=r});
  var l=await call('roster');isInst=!!l.ok;roster=l.ok?(l.items||[]).map(norm).filter(Boolean):[];if(preview&&mode==='instructor')isInst=true}
 /* ---------- chrome ---------- */
 function banner(){var h='';
  if(preview)h+='<div class="banner"><span><b>Preview mode.</b> Your progress is saved in this browser only until the AeroGuard course service is connected. All 23 lessons are ready.</span><label>View as <select id="rl"><option value="student"'+(mode==='student'?' selected':'')+'>Student</option><option value="instructor"'+(mode==='instructor'?' selected':'')+'>Instructor</option></select></label><button type="button" class="btn sm" id="clr">Clear preview data</button></div>';
  else if(!ME.email)h+='<div class="banner"><span><b>Sign in to save your progress.</b> Use your AeroGuard Microsoft account.</span><a class="btn pri sm" href="../hub/?signin=1">Sign in</a></div>';
  else h+='<div class="banner"><span>Signed in as <b>'+esc(ME.name||ME.email)+'</b>'+(isInst?' (instructor)':'')+'</span></div>';
- bn.innerHTML=h;var rl=$('#rl');if(rl)rl.onchange=async function(){mode=rl.value;ME.email=mode==='instructor'?'instructor@preview':'preview@student';ME.name=mode==='instructor'?'Preview instructor':'Preview student';await refresh();setTabs();render()};
+ if(!preview&&ME.email&&loadErr)h+='<div class="banner" style="border-color:#c9524a"><span><b>'+(loadErr==='signin'?'Your sign-in has expired.':'We could not load your saved progress just now.')+'</b> Nothing has been deleted. Your lessons may look not started until this loads, and new progress will not be saved over your old progress. '+(loadErr==='signin'?'Press Sign in again, then your progress will come back.':'Reload the page to try again.')+'</span><button type="button" class="btn pri sm" id="reauth">'+(loadErr==='signin'?'Sign in again':'Reload')+'</button></div>';
+ bn.innerHTML=h;var ra=$('#reauth');if(ra)ra.onclick=async function(){if(loadErr!=='signin'){location.reload();return}var a=await msal(),ac=a&&a.getAllAccounts()[0];if(a&&ac)a.acquireTokenRedirect({scopes:MS.scopes,account:ac});else location.href='../hub/?signin=1'};var rl=$('#rl');if(rl)rl.onchange=async function(){mode=rl.value;ME.email=mode==='instructor'?'instructor@preview':'preview@student';ME.name=mode==='instructor'?'Preview instructor':'Preview student';await refresh();setTabs();render()};
  var c=$('#clr');if(c)c.onclick=function(){try{localStorage.removeItem('aeroguard-course-preview')}catch(e){}mine={};render();drawNav()}}
 function setTabs(){var t=[['course','Course']];if(isInst)t.push(['class','Class progress']);
  tabsEl.innerHTML=t.map(function(x){return'<button type="button" role="tab" data-t="'+x[0]+'" class="'+(tab===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('');
