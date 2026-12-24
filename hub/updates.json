@@ -2,6 +2,11 @@
  "_help": "Newest first. Fields: t (ISO time with offset), title, text. Add a new entry at the top whenever the site changes.",
  "items": [
   {
+   "t": "2026-12-23T20:53:11-06:00",
+   "title": "Tidier top bar",
+   "text": "The hub top bar is tighter, so Submit score report, your name and Sign out all fit on one row."
+  },
+  {
    "t": "2026-12-23T20:48:39-06:00",
    "title": "Stage 1 oral practice",
    "text": "New Stage 1 Oral Practice page under Resources with all 198 PPL Stage 1 oral stage check questions. Drill by section, run a 10-question mock oral, or work through the checklist. The PDF study guide is on the page too."
