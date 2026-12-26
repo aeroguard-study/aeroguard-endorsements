@@ -284,7 +284,7 @@ var css='.xlights{position:absolute;left:0;right:0;top:100%;height:20px;pointer-
 +'.xlights i:before{content:"";position:absolute;left:2px;top:-4px;width:5px;height:4px;background:#2b2b2b;border-radius:1px}'
 +'@keyframes xtw{0%,100%{opacity:1}50%{opacity:.45}}@media (prefers-reduced-motion:reduce){.xlights i{animation:none}}'
 +'.sb,.top{position:sticky}.xmas-hat{position:relative}.sbl,.brand{position:relative}.sbl:after,.brand:after{content:"";position:absolute;left:-9px;top:-11px;width:40px;height:32px;background:'+hat+' center/contain no-repeat;transform:rotate(-16deg);transform-origin:50% 90%;pointer-events:none;z-index:2;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.35))}'
-+'.xsnow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:55}@media print{.xsnow,.xlights{display:none}}'
++'.xsnow{position:fixed;inset:0;width:100%;height:100%!important;background:transparent!important;box-shadow:none!important;max-width:none!important;pointer-events:none;z-index:55}@media print{.xsnow,.xlights{display:none}}'
 +'.ub .xtog{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0;text-decoration:underline;opacity:.9}.ub .xtog:hover{color:#fff}';
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 function lights(){document.querySelectorAll('.sb,.top').forEach(function(h){if(h.querySelector('.xlights'))return;var l=document.createElement('div');l.className='xlights';l.setAttribute('aria-hidden','true');
@@ -322,7 +322,7 @@ var css='.nylights{position:absolute;left:0;right:0;top:100%;height:20px;pointer
 +'.nylights i{position:absolute;width:10px;height:10px;transform:rotate(45deg);box-shadow:0 0 9px 2px currentColor;animation:nytw 1.8s ease-in-out infinite}'
 +'@keyframes nytw{0%,100%{opacity:1}50%{opacity:.35}}@media (prefers-reduced-motion:reduce){.nylights i{animation:none}}'
 +'.sb,.top{position:sticky}.sbl,.brand{position:relative}.sbl:after,.brand:after{content:"";position:absolute;left:-8px;top:-15px;width:38px;height:34px;background:'+hat+' center/contain no-repeat;transform:rotate(-14deg);transform-origin:50% 90%;pointer-events:none;z-index:2;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.35))}'
-+'.nycf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:55}@media print{.nycf,.nylights{display:none}}'
++'.nycf{position:fixed;inset:0;width:100%;height:100%!important;background:transparent!important;box-shadow:none!important;max-width:none!important;pointer-events:none;z-index:55}@media print{.nycf,.nylights{display:none}}'
 +'.ub .nytog{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0;text-decoration:underline;opacity:.9}.ub .nytog:hover{color:#fff}';
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 function lights(){document.querySelectorAll('.sb,.top').forEach(function(h){if(h.querySelector('.nylights'))return;var l=document.createElement('div');l.className='nylights';l.setAttribute('aria-hidden','true');
