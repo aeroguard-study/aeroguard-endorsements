@@ -151,7 +151,9 @@ function lstatus(id,r){var x=rec(id,r);if(!x)return'new';var all=secIds(id),rd=(
 function pv(){return lsGet('aeroguard-course-preview',{recs:[]})}
 async function msal(){if(pca)return pca;if(!window.msal)return null;pca=new window.msal.PublicClientApplication({auth:{clientId:MS.cid,authority:'https://login.microsoftonline.com/'+MS.tid,redirectUri:location.origin+location.pathname},cache:{cacheLocation:'localStorage'}});if(pca.initialize)await pca.initialize();return pca}
 async function getToken(force){var a=await msal();if(!a)return null;await a.handleRedirectPromise().catch(function(){});var ac=a.getAllAccounts()[0];if(!ac)return null;ME.name=ac.name||ac.username||'';ME.email=(ac.username||'').toLowerCase();try{return (await a.acquireTokenSilent({scopes:MS.scopes,account:ac,forceRefresh:!!force})).accessToken}catch(e){return null}}
-async function call(action,payload){
+var saveChain=Promise.resolve();
+function call(action,payload){if(action!=='save')return callRaw(action,payload);var run=saveChain.then(function(){return callRaw(action,payload)});saveChain=run.catch(function(){});return run}
+async function callRaw(action,payload){
  if(preview){var o=pv(),me=ME.email||'preview@student';
   if(action==='mine')return{ok:true,items:o.recs.filter(function(r){return r.email===me})};
   if(action==='roster')return isInst||mode==='instructor'?{ok:true,items:o.recs}:{ok:false,error:'Not an instructor'};
@@ -160,7 +162,8 @@ async function call(action,payload){
   return{ok:false}}
  if(action==='save'&&loadErr){await refresh();if(loadErr)return{ok:false,error:'noload'}}
  var fa=action==='roster'?'list':action==='save'?'submit':action,fp0=payload||{},out={ok:false,error:'Could not reach the course service'};
- for(var tries=0;tries<2;tries++){
+ for(var tries=0;tries<3;tries++){
+  if(tries>0)await new Promise(function(z){setTimeout(z,700*tries)});
   var t=await getToken(tries>0);token=t;if(!t)return{ok:false,error:'signin'};
   var fp=fp0;
   if(action==='save'){var x=mine[fp0.lesson]||{sections:[],attempts:0};var sec=fp0.sections||x.sections||[],att=(x.attempts||0)+(fp0.score!=null?1:0);fp={ws:'course-'+fp0.lesson,cert:'PPL',answers:{sections:sec,score:fp0.score!=null?fp0.score:x.score,passed:fp0.score!=null?!!fp0.passed:!!x.passed,attempts:att}}}
