@@ -2,6 +2,11 @@
  "_help": "Newest first. Fields: t (ISO time with offset), title, text. Add a new entry at the top whenever the site changes.",
  "items": [
   {
+   "t": "2026-12-26T17:34:14-06:00",
+   "title": "New Year theme",
+   "text": "Christmas is over, so the site now has party lights, falling confetti and a party hat on the logo through Jan 6. You can turn the confetti off in the top bar."
+  },
+  {
    "t": "2026-12-26T16:53:47-06:00",
    "title": "Course progress: saves no longer collide",
    "text": "Several quick saves used to hit SharePoint at once and some were rejected (Save Conflict). Saves now go one at a time and retry, so lesson progress is no longer dropped."

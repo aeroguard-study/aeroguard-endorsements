@@ -269,9 +269,9 @@ function wrap(){var G=window.AGG,main=document.querySelector('main');if(!G||!mai
  document.addEventListener('focusin',function(ev){var e=ev.target.closest&&ev.target.closest('.gl');if(e)show(e)});document.addEventListener('focusout',function(){tip.hidden=true});
  document.addEventListener('click',function(ev){var e=ev.target.closest&&ev.target.closest('.gl');if(e)show(e);else tip.hidden=true})}
 })();
-/* Holiday theme: lights, snow and a Santa hat from Dec 1 to Jan 6. Add ?xmas=1 to any page to preview, ?xmas=0 to turn it off. */
+/* Holiday theme: lights, snow and a Santa hat from Dec 1 to Dec 25. Add ?xmas=1 to any page to preview, ?xmas=0 to turn it off. */
 (function(){
-var d=new Date(),m=d.getMonth(),day=d.getDate(),on=(m===11)||(m===0&&day<=6),KEY='aeroguard-xmas',q=/[?&]xmas=([01])/.exec(location.search);
+var d=new Date(),m=d.getMonth(),day=d.getDate(),on=(m===11&&day<=25),KEY='aeroguard-xmas',q=/[?&]xmas=([01])/.exec(location.search);
 try{if(q)sessionStorage.setItem(KEY+'-force',q[1])}catch(e){}
 var force=null;try{force=sessionStorage.getItem(KEY+'-force')}catch(e){}
 if(force==='1')on=true;else if(force==='0')on=false;
@@ -305,5 +305,43 @@ function strip(){var ub=document.querySelector('.ub .ubi');if(!ub||ub.querySelec
  var s=ub.querySelector('.ubs');if(!s)return;var b=document.createElement('button');b.type='button';b.className='xtog';b.setAttribute('aria-pressed',String(snowOn));b.textContent=snowOn?'Snow: on':'Snow: off';
  b.onclick=function(){snowOn=!snowOn;try{localStorage.setItem(KEY+'-snow',snowOn?'1':'0')}catch(e){}b.textContent=snowOn?'Snow: on':'Snow: off';b.setAttribute('aria-pressed',String(snowOn));snowOn?snow():nosnow()};s.insertBefore(b,s.firstChild)}
 function go(){lights();strip();snow()}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(go,0)});else setTimeout(go,0);
+})();
+
+/* New Year theme: party lights, confetti and a party hat from Dec 26 to Jan 6. Add ?newyear=1 to any page to preview, ?newyear=0 to turn it off. */
+(function(){
+var d=new Date(),m=d.getMonth(),day=d.getDate(),on=(m===11&&day>=26)||(m===0&&day<=6),KEY='aeroguard-ny',q=/[?&]newyear=([01])/.exec(location.search);
+try{if(q)sessionStorage.setItem(KEY+'-force',q[1])}catch(e){}
+var force=null;try{force=sessionStorage.getItem(KEY+'-force')}catch(e){}
+if(force==='1')on=true;else if(force==='0')on=false;
+if(!on)return;
+var yr=(m===0)?d.getFullYear():d.getFullYear()+1;
+var hat="url(\"data:image/svg+xml;utf8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 90"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe9a3"/><stop offset=".5" stop-color="#f2b705"/><stop offset="1" stop-color="#b57d00"/></linearGradient><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b5bdb"/><stop offset="1" stop-color="#1b2a6b"/></linearGradient></defs><path d="M50 14L84 80H16z" fill="url(#b)"/><path d="M38 40l24 0 5 12-34 0z" fill="url(#g)"/><path d="M27 66l46 0 4 14-54 0z" fill="url(#g)"/><ellipse cx="50" cy="81" rx="36" ry="6" fill="#f2b705"/><g fill="#fff"><circle cx="50" cy="26" r="1.6"/><circle cx="43" cy="58" r="1.6"/><circle cx="58" cy="60" r="1.6"/></g><circle cx="50" cy="12" r="8" fill="url(#g)"/><g stroke="#ffe9a3" stroke-width="2" stroke-linecap="round"><path d="M50 2v-1M42 6l-2-2M58 6l2-2"/></g></svg>')+"\")";
+var css='.nylights{position:absolute;left:0;right:0;top:100%;height:20px;pointer-events:none;z-index:1;overflow:hidden}'
++'.nylights:before{content:"";position:absolute;left:0;right:0;top:0;height:8px;border-bottom:2px solid #2a3166;border-radius:0 0 60% 60%/0 0 100% 100%;opacity:.8}'
++'.nylights i{position:absolute;width:10px;height:10px;transform:rotate(45deg);box-shadow:0 0 9px 2px currentColor;animation:nytw 1.8s ease-in-out infinite}'
++'@keyframes nytw{0%,100%{opacity:1}50%{opacity:.35}}@media (prefers-reduced-motion:reduce){.nylights i{animation:none}}'
++'.sb,.top{position:sticky}.sbl,.brand{position:relative}.sbl:after,.brand:after{content:"";position:absolute;left:-8px;top:-15px;width:38px;height:34px;background:'+hat+' center/contain no-repeat;transform:rotate(-14deg);transform-origin:50% 90%;pointer-events:none;z-index:2;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.35))}'
++'.nycf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:55}@media print{.nycf,.nylights{display:none}}'
++'.ub .nytog{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0;text-decoration:underline;opacity:.9}.ub .nytog:hover{color:#fff}';
+var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+function lights(){document.querySelectorAll('.sb,.top').forEach(function(h){if(h.querySelector('.nylights'))return;var l=document.createElement('div');l.className='nylights';l.setAttribute('aria-hidden','true');
+ var cols=['#f2b705','#e8e8f0','#5b8def','#ff6fa5','#f2b705'],n=Math.ceil(window.innerWidth/46),h2='';
+ for(var i=0;i<n;i++){var c=cols[i%5];h2+='<i style="left:'+(i*46+12)+'px;color:'+c+';background:'+c+';animation-delay:'+((i%5)*.35)+'s;top:'+(6+(i%2)*3)+'px"></i>'}
+ l.innerHTML=h2;h.appendChild(l)})}
+var on2=true;try{on2=localStorage.getItem(KEY+'-cf')!=='0'}catch(e){}
+var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;if(rm)on2=false;
+var cv=null,raf=0,fl=[],COL=['#f2b705','#ffe9a3','#e8e8f0','#5b8def','#ff6fa5','#37c6a3'];
+function conf(){if(cv||!on2)return;cv=document.createElement('canvas');cv.className='nycf';cv.setAttribute('aria-hidden','true');document.body.appendChild(cv);var x=cv.getContext('2d'),W,H,dpr=Math.min(2,window.devicePixelRatio||1);
+ function size(){W=cv.width=innerWidth*dpr;H=cv.height=innerHeight*dpr}size();window.addEventListener('resize',size);
+ var N=Math.round(Math.min(60,Math.max(24,innerWidth/28)));for(var i=0;i<N;i++)fl.push({x:Math.random(),y:Math.random(),w:3+Math.random()*4,h:5+Math.random()*6,s:.3+Math.random()*.6,a:Math.random()*6.28,r:.03+Math.random()*.06,d:Math.random()*6.28,c:COL[i%COL.length]});
+ function tick(){x.clearRect(0,0,W,H);fl.forEach(function(f){f.y+=f.s*.0016;f.a+=f.r;f.d+=.015;f.x+=Math.sin(f.d)*.0006;if(f.y>1.03){f.y=-.03;f.x=Math.random()}
+  x.save();x.translate(f.x*W,f.y*H);x.rotate(f.a);x.scale(1,Math.abs(Math.cos(f.a*1.3))*.8+.2);x.fillStyle=f.c;x.globalAlpha=.9;x.fillRect(-f.w*dpr/2,-f.h*dpr/2,f.w*dpr,f.h*dpr);x.restore()});raf=requestAnimationFrame(tick)}
+ document.addEventListener('visibilitychange',function(){if(document.hidden){cancelAnimationFrame(raf)}else if(cv){raf=requestAnimationFrame(tick)}});raf=requestAnimationFrame(tick)}
+function noconf(){if(cv){cancelAnimationFrame(raf);cv.remove();cv=null;fl=[]}}
+function strip(){var ub=document.querySelector('.ub .ubi');if(!ub||ub.querySelector('.nytog'))return;var f=ub.firstElementChild;if(f)f.innerHTML='Happy New Year from AeroGuard Flight Training Center &middot; Ground Training &middot; Blue skies in '+yr;
+ var s=ub.querySelector('.ubs');if(!s)return;var b=document.createElement('button');b.type='button';b.className='nytog';b.setAttribute('aria-pressed',String(on2));b.textContent=on2?'Confetti: on':'Confetti: off';
+ b.onclick=function(){on2=!on2;try{localStorage.setItem(KEY+'-cf',on2?'1':'0')}catch(e){}b.textContent=on2?'Confetti: on':'Confetti: off';b.setAttribute('aria-pressed',String(on2));on2?conf():noconf()};s.insertBefore(b,s.firstChild)}
+function go(){lights();strip();conf()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(go,0)});else setTimeout(go,0);
 })();
