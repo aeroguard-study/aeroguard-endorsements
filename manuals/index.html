@@ -24,6 +24,8 @@ iframe{width:100%;height:72vh;min-height:420px;border:1px solid var(--line);bord
 .chk{display:flex;gap:10px;align-items:flex-start;margin:10px 0;font-size:14.5px}
 .chk input{width:20px;height:20px;margin-top:2px;accent-color:var(--or);flex:none}
 code{font-size:12.5px;word-break:break-all}
+#rostertbl th,#rostertbl td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}#rostertbl th{font-size:12.5px;color:var(--mut)}
+.tg{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12.5px;font-weight:700}.tg.ok{background:var(--okb);color:var(--ok)}.tg.wn{background:var(--wnb);color:var(--wn)}.tg.er{background:var(--badb);color:var(--bad)}
 [hidden]{display:none!important}
 </style></head><body><div class="w">
 <div class="mut"><a href="../" style="color:var(--or)">Back to the study site</a></div>
@@ -55,6 +57,11 @@ code{font-size:12.5px;word-break:break-all}
    <div class="row"><button class="btn" id="signbtn" type="button" disabled>Sign electronically</button></div>
   </div>
   <div id="signmsg" class="mut" style="margin-top:10px"></div>
+ </div>
+<div class="card" id="rostercard">
+  <h2>Instructor signature status</h2>
+  <p class="mut" style="margin:0 0 8px" id="rostersum"></p>
+  <div style="overflow-x:auto"><table id="rostertbl" style="width:100%;border-collapse:collapse;font-size:14px"></table></div>
  </div>
 </div>
 </div>
@@ -186,7 +193,27 @@ async function refreshStatus(){
   soon:['wn','You are signed, but your signature expires on '+(due&&fmt(due))+'. You can sign again now.'],
   ok:['ok','You signed this revision on '+(pkg&&fmt(pkg.payload.signedAt))+'. It is valid through '+(due&&fmt(due))+'.']}[state];
  s.className='bn '+txt[0];s.textContent=txt[1]+err;ST.state=state;
- await prepSign()}
+ await prepSign();loadRoster()}
+async function loadRoster(){
+ var tb=$('rostertbl'),sum=$('rostersum');tb.textContent='';sum.textContent='Loading...';
+ try{
+  var r=await gf(dpath(P.ack)+':/children?$select=name,id&$top=999');var j=await r.json(),latest={};
+  (j.value||[]).filter(function(x){return /^[^_]+_\d{4}-\d{2}-\d{2}_.*\.json$/i.test(x.name)}).forEach(function(x){var oid=x.name.split('_')[0];if(!latest[oid]||x.name>latest[oid].name)latest[oid]=x});
+  var pk=[];
+  for(var oid in latest){try{var fr=await gf('/sites/'+ST.sid+'/drive/items/'+latest[oid].id+'/content');var pkg=await fr.json();if(pkg&&pkg.payload&&pkg.payload.signer&&pkg.payload.signer.oid===oid&&await verifyPkg(pkg))pk.push(pkg)}catch(e){}}
+  var rows=ST.roster.map(function(i){var m=pk.filter(function(g){return nameEq(g.payload.signer.name,i.pname)||nameEq(g.payload.signer.name,i.name)})[0];
+   var st='none',at=null,due=null;
+   if(m){at=new Date(m.payload.signedAt);due=new Date(at.getTime()+VALID_DAYS*864e5);st=m.payload.record.documentSha256!==ST.sha?'newrev':due.getTime()<Date.now()?'expired':due.getTime()-Date.now()<WARN_DAYS*864e5?'soon':'ok'}
+   return {n:i.name,st:st,at:at,due:due}});
+  var lab={ok:['ok','Current'],soon:['wn','Expires soon'],expired:['er','Expired'],newrev:['wn','New revision to sign'],none:['er','Not signed']};
+  var cur=rows.filter(function(x){return x.st==='ok'||x.st==='soon'}).length;
+  sum.textContent=cur+' of '+rows.length+' instructors are current on this revision.';
+  var h=document.createElement('tr');['Instructor','Status','Last signed','Valid through'].forEach(function(t){var th=document.createElement('th');th.textContent=t;h.appendChild(th)});tb.appendChild(h);
+  rows.sort(function(a,b){return a.n<b.n?-1:1}).forEach(function(x){var tr=document.createElement('tr');
+   var c1=document.createElement('td');c1.textContent=x.n;var c2=document.createElement('td'),sp=document.createElement('span');sp.className='tg '+lab[x.st][0];sp.textContent=lab[x.st][1];c2.appendChild(sp);
+   var c3=document.createElement('td');c3.textContent=x.at?fmt(x.at):'';var c4=document.createElement('td');c4.textContent=x.due?fmt(x.due):'';
+   [c1,c2,c3,c4].forEach(function(c){tr.appendChild(c)});tb.appendChild(tr)});
+ }catch(e){sum.textContent='The signature list could not be loaded ('+((e&&e.message)||'error')+').'}}
 async function prepSign(){
  var needs=ST.state!=='ok';
  $('signwhy').textContent=needs?'Signing is required once every 365 days, and again whenever a new revision is published.':'You are current. You do not need to sign again until your signature is close to expiring or a new revision is published.';
