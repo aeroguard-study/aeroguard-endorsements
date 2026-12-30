@@ -75,6 +75,8 @@ var MS={cid:'172b7e73-62e2-42e1-bdb7-8fd2c7494556',tid:'08e61745-5193-422e-b98f-
  scopes:['Files.ReadWrite.All','Sites.Read.All']};
 var P={wb:'Endorsements/AeroGuard Endorsements.xlsx',dir:'Endorsements/Instructor Manual',pdf:'Ground_Instructor_Manual.pdf',meta:'manual.json',
  ack:'Endorsements/Manual Acknowledgments',keys:'Endorsements/Endorsement Records/Signing Keys'};
+var LEADS=['Hayden Furgeson','Cyrus Walker','Bjarki Arnarson'];
+function isLead(){return LEADS.some(function(n){return nameEq(ST.user&&ST.user.name,n)})}
 var VALID_DAYS=365,WARN_DAYS=30,G='https://graph.microsoft.com/v1.0';
 var $=function(i){return document.getElementById(i)};
 var enc=new TextEncoder();
@@ -195,6 +197,7 @@ async function refreshStatus(){
  s.className='bn '+txt[0];s.textContent=txt[1]+err;ST.state=state;
  await prepSign();loadRoster()}
 async function loadRoster(){
+ $('rostercard').hidden=!isLead();if(!isLead())return;
  var tb=$('rostertbl'),sum=$('rostersum');tb.textContent='';sum.textContent='Loading...';
  try{
   var r=await gf(dpath(P.ack)+':/children?$select=name,id&$top=999');var j=await r.json(),latest={};
