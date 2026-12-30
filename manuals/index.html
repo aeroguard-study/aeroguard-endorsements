@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Ground Instructor Manual | AeroGuard</title>
+<style>
+:root{--bg:#f4f1ea;--fg:#1d1d1f;--mut:#63605a;--card:#fff;--line:#ddd6c8;--or:#e8890c;--ok:#1e7a46;--okb:#e6f4ec;--wn:#8a5a00;--wnb:#fff3d6;--bad:#a12626;--badb:#fbe7e7}
+@media(prefers-color-scheme:dark){:root{--bg:#121416;--fg:#f0ece4;--mut:#a8a39a;--card:#1d2023;--line:#33373b;--ok:#6cd39b;--okb:#12301f;--wn:#f0c15c;--wnb:#33290f;--bad:#f08a8a;--badb:#3a1818;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.w{max-width:980px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-size:clamp(22px,4vw,30px);margin:6px 0 2px;line-height:1.2}
+h2{font-size:18px;margin:0 0 6px}
+.mut{color:var(--mut);font-size:13.5px}
+.card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--or);border-radius:10px;padding:16px;margin:14px 0}
+.btn{font:700 14px inherit;font-family:inherit;min-height:42px;padding:8px 16px;border-radius:8px;border:1px solid var(--or);background:var(--or);color:#1a1100;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.sec{background:transparent;color:var(--fg);border-color:var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,input:focus-visible{outline:3px solid var(--or);outline-offset:1px}
+.bn{border-radius:8px;padding:10px 14px;margin:12px 0;border:1px solid transparent;font-size:14px}
+.bn.ok{background:var(--okb);color:var(--ok)}.bn.wn{background:var(--wnb);color:var(--wn)}.bn.er{background:var(--badb);color:var(--bad)}
+.bn.in{background:var(--card);border-color:var(--line);color:var(--mut)}
+iframe{width:100%;height:72vh;min-height:420px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:10px 0;font-size:14.5px}
+.chk input{width:20px;height:20px;margin-top:2px;accent-color:var(--or);flex:none}
+code{font-size:12.5px;word-break:break-all}
+[hidden]{display:none!important}
+</style></head><body><div class="w">
+<div class="mut"><a href="../" style="color:var(--or)">Back to the study site</a></div>
+<h1>Ground Instructor Manual</h1>
+<p class="mut" id="docline">Instructors only. Sign in with your AeroGuard Microsoft account to open the manual and sign it for the year.</p>
+
+<div id="gate" class="card">
+ <h2>Instructor sign-in</h2>
+ <p class="mut" style="margin:0 0 10px">The manual is kept in the instructors' private SharePoint folder. This page loads it only after it confirms you are on the instructor list.</p>
+ <button class="btn" id="signin" type="button">Sign in with Microsoft</button>
+</div>
+<div id="msg" class="bn in" hidden role="status"></div>
+
+<div id="main" hidden>
+ <div id="status" class="bn wn"></div>
+ <div class="card">
+  <h2>Read the manual</h2>
+  <p class="mut" style="margin:0 0 10px" id="verline"></p>
+  <iframe id="pdf" title="Ground Instructor Manual (PDF)"></iframe>
+  <div class="row"><a class="btn sec" id="openpdf" target="_blank" rel="noopener">Open full screen in a new tab</a></div>
+ </div>
+ <div class="card" id="signcard">
+  <h2>Sign the manual</h2>
+  <p class="mut" style="margin:0 0 6px" id="signwhy"></p>
+  <div id="needsig" class="bn wn" hidden>You have not drawn an electronic signature in this browser yet. <a href="../" style="color:inherit;font-weight:700">Open the Endorsement Generator</a>, sign in, and draw your signature there once. Then come back to this page.</div>
+  <div id="signbox">
+   <div class="chk"><input type="checkbox" id="c1"><label for="c1">I have read the Ground Instructor Manual shown above (<span id="c1v"></span>).</label></div>
+   <div class="chk"><input type="checkbox" id="c2"><label for="c2">I understand it and agree to follow it. By signing, I intend to apply my electronic signature to this acknowledgment, which is valid for 365 days or until a new revision is published.</label></div>
+   <div class="row"><button class="btn" id="signbtn" type="button" disabled>Sign electronically</button></div>
+  </div>
+  <div id="signmsg" class="mut" style="margin-top:10px"></div>
+ </div>
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@azure/msal-browser@2.38.3/lib/msal-browser.min.js"></script>
+<script>
+(function(){
+'use strict';
+var MS={cid:'172b7e73-62e2-42e1-bdb7-8fd2c7494556',tid:'08e61745-5193-422e-b98f-80de1f581f6c',host:'transpacacademy.sharepoint.com',site:'/sites/AeroGuardDVTGroundTraining',
+ scopes:['Files.ReadWrite.All','Sites.Read.All']};
+var P={wb:'Endorsements/AeroGuard Endorsements.xlsx',dir:'Endorsements/Instructor Manual',pdf:'Ground_Instructor_Manual.pdf',meta:'manual.json',
+ ack:'Endorsements/Manual Acknowledgments',keys:'Endorsements/Endorsement Records/Signing Keys'};
+var VALID_DAYS=365,WARN_DAYS=30,G='https://graph.microsoft.com/v1.0';
+var $=function(i){return document.getElementById(i)};
+var enc=new TextEncoder();
+var ST={user:null,sid:null,roster:[],meta:null,sha:'',blobUrl:'',adopted:null,key:null,last:null,busy:false};
+
+function msg(t,c){var m=$('msg');m.hidden=!t;m.textContent=t||'';m.className='bn '+(c||'in')}
+function esc(s){return String(s==null?'':s)}
+function canon(v){if(v===null||typeof v!=='object')return JSON.stringify(v);if(Array.isArray(v))return '['+v.map(canon).join(',')+']';return '{'+Object.keys(v).sort().map(function(k){return JSON.stringify(k)+':'+canon(v[k])}).join(',')+'}'}
+function hex(b){return Array.from(new Uint8Array(b)).map(function(x){return ('0'+x.toString(16)).slice(-2)}).join('')}
+function b64(b){var a=new Uint8Array(b),t='';for(var i=0;i<a.length;i++)t+=String.fromCharCode(a[i]);return btoa(t)}
+function sha256(b){return crypto.subtle.digest('SHA-256',b).then(hex)}
+function nameEq(a,b){var n=function(t){return String(t||'').toLowerCase().replace(/[^a-z\s]/g,' ').split(/\s+/).filter(Boolean)};var x=n(a),y=n(b);if(x.length>y.length){var z=x;x=y;y=z}return x.length>1&&x.every(function(t){return y.indexOf(t)>=0})}
+function fmt(d){return new Date(d).toLocaleDateString([],{year:'numeric',month:'long',day:'numeric'})}
+
+/* ---------- shared browser key store (same database the Endorsement Generator uses) ---------- */
+var dbp=null;
+function db(){if(dbp)return dbp;dbp=new Promise(function(res,rej){var r=indexedDB.open('aeroguard-esign',1);r.onupgradeneeded=function(){var d=r.result;d.createObjectStore('keys',{keyPath:'oid'});d.createObjectStore('sigs',{keyPath:'oid'});var a=d.createObjectStore('archive',{keyPath:'id'});a.createIndex('oid','oid')};r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}});return dbp}
+function tx(store,mode,fn){return db().then(function(d){return new Promise(function(res,rej){var t=d.transaction(store,mode),o=t.objectStore(store),q=fn(o);t.oncomplete=function(){res(q&&q.result)};t.onerror=function(){rej(t.error)}})})}
+function idbGet(s,k){return tx(s,'readonly',function(o){return o.get(k)})}
+function idbPut(s,v){return tx(s,'readwrite',function(o){return o.put(v)})}
+function getKey(oid){return idbGet('keys',oid).then(function(k){if(k)return k;
+ return crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},false,['sign','verify']).then(function(kp){return crypto.subtle.exportKey('jwk',kp.publicKey).then(function(j){
+  var rec={oid:oid,priv:kp.privateKey,pub:kp.publicKey,jwk:{kty:j.kty,crv:j.crv,x:j.x,y:j.y},created:new Date().toISOString()};return idbPut('keys',rec).then(function(){return rec})})})})}
+function fingerprint(j){return sha256(enc.encode(canon({crv:j.crv,kty:j.kty,x:j.x,y:j.y})))}
+
+/* ---------- Microsoft sign-in ---------- */
+var app=null;
+function msal(){if(app)return app;if(!window.msal)return null;app=new window.msal.PublicClientApplication({auth:{clientId:MS.cid,authority:'https://login.microsoftonline.com/'+MS.tid,redirectUri:location.origin+location.pathname},cache:{cacheLocation:'localStorage'}});return app}
+function isIOS(){return /iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)}
+async function token(interactive){var a=msal();if(!a)throw new Error('The Microsoft sign-in library did not load. Check your connection and reload.');
+ if(a.initialize)await a.initialize();
+ var redir=await a.handleRedirectPromise().catch(function(){return null});
+ var acct=(redir&&redir.account)||a.getAllAccounts()[0];
+ if(acct){try{return (await a.acquireTokenSilent({scopes:MS.scopes,account:acct})).accessToken}catch(e){}}
+ if(!interactive)return null;
+ if(isIOS()){await a.acquireTokenRedirect({scopes:MS.scopes,account:acct});return null}
+ try{return (await a.acquireTokenPopup({scopes:MS.scopes,account:acct})).accessToken}
+ catch(e){if(e&&/popup|blocked|window/i.test(String(e.errorCode)+String(e.message))){await a.acquireTokenRedirect({scopes:MS.scopes});return null}throw e}}
+function whoami(){var a=msal(),c=a&&a.getAllAccounts()[0];if(!c)return null;var cl=c.idTokenClaims||{};
+ return {name:c.name||c.username,email:c.username,oid:c.localAccountId,tid:c.tenantId||cl.tid||'',iat:cl.iat||0}}
+function fresh(u){return !!(u&&u.iat&&(Date.now()/1000-u.iat)<12*3600)}
+async function reauth(){var a=msal();var r=await a.loginPopup({scopes:MS.scopes,prompt:'login',account:a.getAllAccounts()[0]});
+ if(r&&r.account){var c=r.account.idTokenClaims||{};ST.user={name:r.account.name||r.account.username,email:r.account.username,oid:r.account.localAccountId,tid:r.account.tenantId||c.tid||'',iat:c.iat||Math.floor(Date.now()/1000)}}}
+
+/* ---------- Graph ---------- */
+async function gf(path,opt,raw){var t=await token(false);if(!t)throw new Error('Sign in with Microsoft again.');
+ opt=opt||{};opt.headers=Object.assign({Authorization:'Bearer '+t},opt.headers||{});
+ var r=await fetch(G+path,opt);if(raw)return r;if(!r.ok){var e=new Error('Microsoft returned error '+r.status);e.status=r.status;throw e}return r}
+function enc2(p){return p.split('/').map(encodeURIComponent).join('/')}
+function dpath(p){return '/sites/'+ST.sid+'/drive/root:/'+enc2(p)}
+
+/* ---------- trusted server time (same rules as the Endorsement Generator) ---------- */
+var CLK=null;
+async function clkFetch(){var t0=performance.now(),u=location.origin+location.pathname+'?clk='+Date.now();var r=await fetch(u,{method:'HEAD',cache:'no-store'});var d=r.headers.get('Date');if(!d)throw new Error('no Date header');var ms=Date.parse(d);if(isNaN(ms))throw new Error('bad Date header');var t1=performance.now();return {base:ms+(t1-t0)/2,perf:t1,source:location.hostname+' (HTTP Date header)'}}
+async function clkAlt(){var t0=performance.now(),r=await fetch('https://timeapi.io/api/time/current/zone?timeZone=UTC',{cache:'no-store'});var j=await r.json(),ms=Date.parse(String(j.dateTime).slice(0,23)+'Z');if(isNaN(ms))throw new Error('bad time');var t1=performance.now();return {base:ms+(t1-t0)/2,perf:t1,source:'timeapi.io'}}
+async function clock(){if(CLK&&performance.now()-CLK.perf<60000)return CLK;var c=null,err='';try{c=await clkFetch()}catch(e){err=String(e&&e.message||e)}
+ if(!c){try{c=await clkAlt()}catch(e){err+=' / '+String(e&&e.message||e)}}
+ if(!c)throw new Error('Could not read a trusted server time ('+err+').');
+ c.skew=Date.now()-(c.base+(performance.now()-c.perf));if(Math.abs(c.skew)>300000)throw new Error('This device\u2019s clock is off by about '+Math.round(Math.abs(c.skew)/60000)+' minutes. Fix the date and time on this device, then try again.');CLK=c;return c}
+function now(){return new Date(CLK.base+(performance.now()-CLK.perf))}
+function timeInfo(n){return {source:CLK.source,serverTime:n.toISOString(),deviceTime:new Date().toISOString(),deviceSkewMs:Math.round(CLK.skew)}}
+
+/* ---------- load: sign in -> instructor check -> manual -> my status ---------- */
+async function load(interactive){
+ $('signin').disabled=true;
+ try{
+  msg('Checking sign-in...');
+  var t=await token(interactive);
+  if(!t){msg('');$('signin').disabled=false;return}
+  var u=whoami();ST.user=u;
+  if(!u){msg('Sign-in did not complete. Try again.','er');$('signin').disabled=false;return}
+  if(u.tid&&u.tid!==MS.tid){msg('This Microsoft account is not in the AeroGuard organization, so it cannot open the manual.','er');$('signin').disabled=false;return}
+  msg('Confirming you are on the instructor list...');
+  var si=await gf('/sites/'+MS.host+':'+MS.site);ST.sid=(await si.json()).id;
+  var wr;try{wr=await gf(dpath(P.wb)+':/content')}catch(e){throw new Error(e.status===403||e.status===404?'Your account cannot open the instructor files, so the manual is not available to you.':e.message)}
+  var wb=XLSX.read(await wr.arrayBuffer(),{type:'array'});var ish=wb.Sheets['Instructors'];
+  if(!ish)throw new Error('The instructor list could not be read. Tell Hayden.');
+  ST.roster=XLSX.utils.sheet_to_json(ish,{header:1,raw:false,defval:''}).slice(1).filter(function(r){return r[0]}).map(function(r){return {name:String(r[0]),pname:String(r[3]||'').trim()}});
+  var me=ST.roster.filter(function(i){return nameEq(u.name,i.pname)||nameEq(u.name,i.name)})[0];
+  if(!me){msg('You are signed in as '+u.name+', who is not on the instructor list. The manual is only available to instructors. If this is a mistake, tell Hayden.','er');$('signin').disabled=false;return}
+  ST.me=me;
+  msg('Loading the manual...');
+  try{var mr=await gf(dpath(P.dir+'/'+P.meta)+':/content');ST.meta=await mr.json()}catch(e){throw new Error('The manual information file is missing. Tell Hayden.')}
+  var pr;try{pr=await gf(dpath(P.dir+'/'+(ST.meta.file||P.pdf))+':/content')}catch(e){throw new Error('The manual file could not be loaded (error '+(e.status||'?')+'). Tell Hayden.')}
+  var buf=await pr.arrayBuffer();ST.sha=await sha256(buf);
+  if(ST.blobUrl)URL.revokeObjectURL(ST.blobUrl);ST.blobUrl=URL.createObjectURL(new Blob([buf],{type:'application/pdf'}));
+  $('pdf').src=ST.blobUrl;$('openpdf').href=ST.blobUrl;
+  var m=ST.meta,vt=m.documentNumber+' '+m.version+', Revision '+m.revision+', effective '+fmt(m.effective+'T12:00:00');
+  $('docline').textContent=m.title+' \u00b7 '+vt;$('verline').textContent=vt+' \u00b7 file fingerprint '+ST.sha.slice(0,12);$('c1v').textContent=vt;
+  $('gate').hidden=true;msg('');$('main').hidden=false;
+  await refreshStatus();
+ }catch(e){msg((e&&e.message)||'Something went wrong.','er');$('signin').disabled=false}
+}
+
+/* ---------- my acknowledgment status ---------- */
+async function verifyPkg(pkg){try{if(!pkg||pkg.format!=='aeroguard-esign/1')return false;var bytes=enc.encode(canon(pkg.payload));if((await sha256(bytes))!==pkg.sha256)return false;
+ var j=pkg.payload.publicKey;var k=await crypto.subtle.importKey('jwk',{kty:j.kty,crv:j.crv,x:j.x,y:j.y,ext:true},{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
+ var s=Uint8Array.from(atob(pkg.signature),function(c){return c.charCodeAt(0)});return await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},k,s,bytes)}catch(e){return false}}
+async function findMine(){
+ var r=await gf(dpath(P.ack)+':/children?$select=name,id&$top=999');var j=await r.json();
+ var mine=(j.value||[]).filter(function(x){return x.name.indexOf(ST.user.oid+'_')===0&&/\.json$/i.test(x.name)}).sort(function(a,b){return a.name<b.name?1:-1});
+ for(var i=0;i<mine.length;i++){
+  try{var fr=await gf('/sites/'+ST.sid+'/drive/items/'+mine[i].id+'/content');var pkg=await fr.json();
+   if(pkg&&pkg.payload&&pkg.payload.signer&&pkg.payload.signer.oid===ST.user.oid&&await verifyPkg(pkg))return pkg}catch(e){}
+ }return null}
+async function refreshStatus(){
+ var s=$('status'),pkg=null,err='';
+ try{pkg=await findMine()}catch(e){err=' (Could not read your previous signatures: '+((e&&e.message)||'error')+'.)'}
+ ST.last=pkg;var due=null,state='none';
+ if(pkg){var rec=pkg.payload.record,at=new Date(pkg.payload.signedAt);due=new Date(at.getTime()+VALID_DAYS*864e5);
+  if(rec.documentSha256!==ST.sha)state='newrev';else if(due.getTime()<Date.now())state='expired';else if(due.getTime()-Date.now()<WARN_DAYS*864e5)state='soon';else state='ok'}
+ var txt={
+  none:['wn','You have not signed this manual yet. Read it below, then sign.'],
+  newrev:['wn','A new revision of the manual has been published since you last signed ('+(pkg&&fmt(pkg.payload.signedAt))+'). Please read it and sign again.'],
+  expired:['er','Your yearly signature expired on '+(due&&fmt(due))+'. Please read the manual and sign again.'],
+  soon:['wn','You are signed, but your signature expires on '+(due&&fmt(due))+'. You can sign again now.'],
+  ok:['ok','You signed this revision on '+(pkg&&fmt(pkg.payload.signedAt))+'. It is valid through '+(due&&fmt(due))+'.']}[state];
+ s.className='bn '+txt[0];s.textContent=txt[1]+err;ST.state=state;
+ await prepSign()}
+async function prepSign(){
+ var needs=ST.state!=='ok';
+ $('signwhy').textContent=needs?'Signing is required once every 365 days, and again whenever a new revision is published.':'You are current. You do not need to sign again until your signature is close to expiring or a new revision is published.';
+ var sg=await idbGet('sigs',ST.user.oid).catch(function(){return null});ST.adopted=(sg&&sg.how==='drawn')?sg:null;
+ $('needsig').hidden=!!ST.adopted;$('signbox').hidden=!ST.adopted||(ST.state==='ok');
+ upd()}
+function upd(){$('signbtn').disabled=ST.busy||!($('c1').checked&&$('c2').checked&&ST.adopted)}
+$('c1').onchange=$('c2').onchange=upd;
+
+/* ---------- sign ---------- */
+async function registerKey(k,fp,n){
+ var body={format:'aeroguard-key/1',fingerprint:fp,publicKey:k.jwk,signer:{name:ST.user.name,email:ST.user.email,oid:ST.user.oid,tid:ST.user.tid},registeredAt:n.toISOString(),timeSource:timeInfo(n)};
+ var r=await gf(dpath(P.keys+'/'+fp+'.json')+':/content?@microsoft.graph.conflictBehavior=fail',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(body,null,2)},true);
+ if(r.ok||r.status===409)return;throw new Error('error '+r.status)}
+async function sign(){
+ var sm=$('signmsg');ST.busy=true;upd();sm.textContent='';
+ try{
+  if(!ST.adopted)throw new Error('Draw your electronic signature first (see above).');
+  if(!fresh(ST.user)){sm.textContent='Confirm it is you: sign in again.';try{await reauth()}catch(e){throw new Error('You must sign in again within the last 12 hours to sign. Sign in again and retry.')}if(!fresh(ST.user))throw new Error('Sign in again to sign.')}
+  await clock();
+  var u=ST.user,k=await getKey(u.oid),fp=await fingerprint(k.jwk),n=now();
+  try{await registerKey(k,fp,n)}catch(e){throw new Error('Your signing key could not be registered in Teams ('+((e&&e.message)||e)+'). Nothing was signed.')}
+  n=now();var m=ST.meta,vt=m.documentNumber+' '+m.version+' Revision '+m.revision;
+  var until=new Date(n.getTime()+VALID_DAYS*864e5);
+  var loc=new Date(n.getTime()-n.getTimezoneOffset()*60000).toISOString().slice(0,16);
+  var rec={type:'Manual acknowledgment (annual): '+m.title,whenLocal:loc,whenUtc:n.toISOString(),where:'AeroGuard Flight Training Center',who:u.name,cert:'',
+   desc:'I certify that I have read and understand the '+m.title+' ('+vt+', effective '+m.effective+') and agree to follow it. Document SHA-256 '+ST.sha+'.',
+   documentNumber:m.documentNumber,documentTitle:m.title,documentVersion:m.version,documentRevision:m.revision,documentEffective:m.effective,documentSha256:ST.sha,validThrough:until.toISOString()};
+  var attest='By signing, I intend to apply my electronic signature to this acknowledgment of the '+m.title+' ('+vt+'). I understand it is valid for '+VALID_DAYS+' days or until a new revision is published.';
+  var p={v:1,id:crypto.randomUUID(),record:rec,intent:'Acknowledged and signed by',attestation:attest,signer:{name:u.name,email:u.email,oid:u.oid,tid:u.tid},signedAt:n.toISOString(),timeSource:timeInfo(n),keyFingerprint:fp,signatureImageSha256:ST.adopted.sha,publicKey:k.jwk};
+  var bytes=enc.encode(canon(p)),sig=await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},k.priv,bytes),h=await sha256(bytes);
+  var pkg={format:'aeroguard-esign/1',payload:p,sha256:h,algorithm:'ECDSA-P256-SHA256',signature:b64(sig),signatureImage:ST.adopted.img};
+  var ds=n.toISOString().slice(0,10),fn=u.oid+'_'+ds+'_'+ST.sha.slice(0,12)+'_'+p.id.slice(0,8)+'.json';
+  var wr=await gf(dpath(P.ack+'/'+fn)+':/content?@microsoft.graph.conflictBehavior=fail',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(pkg,null,2)},true);
+  if(!wr.ok)throw new Error('The signed record could not be filed in Teams (error '+wr.status+'). Nothing was recorded. Try again, or tell Hayden.');
+  try{await idbPut('archive',{id:p.id,oid:u.oid,pkg:pkg,status:'valid',signedAt:p.signedAt})}catch(e){}
+  $('c1').checked=false;$('c2').checked=false;
+  sm.textContent='Signed. Record ID '+p.id.slice(0,8)+' \u00b7 SHA-256 '+h.slice(0,12)+'. A copy was filed in Teams (Manual Acknowledgments).';
+  await refreshStatus();
+ }catch(e){sm.textContent='NOT SIGNED. '+((e&&e.message)||e)}
+ finally{ST.busy=false;upd()}}
+$('signbtn').onclick=sign;
+$('signin').onclick=function(){load(true)};
+load(false);
+})();
+</script>
+</body></html>
