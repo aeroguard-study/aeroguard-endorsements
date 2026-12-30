@@ -1,10 +1,13 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("aeroguard-aom-theme")||"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
 <title>Employee Manual Annual Recurrency | AeroGuard</title>
 <style>
 :root{--bg:#f4f1ea;--fg:#1d1d1f;--mut:#63605a;--card:#fff;--line:#ddd6c8;--or:#e8890c;--ok:#1e7a46;--okb:#e6f4ec;--wn:#8a5a00;--wnb:#fff3d6;--bad:#a12626;--badb:#fbe7e7}
-@media(prefers-color-scheme:dark){:root{--bg:#121416;--fg:#f0ece4;--mut:#a8a39a;--card:#1d2023;--line:#33373b;--ok:#6cd39b;--okb:#12301f;--wn:#f0c15c;--wnb:#33290f;--bad:#f08a8a;--badb:#3a1818;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121416;--fg:#f0ece4;--mut:#a8a39a;--card:#1d2023;--line:#33373b;--ok:#6cd39b;--okb:#12301f;--wn:#f0c15c;--wnb:#33290f;--bad:#f08a8a;--badb:#3a1818;color-scheme:dark}
+.tgl{font:600 13px inherit;font-family:inherit;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;min-height:34px;padding:4px 14px;cursor:pointer}.tgl:focus-visible{outline:3px solid var(--or);outline-offset:1px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 .w{max-width:980px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -28,7 +31,7 @@ code{font-size:12.5px;word-break:break-all}
 .tg{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12.5px;font-weight:700}.tg.ok{background:var(--okb);color:var(--ok)}.tg.wn{background:var(--wnb);color:var(--wn)}.tg.er{background:var(--badb);color:var(--bad)}
 [hidden]{display:none!important}
 </style></head><body><div class="w">
-<div class="mut"><a href="../" style="color:var(--or)">Back to the study site</a></div>
+<div class="topbar"><div class="mut"><a href="../" style="color:var(--or)">Back to the study site</a></div><button type="button" class="tgl" id="theme"></button></div>
 <h1>Employee Manual Annual Recurrency</h1>
 <p class="mut" id="docline">Ground Instructor Manual. Instructors only. Sign in with your AeroGuard Microsoft account to open the manual and sign it for the year.</p>
 
@@ -245,6 +248,9 @@ $('sadopt').onclick=async function(){var m=$('smsg');
   await getKey(ST.user.oid);await idbPut('sigs',{oid:ST.user.oid,img:url,sha:sha,at:new Date().toISOString(),how:'drawn'});
   spad.blank();m.textContent='';await prepSign()}
  catch(e){var t=(e&&e.message)||String(e);m.textContent=/^(Draw|Sign in)/.test(t)?t:'Could not save your signature in this browser: '+t}};
+/* ---------- day / night switch (default light, same saved choice as the rest of the site) ---------- */
+(function(){var r=document.documentElement,b=document.getElementById('theme');function lab(){b.textContent=r.getAttribute('data-theme')==='dark'?'Day mode':'Night mode'}
+ b.onclick=function(){var n=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('aeroguard-aom-theme',n)}catch(e){}lab()};lab()})();
 function upd(){$('signbtn').disabled=ST.busy||!($('c1').checked&&$('c2').checked&&ST.adopted)}
 $('c1').onchange=$('c2').onchange=upd;
 
