@@ -7,7 +7,7 @@
 :root[data-theme="dark"]{--bg:#1d1d1d;--card:#2a2a2a;--fg:#f0eeea;--mut:#b4b0a8;--line:#444;--or:#f0922a;--orD:#f0922a;--ok:#7fd3a0;--okbg:#1d3326;--wn:#f3c47a;--wnbg:#3a2c12;--er:#f09a9a;--erbg:#3b1b1b;color-scheme:dark}
 body{background:var(--bg);color:var(--fg);font:14px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-#first{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}#first[hidden]{display:none}.fbox{background:var(--card);color:var(--fg);border-radius:14px;max-width:560px;width:100%;padding:20px;box-shadow:0 10px 40px rgba(0,0,0,.35)}#first canvas{width:100%;height:auto;aspect-ratio:3/1;border:1px solid var(--line);border-radius:8px;background:#fff;touch-action:none;display:block}</style><script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("aeroguard-aom-theme")||"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Nunito+Sans:wght@400;600;700;800&display=swap"><style id="sitebar">
+#first{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}#first[hidden]{display:none}#insq{position:fixed;inset:0;z-index:110;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}#insq[hidden]{display:none}#insq input{margin-bottom:2px}.fbox{background:var(--card);color:var(--fg);border-radius:14px;max-width:560px;width:100%;padding:20px;box-shadow:0 10px 40px rgba(0,0,0,.35)}#first canvas{width:100%;height:auto;aspect-ratio:3/1;border:1px solid var(--line);border-radius:8px;background:#fff;touch-action:none;display:block}</style><script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("aeroguard-aom-theme")||"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Nunito+Sans:wght@400;600;700;800&display=swap"><style id="sitebar">
 :root{--sbb:#fff;--sbf:#1d1d1f;--sbo:#e8890c}
 :root[data-theme=dark]{--sbb:#0c1522;--sbf:#fff}
 body{font-family:Avenir,"Avenir Next","Nunito Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
@@ -24,7 +24,7 @@ h1,h2{font-family:"Adobe Garamond Pro","EB Garamond",Georgia,serif;font-weight:6
 header{border-bottom:1px solid var(--line)!important}
 @media print{.sb{display:none}}
 </style><link rel="icon" href="hub/favicon.ico?v=2" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="hub/favicon-32.png?v=2"><link rel="icon" type="image/png" sizes="16x16" href="hub/favicon-16.png?v=2"><link rel="apple-touch-icon" href="hub/apple-touch-icon.png?v=2"></head>
-<body><div class="sb"><div class="sbin"><a class="sbl" href="hub/"><img src="hub/logo.png" alt="AeroGuard Flight Training Center"><b>Ground Training</b></a><span class="sbsp"></span><a class="sbb" href="hub/">&larr; Hub</a></div></div><div id="first" role="dialog" aria-modal="true" aria-labelledby="ftitle" hidden><div class="fbox"><h2 id="ftitle" style="margin:0 0 6px;font-size:22px">Draw Your Signature</h2><p style="margin:0 0 10px;font-size:14px;color:var(--mut)" id="fwho"></p><canvas id="fpad" width="600" height="200" aria-label="Signature drawing area. Use mouse, finger or stylus."></canvas><div style="display:flex;gap:6px;margin-top:8px"><button type="button" id="fclear" style="flex:1;background:transparent;color:var(--fg)">Clear</button><button type="button" id="fado" style="flex:2">Adopt this signature</button></div><div class="note" id="fmsg" aria-live="polite"></div><p class="note">By adopting, I state this is my electronic signature and I intend it to be binding as my handwritten signature. It is stored only in this browser and is applied only when I choose to sign slips.</p><button type="button" id="fskip" style="margin-top:6px;background:transparent;color:var(--mut);border-color:var(--line);min-height:34px;font-weight:500">Not now (slips will print with a blank line to sign by hand)</button></div></div>
+<body><div class="sb"><div class="sbin"><a class="sbl" href="hub/"><img src="hub/logo.png" alt="AeroGuard Flight Training Center"><b>Ground Training</b></a><span class="sbsp"></span><a class="sbb" href="hub/">&larr; Hub</a></div></div><div id="insq" role="dialog" aria-modal="true" aria-labelledby="iqt" hidden><div class="fbox"><h2 id="iqt" style="margin:0 0 6px;font-size:22px">Your instructor information</h2><p style="margin:0 0 10px;font-size:14px;color:var(--mut)" id="iqwho"></p><p style="margin:0 0 4px;font-size:13px">This is printed on every endorsement slip you create, so enter it exactly as it appears on your instructor certificate. You only need to do this once on each browser.</p><label for="iqn">Full name (as printed on the slip)</label><input type="text" id="iqn" maxlength="80" autocomplete="name" placeholder="e.g. Jane Anne Doe"><label for="iqc">Certificate number</label><input type="text" id="iqc" maxlength="30" autocomplete="off" placeholder="e.g. 1234567CFI"><label for="iqe">Certificate expiration date</label><input type="date" id="iqe"><div class="note wn" id="iqm" aria-live="polite" style="min-height:18px"></div><div style="display:flex;gap:6px;margin-top:8px"><button type="button" id="iqx" class="sec" style="flex:1">Choose a different instructor</button><button type="button" id="iqs" style="flex:2">Save and continue</button></div></div></div><div id="first" role="dialog" aria-modal="true" aria-labelledby="ftitle" hidden><div class="fbox"><h2 id="ftitle" style="margin:0 0 6px;font-size:22px">Draw Your Signature</h2><p style="margin:0 0 10px;font-size:14px;color:var(--mut)" id="fwho"></p><canvas id="fpad" width="600" height="200" aria-label="Signature drawing area. Use mouse, finger or stylus."></canvas><div style="display:flex;gap:6px;margin-top:8px"><button type="button" id="fclear" style="flex:1;background:transparent;color:var(--fg)">Clear</button><button type="button" id="fado" style="flex:2">Adopt this signature</button></div><div class="note" id="fmsg" aria-live="polite"></div><p class="note">By adopting, I state this is my electronic signature and I intend it to be binding as my handwritten signature. It is stored only in this browser and is applied only when I choose to sign slips.</p><button type="button" id="fskip" style="margin-top:6px;background:transparent;color:var(--mut);border-color:var(--line);min-height:34px;font-weight:500">Not now (slips will print with a blank line to sign by hand)</button></div></div>
 <style>
 .wrap{max-width:1360px;margin:0 auto}
 header{display:flex;align-items:center;gap:14px;border-bottom:3px solid var(--or);padding-bottom:12px;margin-bottom:18px;flex-wrap:wrap}
@@ -275,7 +275,18 @@ async function esSignOne(r,v,F){const u=ES.user,k=await esKey(u.oid),now=esNow()
  await esPut('archive',{id:p.id,oid:u.oid,pkg,status:'valid',signedAt:p.signedAt});
  const t=String(now.getMonth()+1).padStart(2,'0')+'/'+String(now.getDate()).padStart(2,'0')+'/'+String(now.getFullYear()).slice(2)+' '+String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
  return {pkg,sig:{d:ES.proc.d,el:ES.proc.el,r:ES.proc.r,ver:'ELECTRONICALLY SIGNED '+t+' · ID '+p.id.slice(0,8)+' · SHA-256 '+sha.slice(0,12)+' · verify: '+esVerifyUrl()}}}
-function insObj(){return DATA.instructors.find(x=>x.name===S.ins)||{name:'',cert:'',exp:''}}
+function insLoc(n){try{return (JSON.parse(lsGet('ag-insinfo')||'{}')||{})[n]||{}}catch(e){return {}}}
+function insObj(){const b=DATA.instructors.find(x=>x.name===S.ins);if(!b)return {name:'',cert:'',exp:'',pname:''};const l=insLoc(b.name);return Object.assign({},b,{cert:b.cert||l.cert||'',exp:b.exp||l.exp||'',pname:b.pname||l.pname||''})}
+function insMissing(){if(!S.ins)return false;const i=insObj();return !(i.cert&&i.exp&&i.pname)}
+function insAsk(){const q=$('insq');if(!insMissing()){q.hidden=true;return false}const i=insObj();$('iqwho').textContent='Endorsing instructor: '+S.ins;$('iqn').value=i.pname||(i.name||'');$('iqc').value=i.cert||'';$('iqe').value=/^\d{4}-\d{2}-\d{2}$/.test(i.exp||'')?i.exp:'';$('iqm').textContent='';q.hidden=false;setTimeout(()=>{const f=!$('iqn').value?$('iqn'):!$('iqc').value?$('iqc'):$('iqe');try{f.focus()}catch(e){}},50);return true}
+$('iqs').onclick=()=>{const n=$('iqn').value.trim().replace(/\s+/g,' '),c=$('iqc').value.trim(),e=$('iqe').value,m=$('iqm');
+ if(n.length<3||!/\s/.test(n)){m.textContent='Enter your full name, first and last.';return}
+ if(c.length<4){m.textContent='Enter your certificate number.';return}
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(e)){m.textContent='Enter your certificate expiration date.';return}
+ let all={};try{all=JSON.parse(lsGet('ag-insinfo')||'{}')||{}}catch(x){}
+ all[S.ins]={pname:n,cert:c,exp:e};lsSet('ag-insinfo',JSON.stringify(all));$('insq').hidden=true;
+ setLoaded(DATA.rows.length>0);if($('mine').checked)fillClasses();else render()};
+$('iqx').onclick=()=>{$('insq').hidden=true;S.ins='';$('ins').value='';lsSet('ag-ins','');setLoaded(DATA.rows.length>0);render()};
 function pick(){const i=$('stu').value;S.row=i===''?null:DATA.rows[+i];if(S.row){$('frm').value=FORMS[S.row.f]?S.row.f:'PPL';$('d1').value=S.row.s||'';$('d2').value=S.row.e||''}else{$('d1').value='';$('d2').value=''}render()}
 function vals(r,form){const i=insObj();return {name:r?r.n:'',start:$('d1').value,end:$('d2').value,ins:i.pname||i.name,cert:i.cert,exp:i.exp,sig:sigOK()}}
 function render(){
@@ -296,6 +307,7 @@ function render(){
  else if(!r.x){b.className='banner wn';b.textContent='FlightReady does not show this course as complete yet. Confirm the student has finished before you sign.'}
  else{b.className='banner ok';b.textContent='FlightReady shows this course complete'+(r.e?' ('+fmtL(r.e)+')':'')+'.'}
  if(!S.ins&&r){b.className='banner wn';b.textContent='Choose the endorsing instructor so your name, certificate number and expiration are filled in. '+b.textContent}
+ else if(insMissing()&&r){b.className='banner er';b.textContent='Your name, certificate number and expiration are needed before you can save slips. Choose the instructor again to enter them.'}
 }
 function sheet(doc,F,v){const W=F.W*72,H=F.H*72,gap=0,gx=(612-2*W-gap)/2,gy=(792-2*H-gap)/2,g=pdfG(doc);for(let a=0;a<2;a++)for(let c=0;c<2;c++)draw(g,F,v,gx+c*(W+gap),gy+a*(H+gap))}
 function safe(s){return s.replace(/[^A-Za-z0-9 ._-]+/g,'').trim().replace(/\s+/g,' ')}
@@ -310,14 +322,14 @@ async function save(name,doc,pk){const msg=$('msg');let okT=false;try{okT=!!(WR&
   msg.textContent=note+' Saved '+name+'.'}
  catch(e){msg.textContent=e&&e.code==='declined'?note+' Download cancelled.':note+' Could not save the PDF: '+(e&&e.message||'unknown error')}}
 function mkdoc(){return new window.jspdf.jsPDF({unit:'pt',format:'letter'})}
-$('pdf1').onclick=async()=>{if(!S.row)return;const gate=await esGate();if(gate===false)return;const F=FORMS[$('frm').value],doc=mkdoc(),v=vals(S.row),pk=[];
+$('pdf1').onclick=async()=>{if(!S.row)return;if(insAsk())return;const gate=await esGate();if(gate===false)return;const F=FORMS[$('frm').value],doc=mkdoc(),v=vals(S.row),pk=[];
  if(manOn()&&manNames().length>1){const rs=manRows(),W=F.W*72,H=F.H*72,gap=0,gx=(612-2*W-gap)/2,gy=(792-2*H-gap)/2,g=pdfG(doc),items=[];
   try{for(const r of rs){const vv=vals(r);if(gate){const o=await esSignOne(r,vv,F);vv.sig=o.sig;pk.push(o.pkg)}items.push(vv)}}catch(e){$('msg').textContent='NOT SAVED. Signing failed: '+(e&&e.message||e);return}
   items.forEach((vv,k)=>{const q=k%4;if(k&&q===0)doc.addPage();draw(g,F,vv,gx+(q%2)*(W+gap),gy+Math.floor(q/2)*(H+gap))});
   save($('frm').value+' Endorsements - Manual ('+rs.length+' students).pdf',doc,pk);return}
  if(gate){try{const o=await esSignOne(S.row,v,F);v.sig=o.sig;pk.push(o.pkg)}catch(e){$('msg').textContent='NOT SAVED. Signing failed: '+(e&&e.message||e);return}}
  sheet(doc,F,v);save($('frm').value+' Endorsement - '+safe(S.row.n)+'.pdf',doc,pk)};
-$('pdfc').onclick=async()=>{const t=$('frm').value;const rs=rowsFor(S.cls,true).filter(([r])=>r.f===t&&(!$('onlyc').checked||r.x));if(!rs.length){$('msg').textContent='No '+t+' students in this class'+($('onlyc').checked?' with a completed course':'')+'.';return}
+$('pdfc').onclick=async()=>{if(insAsk())return;const t=$('frm').value;const rs=rowsFor(S.cls,true).filter(([r])=>r.f===t&&(!$('onlyc').checked||r.x));if(!rs.length){$('msg').textContent='No '+t+' students in this class'+($('onlyc').checked?' with a completed course':'')+'.';return}
  const gate=await esGate();if(gate===false)return;
  const F=FORMS[t],doc=mkdoc(),W=F.W*72,H=F.H*72,gap=0,gx=(612-2*W-gap)/2,gy=(792-2*H-gap)/2,g=pdfG(doc),pk=[],items=[];
  try{for(const [r] of rs){const v=vals(r);v.start=r.s;v.end=r.e;if(gate){const o=await esSignOne(r,v,F);v.sig=o.sig;pk.push(o.pkg)}items.push(v)}}catch(e){$('msg').textContent='NOT SAVED. Signing failed: '+(e&&e.message||e);return}
@@ -352,12 +364,12 @@ function parseWb(buf){
   rows:dr.map(r=>({c:String(r[0]),n:String(r[2]),f:String(r[3]),s:iso(r[6]),e:iso(r[7]),x:/^true$/i.test(String(r[8])),i:String(r[9]||'')}))};
 }
 const OFFMSG='Saving is off until you sign in with Microsoft, so that every saved slip is also filed in Teams. Tap "Sign in with Microsoft" above and allow access when asked. If it still stays off, tell Hayden.';
-function setLoaded(on){const ok=!!(on&&WR&&REC);['pdf1','pdfc'].forEach(id=>$(id).disabled=!ok);if(on&&!ok)$('msg').textContent=OFFMSG;else if(ok&&$('msg').textContent===OFFMSG)$('msg').textContent=''}
+function setLoaded(on){const ok=!!(on&&WR&&REC);['pdf1','pdfc'].forEach(id=>$(id).disabled=!ok||insMissing());if(on&&!ok)$('msg').textContent=OFFMSG;else if(ok&&$('msg').textContent===OFFMSG)$('msg').textContent=''}
 function fillIns(){const ins=$('ins');ins.textContent='';opt(ins,'','Select instructor');DATA.instructors.forEach(x=>opt(ins,x.name,x.name));
  const saved=lsGet('ag-ins');if(saved&&DATA.instructors.some(x=>x.name===saved)){ins.value=saved;S.ins=saved}else S.ins='';sigUI(true)}
 function applyBuf(buf,label){
  try{DATA=parseWb(buf);$('sync').textContent=DATA.synced?'Class data from FlightReady, last synced '+DATA.synced:'Class data from FlightReady';
-  $('fnote').textContent='Loaded '+DATA.rows.length+' student courses from '+label+'.';fillIns();setLoaded(true);fillClasses();return true}
+  $('fnote').textContent='Loaded '+DATA.rows.length+' student courses from '+label+'.';fillIns();setLoaded(true);fillClasses();insAsk();return true}
  catch(err){DATA={synced:'',instructors:[],rows:[]};setLoaded(false);$('anote').textContent=err.message||'Could not read that file.';fillClasses();return false}}
 $('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;applyBuf(await f.arrayBuffer(),f.name)};
 const MS={cid:'172b7e73-62e2-42e1-bdb7-8fd2c7494556',tid:'08e61745-5193-422e-b98f-80de1f581f6c',
@@ -422,7 +434,7 @@ async function archive(name,doc,pk){
 $('signin').onclick=()=>loadMs(true);
 window.addEventListener('load',()=>{setTimeout(()=>loadMs(false),0)});
 $('usesig').onchange=()=>{lsSet('ag-esig',$('usesig').checked?'1':'0');render()};
-$('ins').onchange=()=>{S.ins=$('ins').value;lsSet('ag-ins',S.ins);sigUI();if($('mine').checked)fillClasses();else render()};
+$('ins').onchange=()=>{S.ins=$('ins').value;lsSet('ag-ins',S.ins);sigUI();setLoaded(DATA.rows.length>0);insAsk();if($('mine').checked)fillClasses();else render()};
 $('mine').onchange=fillClasses;$('srch').oninput=fillClasses;$('cls').onchange=()=>{S.cls=$('cls').value;fillStudents()};$('stu').onchange=pick;
 ['d1','d2'].forEach(id=>$(id).onchange=render);
 $('frm').onchange=()=>{const f=$('frm').value,r=S.row;
