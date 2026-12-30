@@ -50,7 +50,13 @@ code{font-size:12.5px;word-break:break-all}
  <div class="card" id="signcard">
   <h2>Sign the manual</h2>
   <p class="mut" style="margin:0 0 6px" id="signwhy"></p>
-  <div id="needsig" class="bn wn" hidden>You have not drawn an electronic signature in this browser yet. <a href="../" style="color:inherit;font-weight:700">Open the Endorsement Generator</a>, sign in, and draw your signature there once. Then come back to this page.</div>
+  <div id="needsig" hidden>
+   <div class="bn wn">Draw your electronic signature once to sign this manual. It is stored only in this browser, and the Endorsement Generator will use the same one.</div>
+   <canvas id="spad" width="600" height="200" aria-label="Signature drawing area. Use mouse, finger or stylus." style="width:100%;max-width:560px;height:auto;aspect-ratio:3/1;border:1px solid var(--line);border-radius:8px;background:#fff;touch-action:none;display:block"></canvas>
+   <div class="row" style="max-width:560px"><button class="btn sec" id="sclear" type="button" style="flex:1">Clear</button><button class="btn" id="sadopt" type="button" style="flex:2">Adopt this signature</button></div>
+   <div class="mut" id="smsg" aria-live="polite" style="margin:6px 0"></div>
+   <div class="mut" style="font-size:12.5px;max-width:560px">By adopting, I state this is my electronic signature and I intend it to be binding as my handwritten signature. It is stored only in this browser and is applied only when I choose to sign.</div>
+  </div>
   <div id="signbox">
    <div class="chk"><input type="checkbox" id="c1"><label for="c1">I have read the Ground Instructor Manual shown above (<span id="c1v"></span>).</label></div>
    <div class="chk"><input type="checkbox" id="c2"><label for="c2">I understand it and agree to follow it. By signing, I intend to apply my electronic signature to this acknowledgment, which is valid for 365 days or until a new revision is published.</label></div>
@@ -221,8 +227,24 @@ async function prepSign(){
  var needs=ST.state!=='ok';
  $('signwhy').textContent=needs?'Signing is required once every 365 days, and again whenever a new revision is published.':'You are current. You do not need to sign again until your signature is close to expiring or a new revision is published.';
  var sg=await idbGet('sigs',ST.user.oid).catch(function(){return null});ST.adopted=(sg&&sg.how==='drawn')?sg:null;
- $('needsig').hidden=!!ST.adopted;$('signbox').hidden=!ST.adopted||(ST.state==='ok');
+ $('needsig').hidden=!!ST.adopted||!needs;$('signbox').hidden=!ST.adopted||(ST.state==='ok');
  upd()}
+/* ---------- draw your signature here (same record the Endorsement Generator saves) ---------- */
+function mkPad(c){var x=c.getContext('2d'),dr=false,dn=false;
+ function blank(){x.fillStyle='#fff';x.fillRect(0,0,600,200);x.strokeStyle='#ddd';x.lineWidth=1;x.beginPath();x.moveTo(30,150);x.lineTo(570,150);x.stroke();x.strokeStyle='#0b1b4a';x.lineWidth=4;x.lineCap='round';x.lineJoin='round';dr=false}
+ function pos(e){var r=c.getBoundingClientRect();return {x:(e.clientX-r.left)*600/r.width,y:(e.clientY-r.top)*200/r.height}}
+ c.addEventListener('pointerdown',function(e){e.preventDefault();c.setPointerCapture(e.pointerId);dn=true;var q=pos(e);x.beginPath();x.moveTo(q.x,q.y);x.lineTo(q.x+0.1,q.y+0.1);x.stroke()});
+ c.addEventListener('pointermove',function(e){if(!dn)return;e.preventDefault();var q=pos(e);x.lineTo(q.x,q.y);x.stroke();dr=true});
+ function up(){dn=false}c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);
+ blank();return {blank:blank,drawn:function(){return dr}}}
+var spad=mkPad($('spad'));
+$('sclear').onclick=function(){spad.blank();$('smsg').textContent=''};
+$('sadopt').onclick=async function(){var m=$('smsg');
+ try{if(!ST.user)throw new Error('Sign in first.');if(!spad.drawn())throw new Error('Draw your signature in the box first.');
+  var url=$('spad').toDataURL('image/png'),sha=await sha256(await (await fetch(url)).arrayBuffer());
+  await getKey(ST.user.oid);await idbPut('sigs',{oid:ST.user.oid,img:url,sha:sha,at:new Date().toISOString(),how:'drawn'});
+  spad.blank();m.textContent='';await prepSign()}
+ catch(e){var t=(e&&e.message)||String(e);m.textContent=/^(Draw|Sign in)/.test(t)?t:'Could not save your signature in this browser: '+t}};
 function upd(){$('signbtn').disabled=ST.busy||!($('c1').checked&&$('c2').checked&&ST.adopted)}
 $('c1').onchange=$('c2').onchange=upd;
 
