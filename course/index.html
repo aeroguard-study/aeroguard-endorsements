@@ -158,7 +158,7 @@ async function callRaw(action,payload){
   if(action==='mine')return{ok:true,items:o.recs.filter(function(r){return r.email===me})};
   if(action==='roster')return isInst||mode==='instructor'?{ok:true,items:o.recs}:{ok:false,error:'Not an instructor'};
   if(action==='save'){var i=o.recs.findIndex(function(r){return r.email===me&&r.lesson===payload.lesson}),r=i>=0?o.recs[i]:{email:me,student:ME.name||'Preview student',lesson:payload.lesson,attempts:0,sections:[],score:null,passed:false};
-   if(payload.sections)r.sections=payload.sections;if(payload.score!=null){r.score=payload.score;r.passed=!!payload.passed;r.attempts=(r.attempts||0)+1}r.at=new Date().toISOString();if(i>=0)o.recs[i]=r;else o.recs.push(r);lsSet('aeroguard-course-preview',o);return{ok:true}}
+   if(payload.sections)r.sections=payload.sections;if(payload.score!=null){r.score=payload.score;r.passed=!!payload.passed;r.attempts=(r.attempts||0)+1}if(payload.marks)r.marks=payload.marks;r.at=new Date().toISOString();if(i>=0)o.recs[i]=r;else o.recs.push(r);lsSet('aeroguard-course-preview',o);return{ok:true}}
   return{ok:false}}
  if(action==='save'&&loadErr){await refresh();if(loadErr)return{ok:false,error:'noload'}}
  var fa=action==='roster'?'list':action==='save'?'submit':action,fp0=payload||{},out={ok:false,error:'Could not reach the course service'};
@@ -166,7 +166,7 @@ async function callRaw(action,payload){
   if(tries>0)await new Promise(function(z){setTimeout(z,700*tries)});
   var t=await getToken(tries>0);token=t;if(!t)return{ok:false,error:'signin'};
   var fp=fp0;
-  if(action==='save'){var x=mine[fp0.lesson]||{sections:[],attempts:0};var sec=fp0.sections||x.sections||[],att=(x.attempts||0)+(fp0.score!=null?1:0);fp={ws:'course-'+fp0.lesson,cert:'PPL',answers:{sections:sec,score:fp0.score!=null?fp0.score:x.score,passed:fp0.score!=null?!!fp0.passed:!!x.passed,attempts:att}}}
+  if(action==='save'){var x=mine[fp0.lesson]||{sections:[],attempts:0};var sec=fp0.sections||x.sections||[],att=(x.attempts||0)+(fp0.score!=null?1:0);fp={ws:'course-'+fp0.lesson,cert:'PPL',answers:{sections:sec,score:fp0.score!=null?fp0.score:x.score,passed:fp0.score!=null?!!fp0.passed:!!x.passed,attempts:att,q:fp0.score!=null?fp0.marks:x.marks}}}
   try{var r=await fetch(CRS_FLOW,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(Object.assign({token:t,action:fa},fp))});
    if(!r.ok){out={ok:false,error:'Service error '+r.status};continue}
    var j=await r.json();if(j&&j.ok===false&&/token|unauthor/i.test(String(j.error||''))&&tries===0){out=j;continue}return j}
@@ -175,7 +175,7 @@ async function callRaw(action,payload){
 function norm(r){var g=function(k){return r[k]!=null?r[k]:r[k.toLowerCase()]};
  if(r.lesson&&!r.Worksheet)return r;
  var ws=String(g('Worksheet')||'');if(ws.indexOf('course-')!==0)return null;var a=g('Answers');if(typeof a==='string'){try{a=JSON.parse(a)}catch(e){a={}}}a=a||{};
- return{email:String(g('StudentEmail')||'').toLowerCase(),student:g('StudentName'),lesson:ws.slice(7),sections:a.sections||[],score:a.score!=null&&a.score!==''?+a.score:null,passed:!!a.passed,attempts:+(a.attempts||0),at:g('SubmittedAt')}}
+ return{email:String(g('StudentEmail')||'').toLowerCase(),student:g('StudentName'),lesson:ws.slice(7),sections:a.sections||[],score:a.score!=null&&a.score!==''?+a.score:null,passed:!!a.passed,attempts:+(a.attempts||0),marks:a.q||null,at:g('SubmittedAt')}}
 async function refresh(){var m=await call('mine');loadErr=m.ok?'':(m.error==='signin'?'signin':(m.error||'error'));mine=m.ok?{}:mine;if(m.ok)(m.items||[]).map(norm).filter(Boolean).forEach(function(r){mine[r.lesson]=r});
  var l=await call('roster');isInst=!!l.ok;roster=l.ok?(l.items||[]).map(norm).filter(Boolean):[];if(preview&&mode==='instructor')isInst=true}
 /* ---------- chrome ---------- */
@@ -297,7 +297,7 @@ function wireCheck(id){var D=content(id),st=chk[id]||(chk[id]={ans:{},done:false
  var sb=$('#sb2');if(sb)sb.onclick=async function(){var un=D.check.filter(function(q){return !st.ans[q.n]});if(un.length&&!confirm('Some questions are blank and will count as wrong. Check anyway?'))return;
   st.done=true;var n=D.check.length,c=D.check.filter(function(q){return autoMark(q,st.ans[q.n])==='c'}).length,p=Math.round(100*c/n),pass=p>=C.pass;
   var x=mine[id]||(mine[id]={lesson:id,sections:[],score:null,passed:false,attempts:0});x.score=p;x.passed=pass||x.passed;x.attempts=(x.attempts||0)+1;
-  await call('save',{lesson:id,score:p,passed:pass,answers:st.ans});lesson(id);drawNav();var el=$('#ck');if(el)el.scrollIntoView()};
+  var mk={};D.check.forEach(function(q){mk[q.n]=autoMark(q,st.ans[q.n])==='c'?1:0});x.marks=mk;await call('save',{lesson:id,score:p,passed:pass,answers:st.ans,marks:mk});lesson(id);drawNav();var el=$('#ck');if(el)el.scrollIntoView()};
  var rt=$('#rt');if(rt)rt.onclick=function(){chk[id]={ans:{},done:false};lesson(id);var el=$('#ck');if(el)el.scrollIntoView()}}
 
 /* ---------- narrator (the browser's built-in speech voices) ---------- */
@@ -404,7 +404,10 @@ function classView(){var ready=LESSONS.filter(function(l){return l.ready}),by={}
  if(!rows.length)h+='<div class="empty">No student progress yet.</div>';
  else h+='<div class="tw"><table><tr><th>Student</th><th>Done</th>'+ready.map(function(l){return'<th>'+l.id+'</th>'}).join('')+'</tr>'+rows.map(function(s){var d=ready.filter(function(l){return lstatus(l.id,s.r)==='done'}).length;
   return'<tr><td>'+esc(s.name)+'<br><small style="color:var(--mut)">'+esc(s.email)+'</small></td><td><b>'+d+'/'+ready.length+'</b></td>'+ready.map(function(l){var x=s.r[l.id],st=lstatus(l.id,s.r);return'<td>'+(st==='new'?'<span class="pill">Not started</span>':'<span class="pill '+(st==='done'?'gr':'pt')+'">'+(st==='done'?'Done':'In progress')+(x&&x.score!=null?' &middot; '+x.score+'%':'')+'</span>')+'</td>'}).join('')+'</tr>'}).join('')+'</table></div>';
- app.innerHTML=h+'</div>'}
+ h+='</div>';var mm=[];ready.forEach(function(l){var D=null;try{D=content(l.id)}catch(e){}if(!D||!D.check)return;D.check.forEach(function(q){var n=0,w=0;rows.forEach(function(s){var x=s.r[l.id];if(x&&x.marks&&x.marks[q.n]!=null){n++;if(!x.marks[q.n])w++}});if(n&&w)mm.push({l:l.id,n:q.n,t:q.t,w:w,tot:n})})});
+ mm.sort(function(a,b){return b.w/b.tot-a.w/a.tot||b.w-a.w});
+ h+='<div class="card" style="margin-top:14px"><h2 style="margin:0 0 6px;border:0;padding:0">Most-missed check questions</h2><p style="margin:0 0 10px;color:var(--mut)">Based on each student\'s latest attempt per lesson. Only attempts made since this summary was added are counted.</p>'+(mm.length?'<div class="tw"><table><tr><th>Lesson</th><th>Q</th><th>Question</th><th>Missed</th></tr>'+mm.slice(0,15).map(function(m){return'<tr><td>'+esc(m.l)+'</td><td>'+m.n+'</td><td>'+esc(m.t)+'</td><td><b>'+m.w+' of '+m.tot+'</b> ('+Math.round(100*m.w/m.tot)+'%)</td></tr>'}).join('')+'</table></div>':'<div class="empty">No missed questions recorded yet.</div>')+'</div>';
+ app.innerHTML=h}
 function render(){narStop();narShow(false);(function(){var cls=tab==='class'&&isInst,ov=!(curId&&LB[curId]&&LB[curId].ready&&canOpen(curId));document.body.classList.toggle('ov',ov);var l=document.querySelector('.lay');if(l){l.classList.toggle('ovw',ov);l.classList.toggle('wide',cls)}})();if(curId&&!canOpen(curId)){curId=null;history.replaceState(null,'',location.pathname)}if(tab==='class'&&isInst)return classView();if(curId&&LB[curId]&&LB[curId].ready)return lesson(curId);home()}
 (async function init(){
  if(preview){ME.email='preview@student';ME.name='Preview student'}else await getToken();
