@@ -2,6 +2,11 @@
  "_help": "Newest first. Fields: t (ISO time with offset), title, text. Add a new entry at the top whenever the site changes.",
  "items": [
   {
+   "t": "2026-12-30T21:50:00-06:00",
+   "title": "Key figures open in a pop-up",
+   "text": "On the FAA handbook library page, tapping a key figure now opens it in a pop-up over the page instead of a new tab. Use the arrows or your keyboard arrow keys to move between figures, and Esc or the X to close."
+  },
+  {
    "t": "2026-12-28T09:40:00-06:00",
    "title": "Grading lists grouped by block",
    "text": "On the Grade homework and Graded homework tabs, submissions are now grouped under their block (for example PPL Block 3: Weather) in worksheet order, and the worksheet filter is grouped the same way."
