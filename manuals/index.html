@@ -85,6 +85,7 @@ var MS={cid:'172b7e73-62e2-42e1-bdb7-8fd2c7494556',tid:'08e61745-5193-422e-b98f-
 var P={wb:'Endorsements/AeroGuard Endorsements.xlsx',dir:'Endorsements/Instructor Manual',pdf:'Ground_Instructor_Manual.pdf',meta:'manual.json',
  ack:'Endorsements/Manual Acknowledgments',keys:'Endorsements/Endorsement Records/Signing Keys'};
 var LEADS=['Hayden Furgeson','Cyrus Walker','Bjarki Arnarson'];
+var AUDITORS=['Bjarki Arnarson','Jay Meade','Eric Noel']; /* read-only access for people auditing the site; they are not on the signing roster */
 function isLead(){return LEADS.some(function(n){return nameEq(ST.user&&ST.user.name,n)})}
 var VALID_DAYS=365,WARN_DAYS=30,G='https://graph.microsoft.com/v1.0';
 var $=function(i){return document.getElementById(i)};
@@ -165,6 +166,7 @@ async function load(interactive){
   if(!ish)throw new Error('The instructor list could not be read. Tell Hayden.');
   ST.roster=XLSX.utils.sheet_to_json(ish,{header:1,raw:false,defval:''}).slice(1).filter(function(r){return r[0]}).map(function(r){return {name:String(r[0]),pname:String(r[3]||'').trim()}});
   var me=ST.roster.filter(function(i){return nameEq(u.name,i.pname)||nameEq(u.name,i.name)})[0];
+  ST.auditor=false;if(!me&&AUDITORS.some(function(n){return nameEq(u.name,n)})){me={name:u.name,pname:''};ST.auditor=true}
   if(!me){msg('You are signed in as '+u.name+', who is not on the instructor list. The manual is only available to instructors. If this is a mistake, tell Hayden.','er');$('signin').disabled=false;return}
   ST.me=me;
   msg('Loading the manual...');
@@ -193,6 +195,7 @@ async function findMine(){
  }return null}
 async function refreshStatus(){
  var s=$('status'),pkg=null,err='';
+ if(ST.auditor){s.className='bn in';s.textContent='Auditor access: you can read the manual. Signing is for instructors.';$('signcard').hidden=true;loadRoster();return}
  try{pkg=await findMine()}catch(e){err=' (Could not read your previous signatures: '+((e&&e.message)||'error')+'.)'}
  ST.last=pkg;var due=null,state='none';
  if(pkg){var rec=pkg.payload.record,at=new Date(pkg.payload.signedAt);due=new Date(at.getTime()+VALID_DAYS*864e5);
