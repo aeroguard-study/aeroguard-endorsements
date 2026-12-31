@@ -2,6 +2,11 @@
  "_help": "Newest first. Fields: t (ISO time with offset), title, text. Add a new entry at the top whenever the site changes.",
  "items": [
   {
+   "t": "2026-12-30T22:40:00-06:00",
+   "title": "Bug reports now reach the site administrator",
+   "text": "Reports sent from the Report a Bug page are now saved for the site administrator when you are signed in. Your own reports stay listed under My reports on the device you used. Replies are not built yet."
+  },
+  {
    "t": "2026-12-30T22:05:00-06:00",
    "title": "Bug reports: pick the page from a list",
    "text": "The Report a Bug form now has a drop-down of every page and tool, filled in for you when you arrive from a page, plus an optional box for the exact part (for example lesson 4.16 or question 12)."
