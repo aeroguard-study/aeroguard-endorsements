@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cathay Training Tracker</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{
+  color-scheme: light;
+  --bg:#f4f3ef; --surface:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --muted:#7a7972;
+  --grid:#e1e0d9; --axis:#c3c2b7; --ring:rgba(11,11,11,.10);
+  --c29:#2a78d6; --c30:#eb6834; --c32:#1baf7a;
+  --p1:#d03b3b; --p2:#ec835a; --p3:#fab219; --p4:#8a8a83; --good:#0ca30c;
+  --navy:#0f2742;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.45}
+header{background:var(--navy);color:#fff;padding:22px 28px 0}
+header .top{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;max-width:1280px;margin:0 auto}
+header h1{margin:0;font-size:22px;font-weight:650;letter-spacing:.2px}
+header p{margin:4px 0 0;color:#b9c6d6;font-size:13px}
+.asof{background:rgba(255,255,255,.1);border-radius:999px;padding:5px 12px;font-size:12px;color:#dfe7f0}
+nav{max-width:1280px;margin:16px auto 0;display:flex;flex-direction:column;gap:8px}
+nav .navtop{display:flex;gap:10px;flex-wrap:wrap}
+nav .navrow{display:flex;gap:4px;flex-wrap:wrap}
+nav a.nk{color:#fff;padding:10px 20px;border-radius:10px;font-weight:750;font-size:15px;border:2px solid transparent}
+nav a.nk1{background:#2a78d6}nav a.nk2{background:#1baf7a}
+nav a.nk:hover{filter:brightness(1.08);background-color:inherit}nav a.nk1:hover{background:#2a78d6}nav a.nk2:hover{background:#1baf7a}
+nav a.nk3{background:#e07a1f}nav a.nk4{background:#7b5bd6}nav a.nk3:hover{background:#e07a1f}nav a.nk4:hover{background:#7b5bd6}nav a.nk3.active{color:#a24f08;border-color:#e07a1f}nav a.nk4.active{color:#5a3bb5;border-color:#7b5bd6}
+nav a.nk.active{background:#fff;color:#0f2742;border-color:currentColor}nav a.nk1.active{color:#1d5aa3;border-color:#2a78d6}nav a.nk2.active{color:#0b6a0b;border-color:#1baf7a}
+nav a{color:#c9d4e2;text-decoration:none;padding:10px 16px;border-radius:8px 8px 0 0;font-weight:550;font-size:14px}
+nav a:hover{color:#fff;background:rgba(255,255,255,.06)}
+nav a.active{background:var(--bg);color:var(--ink)}
+main{max-width:1280px;margin:0 auto;padding:22px 28px 60px}
+section.view{display:none}
+section.view.active{display:block}
+h2{font-size:18px;margin:28px 0 4px}
+h2:first-child{margin-top:4px}
+.lede{color:var(--ink2);margin:0 0 14px;max-width:880px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(440px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:6px}
+.card{background:var(--surface);border:1px solid var(--ring);border-radius:12px;padding:16px 18px}
+.kpi .lab{font-size:12px;color:var(--ink2);font-weight:550;text-transform:uppercase;letter-spacing:.4px}
+.kpi .val{font-size:30px;font-weight:700;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+.da-tbl{width:100%;border-collapse:collapse;font-size:13px}.da-tbl td,.da-tbl th{padding:6px 8px;border-bottom:1px solid var(--ring);text-align:left}.da-tbl th{font-size:11.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--ink2);font-weight:650}.da-tbl td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:650}
+.da-bar{height:10px;border-radius:5px;display:inline-block;vertical-align:middle;margin-right:8px}
+.da-split{display:flex;gap:6px;margin-top:6px}.da-split span{font-size:12px;font-weight:650;padding:2px 8px;border-radius:9px}
+.dc7h{font-size:13px;font-weight:650;color:var(--ink2);margin:14px 0 4px}
+.kpi .sub{font-size:12.5px;color:var(--ink2)}
+.kpi.alert{border-left:4px solid var(--p1)}
+.kpi.warn{border-left:4px solid var(--p2)}
+.card h3{margin:0 0 2px;font-size:15px}
+.card .cap{margin:0 0 12px;color:var(--ink2);font-size:12.5px}
+.chart{position:relative;width:100%}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--ink2);margin:0 0 8px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:11px;height:11px;border-radius:3px;display:inline-block}
+.sw.line{height:3px;border-radius:2px;width:16px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--grid);vertical-align:top}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.3px;color:var(--ink2);font-weight:650;background:#f7f6f2;position:sticky;top:0;cursor:pointer;white-space:nowrap}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr:hover td{background:#f7f6f2}
+.wide{min-width:1650px}
+.wide td:nth-child(-n+6){white-space:nowrap}
+.g4{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.tablewrap{max-height:620px;overflow:auto;border:1px solid var(--ring);border-radius:10px;background:var(--surface)}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.pill .dot{width:8px;height:8px;border-radius:50%}
+.P1{background:#fbe7e7;color:#8f1f1f}.P1 .dot{background:var(--p1)}
+.P2{background:#fdeee6;color:#8a3a14}.P2 .dot{background:var(--p2)}
+.P3{background:#fef5df;color:#6d4c00}.P3 .dot{background:var(--p3)}
+.P4{background:#efefec;color:#46463f}.P4 .dot{background:var(--p4)}
+.st-Critical{color:#8f1f1f;font-weight:600}.st-Behind{color:#8a3a14;font-weight:600}.st-OnTrack{color:#0b6a0b;font-weight:600}
+.cls{font-weight:650}
+#v-sched{position:relative;left:50%;width:min(1680px,calc(100vw - 32px));transform:translateX(-50%)}
+.gantt{font-size:11.5px}.grow,.gscale{display:flex;align-items:center}.glab{width:120px;flex:none;font-weight:700;font-size:12px;padding-right:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gtrack{position:relative;flex:1;height:30px;border-bottom:1px solid #efeee9}.gscale .gtrack{height:18px;border:0}.gscale span{position:absolute;transform:translateX(-50%);font-size:10.5px;color:#6b6a63}
+.ghr{position:absolute;top:0;bottom:0;width:1px;background:#efeee9}.gmark{position:absolute;top:0;bottom:0;border-left:2px dashed #8a8a83}
+.gghost{position:absolute;top:7px;height:16px;border:1px dashed;border-radius:3px;z-index:1}.gfly{position:absolute;top:4px;height:22px;border-radius:4px;overflow:hidden;z-index:2;box-shadow:0 0 0 1px #fff}.gfly span{display:block;padding:0 5px;line-height:22px;white-space:nowrap;font-weight:600;color:#fff;font-size:11px;overflow:hidden;text-overflow:ellipsis}
+.scrules{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:4px 24px}.scrules div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #efeee9;padding:4px 0;font-size:13px}
+@media print{header,.noprint,#nav,.filters{display:none!important}#v-sched{left:0;transform:none;width:auto}.view{display:none!important}.view.active{display:block!important}.tablewrap{max-height:none!important;overflow:visible!important}.card,.tablewrap,tr{break-inside:avoid}body{background:#fff}}
+#soList td,#soList th{padding:4px 5px;font-size:12px}
+#soList td:nth-child(14){max-width:120px;white-space:normal;line-height:1.2}
+#soList th{white-space:normal;line-height:1.2;vertical-align:bottom}
+#soList td.mc{width:22px;min-width:22px;padding:4px 0;text-align:center;font-weight:800;font-size:12px;border-left:2px solid #fcfcfb}
+#soList th.mh{writing-mode:vertical-rl;transform:rotate(180deg);height:70px;padding:4px 2px;text-align:left;font-size:10.5px;letter-spacing:0}
+.bd-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.bd-tiles>div{background:#fff;border:1px solid var(--ring);border-radius:12px;padding:12px 14px;border-top:5px solid #8a8a83}
+.bd-tiles .l{font-size:12px;color:var(--ink2);text-transform:uppercase;letter-spacing:.4px;font-weight:650}
+.bd-tiles .v{font-size:30px;font-weight:750;margin:2px 0;font-variant-numeric:tabular-nums;line-height:1.15}
+.bd-tiles .s{font-size:12.5px;color:var(--ink2);line-height:1.45}
+.bd-fun{display:flex;height:34px;border-radius:8px;overflow:hidden;font-size:12px;font-weight:650;color:#fff}
+.bd-fun>div{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}
+tr.bd-foc td{background:#fdecec}tr.bd-slow td{background:#fff6e0}
+.bd-bar{height:14px;border-radius:3px;display:inline-block;vertical-align:middle;min-width:2px}
+.ib-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(560px,1fr));gap:10px}@media print{.ib-grid{grid-template-columns:1fr}}
+.sotab{padding:7px 14px;border:1px solid var(--ring);border-radius:8px;background:#fff;font:inherit;font-weight:600;cursor:pointer}.sotab.on{background:#173a63;color:#fff;border-color:#173a63}
+#v-solo{position:relative;left:50%;width:min(1680px,calc(100vw - 32px));transform:translateX(-50%)}
+.tlbar{position:relative;display:flex;width:200px;height:14px;border-radius:3px;overflow:hidden;background:#ecebe6}
+.tlbar i{display:block;height:100%}.tlbar b{position:absolute;top:0;bottom:0;width:1px;background:rgba(0,0,0,.35)}
+.aplegend{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:8px 0 10px;font-size:12.5px;color:#3a3a35}.aplegend i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.apgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(400px,1fr));gap:12px}
+.apc{display:flex;flex-direction:column;gap:8px}
+.aph{display:flex;gap:10px;align-items:flex-start}
+.aprk{font-size:22px;font-weight:800;color:#173a63;min-width:38px}
+.apstats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#f6f5f1;border-radius:8px;padding:8px}
+.apstats div{display:flex;flex-direction:column}.apstats b{font-size:15px}.apstats span{font-size:11px;color:#6b6a63}
+.apul{margin:0 0 0 16px;padding:0;font-size:13px}.apul li{margin:2px 0}
+.filters input{padding:6px 10px;border:1px solid var(--ring);border-radius:8px;font:inherit;min-width:200px}
+
+.cls.CPA29{color:#1d5aa3}.cls.CPA30{color:#b2481c}.cls.CPA32{color:#0f7a54}
+.issues{font-size:12px;color:var(--ink2);min-width:340px;max-width:420px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.filters select,.filters input{font:inherit;padding:7px 10px;border:1px solid var(--axis);border-radius:8px;background:#fff}
+.filters input{min-width:220px}
+.filters input[type=checkbox]{min-width:0;width:16px;height:16px;padding:0}
+.filters .count{color:var(--ink2);font-size:12.5px;margin-left:auto}
+.callout{background:#fff8ec;border:1px solid #f3d9a8;border-radius:10px;padding:12px 16px;margin:12px 0;color:#5b4310;font-size:13.5px}
+.callout b{color:#3d2c06}
+.lever{display:grid;grid-template-columns:220px 1fr 50px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--grid)}
+.lever:last-child{border-bottom:0}
+.lever .name{font-weight:600}
+.lever .focus{grid-column:1 / -1;color:var(--ink2);font-size:12.5px;margin-top:-4px}
+.bar{height:12px;background:#ecebe6;border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--navy);border-radius:4px}
+.lever .pct{text-align:right;font-weight:650;font-variant-numeric:tabular-nums}
+/* class progress track */
+.track{margin:14px 0 22px}
+.track .row{display:grid;grid-template-columns:90px 1fr;gap:12px;align-items:center;margin:6px 0}
+.track .rl{font-size:12.5px;color:var(--ink2);text-align:right}
+.track .t{position:relative;height:26px;background:#ecebe6;border-radius:6px;overflow:hidden}
+.track .ph{position:absolute;top:0;bottom:0;border-right:2px solid var(--surface);display:flex;align-items:center;justify-content:center;font-size:11px;color:#46463f;font-weight:600}
+.track .fill{position:absolute;left:0;top:5px;bottom:5px;border-radius:0 4px 4px 0;opacity:.95}
+.track .lbl{position:absolute;top:50%;transform:translateY(-50%);font-size:11.5px;font-weight:700;color:#fff;padding-left:8px;white-space:nowrap}
+.track .scale{position:relative;height:16px;margin-left:102px;font-size:11px;color:var(--muted)}
+.track .scale span{position:absolute;transform:translateX(-50%)}
+.trackhead{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px}
+.trackhead b{font-size:14px}
+.trackhead span{font-size:12.5px;color:var(--ink2)}
+details{margin-top:10px}
+summary{cursor:pointer;font-weight:600;color:var(--navy)}
+.small{font-size:12px;color:var(--muted)}
+
+.daynav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 14px}
+.daynav button{font:inherit;padding:7px 12px;border:1px solid var(--axis);border-radius:8px;background:#fff;cursor:pointer}
+.daynav button:disabled{opacity:.4;cursor:default}
+.daynav select{font:inherit;padding:7px 10px;border:1px solid var(--axis);border-radius:8px;background:#fff;font-weight:600}
+.daynav .cmp{color:var(--ink2);margin-left:6px}
+.delta{font-size:12.5px;font-weight:650;margin-left:6px}
+.up-bad{color:#b42323}.down-good{color:#0b6a0b}.neutral{color:var(--muted)}
+.hl{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:14px}
+.hl .card h3{display:flex;align-items:center;gap:8px}
+.hl .cnt{font-size:12px;background:#efefec;border-radius:999px;padding:1px 8px;color:var(--ink2);font-weight:600}
+.hl ul{margin:6px 0 0;padding-left:18px}
+.hl li{margin:4px 0}
+.hl .none{color:var(--muted);font-size:12.5px;margin:6px 0 0}
+.chip{display:inline-block;border-radius:6px;padding:1px 7px;margin:1px 3px 1px 0;font-size:11.5px;font-weight:600;white-space:nowrap}
+.chip.S{background:#e3f3e3;color:#0b5a0b}.chip.Snew{background:#0ca30c;color:#fff}.chip.U{background:#d03b3b;color:#fff}.chip.I{background:#fef0d0;color:#6d4c00}.chip.X{background:#efefec;color:#46463f;border:1px dashed #b5b4ab}.chip.XS{background:#fde3d8;color:#8a3a14;border:1px dashed #ec835a}
+tr.changed td{background:#fffdf5}
+.arrow{color:var(--muted);margin:0 4px}
+.pbtn{font:inherit;padding:6px 12px;border:1px solid var(--axis);border-radius:8px;background:#fff;cursor:pointer}.pbtn.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+.act{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:650;white-space:nowrap}
+.act i{width:8px;height:8px;border-radius:50%}
+.act.cu{background:#fbe7e7;color:#8f1f1f}.act.cu i{background:#d03b3b}
+.act.op{background:#e6f0fb;color:#1d5aa3}.act.op i{background:#2a78d6}
+.act.sd{background:#efefec;color:#46463f}.act.sd i{background:#8a8a83}
+.mchip{display:inline-block;border-radius:5px;padding:1px 6px;margin:1px 2px 1px 0;font-size:11.5px;font-weight:600;white-space:nowrap}
+.mchip.ac{background:#e6f0fb;color:#1d4f8f;border:1px solid #b9d3f3}.mchip.sim{background:#efeafd;color:#4b3aa8;border:1px solid #d3c9f6}.mchip.stg{background:#fff1d6;color:#6d4c00;border:1px solid #f1d28c}
+.chk{font-size:12px;font-weight:600;white-space:nowrap}.chk.ok{color:#0b6a0b}.chk.bad{color:#b42323}.chk.warn{color:#8a5a00}
+#fpTable td,#fpTable th{padding:6px 8px}
+#v-action{position:relative;left:50%;width:min(1680px,calc(100vw - 32px));transform:translateX(-50%)}
+#apTable td:nth-child(3){min-width:170px}
+#apTable th{white-space:normal;line-height:1.25;vertical-align:bottom}
+#apTable td,#apTable th{padding:6px 7px}
+#apTable td{vertical-align:middle;font-size:13px}
+
+#fpTable td.day{min-width:96px;border-left:1px solid var(--grid)}
+#fpTable th.day{text-align:center;border-left:1px solid var(--grid)}
+#fpTable td.stick{min-width:200px}
+#fpTable td.stick,#fpTable th.stick{position:sticky;left:0;background:var(--surface);z-index:1;box-shadow:1px 0 0 var(--grid)}
+#fpTable th.stick{z-index:3;background:#f7f6f2}
+.att{display:grid;grid-template-columns:1fr 1fr;gap:14px}.att .wide2{grid-column:1/-1}.att .wide2 ul{columns:3;column-gap:28px}.att .wide2 li{break-inside:avoid}
+@media (max-width:900px){.att{grid-template-columns:1fr}.att .wide2 ul{columns:1}}
+.att ul{margin:6px 0 0;padding-left:18px}.att li{margin:3px 0;font-size:13px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:8px 0 4px}
+.rules div{background:#f7f6f2;border-radius:10px;padding:10px 12px;font-size:13px}
+
+.smgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media (max-width:1100px){.smgrid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:700px){.smgrid{grid-template-columns:1fr}}
+.smgrid .card h3{font-size:14px}
+.sechead{display:flex;align-items:baseline;gap:10px;border-bottom:2px solid var(--navy);padding-bottom:4px;margin:26px 0 8px}
+.sechead h2{margin:0}
+.sechead span{color:var(--ink2);font-size:13px}
+footer{max-width:1280px;margin:0 auto;padding:0 28px 30px;color:var(--muted);font-size:12px}
+@media (max-width:700px){header,main{padding-left:14px;padding-right:14px}.g2{grid-template-columns:1fr}.lever{grid-template-columns:1fr 50px}.lever .bar{grid-column:1/-1;grid-row:2}}
+/* ---- scheduling tools sub-menu ---- */
+.toolbar{max-width:1280px;margin:0 auto;display:flex;gap:10px;flex-wrap:wrap;padding:10px 0 12px;align-items:center}
+.toolbar .lab{color:#c9d4e2;font-size:12px;text-transform:uppercase;letter-spacing:.5px;margin-right:4px}
+.toolbar a{color:#fff;text-decoration:none;padding:7px 16px;border-radius:999px;font-weight:650;font-size:13.5px;border:2px solid transparent;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.toolbar a.t1{background:#1f6fd1}.toolbar a.t2{background:#0f8a4a}.toolbar a.t3{background:#d06a12}.toolbar a.t4{background:#6d3fc0}
+.toolbar a.active{border-color:#fff;outline:2px solid rgba(255,255,255,.35)}
+.toolbar a:hover{filter:brightness(1.1)}
+.vhead{display:flex;align-items:flex-start;gap:12px;margin-bottom:6px}.vhead h2{margin:0}
+.vtag{display:inline-block;padding:3px 10px;border-radius:999px;color:#fff;font-size:12px;font-weight:700;margin-bottom:6px}
+/* ---- Excel-look sheets ---- */
+.xl{border-collapse:collapse;font-family:Calibri,Carlito,'Segoe UI',Arial,sans-serif;font-size:12px;background:#fff;table-layout:fixed}
+.xl td,.xl th{border:1px solid #9a9a9a;padding:1px 4px;height:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
+.xl .rh,.xl .ch{background:#e6e6e6;color:#444;font-weight:400;text-align:center;border-color:#c6c6c6;font-size:11px}
+.xl .ch{height:18px}
+.xl .c{text-align:center}.xl .r{text-align:right}.xl .b{font-weight:700}
+.xl .y{background:#ffff00}.xl .gy{background:#d9d9d9}.xl .dk{background:#595959}.xl .pk{background:#e6b8b7}.xl .lpk{background:#f2dcdb}.xl .pu{background:#b040c8;color:#fff}.xl .lav{background:#e4dfec}.xl .gr{background:#a6a6a6}.xl .red{color:#e00000}.xl .w{background:#fff}
+.xl .big{font-size:15px;font-weight:700}
+.xl td.wrap{white-space:normal}
+.xlwrap{overflow:auto;border:1px solid #c6c6c6;border-radius:6px;background:#fff;max-width:100%}
+.bdblk td{height:18px}
+.bd .nm{background:#ffff00;font-weight:700;text-align:center;font-size:13px}
+.bd .tb{background:#ffff00;font-weight:700;text-align:center;font-size:11px}
+.bd .hd{font-size:10.5px;text-align:center;white-space:normal;line-height:1.1;height:34px}
+.bd .sep td{height:10px;border-left:0;border-right:0;background:#fff}
+.bd .team{font-size:16px;font-weight:700;border:0;padding-top:10px}
+.bd tr.off td{color:#8a8a83}
+/* ---- ETA resource view ---- */
+.eta{background:#fff;border:1px solid #b9c3d6;border-radius:4px;font-family:Arial,Helvetica,sans-serif}
+.eta .ttl{display:flex;align-items:flex-end;gap:6px;padding:8px 12px 4px}
+.eta .ttl .logo{font:900 30px/1 Arial Black,Arial;color:#fff;background:#1d3a8a;padding:2px 6px;letter-spacing:-1px}
+.eta .ttl h3{font:400 30px/1.1 Arial;color:#1d3a8a;margin:0}
+.eta .ctl{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#eef0f4;border-top:1px solid #c9cfdb;border-bottom:1px solid #c9cfdb;padding:10px 12px;font-size:13px}
+.eta .ctl select,.eta .ctl button{font:13px Arial;padding:4px 8px;border:1px solid #8a95ad;border-radius:3px;background:#fff}
+.eta .ctl button.eb{color:#3b5bb5;border-color:#3b5bb5;font-weight:700;border-radius:6px;padding:6px 12px;background:#f3f6ff}
+.eta .ctl button.eb.on{background:#3b5bb5;color:#fff}
+.eta .grid{position:relative;overflow-x:auto}
+.eta .inner{position:relative}
+.eta .hdr{display:flex;position:sticky;top:0;background:#fff;z-index:2}
+.eta .hdr .rcol{width:150px;flex:none;font-weight:700;font-size:13px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:2px}
+.eta .hdr .h{flex:none;color:#1d3a8a;font:700 11.5px/1.15 'Courier New',monospace;background:#e3e9f9;border-left:1px solid #fff;padding:2px 3px}
+.eta .row{display:flex;border-bottom:1px solid #c9cfdb;height:30px}
+.eta .row .rcol{width:150px;flex:none;font-size:13px;padding:3px 4px;border-right:1px solid #c9cfdb;white-space:nowrap;overflow:hidden}
+.eta .row .lane{position:relative;flex:none}
+.eta .blk{position:absolute;top:3px;bottom:3px;background:#66ff66;border:1px solid #2f8f2f;font:9.5px/1.15 Arial;padding:0 2px;overflow:hidden;white-space:nowrap;color:#000;box-sizing:border-box}
+.eta .blk.brf{background:#c9f7c9;border:1px dashed #6cbf6c;z-index:0}
+.eta .blk.add{background:#ffe066;border-color:#b8860b}
+.eta .blk.aatd{background:#8fd3ff;border-color:#2a78d6}
+.eta .tw{position:absolute;top:0;bottom:0;background:rgba(15,39,66,.05);pointer-events:none}
+.eta .nores{display:flex;height:30px;background:#d6d6d6}.eta .nores .rcol{background:#fff;font-weight:700;font-size:15px;width:150px;padding:4px}
+.ru-k{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0}
+.lineup td{vertical-align:top}.lineup td:first-child{white-space:nowrap}
+#ruLeg i{display:inline-block;width:14px;height:12px;border-radius:2px;margin-right:5px;vertical-align:-2px}
+
+.ctlp{margin:10px 0 4px}.ctlbox{background:#f7f3fd;border:2px solid #6d3fc0;border-radius:12px;padding:10px 14px}.ctlhead{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.ctlhead b{font-size:16px;color:#6d3fc0}.ctlsum{margin:8px 0 12px}.ctlsum a{display:flex;gap:10px;align-items:center;text-decoration:none;background:#f7f3fd;border:1.5px solid #6d3fc0;border-radius:10px;padding:8px 12px;color:#3b2470;font-size:13px}.ctlsum a b{color:#6d3fc0}.rulegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}.rulegrid label{display:flex;flex-direction:column;gap:3px;font-size:12.5px;color:var(--ink2);background:#fff;border:1px solid var(--ring);border-radius:8px;padding:8px 10px}.rulegrid input{font:inherit;font-size:15px;font-weight:650;padding:4px 6px;border:1px solid var(--axis);border-radius:6px;width:110px}.ctlhead span{flex:1;font-size:13px;color:var(--ink2)}.ctlsec{background:#fff;border:1px solid var(--ring);border-radius:10px;padding:8px 12px}.ctlbox summary{cursor:pointer}.ctlgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:16px;margin-top:8px}.ctlgrid h4{margin:4px 0}.ctlrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0;font-size:13px}.ctlrow input,.ctlrow select{font:inherit;padding:3px 6px;border:1px solid var(--axis);border-radius:6px}.ctltbl{border-collapse:collapse;font-size:12.5px;width:100%}.ctltbl td,.ctltbl th{padding:3px 6px;border-top:1px solid #efeee9;text-align:left}.ctltbl .c{text-align:center}.nightgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:2px 8px;font-size:12.5px;max-height:220px;overflow:auto;border:1px solid #efeee9;border-radius:6px;padding:6px}
+
+.ctl-chart{background:var(--surface);border:1px solid var(--ring);border-radius:12px;padding:16px 18px 12px;margin-top:12px;overflow-x:auto}
+.ctl-chart .cth{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:4px}.ctl-chart .cth b{font-size:16px;color:#0f2742}.ctl-chart .cth span{font-size:12.5px;color:var(--ink2)}
+.ctl-grid{position:relative;min-width:900px}
+.ctl-band,.ctl-row,.ctl-axis{display:grid;grid-template-columns:230px 1fr 78px;align-items:center}
+.ctl-band{height:34px}.ctl-band .bt{position:relative;height:28px}
+.ctl-band .bt div{position:absolute;top:0;height:28px;border-radius:6px 6px 0 0;font-size:11px;font-weight:650;color:#0f2742;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;border-bottom:2px solid rgba(15,39,66,.25)}
+.ctl-band .hdr{font-size:11px;font-weight:650;color:var(--ink2);text-transform:uppercase;letter-spacing:.4px}
+.ctl-band .hdr.r{text-align:right}
+.ctl-row{height:34px;border-radius:6px}.ctl-row:nth-child(even){background:rgba(15,39,66,.025)}.ctl-row:hover{background:rgba(42,120,214,.08)}
+.ctl-row .nm{font-size:12.5px;font-weight:600;text-align:right;padding-right:12px;color:#1b2430;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctl-row .nm small{display:block;font-size:10.5px;font-weight:500;color:var(--ink2);margin-top:-2px}
+.ctl-row .tr{position:relative;height:34px}
+.ctl-row .bl{position:absolute;left:0;top:10px;height:14px;background:#d6e2f2;border-radius:7px}
+.ctl-row .bk{position:absolute;left:0;top:12px;height:10px;border-radius:5px;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.ctl-row .mk{position:absolute;top:5px;width:3px;height:20px;margin-left:-1.5px;border-radius:2px;background:#2a78d6}
+.ctl-row .lb{position:absolute;top:10px;font-size:11px;font-weight:650;white-space:nowrap;line-height:14px}
+.ctl-row .db{text-align:right}.ctl-row .db span{display:inline-block;min-width:46px;text-align:center;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:10px}
+.ctl-axis{height:24px;margin-top:2px}.ctl-axis .ax{position:relative;height:24px;border-top:1px solid #c9d2df}.ctl-axis .ax span{position:absolute;top:4px;font-size:11px;color:var(--ink2);transform:translateX(-50%)}
+.ctl-lines{position:absolute;top:58px;bottom:30px;left:230px;right:78px;pointer-events:none}
+.ctl-lines .bg{position:absolute;top:0;bottom:0}
+.ctl-lines i{position:absolute;top:0;bottom:0;border-left:1px dashed rgba(15,39,66,.28)}.ctl-lines i.g{border-left:1px solid rgba(15,39,66,.06)}.ctl-lines i.lim{border-left:2px dashed #d03b3b}
+.ctl-lines i.today{border-left:2px solid #2a78d6}
+.ctl-pills{display:grid;grid-template-columns:230px 1fr 78px;height:24px}.ctl-pills .pt{position:relative}.ctl-pills b{position:absolute;top:2px;font-size:10.5px;font-weight:700;white-space:nowrap;padding:2px 8px;border-radius:9px;color:#fff}
+.ctl-leg{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--ink2);margin:6px 0 12px;align-items:center}.ctl-leg i{display:inline-block;width:16px;height:10px;margin-right:6px;vertical-align:-1px;border-radius:5px}
+.mg-hero{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.mg-hero .big{font-size:44px;font-weight:750;line-height:1}
+.mg-bar{height:18px;border-radius:9px;background:#ecebe5;position:relative;overflow:hidden;min-width:260px}
+.mg-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:9px}
+.mg-pace{position:relative;height:16px;background:#f1f0ea;border-radius:4px;min-width:220px}
+.mg-pace i{position:absolute;top:0;bottom:0;left:0;border-radius:4px}
+.mg-pace b{position:absolute;top:-3px;bottom:-3px;width:3px;background:#0b0b0b;border-radius:1px}
+.mg-pace u{position:absolute;top:-3px;bottom:-3px;width:2px;background:#9a998f}
+.mg-pill{display:inline-block;white-space:nowrap;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:600;color:#fff}
+.mp-dec{border-left:6px solid #0f2742;background:linear-gradient(180deg,#fcfcfb,#f6f8fb)}
+.mp-dec .head{font-size:22px;font-weight:700;line-height:1.3}
+.mp-dec .head b{color:#1d5aa3}
+.mp-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.mp-tiles>div{background:#fff;border:1px solid var(--ring);border-radius:10px;padding:10px 12px}
+.mp-tiles .v{font-size:24px;font-weight:750}
+.mp-tiles .l{font-size:11.5px;color:var(--ink2);text-transform:uppercase;letter-spacing:.3px;font-weight:600}
+.mp-hot{background:#fde2e0}.mp-warm{background:#fff1cc}
+table.da-tbl td.mpc{text-align:center;font-variant-numeric:tabular-nums}
+.cs-card{border-top:5px solid #0f2742}
+.cs-badge{display:inline-block;padding:4px 12px;border-radius:999px;font-weight:700;font-size:13px;color:#fff}
+.cs-big{font-size:34px;font-weight:800;line-height:1.05;margin:8px 0 2px}
+.cs-rows{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin-top:10px;font-size:13.5px}
+.cs-rows span:nth-child(even){text-align:right;font-weight:650;font-variant-numeric:tabular-nums}
+.cs-dates{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.cs-dates>div{background:#f6f5f0;border-radius:8px;padding:8px 10px}
+.cs-dates .l{font-size:11px;text-transform:uppercase;letter-spacing:.3px;color:var(--ink2);font-weight:600}
+.cs-dates .v{font-size:15px;font-weight:700;margin-top:2px}
+.da-tbl.cmp th,.da-tbl.cmp td{padding:4px 4px;font-size:12px}.da-tbl.cmp{width:100%}.da-tbl.cmp th{letter-spacing:0}
+</style>
+<style>
+#gate{position:fixed;inset:0;z-index:99999;background:#f6f5f0;display:flex;align-items:center;justify-content:center;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1d1d1b;padding:20px}
+#gate .box{background:#fff;border:1px solid #e1dfd6;border-radius:14px;max-width:440px;width:100%;padding:28px;box-shadow:0 8px 30px rgba(0,0,0,.08)}
+#gate h2{margin:0 0 8px;font-size:21px}#gate p{margin:8px 0;line-height:1.45;font-size:14.5px;color:#4a4a45}
+#gate button{font:700 15px inherit;font-family:inherit;background:#b2481c;color:#fff;border:0;border-radius:22px;padding:11px 22px;cursor:pointer;margin-top:12px}
+#gate button.ghost{background:#fff;color:#1d1d1b;border:1px solid #cfccc0;margin-left:8px}
+#whoami{position:fixed;right:12px;bottom:10px;z-index:9999;background:#fff;border:1px solid #d8d5ca;border-radius:20px;padding:5px 12px;font:12px system-ui,sans-serif;color:#4a4a45;display:none}
+#whoami a{color:#b2481c;cursor:pointer;margin-left:8px;font-weight:700}
+body.inst #nav,body.inst .toolbar,body.inst #toolbar,body.inst #asof2{display:none!important}
+body.inst .view:not(#v-ipb){display:none!important}
+@media print{#gate,#whoami{display:none!important}}
+</style>
+</head>
+<body>
+<div id="gate"><div class="box"><h2>Cathay Pacific Training Tracker</h2><p id="gmsg">Sign in with your AeroGuard Microsoft account to continue.</p><div id="gbtn"><button id="gin" type="button">Sign in</button></div></div></div>
+<div id="whoami"></div>
+
+<header>
+  <div class="top">
+    <div>
+      <h1>Cathay Pacific Cadet Training Tracker</h1>
+      <p>AeroGuard FTC · Daily analysis, missions &amp; goals, aircraft demand and timeline for CPA29, CPA30 and CPA32</p>
+    </div>
+    <div class="asof" id="asof"></div>
+  </div>
+  <nav id="nav">
+    <div class="navtop"><a class="nk nk1" href="#dana" data-v="dana">Daily Analysis</a><a class="nk nk2" href="#mg" data-v="mg">Missions &amp; Goals</a><a class="nk nk3" href="#summary" data-v="summary">Cathay Summary</a><a class="nk nk4" href="#catch-up" data-v="catch-up">Aircraft Demand</a></div>
+    <div class="navrow">
+    <a href="#solo" data-v="solo">Solo Overview</a>
+    <a href="#class-timeline" data-v="class-timeline">Class Timeline</a>
+    <a href="#hours" data-v="hours">Flight Hours</a>
+    <a href="#bid" data-v="bid">Schedule &amp; Execution Analysis</a>
+    <a href="#cnx" data-v="cnx">Cancellation Analysis</a>
+    <a href="#ipm" data-v="ipm">IP Performance</a>
+    <a href="#ipb" data-v="ipb">IP Briefs &amp; Goals</a>
+    <a href="#tm" data-v="tm">Training Manager</a>
+    <a href="#spm" data-v="spm">SP Performance</a>
+    </div>
+  </nav>
+</header>
+<main>
+
+
+<!-- CATHAY SUMMARY -->
+<section class="view" id="v-dana">
+  <div class="vhead"><div style="flex:1"><h2>Daily Analysis · Cathay</h2><p class="lede" id="daLede"></p></div></div>
+  <div class="daynav noprint"><button id="daPrev">◀ Previous day</button><select id="daSel"></select><button id="daNext">Next day ▶</button></div>
+  <div class="tabs noprint" id="daFil" style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0"></div>
+  <div class="kpis" id="daK"></div>
+  <div class="tablewrap" style="max-height:none;margin-top:12px"><table id="daBrk"></table></div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>Completed activities per day vs scheduled</h3><p class="cap">Last 14 days. Bars = completed, by type; dots = scheduled; top row = completion % (green 75%+, amber 50-74%, red under 50%). Click a day to see it above.</p>
+      <div class="legend" id="daLegF"></div>
+      <div class="chart" style="height:280px"><canvas id="daFlown"></canvas></div></div>
+    <div class="card"><h3>Cancellations per day, by responsible department</h3><p class="cap">Last 14 days, same activities as selected above. Departments as on the Cancellation Analysis page.</p>
+      <div class="legend" id="daCxLeg"></div>
+      <div class="chart" style="height:280px"><canvas id="daCx"></canvas></div></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h3 id="daRsT">Every cancellation</h3><div class="small" id="daRsSum" style="margin:4px 0 8px"></div><div id="daRs" style="overflow-x:auto"></div></div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>Open items</h3><div id="daOpen"></div></div>
+    <div class="card"><h3>Last 7 days at a glance</h3><div id="daWk"></div></div>
+  </div>
+</section>
+<section class="view" id="v-mg">
+  <div style="background:linear-gradient(135deg,#1d5aa3 0%,#0f2742 100%);color:#fff;border-radius:14px;padding:16px 20px;margin:0 0 14px">
+    <div style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;opacity:.85">Our main goal</div>
+    <div style="font-size:20px;font-weight:800;margin:4px 0 6px">Catch up on timeline</div>
+    <div style="font-size:15px;line-height:1.55;max-width:1100px">Schedule as many missions as possible every day (a combination of <b>dual</b>, <b>solo</b> and <b>AATD</b>) to make the best progress for each class. Our goal is that each class reduces the gap between where it actually is and where it is planned to be, as outlined below.</div>
+  </div>
+  <div class="vhead"><div style="flex:1"><h2>Missions &amp; Goals · Are we catching up?</h2><p class="lede" id="mgLede"></p></div><button class="sotab noprint" onclick="window.print()">Print / save as PDF</button></div>
+  <div class="grid" id="gl" style="grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:12px;margin:6px 0 14px">
+    <div class="card" style="border-top:5px solid #2a78d6"><div id="glH"></div><div class="chart" style="height:190px;margin-top:8px"><canvas id="glHc"></canvas></div></div>
+    <div class="card" style="border-top:5px solid #1baf7a"><div id="glM"></div><div class="chart" style="height:190px;margin-top:8px"><canvas id="glMc"></canvas></div></div>
+    <div class="card" style="border-top:5px solid #6d3fc0"><div id="glD"></div><div class="chart" style="height:190px;margin-top:8px"><canvas id="glDc"></canvas></div></div>
+  </div>
+  <div class="mg-hero card" id="mgHero"></div>
+  <div class="sechead"><h2>Class status: are we making progress?</h2><span id="csSub"></span></div>
+  <div class="grid" id="csK" style="grid-template-columns:repeat(auto-fit,minmax(340px,1fr))"></div>
+  <div class="sechead" style="margin-top:18px"><h2>Missions needed each day</h2><span id="mnSub"></span></div>
+  <div class="grid" id="mn" style="grid-template-columns:repeat(auto-fit,minmax(460px,1fr));gap:14px"></div>
+  <p class="small" id="mnNote" style="margin:6px 0 0"></p>
+  <div class="card" id="sc" style="border:2px solid #0f2742;margin-top:14px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px"><h3 style="font-size:20px;margin:0">Daily scorecard: are we making progress?</h3><span class="small" id="scSub"></span></div>
+    <div id="scFocus" style="margin:10px 0;padding:10px 12px;border-radius:8px;background:#0f2742;color:#fff;font-size:15px"></div>
+    <div class="grid" id="scCls" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px"></div>
+    <div class="tablewrap" style="max-height:none;margin-top:12px"><table class="da-tbl" id="scT"></table></div>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:14px;margin-top:12px">
+      <div><h4 style="margin:0 0 4px;font-size:15px">Flights each day: scheduled, completed and target (last 14 days)</h4><div class="chart" style="height:270px"><canvas id="scCh1"></canvas></div></div>
+      <div><h4 style="margin:0 0 4px;font-size:15px">Why flights did not go</h4><div class="noprint" id="scWin" style="display:flex;gap:6px;margin:2px 0 6px"></div><div class="chart" style="height:240px"><canvas id="scCh2"></canvas></div></div></div>
+    <p class="small" id="scNote" style="margin:8px 0 0"></p></div>
+  <div class="card" id="tqv" style="display:none">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px"><h3 style="font-size:20px;margin:0">This week's daily plan by class</h3><span class="small" id="tqvSub"></span></div>
+    <p class="cap" id="tqvCap" style="margin:4px 0 10px"></p>
+    <div class="grid" id="tqvPri" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px"></div>
+    <div class="tablewrap" style="max-height:none;margin-top:12px"><table class="da-tbl" id="tqvT"></table></div>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:14px;margin-top:12px">
+      <div><h4 style="margin:0 0 4px;font-size:15px">Missions to schedule each day, by class</h4><div class="chart" style="height:260px"><canvas id="tqvCh1"></canvas></div></div>
+      <div><h4 style="margin:0 0 4px;font-size:15px">Aircraft needed each day, by class</h4><div class="chart" style="height:260px"><canvas id="tqvCh2"></canvas></div></div></div>
+    <p class="small" id="tqvNote" style="margin:8px 0 0"></p></div>
+  <div class="kpis" id="mgK" style="margin-top:12px"></div>
+  <div class="sechead"><h2>Monthly plan: getting back on timeline</h2><span id="mpSub"></span></div>
+  <p class="lede" style="max-width:1000px">Two goals for every class. <b style="color:#0b6a0b">Goal 1 · On timeline</b>: back on the Timeline plan by the class's planned completion date (day 248). <b style="color:#b7791f">Goal 2 · Within 280 days</b>: every student finishes by the 280-day limit. Each month has a clear target: days behind at month end, days to make up, missions (class, per student, per week) and hours.</p>
+  <div class="card"><h3>This month's goals at a glance</h3><div class="tablewrap" style="max-height:none"><table id="mpGl" class="da-tbl"></table></div></div>
+  <div class="tabs noprint" id="mpCl" style="display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 8px"></div>
+  <div class="grid g2" id="mpGoals"></div>
+  <div class="card" style="margin-top:14px"><h3 id="mpChT">Are we making progress? Days behind plan, month by month</h3><p class="cap">Black = actual class average at each month end and today. Green = where Goal 1 needs us at each month end. Amber = Goal 2. If the black line falls toward the green line, we are making progress. Lower is better; 0 = on the Timeline plan. Above the red dashed line (32 days) a student cannot finish inside 280 days.</p><div class="chart" style="height:320px"><canvas id="mpCh"></canvas></div></div>
+  <div class="card" style="margin-top:14px"><h3>Monthly goals and results</h3><p class="cap">Past months show what actually happened (class average days behind at month end and how many days were gained or lost). From this month on, each goal shows the month's target: days behind at month end, days to make up, missions for the class (per student · per student per week) and hours (flight + sim). For the current month the numbers are what is still to do. <span style="background:#fde2e0;padding:0 4px">Red</span> = more than 30 missions per student a month (7 a week); <span style="background:#fff1cc;padding:0 4px">amber</span> = 24 to 30.</p><div class="tablewrap" style="max-height:none"><table id="mpMt" class="da-tbl"></table></div></div>
+  <div class="card" style="margin-top:14px"><h3 id="mpStuT">Student plan</h3><p class="cap">Missions each student needs each month (or each week for the next 12 weeks). Hover a cell for days made up and hours.</p>
+    <div class="tabs noprint" style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0;align-items:center"><span id="mpGoalSel" style="display:flex;gap:8px"></span><span style="flex:1"></span><span id="mpView" style="display:flex;gap:8px"></span></div>
+    <div class="tablewrap" style="max-height:none"><table id="mpStu" class="da-tbl"></table></div></div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>Missions completed each week vs plan</h3><p class="cap">Bars = missions completed (first S grade). Dashed line = what the Timeline plan needs that week. Green bar = at or above plan.</p><div class="chart" style="height:290px"><canvas id="mgWk"></canvas></div></div>
+    <div class="card"><h3>Gap to plan is still growing</h3><p class="cap">Cumulative missions: plan vs actual. The shaded area is the gap (missions behind plan).</p><div class="chart" style="height:290px"><canvas id="mgCum"></canvas></div></div>
+    <div class="card"><h3>Made up (+) or lost (−) each week</h3><p class="cap">Missions completed minus what the plan needed that week. Green = caught up some ground, red = fell further behind.</p><div class="chart" style="height:260px"><canvas id="mgMu"></canvas></div></div>
+    <div class="card"><h3>Missions per student per month, by class</h3><p class="cap">Average syllabus missions each student completed in the month.</p><div class="chart" style="height:260px"><canvas id="mgMon"></canvas></div></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h3>Catch-up outlook: next 12 months</h3><p class="cap" id="mgProjCap"></p><div class="chart" style="height:320px"><canvas id="mgProj"></canvas></div></div>
+  <div class="sechead"><h2>By class</h2><span>Completed vs should have completed, and pace vs what is needed</span></div>
+  <div class="grid" id="mgCls" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))"></div>
+  <div class="sechead"><h2>By student</h2><span id="mgStuSub"></span></div>
+  <div class="tabs noprint" id="mgFil" style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0"></div>
+  <div class="card"><h3>Missions ahead (+) or behind (−) plan</h3><p class="cap">Each bar is one student, most behind at the top. Color = Timeline status (red Critical, orange Behind, green On Track).</p><div class="chart" id="mgStuBox" style="height:600px"><canvas id="mgStu"></canvas></div></div>
+  <div class="card" style="margin-top:14px"><h3>Pace vs needed, per student</h3><p class="cap">Bar = current pace (missions per month, last 28 days). Black tick = needed per month to close the gap within the catch-up horizon.</p><div class="tablewrap" style="max-height:none"><table id="mgTbl" class="da-tbl"></table></div></div>
+  <p class="small" id="mgNotes" style="margin-top:12px"></p>
+</section>
+<section class="view" id="v-bid">
+  <div class="vhead"><div style="flex:1"><h2>Schedule &amp; Execution Analysis</h2><p class="lede" id="bdLede"></p></div><button class="sotab noprint" onclick="window.print()">Print / save as PDF</button></div>
+  <div class="noprint" id="bdWin" style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0"></div>
+  <div class="card" style="border:2px solid #0f2742">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px"><h3 style="font-size:20px;margin:0">How we are performing</h3><span class="small" id="bdPer"></span></div>
+    <p class="cap" style="margin:4px 0 12px">Read left to right: how many missions we bid and how many Scheduling put on the schedule, how many of the scheduled missions we executed, and how many missions a day we need to stay on the planned timeline and inside 280 days.</p>
+    <div class="bd-tiles" id="bdTiles"></div>
+    <div id="bdFun" style="margin-top:14px"></div>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>Bid vs scheduled vs completed, per day</h3><p class="cap">Grey = bid, blue = scheduled, green = completed (all activity types). Lines = Bid → Scheduled % and Execution % (right axis).</p><div class="chart" style="height:320px"><canvas id="bdDay"></canvas></div></div>
+    <div class="card"><h3>Missions completed per day vs what the timeline needs</h3><p class="cap">New INTG missions graded S each day, by class. Dashed lines = missions a day needed to graduate on the planned date (navy) and to stay within 280 days (red).</p><div class="chart" style="height:320px"><canvas id="bdMs"></canvas></div></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h3>Missions by class: where we stand</h3><p class="cap" id="bdClsCap"></p><div class="tablewrap" style="max-height:none"><table class="da-tbl" id="bdCls"></table></div></div>
+  <div class="sechead"><h2>Why bids were not scheduled</h2><span id="bdRsub"></span></div>
+  <div class="grid g2">
+    <div class="card"><h3>Reasons given by Scheduling</h3><p class="cap">From the Scheduling replies to the "Team G bids" emails. Counts are missions not scheduled.</p><div id="bdRcat"></div><p class="small" id="bdRnote" style="margin-top:10px"></p></div>
+    <div class="card"><h3>Scheduled but not completed</h3><p class="cap">Why scheduled activities did not get done, by the department responsible (same coding as the Cancellation Analysis page).</p><div id="bdCx"></div></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h3>Missions not scheduled, by day</h3><div class="tablewrap" style="max-height:440px"><table class="da-tbl" id="bdRl"></table></div></div>
+  <div class="card" style="margin-top:14px"><h3>Daily detail</h3><p class="cap">Bid = Team G bid sheet total (missions already on the schedule + new bids) where a bid snapshot exists; days marked * use the requests submitted to Scheduling.</p><div class="tablewrap" style="max-height:440px"><table class="da-tbl" id="bdTbl"></table></div></div>
+  <div class="sechead"><h2>Students: missions completed</h2><span>Last 7 and 30 days · most missions first</span></div>
+  <div class="card" style="border:2px solid #b42323"><h3 style="color:#b42323">Focus first: the students furthest behind</h3><p class="cap">The 10 students with the most days behind plan. Compare what they need each week with what we bid and what they completed in the last 7 days.</p><div class="tablewrap" style="max-height:none"><table class="da-tbl" id="bdFoc"></table></div></div>
+  <div class="noprint" id="bdSF" style="display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 8px"></div>
+  <div class="card"><div class="tablewrap" style="max-height:none"><table class="da-tbl" id="bdStu"></table></div><p class="small" id="bdStuNote" style="margin-top:8px"></p></div>
+  <p class="small" id="bdNotes" style="margin-top:12px"></p>
+</section>
+<section class="view" id="v-cnx">
+  <div class="vhead"><div style="flex:1"><h2>Cancellation Analysis</h2><p class="lede" id="caLede"></p></div><button class="sotab noprint" onclick="window.print()">Print / save as PDF</button></div>
+  <div class="tabs noprint" id="caTabs" style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0"></div>
+  <div class="kpis" id="caK"></div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>Cancelled flights by responsible department</h3><p class="cap">Hover a bar for the owner. Same-day swaps are shown but are not lost flights.</p><div class="chart" style="height:340px"><canvas id="caDept"></canvas></div></div>
+    <div class="card"><h3>Weekly trend by department</h3><p class="cap">Last 12 weeks, cancelled activities of the selected type.</p><div class="legend" id="caLeg"></div><div class="chart" style="height:300px"><canvas id="caWeek"></canvas></div></div>
+  </div>
+  <div class="sechead"><h2>Responsible department for every cancellation code</h2><span>From the Operations Center definitions</span></div>
+  <div class="tablewrap" style="max-height:none"><table id="caCodes"></table></div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>Knock-on cancellations traced to their first cause</h3><div id="caTrace"></div></div>
+    <div class="card"><h3>Next steps by department</h3><ul id="caNext" style="padding-left:18px;line-height:1.7"></ul></div>
+  </div>
+  <div class="sechead"><h2>Coding discrepancies to fix</h2><span>How codes are used vs the definitions</span></div>
+  <div class="tablewrap" style="max-height:none"><table id="caDisc"></table></div>
+</section>
+<section class="view" id="v-ipm">
+  <div class="vhead"><div style="flex:1"><h2>IP Performance</h2><p class="lede" id="ipLede"></p></div><button class="sotab noprint" onclick="window.print()">Print / save as PDF</button></div>
+  <div class="kpis" id="ipK"></div>
+  <div class="card" style="margin-top:12px"><h3>How the overall score works</h3><p class="cap" id="ipHow" style="margin:0"></p><div id="ipW" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"></div></div>
+  <div class="sechead"><h2>Scoreboard</h2><span>Highest to lowest overall score</span></div>
+  <div class="card"><div class="tablewrap" style="max-height:none"><table class="da-tbl" id="ipBoard"></table></div><p class="small" style="margin-top:8px">Each metric is scored 0 to 100 (green 75+, amber 50 to 74, red under 50). Hover a score for the underlying number.</p></div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>Overall score by IP</h3><p class="cap">Ranked IPs. Bars split into the six metric contributions.</p><div class="chart" id="ipChBox" style="height:420px"><canvas id="ipCh"></canvas></div></div>
+    <div class="card"><h3>Team focus: average score per metric</h3><p class="cap">Average across ranked IPs. The lowest bars are where the team as a whole needs the most work.</p><div class="chart" style="height:420px"><canvas id="ipTeam"></canvas></div></div>
+  </div>
+  <div class="sechead"><h2>The numbers behind each score</h2><span id="ipPer"></span></div>
+  <div class="card"><div class="tablewrap" style="max-height:none"><table class="da-tbl" id="ipRaw"></table></div></div>
+  <div class="sechead"><h2>Not ranked yet</h2><span>New on Cathay (fewer than 40 events) or no primary students, so timeline and hours cannot be scored</span></div>
+  <div class="card"><div class="tablewrap" style="max-height:none"><table class="da-tbl" id="ipNew"></table></div></div>
+  <div class="sechead"><h2>Cathay instructors and their classes</h2><span>Primary students from the student list</span></div>
+  <div class="card"><div class="tablewrap" style="max-height:none"><table class="da-tbl" id="ipRoster"></table></div></div>
+  <p class="small" id="ipNotes" style="margin-top:12px"></p>
+</section>
+<section class="view" id="v-spm">
+  <div class="vhead"><div style="flex:1"><h2>SP Performance</h2><p class="lede" id="spLede"></p></div><button class="sotab noprint" onclick="window.print()">Print / save as PDF</button></div>
+  <div class="kpis" id="spK"></div>
+  <div class="card" style="margin-top:12px"><h3>How the performance score works</h3><p class="cap" id="spHow" style="margin:0"></p><div id="spW" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"></div></div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>Problem areas across all students</h3><p class="cap">How many students score under 60 on each metric. This is where most coaching is needed.</p><div class="chart" style="height:280px"><canvas id="spProb"></canvas></div></div>
+    <div class="card"><h3>Class averages</h3><p class="cap">Average metric score per class (students with enough data).</p><div class="tablewrap" style="max-height:none"><table class="da-tbl" id="spCls"></table></div></div>
+  </div>
+  <div class="sechead"><h2>Student scoreboard</h2><span id="spSub"></span></div>
+  <div class="noprint" style="display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px"><span id="spF" style="display:flex;gap:6px;flex-wrap:wrap"></span><span style="width:14px"></span><span id="spS" style="display:flex;gap:6px;flex-wrap:wrap"></span></div>
+  <div class="card"><div class="tablewrap" style="max-height:none"><table class="da-tbl" id="spBoard"></table></div><p class="small" id="spBNote" style="margin-top:8px"></p></div>
+  <div class="sechead"><h2>Not scored yet</h2><span>Fewer than 10 graded flight-training missions (mostly CPA32, flying since 18 Dec)</span></div>
+  <div class="card"><div class="tablewrap" style="max-height:none"><table class="da-tbl" id="spNew"></table></div></div>
+  <p class="small" id="spNotes" style="margin-top:12px"></p>
+</section>
+<section class="view" id="v-ipb">
+  <div class="vhead"><div style="flex:1"><h2>IP Briefs &amp; Goals</h2><p class="lede" id="ibLede"></p></div><button class="sotab noprint" onclick="window.print()">Print / save as PDF</button></div>
+  <div style="display:none" aria-hidden="true">
+  <div class="kpis" id="ibK"></div>
+  <div class="card" style="margin-top:12px;border-left:5px solid #0f2742"><h3>How to use this page for bidding</h3><ol id="ibHow" style="margin:6px 0 0;padding-left:20px;line-height:1.7;font-size:13.5px"></ol></div>
+  <div id="ibUrg" style="margin-top:14px"></div>
+  <div class="sechead"><h2>IP priority list</h2><span id="ibSub"></span></div>
+  <div class="card"><div id="ibGraph"></div>
+   <details class="noprint" style="margin-top:10px"><summary style="cursor:pointer;font-weight:650;color:#0f2742">Show the numbers as a table</summary><div class="tablewrap" style="max-height:none;margin-top:6px"><table class="da-tbl" id="ibSum"></table></div></details>
+   <p class="small" style="margin-top:8px">Click an IP to open their report. Score = missions completed last week against each student's weekly goal (a student's extra missions do not cover another student's shortfall).</p></div>
+  </div>
+  <div class="sechead"><h2>Instructor report</h2><span>One IP at a time, highest priority first</span></div>
+  <div class="noprint" style="display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px"><span id="ibF" style="display:flex;gap:6px;flex-wrap:wrap"></span><select id="ibSel" style="padding:7px 10px;border:1px solid var(--ring);border-radius:8px;font:inherit"></select></div>
+  <div class="small" style="margin:0 0 8px;color:#6b6b66">Performance grade: <b style="color:#0b6a0b">A</b> strong · <b style="color:#3f8f3f">B</b> good · <b style="color:#b06a00">C</b> watch · <b style="color:#b42323">D</b> needs help · <b>–</b> new (SP Performance score). Urgency: <b style="color:#b42323">URGENT</b> / <b style="color:#e07a1f">HIGH</b> / <b style="color:#c9a000">WATCH</b> / <b style="color:#0b6a0b">ON TRACK</b>, from days behind, performance grade and last week's result. Chart: missions completed each of the last 4 weeks (green 90%+ of goal, amber 60 to 89%, red under 60%), dashed line = weekly goal, dashed box = next week's target. CX = cancelled (owner in brackets), U = unsat, I = incomplete.</div><div id="ibCards"></div>
+  <p class="small" id="ibNotes" style="margin-top:12px"></p>
+</section>
+<section class="view" id="v-tm">
+  <div class="vhead"><div style="flex:1"><h2>Training Manager</h2><p class="lede" id="tmLede"></p></div><button class="sotab noprint" onclick="window.print()">Print / save as PDF</button></div>
+  <div class="card" style="border:2px solid #0f2742;padding:0;overflow:hidden"><div style="background:#0f2742;color:#fff;padding:10px 16px;font-size:17px;font-weight:800">Message to the Training Manager</div><div id="tmDash" style="padding:12px 18px 0"></div><div id="tmMsg" style="padding:12px 18px;font-size:13.5px;line-height:1.6"></div></div>
+  <div id="tmSB" style="display:none"></div>
+  <div class="sechead"><h2>Weather and solo outlook</h2><span id="tmWxSub"></span></div>
+  <div id="tmBid"></div>
+  <div id="tmWx" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px"></div>
+  <p class="small" id="tmLim" style="margin-top:6px"></p>
+  <div class="sechead"><h2>Solo plan and currency</h2><span>Target 12 to 14 solos a day · a flight within 96 hours before every solo</span></div>
+  <div class="grid g2">
+   <div class="card"><h3>Solos on Ryan's bid sheet</h3><div id="tmBs" style="font-size:12.5px"></div></div>
+   <div class="card"><h3>Solo currency check (booked and bid solos)</h3><p class="cap">Hours from the student's last flight to the solo ramp-out. Over 96 hours = not current unless a booked flight before it flies.</p><div class="tablewrap" style="max-height:420px"><table class="da-tbl" id="tmCur"></table></div></div>
+  </div>
+  <div class="sechead"><h2>Plan for the coming days</h2><span>What is bid / booked vs what we should plan</span></div>
+  <div class="card"><div class="tablewrap" style="max-height:none"><table class="da-tbl" id="tmPlan"></table></div></div>
+  <div class="sechead"><h2>Ryan's bid sheet</h2><span>Aircraft bid and the workbook's self-check</span></div>
+  <div class="grid g2">
+   <div class="card"><h3>Aircraft on Ryan's bid sheet</h3><p class="cap" id="tmAcCap"></p><div class="chart" style="height:240px"><canvas id="tmAc"></canvas></div><div id="tmAcTxt" class="small" style="margin-top:6px"></div></div>
+   <div class="card"><h3>Ryan's bid sheet self-check</h3><p class="cap">Problems the bid workbook flagged before sending.</p><div id="tmChk" style="font-size:12.5px;line-height:1.5"></div></div>
+  </div>
+  <div class="sechead"><h2>Who to schedule, by IP availability</h2><span>Goal: as many missions on the schedule as possible</span></div>
+  <div id="tmWho"></div>
+  <div class="sechead"><h2>Priority 1: Phase I students</h2><span>Get them through Phase I as fast as possible</span></div>
+  <div class="card"><div class="tablewrap" style="max-height:none"><table class="da-tbl" id="tmP1"></table></div></div>
+  <div class="sechead"><h2>Priority 2: furthest behind</h2><span>Schedule first, every day</span></div>
+  <div class="card"><div class="tablewrap" style="max-height:none"><table class="da-tbl" id="tmBh"></table></div></div>
+  <div class="sechead"><h2>Priority 3: furthest ahead</h2><span>Slow down to plan pace and give their slots to students behind</span></div>
+  <div class="card"><div class="tablewrap" style="max-height:none"><table class="da-tbl" id="tmAh"></table></div></div>
+  <div class="sechead"><h2>IP information</h2><span>Who is working, who is off, and how to balance the week</span></div>
+  <div class="card"><h3>IP availability, in priority order</h3><p class="cap">Who is working and who is off over the next 10 days (bid day highlighted). Source: Ryan's IP Availability and IP Time Off sheets</p><div class="tablewrap" style="max-height:none"><table class="da-tbl" id="tmIP" style="font-size:12.5px"></table></div><p class="small" style="margin-top:6px">Order = IP priority from IP Briefs &amp; Goals (most urgent students first, then high, then missions needed). On = working, Off = regular day off, PTO = time off, Left = no longer with AeroGuard.</p></div>
+  <div class="grid" style="margin-top:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px">
+   <div class="card"><h3>IPs on and off: next 7 days</h3><p class="cap">Cathay IPs working each day, after regular days off, PTO and leavers.</p><div class="chart" style="height:250px"><canvas id="tmIpC"></canvas></div><div id="tmIpCx" class="small" style="margin-top:6px"></div></div>
+   <div class="card"><h3>Balance the week</h3><p class="cap">Regular days off by weekday (Ryan's IP Availability) and the moves that even out the number of IPs on each day.</p><div id="tmIpBal" style="font-size:12.5px"></div></div>
+  </div>
+  <p class="small" id="tmNotes" style="margin-top:12px"></p>
+</section>
+<section class="view" id="v-summary">
+  <h2>Cathay Summary</h2>
+  <div style="display:none" aria-hidden="true"><p class="lede" id="smLede"></p><div class="kpis" id="smKpis"></div></div>
+  <div class="sechead" style="margin-top:8px"><h2>Billable hours: dual, solo and AATD</h2><span id="blPer"></span></div>
+  <div class="kpis" id="blKpis"></div>
+  <div class="grid" style="grid-template-columns:1fr">
+    <div class="card"><h3>Billable hours per day</h3><p class="cap">Hours on completed dual flights, solo flights and AATD sessions each day (Hobbs for flights, device time for AATD). Numbers inside the bars are each type; the black number on top is the day's total billable hours.</p>
+      <div class="chart" style="height:340px"><canvas id="blHrs"></canvas></div></div>
+    <div class="card"><h3>Completed per day: dual, solo and AATD</h3><p class="cap">Number of completed dual flights, solo flights and AATD sessions each day. Black number on top = total.</p>
+      <div class="chart" style="height:300px"><canvas id="blCnt"></canvas></div></div>
+  </div>
+  <div class="sechead" style="margin-top:22px"><h2>Flight activity: dual and solo</h2><span id="faPer"></span></div>
+  <div class="kpis" id="faKpis"></div>
+  <div class="grid" style="grid-template-columns:1fr">
+    <div class="card"><h3>Completed flights per day: dual vs solo</h3><p class="cap">Completed flights (graded S, U or I) each day. White numbers inside the bars are dual and solo (very small values sit just above the bar in their colour). The black number on top is the day's total.</p>
+      <div class="legend" id="faCntLeg"></div>
+      <div class="chart" style="height:340px"><canvas id="faCnt"></canvas></div></div>
+    <div class="card"><h3>Flight hours per day: dual vs solo</h3><p class="cap">Hobbs hours on completed flights each day. White numbers inside the bars are dual and solo hours (very small values sit just above the bar in their colour). The black number on top is the day's total.</p>
+      <div class="legend" id="faHrsLeg"></div>
+      <div class="chart" style="height:340px"><canvas id="faHrs"></canvas></div></div>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>30-day totals: missions</h3><p class="cap">Completed dual missions and solo flights over the period.</p><div class="chart" style="height:180px"><canvas id="faTotM"></canvas></div></div>
+    <div class="card"><h3>30-day totals: flight hours</h3><p class="cap">Hobbs hours on completed dual and solo flights.</p><div class="chart" style="height:180px"><canvas id="faTotH"></canvas></div></div>
+  </div>
+  <div class="grid g2" style="margin-top:6px">
+    <div class="card"><h3>Standard program vs class average progress</h3><p class="cap">Missions completed (graded S) by days since arrival. The dashed line is the standard program: 3 weeks of ground school (9 lessons), then the 227-day flight path (CPA32: 32 days of ground school, flying from 18 Dec 2026, same graduation date).</p>
+      <div class="legend"><span><i class="sw line" style="background:repeating-linear-gradient(90deg,#0b0b0b 0 6px,transparent 6px 10px)"></i>Standard program</span><span><i class="sw line" style="background:var(--c29)"></i>CPA29</span><span><i class="sw line" style="background:var(--c30)"></i>CPA30</span><span><i class="sw line" style="background:var(--c32)"></i>CPA32</span></div>
+      <div class="chart" style="height:320px"><canvas id="smStd"></canvas></div></div>
+    <div class="card"><h3>Class deviation from the standard program</h3><p class="cap">Class average days behind (+) or ahead (−) of plan, by days since arrival. Shaded bands: on plan (within 7 days), behind (7 to 21), critical (over 21).</p>
+      <div class="legend"><span><i class="sw line" style="background:var(--c29)"></i>CPA29</span><span><i class="sw line" style="background:var(--c30)"></i>CPA30</span><span><i class="sw line" style="background:var(--c32)"></i>CPA32</span></div>
+      <div class="chart" style="height:320px"><canvas id="smDev"></canvas></div></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h3>Every student against the standard program</h3><p class="cap">Each dot is one student: days since arrival across, missions completed up. Dots on the dashed line are on plan; the further below it, the further behind. Hover for name, days behind and priority.</p>
+    <div class="legend"><span><i class="sw" style="background:var(--c29);border-radius:50%"></i>CPA29</span><span><i class="sw" style="background:var(--c30);border-radius:50%"></i>CPA30</span><span><i class="sw" style="background:var(--c32);border-radius:50%"></i>CPA32</span><span><i class="sw line" style="background:repeating-linear-gradient(90deg,#0b0b0b 0 6px,transparent 6px 10px)"></i>Standard program</span><span><i class="sw" style="background:rgba(236,131,90,.15);border:1px solid #f1c3ad"></i>More than 21 days behind</span></div>
+    <div class="chart" style="height:420px"><canvas id="smScat"></canvas></div></div>
+
+  <div class="sechead" style="margin-top:22px"><h2>Cancellation reasons</h2><span id="cxPer"></span></div>
+  <div class="kpis" id="cxKpis"></div>
+  <div class="card"><h3>Cancelled events by reason</h3><p class="cap">Count of cancelled scheduled events (flight, sim and oral; academics excluded) for active Cathay classes. Colour shows who or what caused it. Label shows count and share of all cancellations.</p>
+    <div class="legend" id="cxLeg"></div>
+    <div class="chart" id="cxWrap" style="height:640px"><canvas id="cxChart"></canvas></div></div>
+  <div class="card" style="margin-top:14px"><h3>Daily cancellations by top reason</h3><p class="cap">Cancelled events each day, split by the six most common reasons over the last 30 days. Everything else is grouped as Other. Number on top is the day's total.</p>
+    <div class="legend" id="cxdLeg"></div>
+    <div class="chart" style="height:360px"><canvas id="cxDaily"></canvas></div></div>
+  <div class="card" style="margin-top:14px"><h3>Cancellation reasons by day: <span id="cxWkLbl"></span></h3><p class="cap">Count of cancelled events per reason for each day of the week, sorted by weekly total. Darker cells mean more cancellations. Change the week in the workbook (Summary sheet, Week ending) to review a different week.</p>
+    <div class="tablewrap" style="max-height:none"><table id="cxWk"></table></div></div>
+
+  <div class="sechead"><h2>What changed: today vs 7, 30 and 90 days ago</h2><span id="smSnap"></span></div>
+  <div class="filters"><select id="smChCls"></select><span class="small">Green = improving, red = getting worse.</span></div>
+  <div class="tablewrap" style="max-height:620px"><table id="smChange"></table></div>
+  <h3 style="margin:14px 0 4px">Activity totals, all classes</h3>
+  <div class="tablewrap" style="max-height:none"><table id="smPer"></table></div>
+
+  <div class="sechead"><h2>Since yesterday</h2><span id="smDayLbl"></span></div>
+  <p class="lede" id="smDay"></p>
+  <div class="tablewrap" style="max-height:none"><table id="smMoves"></table></div>
+
+  <div class="sechead"><h2>P1 Urgent students</h2><span>Act this week: stage re-check, protect schedule, daily follow-up, notify Cathay.</span></div>
+  <div class="tablewrap" style="max-height:none"><table id="smP1"></table></div>
+
+  <div class="sechead"><h2>Weekly flight plan</h2><span id="smWkLbl"></span></div>
+  <p class="lede" id="smWk"></p>
+  <h3 style="margin:10px 0 4px">Catch Up students: book these first</h3>
+  <div class="tablewrap" style="max-height:none"><table id="smCU"></table></div>
+  <h3 style="margin:14px 0 4px">Fix before you schedule</h3>
+  <div class="tablewrap" style="max-height:none"><table id="smFix"></table></div>
+
+  <div class="sechead"><h2>Class progress</h2><span>3 weeks of ground school, then a 227-day flight path (CPA32: 32 days, then 216 days, flying from 18 Dec); plan graduation 248 days and hard limit 280 days from arrival.</span></div>
+  <div class="tablewrap" style="max-height:none"><table id="smClass"></table></div>
+
+  <div class="callout" style="background:#fdecec;border-color:#f2b8b8;color:#6e1717;margin-top:16px"><b style="color:#5a0f0f">Note:</b> Cathay has penalties for students that complete the training behind timeline.</div>
+
+  <div class="sechead"><h2>Aircraft</h2><span>DVT fleet by type. Cathay shares these aircraft with other programs.</span></div>
+  <div class="grid g2">
+    <div class="card"><h3>Aircraft up by type (weekly)</h3><p class="cap">Aircraft up at the end of each week since the earliest class started.</p>
+      <div class="legend"><span><i class="sw line" style="background:#0b6a0b"></i>PA28-181</span><span><i class="sw line" style="background:#6250d6"></i>PA44</span></div>
+      <div class="chart" style="height:280px"><canvas id="smUp"></canvas></div></div>
+    <div class="card"><h3>Weekly flight hours by aircraft type</h3><p class="cap">Cathay aircraft hours flown each week.</p>
+      <div class="legend"><span><i class="sw" style="background:#0b6a0b"></i>PA28-181</span><span><i class="sw" style="background:#6250d6"></i>PA44</span></div>
+      <div class="chart" style="height:280px"><canvas id="smHrs"></canvas></div></div>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>Aircraft needed vs available to dispatch</h3><p class="cap">Cathay-only peak need, whole aircraft.</p><div class="legend"><span><i class="sw" style="background:#2a78d6"></i>Catch up on timeline</span><span><i class="sw" style="background:#0b0b0b"></i>Stay on track</span><span><i class="sw" style="background:#0ca30c"></i>Available now</span></div><div class="chart" style="height:260px"><canvas id="sm4"></canvas></div></div>
+    <div class="card"><h3>Weekly flight plan by class</h3><p class="cap">Students per scheduling action this week.</p><div class="legend"><span><i class="sw" style="background:#d03b3b"></i>Catch Up</span><span><i class="sw" style="background:#2a78d6"></i>On Plan</span><span><i class="sw" style="background:#8a8a83"></i>Slow Down</span></div><div class="chart" style="height:260px"><canvas id="sm6"></canvas></div></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h3>Aircraft by type: details</h3><p class="cap">Peaks are for Cathay students only.</p><div class="tablewrap" style="max-height:none"><table id="smAc"></table></div><p class="small" style="margin-top:6px" id="smAcNote"></p></div>
+  <h3 style="margin:14px 0 4px">Aircraft down now</h3>
+  <div class="tablewrap" style="max-height:none"><table id="smDown"></table></div>
+</section>
+<!-- ACTION PLAN -->
+<section class="view" id="v-action">
+  <h2>Action Plan: priority student tracker</h2>
+  <p class="lede" id="apLede"></p>
+  <div class="kpis" id="apKpis"></div>
+  <div class="filters" style="margin-top:10px"><select id="apCls"><option value="">All classes</option></select><select id="apLvl"><option value="">All priority levels</option></select><select id="apSt"><option value="">All statuses</option></select><select id="apTr"><option value="">All 7-day trends</option></select><input id="apQ" placeholder="Search student name"><span class="small" id="apCount"></span></div>
+  <div class="aplegend"><span><i style="background:#1d5aa3"></i>Actual position (missions passed)</span><span><i style="background:#f3b7b0"></i>Gap to where the plan says they should be</span><span><i style="background:#0ca30c"></i>Ahead of plan</span><span><i style="background:#ecebe6"></i>Remaining to the 280-day limit</span><span class="small">Ticks: end of ground school (d21), Phase I (d63), II (d120), III (d227), plan graduation (d248).</span></div>
+  <div class="tablewrap" style="max-height:none"><table class="wide" id="apTable"></table></div>
+</section>
+
+<!-- SOLO OVERVIEW -->
+<section class="view" id="v-solo">
+  <h2>Solo Overview: 17 syllabus solos by class</h2>
+  <p class="lede" id="soLede"></p>
+  <div class="card" id="spg" style="border:2px solid #0f2742;margin:8px 0 16px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px"><h3 style="font-size:20px;margin:0">Solo progress tracker</h3><div class="noprint" id="spgWin" style="display:flex;gap:6px"></div></div>
+    <p class="cap" id="spgCap" style="margin:4px 0 10px"></p>
+    <div class="mp-tiles" id="spgTiles" style="margin-top:0"></div>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(460px,1fr));gap:14px;margin-top:12px">
+      <div><h4 style="margin:0 0 4px;font-size:15px">Solos completed (graded S) each day</h4><div class="chart" style="height:290px"><canvas id="spgS"></canvas></div></div>
+      <div><h4 style="margin:0 0 4px;font-size:15px">Solo attempts cancelled each day, by cause</h4><div class="chart" style="height:290px"><canvas id="spgX"></canvas></div></div></div>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(460px,1fr));gap:14px;margin-top:10px">
+      <div class="tablewrap" style="max-height:none"><table class="da-tbl" id="spgCls"></table></div>
+      <div class="tablewrap" style="max-height:none"><table class="da-tbl" id="spgR"></table></div></div>
+  </div>
+  <div class="kpis" id="soKpis"></div>
+  <div class="sechead" style="margin-top:18px"><h2>Student solo lists</h2><span>Sorted from most solos left to finished, as in the Solo Tracker sheet.</span></div>
+  <div class="filters" id="soTabs"></div>
+  <p class="cap" id="soListHead" style="font-weight:600;color:#173a63"></p>
+  <div class="aplegend"><span><i style="background:#0b6a0b"></i>✔ Passed (S)</span><span><i style="background:#6fbf6f"></i>✔ Assumed from Talon Ramp In (not closed out in ETA)</span><span><i style="background:#e6b422"></i>I Incomplete</span><span><i style="background:#d03b3b"></i>U Unsat</span><span><i style="background:#a3a097"></i>✖ Cancelled, not yet flown</span><span><i style="background:#f4f3ef;border:1px solid #d9d6cc"></i>Not attempted</span><span class="small">Days since last solo: amber 8 to 14, red over 14.</span></div>
+  <div class="tablewrap" style="max-height:none"><table id="soList"></table></div>
+
+  <div class="sechead" style="margin-top:18px"><h2>Big picture</h2><span>Where each class stands on its solos and how fast they are getting done.</span></div>
+  <div class="grid g2">
+    <div class="card"><h3>Solos complete by class</h3><p class="cap">Solos graded S out of the 17 required per student. Label shows done of required and % complete.</p>
+      <div class="legend"><span><i class="sw" style="background:#0b6a0b"></i>Done (S)</span><span><i class="sw" style="background:#e2e0d8"></i>Left</span></div>
+      <div class="chart" style="height:220px"><canvas id="soCls"></canvas></div></div>
+    <div class="card"><h3>Solos completed per week</h3><p class="cap">Solos graded S each week, by class. Number on top is the week's total.</p>
+      <div class="legend"><span><i class="sw" style="background:#b2481c"></i>CPA30</span><span><i class="sw" style="background:#1d5aa3"></i>CPA29</span><span><i class="sw" style="background:#0f7a54"></i>CPA32</span></div>
+      <div class="chart" style="height:220px"><canvas id="soWk"></canvas></div></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h3>How far each class has got through the solo syllabus</h3><p class="cap">Number of students who have passed (S) each of the 17 solos, in syllabus order. Each class has 21 or 22 students, so a full bar means the whole class has passed that solo. The drop-off shows where the class is today.</p>
+    <div class="legend"><span><i class="sw" style="background:#b2481c"></i>CPA30</span><span><i class="sw" style="background:#1d5aa3"></i>CPA29</span><span><i class="sw" style="background:#0f7a54"></i>CPA32</span></div>
+    <div class="chart" style="height:300px"><canvas id="soPipe"></canvas></div></div>
+
+  <div class="sechead" style="margin-top:18px"><h2>Why solos are not getting done</h2><span id="soCxLbl"></span></div>
+  <div class="grid g2">
+    <div class="card"><h3>Every solo attempt by outcome</h3><p class="cap">All scheduled attempts at each solo: passed (S), incomplete (I), unsat (U) or cancelled. Long grey bars mean the solo keeps getting cancelled before it flies.</p>
+      <div class="legend"><span><i class="sw" style="background:#0b6a0b"></i>S</span><span><i class="sw" style="background:#e6b422"></i>I</span><span><i class="sw" style="background:#d03b3b"></i>U</span><span><i class="sw" style="background:#a3a097"></i>Cancelled</span></div>
+      <div class="chart" style="height:440px"><canvas id="soAtt"></canvas></div></div>
+    <div class="card"><h3>Cancelled solos by root cause</h3><p class="cap">Share of all cancelled solo missions (grouping from the Flights_Calc mapping).</p>
+      <div class="chart" style="height:220px"><canvas id="soGrp"></canvas></div>
+      <h3 style="margin-top:12px">Top cancellation reasons</h3><p class="cap">Stacked by class. Label shows count and cumulative share.</p>
+      <div class="chart" style="height:300px"><canvas id="soRs"></canvas></div></div>
+  </div>
+
+  <div class="sechead" style="margin-top:22px"><h2>Class summary</h2><span>Oldest class first.</span></div>
+  <div class="tablewrap" style="max-height:none"><table id="soClsT"></table></div>
+
+
+  <div class="sechead" style="margin-top:22px"><h2>Cancellation reasons for solo missions</h2><span>All solo records, active classes.</span></div>
+  <div class="tablewrap" style="max-height:none"><table id="soCxT"></table></div>
+</section>
+<!-- SCHEDULING -->
+<section class="view" id="v-sched">
+  <div style="display:flex;align-items:flex-start;gap:12px"><div style="flex:1"><h2 id="scTitle">Scheduling plan</h2><p class="lede" id="scLede"></p></div><button class="sotab noprint" onclick="window.print()">Print / save as PDF</button></div>
+  <div class="kpis" id="scKpis"></div>
+  <div class="callout" id="scAlerts"></div>
+
+  <div class="sechead" style="margin-top:18px"><h2 id="scDualH">Dual &amp; sim schedule</h2><span id="scDualSub"></span></div>
+  <p class="cap" id="scDualNote"></p>
+  <div class="card"><h3>Timeline by aircraft</h3><p class="cap">Solid bar = flight or sim (takeoff to landing), labelled student · instructor. Faint dashed box behind it = brief before and debrief after. Dashed vertical lines mark civil twilight. Hover a bar for full details.</p>
+    <div class="legend" id="scDualLeg"></div><div class="gantt" id="scDualG"></div></div>
+  <div class="tablewrap" style="max-height:none;margin-top:12px"><table id="scDualT"></table></div>
+  <h3 style="margin:16px 0 6px" id="scDualNotH"></h3>
+  <div class="tablewrap" style="max-height:none"><table id="scDualNotT"></table></div>
+
+  <div class="sechead" style="margin-top:22px"><h2 id="scSoloH">Solo schedule</h2><span id="scSoloSub"></span></div>
+  <p class="cap" id="scSoloNote"></p>
+  <div class="card"><h3>Launch timeline by aircraft</h3><p class="cap">Solid bar = launch to return, labelled student · solo. Faint dashed box = solo brief and release beforehand. Colour = class. Dashed vertical lines mark first launch (civil twilight) and night.</p>
+    <div class="legend"><span><i class="sw" style="background:#b2481c"></i>CPA30</span><span><i class="sw" style="background:#1d5aa3"></i>CPA29</span><span><i class="sw" style="background:#0f7a54"></i>CPA32</span></div><div class="gantt" id="scSoloG"></div></div>
+  <div class="tablewrap" style="max-height:none;margin-top:12px"><table id="scSoloT"></table></div>
+  <h3 style="margin:16px 0 6px" id="scSoloNotH"></h3>
+  <div class="tablewrap" style="max-height:none"><table id="scSoloNotT"></table></div>
+
+  <div class="sechead" style="margin-top:22px"><h2>Instructor availability</h2><span id="scIpSub"></span></div>
+  <div class="tablewrap" style="max-height:none"><table id="scIpT"></table></div>
+
+  <div class="sechead" style="margin-top:22px"><h2>Week at a glance</h2><span>Capacity against the catch-up plan for the next 7 days.</span></div>
+  <div class="tablewrap" style="max-height:none"><table id="scWkT"></table></div>
+
+  <div class="sechead" style="margin-top:22px"><h2>Scheduling rules and settings</h2><span>From the settings panel on the Scheduling sheet.</span></div>
+  <div class="card"><div id="scRules" class="scrules"></div></div>
+</section>
+
+
+<!-- OVERVIEW -->
+<section class="view" id="v-overview">
+  <h2>Where we stand</h2>
+  <p class="lede">A one-page read of the tracker. Use the tabs above for the ranked student list, the plan-versus-actual timeline, and the weekly missions and aircraft the catch-up requires.</p>
+  <div class="kpis" id="kpis"></div>
+  <div class="callout" id="headline"></div>
+  <div class="callout" id="ovDaily" style="background:#eef4fc;border-color:#c6dbf5;color:#173a63"></div>
+  <div class="grid g2">
+    <div class="card"><h3>Students by priority level</h3><p class="cap">Priority is set by a points score (see Priority List tab). P1 students need action this week.</p><div class="chart" style="height:220px"><canvas id="ovPrio"></canvas></div></div>
+    <div class="card"><h3>What is holding students back</h3><p class="cap">Share of the <span id="lvN">behind</span> Behind/Critical students affected by each issue. One student can have several.</p><div id="levers"></div></div>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>Missions per week: needed vs flying now</h3><p class="cap">All three classes combined. The gap is the extra flying the schedule must find each week.</p><div class="chart" style="height:240px"><canvas id="ovPace"></canvas></div></div>
+    <div class="card"><h3>Peak aircraft needed vs available to dispatch now</h3><p class="cap">Cathay students only. PA28-181 covers Phases I to III; PA44 covers Phase IV. Details on the Catch-Up Plan tab.</p>
+<div class="legend"><span><i class="sw" style="background:#2a78d6"></i>Catch up on timeline</span><span><i class="sw" style="background:#0b0b0b"></i>Stay on track</span><span><i class="sw" style="background:#0ca30c"></i>Available to dispatch now (DVT fleet)</span></div><div class="chart" style="height:240px"><canvas id="ovAc"></canvas></div></div>
+  </div>
+</section>
+
+<!-- PRIORITY -->
+<section class="view" id="v-priority">
+  <h2>Priority List</h2>
+  <p class="lede">Each student earns points for each issue (stage check failures, days behind plan, 280-day risk, unsats, inactivity, pace shortfall, cancellations, incompletes). Higher score means higher priority. Work from the top down.</p>
+  <div class="grid g4" id="prioCards"></div>
+  <div class="card" style="margin-top:14px">
+    <h3>What drives each student's score</h3>
+    <p class="cap">Points grouped into five issue types. Longer bars mean more urgent. Hover a bar for the detail.</p>
+    <div class="legend" id="scoreLegend"></div>
+    <div class="chart" id="scoreWrap"><canvas id="scoreChart"></canvas></div>
+  </div>
+  <h2>Ranked student list</h2>
+  <p class="lede">Filter by class or priority, or search a name. Click a column header to sort.</p>
+  <div class="filters">
+    <select id="fClass"><option value="">All classes</option><option>CPA29</option><option>CPA30</option><option>CPA32</option></select>
+    <select id="fPrio"><option value="">All priorities</option></select>
+    <input id="fSearch" placeholder="Search student name">
+    <span class="count" id="fCount"></span>
+  </div>
+  <div class="tablewrap"><table class="wide" id="rankTable"></table></div>
+  <details>
+    <summary>How the score is calculated (grading rubric)</summary>
+    <div class="grid g2" style="margin-top:10px">
+      <div class="tablewrap" style="max-height:none"><table id="rubric"></table></div>
+      <div class="tablewrap" style="max-height:none"><table id="levels"></table></div>
+    </div>
+  </details>
+</section>
+
+<!-- TIMELINE -->
+
+
+<!-- CATCH UP -->
+<section class="view" id="v-catch-up">
+  <h2>Aircraft Demand</h2>
+  <p class="lede">How many aircraft the Cathay students alone need to stay on track and to get back on schedule, what is available to dispatch, and how far behind the planned timeline each class is. Built for sharing with Maintenance.</p>
+  <div class="card" id="acd" style="border:2px solid #0f2742;margin-bottom:16px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px"><h3 style="font-size:20px;margin:0">For Maintenance: airworthy PA28-181 we need every day</h3><button class="sotab noprint" onclick="window.print()">Print / save as PDF</button></div>
+    <p class="cap" id="acdSub" style="margin:4px 0 12px"></p>
+    <div class="grid" id="acdInd" style="grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:14px"></div>
+    <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;margin:20px 0 6px"><h4 style="margin:0;font-size:17px">Week outlook: airworthy PA28-181 needed each day</h4><span class="small" id="acdWkSub"></span></div>
+    <div class="chart" style="height:360px"><canvas id="acdWk"></canvas></div>
+    <div class="tablewrap" style="max-height:none;margin-top:12px"><table class="da-tbl" id="acdT"></table></div>
+    <p class="small" id="acdNote" style="margin:8px 0 0"></p></div>
+
+  <div class="card" style="border-top:4px solid var(--navy)">
+    <h3 style="font-size:18px">Cathay-only fleet demand: PA28-181, PA44 and AATD, to the end of training</h3>
+    <p class="cap" id="fdCap"></p>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-bottom:12px" id="fdTiles"></div>
+    <div class="legend" style="font-size:13.5px">
+      <span><i class="sw" style="background:#2a78d6;width:22px;height:5px"></i><span><b>Cathay catch-up need</b></span></span>
+      <span><i class="sw" style="background:#0b0b0b;width:22px;height:5px"></i><span><b>Cathay + 2 other programs</b> (PA28-181)</span></span>
+      <span><i class="sw line" style="background:repeating-linear-gradient(90deg,#0ca30c 0 6px,transparent 6px 10px);height:3px"></i><span><b>Available now</b></span></span>
+      <span><i class="sw line" style="background:repeating-linear-gradient(90deg,#8a8a83 0 2px,transparent 2px 6px);height:3px"></i><span>Active fleet</span></span></div>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:14px">
+      <div><h3 style="margin:6px 0 2px">PA28-181 <span class="small">(Phases I, II and III)</span></h3><div class="chart" style="height:320px"><canvas id="fdPA28"></canvas></div></div>
+      <div><h3 style="margin:6px 0 2px">PA44 <span class="small">(Phase IV)</span></h3><div class="chart" style="height:320px"><canvas id="fdPA44"></canvas></div></div>
+      <div><h3 style="margin:6px 0 2px">AATD</h3><div class="chart" style="height:320px"><canvas id="fdAATD"></canvas></div></div></div>
+    <h3 style="margin-top:16px">Maintenance planning table, by month</h3>
+    <p class="cap">Highest weekly need in each month, in whole aircraft or devices (rounded up). Red "short n" is how many more than are available now.</p>
+    <div class="tablewrap" style="max-height:none"><table class="da-tbl" id="fdT"></table></div></div>
+  <div class="card" style="margin-top:14px;border-top:4px solid var(--c32)">
+    <h3 style="font-size:18px">All three classes flying at the same time</h3>
+    <p class="cap" id="f3Cap"></p>
+    <div class="legend"><span><i class="sw" style="background:var(--c29)"></i>CPA29</span><span><i class="sw" style="background:var(--c30)"></i>CPA30</span><span><i class="sw" style="background:var(--c32)"></i>CPA32</span><span><i class="sw line" style="background:repeating-linear-gradient(90deg,#0ca30c 0 6px,transparent 6px 10px);height:3px"></i>Available now</span><span><i class="sw line" style="background:repeating-linear-gradient(90deg,#8a8a83 0 2px,transparent 2px 6px);height:3px"></i>Active fleet</span></div>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:14px">
+      <div><h3 style="margin:6px 0 2px">PA28-181 by class</h3><div class="chart" style="height:300px"><canvas id="f3PA28"></canvas></div></div>
+      <div><h3 style="margin:6px 0 2px">PA44 by class</h3><div class="chart" style="height:300px"><canvas id="f3PA44"></canvas></div></div>
+      <div><h3 style="margin:6px 0 2px">AATD by class</h3><div class="chart" style="height:300px"><canvas id="f3AATD"></canvas></div></div></div>
+    <h3 style="margin-top:16px">Needed by month, all three classes</h3>
+    <p class="cap">Highest weekly need in each month by class (aircraft or device equivalents); totals rounded up and compared with what is available now.</p>
+    <div class="tablewrap" style="max-height:none"><table class="da-tbl" id="f3T"></table></div></div>
+  <div class="card" style="margin-top:14px;border-top:4px solid #6d3fc0">
+    <h3 style="font-size:18px;margin:0">By class: what we request, what catch-up needs, what we fly now</h3>
+    <p class="cap" id="ccCap"></p>
+    <div class="chart" style="height:240px;max-width:760px"><canvas id="ccCh"></canvas></div><div class="tablewrap" style="max-height:none;margin-top:10px"><table class="da-tbl" id="ccT"></table></div></div>
+  <div class="card" style="margin-top:14px;border-top:4px solid #0ca30c">
+    <h3 style="font-size:18px;margin:0">Airworthy PA28-181: last 30 days vs what we need</h3>
+    <p class="cap" id="caCap"></p>
+    <div class="grid" style="grid-template-columns:1.4fr 1fr;gap:14px"><div class="chart" style="height:260px"><canvas id="caCh"></canvas></div><div class="tablewrap" style="max-height:260px"><table class="da-tbl" id="caT"></table></div></div></div>
+  <div class="card" style="margin-top:14px"><h3 style="margin:0 0 6px">Planning assumptions (used for every number on this page)</h3><div class="tablewrap" style="max-height:none"><table class="da-tbl" id="asT"></table></div></div>
+  <div style="display:none" aria-hidden="true">
+  <div class="card" style="border-top:4px solid var(--navy)">
+    <h3 style="font-size:18px">Cathay-only aircraft demand: to stay on track and to catch up on timeline</h3>
+    <p class="cap">Aircraft needed each week for Cathay students only (CPA29, CPA30, CPA32), from now to August 2027. CPA32 arrived 16 Nov and starts flying 18 Dec after 32 days of ground school. Other customers' flying is not included.</p>
+    <div class="callout" id="inUseNote" style="background:#eef4fc;border-color:#c6dbf5;color:#173a63;margin:0 0 12px"></div>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-bottom:12px" id="demandTiles"></div>
+    <div class="legend" style="font-size:13.5px">
+      <span><i class="sw" style="background:#2a78d6;width:22px;height:5px"></i><span><b>Catch up on timeline:</b> every student back on the 227-day flight path by plan graduation</span></span>
+      <span><i class="sw" style="background:#0b0b0b;width:22px;height:5px"></i><span><b>Stay on track:</b> every student finishes within the 280-day limit</span></span>
+      <span><i class="sw line" style="background:repeating-linear-gradient(90deg,#0ca30c 0 6px,transparent 6px 10px);height:3px"></i><span><b>Available to dispatch now</b> (DVT fleet, not down)</span></span><span><i class="sw line" style="background:repeating-linear-gradient(90deg,#8a8a83 0 2px,transparent 2px 5px);height:2px"></i><span>Active fleet</span></span>
+    </div>
+    <div class="grid g2">
+      <div><h3 style="margin:6px 0 2px">PA28-181 <span class="small">(Phases I, II and III)</span></h3><div class="chart" style="height:340px"><canvas id="demandPA28"></canvas></div></div>
+      <div><h3 style="margin:6px 0 2px">PA44 <span class="small">(Phase IV)</span></h3><div class="chart" style="height:340px"><canvas id="demandPA44"></canvas></div></div>
+    </div>
+    <div class="callout" style="background:#fdecec;border-color:#f2b8b8;color:#6e1717;margin-top:14px"><b style="color:#5a0f0f">Note:</b> Cathay has penalties for students that complete the training behind timeline. "Stay on track" only keeps students inside the 280-day limit; students who finish after their 227-day plan graduation date are still behind timeline. Catching up on timeline is the only path that avoids late completions.</div>
+    <h3 style="margin-top:16px">Maintenance planning table, by month</h3>
+    <p class="cap">Highest weekly need in each month, in whole aircraft (rounded up). Red "short n" is how many more than are available to dispatch now (today: PA28-181 <span id="avP28"></span>, PA44 <span id="avP44"></span>).</p>
+    <div class="tablewrap" style="max-height:none"><table id="demandTable"></table></div>
+    <p class="small" id="demandAssump" style="margin-top:8px"></p>
+  </div>
+
+
+
+  <div class="card" style="margin-top:14px;border-top:4px solid var(--c32)">
+    <h3 style="font-size:18px">CPA32 plan and all three classes flying at the same time</h3>
+    <p class="cap">CPA32 (22 students) arrived 16 Nov 2026, does 32 days of ground school, and starts its flight path on 18 Dec 2026. Plan graduation stays 22 Jul 2027 (216 days after the flight path starts), with the 280-day limit on 23 Aug 2027. From 18 Dec, CPA29, CPA30 and CPA32 all fly at the same time.</p>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:12px" id="c32Tiles"></div>
+    <div class="callout" id="overlapNote" style="background:#e9f7f1;border-color:#b5e3cf;color:#0f4a33;margin:0 0 12px"></div>
+    <div class="filters" style="margin:0 0 8px"><span style="font-weight:600">Show:</span>
+      <button class="pbtn on" data-p="catch">Catch up on timeline</button><button class="pbtn" data-p="stay">Stay on track (280-day limit)</button></div>
+    <div class="legend"><span><i class="sw" style="background:var(--c29)"></i>CPA29</span><span><i class="sw" style="background:var(--c30)"></i>CPA30</span><span><i class="sw" style="background:var(--c32)"></i>CPA32</span><span><i class="sw line" style="background:repeating-linear-gradient(90deg,#0ca30c 0 6px,transparent 6px 10px);height:3px"></i>Available to dispatch now</span><span><i class="sw line" style="background:repeating-linear-gradient(90deg,#8a8a83 0 2px,transparent 2px 5px);height:2px"></i>Active fleet</span><span><i class="sw" style="background:rgba(27,175,122,.14);border:1px solid #b5e3cf"></i>All three classes flying</span></div>
+    <div class="grid g2">
+      <div><h3 style="margin:6px 0 2px">PA28-181 by class</h3><div class="chart" style="height:320px"><canvas id="c3PA28"></canvas></div></div>
+      <div><h3 style="margin:6px 0 2px">PA44 by class</h3><div class="chart" style="height:320px"><canvas id="c3PA44"></canvas></div></div>
+    </div>
+    <h3 style="margin-top:16px">Aircraft needed by month, all three classes</h3>
+    <p class="cap">Highest weekly need in each month, in aircraft-equivalents by class; totals rounded up to whole aircraft and compared with aircraft available to dispatch now.</p>
+    <div class="tablewrap" style="max-height:none"><table id="c3Table"></table></div>
+    <p class="small" style="margin-top:8px">CPA32 is assumed to fly at an even rate from 18 Dec to its target date, like the other classes. In practice Phase I usually ramps up, so late-December demand may be a little lower and January a little higher.</p>
+  </div>
+
+  <div class="card" style="margin-top:14px;border-top:4px solid #0ca30c">
+    <h3 style="font-size:18px">Aircraft available to dispatch: last 60 days</h3>
+    <p class="cap">DVT active fleet by type, from the down-history records. Bars: aircraft up at 07:00 each day. Line: average number up across the flying day (06:00 to 20:00). The blue line is the Cathay-only catch-up peak, for comparison.</p>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-bottom:12px" id="availTiles"></div>
+    <div class="grid g2">
+      <div><h3 style="margin:6px 0 2px">PA28-181</h3><div class="chart" style="height:280px"><canvas id="avPA28"></canvas></div></div>
+      <div><h3 style="margin:6px 0 2px">PA44</h3><div class="chart" style="height:280px"><canvas id="avPA44"></canvas></div></div>
+    </div>
+    <h3 style="margin-top:16px">Aircraft down now</h3>
+    <p class="cap">Open down records at the status time. Long-term means down more than 30 days. Returning short-term aircraft is the quickest way to close the gap.</p>
+    <div class="tablewrap" style="max-height:none"><table id="downTable"></table></div>
+  </div>
+
+  <div class="kpis" id="cuKpis" style="margin-top:14px"></div>
+  <div class="grid">
+    <div class="card"><h3>Missions per week needed vs flying now, by class</h3><p class="cap">CPA32 figures assume flying starts 18 Dec 2026, 32 days after arrival.</p>
+      <div class="legend"><span><i class="sw" style="background:#2a78d6"></i>To catch up</span><span><i class="sw" style="background:#9ec5f4"></i>To stay ≤ 280 days</span><span><i class="sw" style="background:#52514e"></i>Flying now</span></div>
+      <div class="chart" style="height:280px"><canvas id="cuClass"></canvas></div></div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3>Each student: current pace vs pace needed</h3>
+    <p class="cap">The bar runs from the student's current missions per week (left end) to the pace needed to catch up (right end). Longer bar means a bigger gap. Sorted by gap.</p>
+    <div class="legend"><span><i class="sw" style="background:#2a78d6"></i>CPA29 gap</span><span><i class="sw" style="background:#eb6834"></i>CPA30 gap</span><span><i class="sw" style="background:#1baf7a"></i>CPA32 gap</span><span><i class="sw" style="background:#0b0b0b;border-radius:50%"></i>Pace to stay ≤ 280 days</span></div>
+    <div class="chart" id="gapWrap"><canvas id="gapChart"></canvas></div>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>Class summary</h3><p class="cap">Peak weekly requirement starting now.</p><div class="tablewrap" style="max-height:none"><table id="cuSummary"></table></div></div>
+    <div class="card"><h3>Planning assumptions</h3><p class="cap">From the Catch_Up_Plan sheet. Aircraft hours per mission come from benchmark class CPA27.</p><div class="tablewrap" style="max-height:none"><table id="assump"></table></div>
+      <div class="callout" style="margin-top:12px"><b>Fleet available is not entered</b> in the workbook yet, so the fleet gap cannot be calculated. Enter the fleet count (Catch_Up_Plan cell C9) to compare against the aircraft needed.</div></div>
+  </div>
+  </div>
+  <h2>Student weekly requirements</h2>
+  <div class="filters">
+    <select id="wClass"><option value="">All classes</option><option>CPA29</option><option>CPA30</option><option>CPA32</option></select>
+    <input id="wSearch" placeholder="Search student name">
+    <span class="count" id="wCount"></span>
+  </div>
+  <div class="tablewrap"><table class="wide" id="wkTable"></table></div>
+
+  <div class="card" style="margin-top:14px;border-top:4px solid var(--p1)">
+    <h3>How far behind the planned timeline we are</h3>
+    <p class="cap">Plan: 3 weeks of ground school, then a 227-day flight path (CPA32: 32 days, flying from 18 Dec, 216-day flight path to the same graduation date). Days behind = training day today minus where the student's completed missions put them on the plan. Projected graduation assumes the class keeps flying at its pace from the last 14 days.</p>
+    <div class="grid g2" id="behindCards"></div>
+  </div>
+</section>
+
+<!-- WEEKLY FLIGHT PLAN -->
+<section class="view" id="v-imp">
+  <div class="vhead"><div style="flex:1"><h2>Improvements · more on the schedule, more flights out</h2><p class="lede" id="impLede"></p></div><button class="sotab noprint" onclick="window.print()">Print / save as PDF</button></div>
+  <div class="mp-tiles" id="impHero" style="margin-top:6px"></div>
+  <div class="noprint" id="impWin" style="display:flex;gap:6px;margin:12px 0 0"></div>
+
+  <div class="sechead" style="margin-top:18px"><h2>1 · Scheduling: what we did not put on the schedule</h2><span id="impS1"></span></div>
+  <div class="mp-tiles" id="impSTiles"></div>
+  <div class="grid g2" style="margin-top:12px">
+    <div class="card"><h3>Flights needed vs requested vs scheduled, by week</h3><p class="cap" id="impWkCap"></p><div class="chart" style="height:280px"><canvas id="impWk"></canvas></div></div>
+    <div class="card"><h3>Scheduling mistakes that cancelled flights</h3><p class="cap">Cancellations coded to Scheduling. Each one is a flight we booked and then lost because of how it was booked.</p><div class="tablewrap" style="max-height:none"><table class="da-tbl" id="impSErr"></table></div></div>
+  </div>
+  <div class="card" style="margin-top:12px"><h3>Students we under-scheduled last week</h3><p class="cap" id="impStuCap"></p>
+    <div class="noprint" id="impStuF" style="display:flex;gap:6px;margin:4px 0 8px"></div>
+    <div class="tablewrap" style="max-height:520px"><table class="da-tbl" id="impStu"></table></div></div>
+  <div class="card" style="margin-top:12px;border-left:5px solid #1d5aa3"><h3>Scheduling actions</h3><ol id="impSAct" style="margin:6px 0 0 18px;line-height:1.6"></ol></div>
+
+  <div class="sechead" style="margin-top:22px"><h2>2 · Execution: get the aircraft up and the flights out</h2><span id="impS2"></span></div>
+  <p class="lede" id="impELede" style="max-width:1100px"></p>
+  <div class="mp-tiles" id="impETiles"></div>
+  <div class="grid g2" style="margin-top:12px">
+    <div class="card"><h3>PA28 up each morning vs what the plan needs</h3><p class="cap" id="impAcCap"></p><div class="chart" style="height:290px"><canvas id="impAc"></canvas></div></div>
+    <div class="card"><h3>PA28 down now</h3><p class="cap" id="impDownCap"></p><div class="tablewrap" style="max-height:330px"><table class="da-tbl" id="impDown"></table></div></div>
+  </div>
+  <div class="card" style="margin-top:12px"><h3>Incompletes with no Hobbs time</h3><p class="cap" id="impIncCap"></p>
+    <div class="grid g2" style="gap:14px"><div class="chart" style="height:220px"><canvas id="impIncCh"></canvas></div><div class="tablewrap" style="max-height:260px"><table class="da-tbl" id="impInc"></table></div></div></div>
+  <div class="card" style="margin-top:12px"><h3>Other reasons we control</h3><p class="cap">Ranked by flights lost, excluding weather and maintenance (shown above).</p><div class="tablewrap" style="max-height:none"><table class="da-tbl" id="impCodes"></table></div></div>
+  <div class="card" style="margin-top:12px;border-left:5px solid #d03b3b"><h3>Execution actions: maintenance first</h3><ol id="impEAct" style="margin:6px 0 0 18px;line-height:1.6"></ol></div>
+</section>
+<section class="view" id="v-flight-plan">
+  <h2>Weekly Flight Plan</h2>
+  <p class="lede" id="fpLede"></p>
+  <div class="rules" id="fpRules"></div>
+  <div class="callout" id="fp32" style="display:none;margin-top:12px"></div>
+  <div class="kpis" id="fpKpis" style="margin-top:12px"></div>
+
+  <h2>Fix before you schedule</h2>
+  <p class="lede">These students cannot simply be booked on their next mission. Sort these out first, then build the week.</p>
+  <div class="att" id="fpAtt"></div>
+
+  <h2>Student schedule for the week</h2>
+  <p class="lede">Sorted by priority: Catch Up first (most behind at the top), then On Plan, then Slow Down. Each day shows the missions to book. <span class="mchip ac">Aircraft</span> <span class="mchip sim">Sim (AATD)</span> <span class="mchip stg">Stage check</span>. Scroll sideways for the pre-flight check, last flight and the projected days behind.</p>
+  <div class="filters">
+    <select id="fpClass"><option value="">All classes</option><option>CPA29</option><option>CPA30</option><option>CPA32</option></select>
+    <select id="fpAct"><option value="">All actions</option><option>Catch Up</option><option>On Plan</option><option>Slow Down</option></select>
+    <select id="fpInst"><option value="">All instructors</option></select>
+    <select id="fpDay"><option value="">All days</option></select>
+    <label style="display:flex;gap:6px;align-items:center;font-size:13px"><input type="checkbox" id="fpAttOnly"> Needs attention only</label>
+    <input id="fpSearch" placeholder="Search student">
+    <span class="count" id="fpCount"></span>
+  </div>
+  <div class="tablewrap" style="max-height:720px"><table id="fpTable" style="min-width:1900px"></table></div>
+
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>Aircraft load by day</h3><p class="cap">Aircraft hours booked each day by class, against what the aircraft up now can fly in a day (aircraft up × 6 hours, less 20% for weather, maintenance and cancellations).</p>
+      <div class="legend"><span><i class="sw" style="background:var(--c29)"></i>CPA29</span><span><i class="sw" style="background:var(--c30)"></i>CPA30</span><span><i class="sw line" style="background:#0ca30c"></i>Daily capacity of aircraft up now</span></div>
+      <div class="chart" style="height:260px"><canvas id="fpDayChart"></canvas></div><p class="small" id="fpDayNote"></p></div>
+    <div class="card"><h3>Instructor workload this week</h3><p class="cap">Missions planned per assigned instructor. The number after the bar is aircraft sorties; red marks instructors with Catch Up students.</p>
+      <div class="chart" id="fpInstWrap"><canvas id="fpInstChart"></canvas></div></div>
+  </div>
+
+  <h2>Class band: keeping each class within two weeks</h2>
+  <p class="lede">Each dot is a student, placed by days behind plan. The shaded box is the class's 2-week band (class median ± 7 days). Students left of the band are ahead (Slow Down); right of it are behind (Catch Up).</p>
+  <div class="grid g2">
+    <div class="card"><h3>Where each student sits today</h3><div class="legend"><span><i class="sw" style="background:#d03b3b"></i>Catch Up</span><span><i class="sw" style="background:#2a78d6"></i>On Plan</span><span><i class="sw" style="background:#8a8a83"></i>Slow Down</span><span><i class="sw" style="background:rgba(27,175,122,.18);border:1px solid #b5e3cf"></i>2-week band</span></div>
+      <div class="chart" style="height:240px"><canvas id="fpBand"></canvas></div></div>
+    <div class="card"><h3>Class spread over the next 8 weeks, if this plan is flown</h3><p class="cap">Spread = days between the most-ahead and most-behind student. Target: 14 days or less.</p>
+      <div class="legend"><span><i class="sw line" style="background:var(--c29)"></i>CPA29</span><span><i class="sw line" style="background:var(--c30)"></i>CPA30</span><span><i class="sw line" style="background:repeating-linear-gradient(90deg,#0b6a0b 0 6px,transparent 6px 10px)"></i>14-day target</span></div>
+      <div class="chart" style="height:240px"><canvas id="fpSpread"></canvas></div></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h3>Class summary this week</h3><div class="tablewrap" style="max-height:none"><table id="fpClassTable"></table></div><p class="small" id="fpNote32" style="margin-top:8px"></p></div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>CPA29: projected days behind, next 8 weeks</h3><p class="cap">One line per student. The shaded area is the 2-week band.</p><div class="chart" style="height:280px"><canvas id="fpOut29"></canvas></div></div>
+    <div class="card"><h3>CPA30: projected days behind, next 8 weeks</h3><p class="cap">One line per student. The shaded area is the 2-week band.</p><div class="chart" style="height:280px"><canvas id="fpOut30"></canvas></div></div>
+  </div>
+</section>
+
+<!-- DAILY -->
+<section class="view" id="v-daily">
+  <h2>Daily Changes</h2>
+  <p class="lede">What changed from one day to the next. Pick a day to compare it with the day before. Everything here is rebuilt from the graded-event history in the workbook, using the same scoring rules as the Priority List, so it matches the other tabs on the latest day.</p>
+  <div class="card" id="dc7box" style="margin-bottom:16px">
+    <h3>Last 7 days</h3><p class="cap" id="dc7cap"></p>
+    <div class="kpis" id="dc7k" style="margin:8px 0 10px"></div>
+    <h4 class="dc7h">Missions completed per day</h4>
+    <div class="legend"><span><i class="sw" style="background:var(--c29)"></i>CPA29</span><span><i class="sw" style="background:var(--c30)"></i>CPA30</span><span><i class="sw" style="background:var(--c32)"></i>CPA32</span><span><i class="sw line" style="background:#0f2742;border-top:2px dashed #0f2742;height:0"></i>Trend</span></div>
+    <div class="chart" style="height:220px"><canvas id="dc7Miss"></canvas></div>
+    <h4 class="dc7h">Flight hours per day (aircraft)</h4>
+    <div class="chart" style="height:200px"><canvas id="dc7Hrs"></canvas></div>
+  </div>
+  <div class="card" style="margin-bottom:18px">
+    <h3>Last 7 months</h3><p class="cap" id="dc7mcap"></p>
+    <div class="kpis" id="dc7mk" style="margin:8px 0 10px"></div>
+    <h4 class="dc7h">Missions completed per month</h4>
+    <div class="chart" style="height:220px"><canvas id="dc7mMiss"></canvas></div>
+    <h4 class="dc7h">Flight hours per month (aircraft)</h4>
+    <div class="chart" style="height:220px"><canvas id="dc7mHrs"></canvas></div>
+  </div>
+  <div class="daynav"><button id="dPrev">◀ Previous day</button><select id="dSel"></select><button id="dNext">Next day ▶</button><span class="cmp" id="dCmp"></span></div>
+  <div class="kpis" id="dKpis"></div>
+  <div class="hl" id="dHl"></div>
+  <h2>Trends over the last six weeks</h2>
+  <p class="lede">The highlighted bar or point is the day selected above.</p>
+  <div class="grid g2">
+    <div class="card"><h3>New missions completed per day</h3><p class="cap">Missions graded Satisfactory for the first time (what moves a student forward on the plan).</p>
+      <div class="legend"><span><i class="sw" style="background:var(--c29)"></i>CPA29</span><span><i class="sw" style="background:var(--c30)"></i>CPA30</span><span><i class="sw" style="background:var(--c32)"></i>CPA32</span></div>
+      <div class="chart" style="height:240px"><canvas id="dMiss"></canvas></div></div>
+    <div class="card"><h3>Average days behind plan</h3><p class="cap">Rises by about 1 a day when a class is not flying fast enough to keep up with the plan.</p>
+      <div class="legend"><span><i class="sw line" style="background:var(--c29)"></i>CPA29</span><span><i class="sw line" style="background:var(--c30)"></i>CPA30</span><span><i class="sw line" style="background:var(--c32)"></i>CPA32</span></div>
+      <div class="chart" style="height:240px"><canvas id="dBehind"></canvas></div></div>
+    <div class="card"><h3>Students by priority level each day</h3><p class="cap">How the priority mix has shifted.</p>
+      <div class="legend"><span><i class="sw" style="background:var(--p1)"></i>P1 Urgent</span><span><i class="sw" style="background:var(--p2)"></i>P2 High</span><span><i class="sw" style="background:var(--p3)"></i>P3 Moderate</span><span><i class="sw" style="background:var(--p4)"></i>P4 Lower</span></div>
+      <div class="chart" style="height:240px"><canvas id="dPrio"></canvas></div></div>
+    <div class="card"><h3>Cancellations per day, by cause</h3><p class="cap">Student-caused includes sick, unprepared, no-notice, grounded and cancellations after an unsat.</p>
+      <div class="legend" id="dCnxLeg"></div>
+      <div class="chart" style="height:240px"><canvas id="dCnx"></canvas></div></div>
+  </div>
+  <h2>Student-by-student changes</h2>
+  <p class="lede">Score and days behind compared with the previous day. A rising score means more urgent. Rows with a change are tinted. Click a column header to sort.</p>
+  <div class="filters">
+    <select id="dClass"><option value="">All classes</option><option>CPA29</option><option>CPA30</option><option>CPA32</option></select>
+    <select id="dOnly"><option value="changed">Only students with a change or activity</option><option value="">All students</option></select>
+    <input id="dSearch" placeholder="Search student name">
+    <span class="count" id="dCount"></span>
+  </div>
+  <div class="tablewrap"><table class="wide" id="dTable"></table></div>
+  <p class="small">Chip key: <span class="chip Snew">new S</span> first-time pass · <span class="chip S">S</span> repeat pass or ground lesson · <span class="chip U">U</span> unsat · <span class="chip I">I</span> incomplete · <span class="chip XS">CNX</span> student-caused cancellation · <span class="chip X">CNX</span> other cancellation.</p>
+</section>
+
+
+<!-- FLIGHT ANALYSIS -->
+<section class="view" id="v-flights">
+  <h2>Flight Analysis: missions flown vs missions lost</h2>
+  <p class="lede" id="fanLede"></p>
+  <div class="callout" id="fanIssues"></div>
+  <div class="kpis" id="fanKpis"></div>
+
+  <div class="sechead" style="margin-top:18px"><h2>Big picture: 13-week trend</h2><span>Rolling 7-day weeks. Left bar = flown, right bar = lost. Line = completion rate.</span></div>
+  <div class="card"><h3>Weekly missions flown vs lost, with completion rate</h3><p class="cap">Completion rate = flown ÷ scheduled. Scheduled = flown + lost. Lost = cancelled flights plus incompletes with no hobbs time.</p>
+    <div class="legend"><span><i class="sw" style="background:#2a78d6"></i>Dual flown</span><span><i class="sw" style="background:#f08c2e"></i>Solo flown</span><span><i class="sw" style="background:#d03b3b"></i>Cancelled</span><span><i class="sw" style="background:#e6b422"></i>Incomplete (no hobbs)</span><span><i class="sw line" style="background:#0b0b0b"></i>Completion rate</span></div>
+    <div class="chart" style="height:360px"><canvas id="fanW13"></canvas></div></div>
+
+  <div class="sechead" style="margin-top:18px"><h2>Why flights aren't getting out</h2><span>Root causes of lost missions. Grouping comes from the mapping on the Flights_Calc sheet.</span></div>
+  <div class="grid g2">
+    <div class="card"><h3>Lost missions by root cause: last 30 days</h3><p class="cap">Count and share of the <span id="fanLost30"></span> missions lost in the last 30 days.</p>
+      <div class="chart" style="height:330px"><canvas id="fanGrp"></canvas></div></div>
+    <div class="card"><h3>Is it getting better or worse? Share by period</h3><p class="cap">Each cause's share of lost missions in the last 7, 30 and 90 days. A 7-day bar longer than the 90-day bar means the cause is growing.</p>
+      <div class="legend"><span><i class="sw" style="background:#0b0b0b"></i>Last 7 days</span><span><i class="sw" style="background:#8a8a83"></i>Last 30 days</span><span><i class="sw" style="background:#d9d6cc"></i>Last 90 days</span></div>
+      <div class="chart" style="height:330px"><canvas id="fanShare"></canvas></div></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h3>Lost missions by root cause, week by week</h3><p class="cap">13 rolling weeks. Shows whether a cause is a one-off spike (for example a bad weather week) or a steady drain. Number on top is the week's total lost.</p>
+    <div class="legend" id="fanW13cLeg"></div>
+    <div class="chart" style="height:340px"><canvas id="fanW13c"></canvas></div></div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>Top 12 reasons: last 30 days</h3><p class="cap">Bar = lost missions in the last 30 days, coloured by root cause. Label shows the 30-day count and the last 7 days. ▲ = growing (7-day share more than 2 points above its 90-day share).</p>
+      <div class="chart" style="height:400px"><canvas id="fanRs"></canvas></div></div>
+    <div class="card"><h3>Lost missions by flight type: last 30 days</h3><p class="cap">Which root causes hit dual missions and which hit solo flights.</p>
+      <div class="legend"><span><i class="sw" style="background:#2a78d6"></i>Dual</span><span><i class="sw" style="background:#f08c2e"></i>Solo</span></div>
+      <div class="chart" style="height:400px"><canvas id="fanType"></canvas></div></div>
+  </div>
+
+  <div class="sechead" style="margin-top:18px"><h2>Day by day</h2><span>Last 30 days and the last 7 days in detail.</span></div>
+  <div class="card"><h3>Daily missions flown vs lost: last 30 days</h3><p class="cap">Left bar = flown (dual + solo), right bar = lost (cancelled + incomplete). Line = completion rate. Days with no bars had nothing scheduled.</p>
+    <div class="legend"><span><i class="sw" style="background:#2a78d6"></i>Dual flown</span><span><i class="sw" style="background:#f08c2e"></i>Solo flown</span><span><i class="sw" style="background:#d03b3b"></i>Cancelled</span><span><i class="sw" style="background:#e6b422"></i>Incomplete (no hobbs)</span><span><i class="sw line" style="background:#0b0b0b"></i>Completion rate</span></div>
+    <div class="chart" style="height:360px"><canvas id="fanD30"></canvas></div></div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>Last 7 days: why each lost mission was lost</h3><p class="cap">Lost missions per day by root cause. Number on top is the day's total lost.</p>
+      <div class="chart" style="height:320px"><canvas id="fanWkC"></canvas></div></div>
+    <div class="card"><h3>Completion rate by day of week: last 90 days</h3><p class="cap">Share of scheduled flights that were flown on each weekday. Label shows flown of scheduled.</p>
+      <div class="chart" style="height:320px"><canvas id="fanDow"></canvas></div></div>
+  </div>
+
+  <div class="sechead" style="margin-top:22px"><h2>Details</h2><span>Click a column heading to sort.</span></div>
+  <div class="card"><h3>Key numbers: last 7, 30 and 90 days</h3><p class="cap" id="fanMNote"></p><div class="tablewrap" style="max-height:none"><table id="fanMet"></table></div></div>
+  <div class="card" style="margin-top:14px"><h3>Root causes of lost missions</h3><p class="cap">Trend = 7-day share minus 90-day share. Red = growing problem, green = shrinking.</p><div class="tablewrap" style="max-height:none"><table id="fanGrpT"></table></div></div>
+  <div class="card" style="margin-top:14px"><h3>Top 12 reasons</h3><p class="cap">Sorted by the last 30 days.</p><div class="tablewrap" style="max-height:none"><table id="fanRsT"></table></div></div>
+  <div class="card" style="margin-top:14px"><h3>Last 7 days: flown vs lost</h3><div class="tablewrap" style="max-height:none"><table id="fanWkT"></table></div>
+    <h3 style="margin-top:14px">Last 7 days: lost missions by root cause</h3><p class="cap">Darker cells mean more lost missions.</p><div class="tablewrap" style="max-height:none"><table id="fanWkCT"></table></div></div>
+  <div class="card" style="margin-top:14px"><h3>Last 30 days: daily detail</h3><div class="tablewrap" style="max-height:520px"><table id="fanD30T"></table></div></div>
+  <div class="card" style="margin-top:14px"><h3>13-week detail</h3><div class="tablewrap" style="max-height:none"><table id="fanW13T"></table></div>
+    <h3 style="margin-top:14px">13 weeks: lost missions by root cause</h3><div class="tablewrap" style="max-height:none"><table id="fanW13cT"></table></div></div>
+</section>
+
+<section class="view" id="v-hours">
+  <div class="vhead"><div style="flex:1"><h2>Flight hours</h2><p class="lede" id="fhLede"></p></div><button class="sotab noprint" onclick="window.print()">Print / save as PDF</button></div>
+  <div class="tabs noprint" id="fhTabs" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0"></div>
+  <div class="kpis" id="fhKpis"></div>
+  <div class="ctl-chart" id="fhChart"></div>
+  <p class="small" id="fhFoot" style="margin-top:8px"></p>
+  <div class="sechead" style="margin-top:18px"><h2>Class totals</h2><span id="fhTotSub"></span></div>
+  <div class="tablewrap" style="max-height:none"><table class="da-tbl" id="fhCls"></table></div>
+  <div class="sechead" style="margin-top:18px"><h2>Students</h2><span id="fhStuSub"></span></div>
+  <div class="tablewrap" style="max-height:620px"><table class="da-tbl" id="fhStu"></table></div>
+</section>
+<section class="view" id="v-class-timeline">
+  <div class="vhead"><div style="flex:1"><h2>Class timeline</h2><p class="lede" id="ctLede"></p></div><button class="sotab noprint" onclick="window.print()">Print / save as PDF</button></div>
+    <div class="card" style="margin:8px 0 16px">
+    <h3>Class position on the 280-day track</h3>
+    <p class="cap">Top bar: where the class should be today. Bottom bar: where the average student actually is (converted to plan days). The gap is days behind. GS = ground school before the flight path starts (3 weeks; CPA32 32 days, flying from 18 Dec).</p>
+    <div id="tracks"></div>
+  </div>
+  <div class="tabs noprint" id="ctTabs" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0"></div>
+  <div class="kpis" id="ctKpis"></div>
+  <div class="ctl-chart" id="ctChart"></div>
+  <p class="small" id="ctFoot" style="margin-top:8px"></p>
+</section>
+<section class="view" id="v-bid-dual">
+  <div class="vhead"><div style="flex:1"><span class="vtag" style="background:#1f6fd1">Scheduling tool 1 of 3</span><h2 id="bdTitle">IP bid sheet</h2><p class="lede" id="bdLede"></p></div><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end"><button class="sotab noprint spx" style="background:#1f6fd1;color:#fff;border-color:#1f6fd1">Download Excel</button><button class="sotab noprint spp">Download PDF</button><button class="sotab noprint" onclick="window.print()">Print</button></div></div>
+  <div class="spsrc small" style="margin:4px 0 8px"></div>
+  <div class="kpis" id="bdKpis"></div>
+  <div class="tablewrap" style="max-height:none;margin-top:10px"><table id="bdSum"></table></div>
+  <div class="xlwrap" style="margin-top:14px"><table class="xl bd" id="bdSheet"></table></div>
+  <div id="bdSecs"></div>
+  <p class="small dlmsg" style="margin-top:8px"></p>
+</section>
+<section class="view" id="v-bid-solo">
+  <div class="vhead"><div style="flex:1"><span class="vtag" style="background:#0f8a4a">Scheduling tool 2 of 3</span><h2 id="bsTitle">Solo bid sheet</h2><p class="lede" id="bsLede"></p></div><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end"><button class="sotab noprint spx" style="background:#0f8a4a;color:#fff;border-color:#0f8a4a">Download Excel</button><button class="sotab noprint spp">Download PDF</button><button class="sotab noprint" onclick="window.print()">Print</button></div></div>
+  <div class="spsrc small" style="margin:4px 0 8px"></div>
+  <div class="tabs noprint" id="bsDays" style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0"></div>
+  <div class="kpis" id="bsKpis"></div>
+  <div class="xlwrap" style="margin-top:14px"><table class="xl" id="bsSheet"></table></div>
+  <div id="bsMore"></div>
+  <p class="small dlmsg" style="margin-top:8px"></p>
+</section>
+<section class="view" id="v-resources">
+  <div class="vhead"><div style="flex:1"><span class="vtag" style="background:#d06a12">Scheduling tool 3 of 3</span><h2>Resource utilization</h2><p class="lede" id="ruLede"></p></div><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end"><button class="sotab noprint spx" style="background:#d06a12;color:#fff;border-color:#d06a12">Download Excel</button><button class="sotab noprint spp">Download PDF</button><button class="sotab noprint" onclick="window.print()">Print</button></div></div>
+  <div class="spsrc small" style="margin:4px 0 8px"></div>
+  <div class="eta">
+    <div class="ttl"><span class="logo">ETA</span><h3>Scheduling - Resource Utilization</h3></div>
+    <div class="ctl noprint" id="ruCtl"></div>
+    <div class="grid" id="ruGrid"></div>
+  </div>
+  <div class="legend" style="margin-top:8px" id="ruLeg"></div>
+  <div class="ru-k" id="ruKpis"></div>
+  <div class="sechead"><h2>Aircraft and AATD line-up</h2><span>One line per resource, in time order</span></div>
+  <div class="tablewrap" style="max-height:none"><table class="lineup" id="ruLine"></table></div>
+  <p class="small dlmsg" style="margin-top:8px"></p>
+</section>
+
+</main>
+<footer>Source: Cathay_tracking_2026.xlsx (Priority_List, Timeline, Catch_Up_Plan, Weekly_Flight_Plan, Fleet_Status, Cathay_Student_Progression and related sheets). Data as of <span id="asof2"></span>. Confidential: AeroGuard FTC and Cathay Pacific training information.</footer>
+
+<script src="config.js"></script>
+<script src="vendor.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@azure/msal-browser@2.38.3/lib/msal-browser.min.js"></script>
+<script src="loader.js"></script>
+</body>
+</html>
