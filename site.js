@@ -130,7 +130,27 @@ function addChip(){document.querySelectorAll('.pfb,.sbsi').forEach(function(x){x
  var el;if(acct){el=document.createElement('button');el.type='button';el.className='pfb';el.title='My profile';el.innerHTML='<span class="av"></span><span class="n"></span>';el.querySelector('.av').textContent=initial(acct.name||acct.username);el.querySelector('.n').textContent=(acct.name||acct.username||'').split(' ')[0];el.setAttribute('aria-label','My profile: '+(acct.name||acct.username));el.onclick=openProfile}
  else{el=document.createElement('a');el.className='sbsi sbhome';el.href=ROOT+'hub/?signin=1';el.textContent='Sign in'}
  if(tg)host.insertBefore(el,tg);else host.appendChild(el)}
-function initAcct(){loadMsal(function(){var a=app();if(!a){return}Promise.resolve(a.initialize?a.initialize():0).then(function(){return ownMsal?null:a.handleRedirectPromise().catch(function(){return null})}).then(function(){acct=a.getAllAccounts()[0]||null;addChip()}).catch(function(){addChip()})})}
+function initAcct(){loadMsal(function(){var a=app();if(!a){return}Promise.resolve(a.initialize?a.initialize():0).then(function(){return ownMsal?null:a.handleRedirectPromise().catch(function(){return null})}).then(function(){acct=a.getAllAccounts()[0]||null;addChip();roleInit()}).catch(function(){addChip()})})}
+
+/* ---------- Roles: students do not see instructor-only links (display only; the instructor tools still check access themselves) ---------- */
+var RMGMT=['Bjarki Arnarson','Jay Meade','Eric Noel','Hayden Furgeson'];
+function rWords(t){return String(t||'').toLowerCase().replace(/[^a-z\s]/g,' ').split(/\s+/).filter(Boolean)}
+function rName(n,m){var x=rWords(n),y=rWords(m);return x.length>1&&y.every(function(w){return x.indexOf(w)>-1})}
+function roleApply(r){
+ if(r!=='student'&&r!=='instructor')return;
+ document.documentElement.setAttribute('data-role',r);
+ if(r!=='student')return;
+ [].forEach.call(document.querySelectorAll('a[href]'),function(a){var u=a.getAttribute('href')||'';if(/(^|\/)hub\/instructors\/?$|^instructors\/?$|^\.\.\/instructors\/?$/.test(u.split('#')[0].split('?')[0])){var w=a.closest('.dd')||a;w.style.display='none';w.setAttribute('data-role-hidden','1')}});
+ if(/\/hub\/instructors\/?(index\.html)?$/.test(location.pathname)){var c=document.getElementById('content');if(c&&!c.getAttribute('data-role-note')){c.setAttribute('data-role-note','1');c.innerHTML='<div class="note" style="display:block;margin:10px 0"><b>This page is for AeroGuard instructors.</b> <a href="'+ROOT+'hub/students/">Go to student tools</a>.</div>'}}}
+window.__agRole=roleApply;
+async function roleInit(){
+ if(!acct)return;var key='aeroguard-role:'+(acct.username||'').toLowerCase(),c=null;
+ try{c=JSON.parse(localStorage.getItem(key)||'null')}catch(e){}
+ if(c&&c.r&&Date.now()-c.t<12*3600e3){roleApply(c.r);return}
+ try{var a=app();if(!a)return;var tk=(await a.acquireTokenSilent({scopes:['User.Read'],account:acct})).accessToken;
+  var r=await fetch('https://graph.microsoft.com/v1.0/me?$select=jobTitle,displayName',{headers:{Authorization:'Bearer '+tk}});if(!r.ok)return;var j=await r.json();
+  var inst=/instructor|cfi|cfii|chief|director|head of|\bvp\b|vice president|manager/i.test(j.jobTitle||'')||RMGMT.some(function(n){return rName(j.displayName||acct.name,n)});
+  var role=inst?'instructor':'student';try{localStorage.setItem(key,JSON.stringify({r:role,t:Date.now()}))}catch(e){}roleApply(role)}catch(e){}}
 async function gtoken(interactive){var a=app();if(!a||!acct)return null;try{return (await a.acquireTokenSilent({scopes:GSC,account:acct})).accessToken}catch(e){if(interactive){await a.acquireTokenRedirect({scopes:GSC,account:acct})}return null}}
 function esc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 var PROG=[['ppl','Private Pilot'],['ir','Instrument Rating'],['cpl','Commercial Pilot'],['cfi','CFI / CFII'],['other','Other']];
