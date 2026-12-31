@@ -283,8 +283,15 @@ function checkHtml(id,r){var D=content(id),st=chk[id]||{ans:{},done:false},h='';
  if(st.done){var n=D.check.length,c=D.check.filter(function(q){return autoMark(q,st.ans[q.n])==='c'}).length,p=Math.round(100*c/n);
   h+='<div class="res"><b>'+p+'%</b><span>'+c+' of '+n+' correct. '+(p>=C.pass?'<b style="font-size:inherit;font-family:inherit;color:var(--ok)">Passed.</b> The lesson is complete.':'You need '+C.pass+'% to pass. Review the lesson and try again.')+'</span><button type="button" class="btn" id="rt">Retake the check</button></div>'}
  else h+='<button type="button" class="btn pri" id="sb2">Check my answers</button>';
- return h}
-function wireCheck(id){var D=content(id),st=chk[id]||(chk[id]={ans:{},done:false});
+ return h+fbHtml(id)}
+var FB_FLOW='https://default08e617455193422eb98f80de1f581f.6c.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/23/workflows/c6bc4bd08cb6493a90d5fa839413298d/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=ICFtugQx4UoZpOaOQ-PcNJtuF2cdKoCxIJCtirhujLQ';
+function fbSent(id){try{return JSON.parse(localStorage.getItem('aeroguard-lesson-fb')||'{}')[id]}catch(e){return null}}
+function fbHtml(id){if(!FB_FLOW||preview)return'';var s=fbSent(id);return'<div class="fbk" id="fbk" style="margin-top:14px;padding:12px 14px;border:1px solid var(--bd,#ccc);border-radius:10px">'+(s?'<span>Thanks for your feedback on this lesson.</span>':'<b>Was this lesson helpful?</b> <button type="button" class="btn" data-h="1">Yes</button> <button type="button" class="btn" data-h="0">Not really</button><div id="fbx" hidden style="margin-top:8px"><textarea id="fbc" rows="3" maxlength="500" style="width:100%;margin-top:8px" placeholder="What was confusing or missing? (optional)"></textarea><button type="button" class="btn pri" id="fbs" style="margin-top:6px">Send feedback</button> <span id="fbm"></span></div>')+'</div>'}
+function wireFb(id){var b=$('#fbk');if(!b||fbSent(id))return;var hv=null,x=$('#fbx');b.querySelectorAll('[data-h]').forEach(function(bt){bt.onclick=function(){hv=bt.dataset.h==='1';x.hidden=false}});
+ var s=$('#fbs');if(s)s.onclick=async function(){s.disabled=true;$('#fbm').textContent='Sending...';var t=token||await getToken();token=t;if(!t){$('#fbm').textContent='Please sign in first.';s.disabled=false;return}
+  try{var r=await fetch(FB_FLOW,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({token:t,action:'submit',kind:'lesson-feedback',lesson:id,helpful:hv,comment:($('#fbc').value||'').slice(0,500),name:ME.name||''})});var j=r.ok?await r.json():null;
+   if(j&&j.ok){try{var o=JSON.parse(localStorage.getItem('aeroguard-lesson-fb')||'{}');o[id]=1;localStorage.setItem('aeroguard-lesson-fb',JSON.stringify(o))}catch(e){}b.innerHTML='<span>Thanks for your feedback on this lesson.</span>'}else{$('#fbm').textContent='Could not send. Try again later.';s.disabled=false}}catch(e){$('#fbm').textContent='Could not send. Try again later.';s.disabled=false}}}
+function wireCheck(id){var D=content(id),st=chk[id]||(chk[id]={ans:{},done:false});wireFb(id);
  app.querySelectorAll('#ck input[type=radio]').forEach(function(i){i.onchange=function(){st.ans[+i.name.slice(1)]=i.value}});
  app.querySelectorAll('#ck input.num').forEach(function(i){i.oninput=function(){st.ans[+i.dataset.q]=i.value}});
  var sb=$('#sb2');if(sb)sb.onclick=async function(){var un=D.check.filter(function(q){return !st.ans[q.n]});if(un.length&&!confirm('Some questions are blank and will count as wrong. Check anyway?'))return;
