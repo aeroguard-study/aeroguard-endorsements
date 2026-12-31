@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("aeroguard-aom-theme")||"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<title>Site Health | AeroGuard</title>
+<style>
+:root{--bg:#f4f1ea;--fg:#1d1d1f;--mut:#63605a;--card:#fff;--line:#ddd6c8;--or:#e8890c;--ok:#1e7a46;--okb:#e6f4ec;--wn:#8a5a00;--wnb:#fff3d6;--bad:#a12626;--badb:#fbe7e7}
+:root[data-theme="dark"]{--bg:#121416;--fg:#f0ece4;--mut:#a8a39a;--card:#1d2023;--line:#33373b;--ok:#6cd39b;--okb:#12301f;--wn:#f0c15c;--wnb:#33290f;--bad:#f08a8a;--badb:#3a1818;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.w{max-width:900px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-size:clamp(22px,4vw,30px);margin:6px 0 2px}h2{font-size:18px;margin:0 0 6px}
+.mut{color:var(--mut);font-size:13.5px}a{color:var(--or)}
+.card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--or);border-radius:10px;padding:14px 16px;margin:14px 0}
+.tg{display:inline-block;padding:1px 9px;border-radius:10px;font-size:12.5px;font-weight:700;margin-right:6px}.tg.ok{background:var(--okb);color:var(--ok)}.tg.wn{background:var(--wnb);color:var(--wn)}.tg.er{background:var(--badb);color:var(--bad)}
+pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:12.5px;max-height:300px;overflow:auto;margin:8px 0 0}
+.btn{font:700 14px inherit;font-family:inherit;min-height:40px;padding:8px 16px;border-radius:8px;border:1px solid var(--or);background:var(--or);color:#1a1100;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+[hidden]{display:none!important}
+</style></head><body><div class="w">
+<div class="mut"><a href="../">Back to the hub</a></div>
+<h1>Site health</h1>
+<p class="mut">Only you can see this page. It checks the syncs that keep the endorsement workbook current.</p>
+<div id="gate" class="card" hidden><b>Sign in on the hub first.</b><p class="mut">This page uses your hub sign-in. <a class="btn" href="../?signin=1">Sign in</a></p></div>
+<div id="msg" class="card" hidden></div>
+<div id="out" hidden>
+ <div class="card" id="c1"><h2>Instructor roster sync</h2><div id="r1">Checking...</div></div>
+ <div class="card" id="c2"><h2>FlightReady data sync</h2><div id="r2">Checking...</div></div>
+ <div class="card" id="c3"><h2>Windows sync log</h2><div id="r3">Checking...</div></div>
+ <button class="btn" id="again" type="button">Check again</button>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@azure/msal-browser@2.38.3/lib/msal-browser.min.js"></script>
+<script>(function(){
+var MS={cid:'172b7e73-62e2-42e1-bdb7-8fd2c7494556',tid:'08e61745-5193-422e-b98f-80de1f581f6c'},SC=['Files.ReadWrite.All','Sites.Read.All'],G='https://graph.microsoft.com/v1.0';
+var HOST='transpacacademy.sharepoint.com',SITE='/sites/AeroGuardDVTGroundTraining',WB='Endorsements/AeroGuard Endorsements.xlsx',OD='Desktop/Endorsement Generator/';
+var $=function(i){return document.getElementById(i)},esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+function words(t){return String(t||'').toLowerCase().replace(/[^a-z\s]/g,' ').split(/\s+/).filter(Boolean)}
+function same(a,b){var x=words(a),y=words(b);if(x.length>y.length){var z=x;x=y;y=z}return x.length>0&&x.every(function(w){return y.indexOf(w)>-1})}
+var tgl=function(c,t){return '<span class="tg '+c+'">'+t+'</span>'};
+function ago(d){var m=Math.round((Date.now()-d)/60000);if(m<90)return m+' min ago';var h=Math.round(m/60);if(h<48)return h+' hours ago';return Math.round(h/24)+' days ago'}
+var pca=null,ac=null;
+async function tok(){var t=await pca.acquireTokenSilent({scopes:SC,account:ac});return t.accessToken}
+async function gj(t,p){var r=await fetch(G+p,{headers:{Authorization:'Bearer '+t}});if(!r.ok){var e=new Error('HTTP '+r.status);e.status=r.status;throw e}return r}
+function csvNames(txt){var rows=[],cur='',row=[],q=false;for(var i=0;i<txt.length;i++){var c=txt[i];if(q){if(c==='"'){if(txt[i+1]==='"'){cur+='"';i++}else q=false}else cur+=c}else if(c==='"')q=true;else if(c===','){row.push(cur);cur=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&txt[i+1]==='\n')i++;row.push(cur);cur='';rows.push(row);row=[]}else cur+=c}if(cur||row.length){row.push(cur);rows.push(row)}return rows.slice(1).map(function(r){return (r[0]||'').trim()}).filter(Boolean)}
+async function run(){
+ $('r1').textContent=$('r2').textContent=$('r3').textContent='Checking...';
+ var t;try{t=await tok()}catch(e){$('msg').hidden=false;$('msg').innerHTML='Could not get permission to read the files ('+esc(e.errorCode||e.message)+'). Open the <a href="../">hub</a>, sign in, then come back.';return}
+ var sid;try{sid=(await (await gj(t,'/sites/'+HOST+':'+SITE)).json()).id}catch(e){$('r1').textContent=$('r2').textContent='Could not reach the SharePoint site ('+e.message+').'}
+ var wbp='/sites/'+sid+'/drive/root:/'+WB.split('/').map(encodeURIComponent).join('/')+':/workbook/worksheets';
+ /* 1 roster */
+ try{var iv=(await (await gj(t,wbp+"('Instructors')/usedRange(valuesOnly=true)?$select=values")).json()).values;var wbn=iv.slice(1).map(function(r){return String(r[0]||'').trim()}).filter(Boolean);
+  var cr=await gj(t,'/me/drive/root:/'+OD.split('/').map(encodeURIComponent).join('/')+'instructors.csv');var meta=await cr.json();var cn=csvNames(await (await gj(t,'/me/drive/root:/'+OD.split('/').map(encodeURIComponent).join('/')+'instructors.csv:/content')).text());
+  var miss=cn.filter(function(n){return !wbn.some(function(m){return same(n,m)})}),extra=wbn.filter(function(n){return !cn.some(function(m){return same(n,m)})});
+  var h=(miss.length||extra.length?tgl('er','Out of sync'):tgl('ok','In sync'))+'The CSV in OneDrive has '+cn.length+' instructors; the workbook tab has '+wbn.length+'.';
+  if(miss.length)h+='<p class="mut">In the CSV but not the workbook: '+esc(miss.join(', '))+'. The flow runs daily at 10:00 AM.</p>';if(extra.length)h+='<p class="mut">In the workbook but not the CSV: '+esc(extra.join(', '))+'.</p>';
+  h+='<p class="mut">instructors.csv last changed '+esc(ago(new Date(meta.lastModifiedDateTime)))+'.</p>';$('r1').innerHTML=h}
+ catch(e){$('r1').innerHTML=tgl('wn','Could not check')+esc(e.message)}
+ /* 2 FlightReady sync */
+ try{var sv=(await (await gj(t,wbp+"('Start')/usedRange(valuesOnly=true)?$select=values")).json()).values,when=null;
+  sv.forEach(function(r){r.forEach(function(c,i){if(String(c).toLowerCase().indexOf('data last synced')===0){for(var k=i+1;k<r.length;k++)if(r[k]!==''){when=r[k]}}})});
+  if(!when){$('r2').innerHTML=tgl('wn','Unknown')+'The Start sheet has no "Data last synced" value.'}
+  else{var d=typeof when==='number'?new Date(Math.round((when-25569)*864e5)+new Date().getTimezoneOffset()*6e4):new Date(String(when).replace(/\s+/g,' '));var age=isNaN(d)?null:(Date.now()-d)/36e5;
+   $('r2').innerHTML=(age==null?tgl('wn','Unknown'):age<36?tgl('ok','Current'):tgl('er','Stale'))+'Workbook says data last synced <b>'+esc(String(when))+'</b>'+(age!=null?' ('+esc(ago(d))+')':'')+'. The sync is supposed to run daily.'}}
+ catch(e){$('r2').innerHTML=tgl('wn','Could not check')+esc(e.message)}
+ /* 3 log */
+ try{var lp='/me/drive/root:/'+OD.split('/').map(encodeURIComponent).join('/')+'sync_log.txt',lm=await (await gj(t,lp)).json(),tx=await (await gj(t,lp+':/content')).text();
+  var lines=tx.replace(/\r/g,'').split('\n').filter(function(x){return x.trim()}).slice(-14),bad=lines.some(function(x){return /error|traceback|modulenotfound|failed|openpyxl/i.test(x)});
+  $('r3').innerHTML=(bad?tgl('er','Problems in the log'):tgl('ok','Looks clean'))+'Log last written '+esc(ago(new Date(lm.lastModifiedDateTime)))+'.<pre>'+esc(lines.join('\n'))+'</pre>'}
+ catch(e){$('r3').innerHTML=tgl('wn','Could not read')+esc(e.status===404?'sync_log.txt was not found in OneDrive.':e.message)}
+}
+async function init(){
+ try{pca=new msal.PublicClientApplication({auth:{clientId:MS.cid,authority:'https://login.microsoftonline.com/'+MS.tid,redirectUri:new URL('../',location.href).href},cache:{cacheLocation:'localStorage'}});if(pca.initialize)await pca.initialize();ac=pca.getAllAccounts()[0]}catch(e){}
+ if(!ac){$('gate').hidden=false;return}
+ if(!same(ac.name||'','Hayden Furgeson')){$('msg').hidden=false;$('msg').textContent='This page is only for the site owner.';return}
+ $('out').hidden=false;$('again').onclick=run;run()}
+init()})();</script>
+</div></body></html>
