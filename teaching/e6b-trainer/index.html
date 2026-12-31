@@ -63,7 +63,7 @@ ol.steps li.done{background:rgba(46,158,91,.18)}ol.steps li::before{content:"\25
 <label class="sl">Fine-tune the cursor <input id="c_ph" type="range" min="0" max="360" step="0.1" value="0"></label>
 <label class="ck"><input type="checkbox" id="c_help"> Reading helper (shows what is under the cursor)</label><div class="msg" id="c_rd" hidden></div></div>
 <div><h3 style="margin:0 0 6px">Practice problem</h3>
-<div class="ctl"><label>Problem type<select id="c_ty"><option value="any">Mixed</option><option value="mult">Multiply</option><option value="div">Divide</option><option value="time">Time (speed and distance)</option><option value="dist">Distance (speed and time)</option><option value="gs">Groundspeed (distance and time)</option><option value="fuel">Fuel used</option><option value="endur">Endurance</option></select></label></div>
+<div class="ctl"><label>Problem type<select id="c_ty"><option value="any">Mixed</option><option value="time">Time (speed and distance)</option><option value="dist">Distance (speed and time)</option><option value="gs">Groundspeed (distance and time)</option><option value="fuel">Fuel used</option><option value="endur">Endurance</option><option value="fuelwt">Fuel weight</option><option value="pa">Pressure altitude</option><option value="isa">ISA temperature deviation</option><option value="da">Density altitude</option><option value="tod">Top of descent</option><option value="rod">Descent rate (3&deg;)</option><option value="grad">Climb gradient to rate</option><option value="cf">Celsius to Fahrenheit</option><option value="nmsm">NM to SM</option><option value="tas">True airspeed estimate</option></select></label></div>
 <div class="msg" id="c_q" style="font-size:18px;font-weight:700"></div>
 <div class="row"><input id="c_a" type="text" inputmode="decimal" class="mono" style="max-width:150px" placeholder="Your answer" aria-label="Your answer"><span id="c_u"></span><button type="button" class="btn p" id="c_ck">Check</button></div>
 <div class="row"><button type="button" class="btn" id="c_new">New problem</button><button type="button" class="btn" id="c_show">Show me</button><button type="button" class="btn" id="c_rs">Reset disc</button></div>
@@ -150,9 +150,18 @@ $('c_help').onchange=function(){$('c_rd').hidden=!this.checked};
 $('c_rs').onclick=function(){al=0;ph=0;cdraw()};
 /* problems */
 var cp=null;
-function gen(t){if(t==='any')t=pick(['mult','div','time','dist','gs','fuel','endur']);var a,b,gs,d,tm,rt;
- if(t==='mult'){a=ri(12,95);b=ri(11,89);return{t:t,q:'Multiply: '+a+' \u00d7 '+b,ans:a*b,u:'',a:a,b:b}}
- if(t==='div'){b=ri(12,48);a=b*ri(11,60)+ri(0,b-1);return{t:t,q:'Divide: '+a+' \u00f7 '+b+' (to the nearest tenth)',ans:a/b,u:'',a:a,b:b}}
+function gen(t){if(t==='any')t=pick(['time','dist','gs','fuel','endur','fuelwt','pa','isa','da','tod','rod','grad','cf','nmsm','tas']);var a,b,gs,d,tm,rt,el_,alt,oat,qnh,pa;
+
+ if(t==='fuelwt'){var g=ri(12,48);return{t:t,q:'You are carrying '+g+' gallons of 100LL (6.0 lb per gallon). What is the fuel weight?',ans:g*6,u:'lb',g:g}}
+ if(t==='pa'){el_=ri(2,60)*100;qnh=pick([29.62,29.72,29.82,29.92,30.02,30.12,30.22,30.32]);return{t:t,q:'Field elevation '+el_+' ft, altimeter setting '+qnh.toFixed(2)+' inHg. What is the pressure altitude?',ans:el_+(29.92-qnh)*1000,u:'ft',el:el_,qnh:qnh}}
+ if(t==='isa'){alt=ri(1,12)*1000;var isa=15-2*alt/1000;oat=isa+pick([-12,-9,-6,-3,3,6,9,12,15,18]);return{t:t,q:'At '+alt+' ft the outside air temperature is '+oat+'\u00b0C. What is the ISA deviation (use + for warmer than standard)?',ans:oat-isa,u:'\u00b0C',alt:alt,oat:oat,isa:isa,tol:1}}
+ if(t==='da'){el_=ri(5,60)*100;qnh=pick([29.72,29.82,29.92,30.02,30.12]);oat=ri(2,38);pa=el_+(29.92-qnh)*1000;var isa2=15-2*pa/1000;return{t:t,q:'Field elevation '+el_+' ft, altimeter '+qnh.toFixed(2)+' inHg, temperature '+oat+'\u00b0C. What is the density altitude (use DA = PA + 120 \u00d7 ISA deviation)?',ans:pa+120*(oat-isa2),u:'ft',el:el_,qnh:qnh,oat:oat,pa:pa,isa:isa2,tol:150}}
+ if(t==='tod'){var cur=ri(4,12)*1000,tgt=ri(1,3)*1000;return{t:t,q:'You are at '+cur+' ft and want to be at '+tgt+' ft. At what distance from the fix do you start a 3\u00b0 descent (3 NM per 1,000 ft)?',ans:(cur-tgt)/1000*3,u:'NM',cur:cur,tgt:tgt,tol:1}}
+ if(t==='rod'){gs=pick([80,90,100,110,120,130,140]);return{t:t,q:'Groundspeed '+gs+' kt. What descent rate holds a 3\u00b0 glidepath (rule of thumb: groundspeed \u00d7 5)?',ans:gs*5,u:'ft/min',gs:gs,tol:10}}
+ if(t==='grad'){gs=pick([70,80,90,100,110]);var gr=pick([200,250,300,350,400,500]);return{t:t,q:'A departure procedure requires '+gr+' ft per NM. Groundspeed '+gs+' kt. What climb rate is needed (gradient \u00d7 groundspeed \u00f7 60)?',ans:gr*gs/60,u:'ft/min',gr:gr,gs:gs,tol:10}}
+ if(t==='cf'){var c=pick([-10,-5,0,5,10,15,20,25,30,35]);return{t:t,q:'Convert '+c+'\u00b0C to degrees Fahrenheit.',ans:c*9/5+32,u:'\u00b0F',c:c,tol:1}}
+ if(t==='nmsm'){d=ri(8,40)*5;return{t:t,q:'Convert '+d+' nautical miles to statute miles (1 NM = 1.15 SM).',ans:d*1.15,u:'SM',d:d}}
+ if(t==='tas'){var cas=pick([90,100,110,120,130,140]);alt=ri(2,10)*1000;return{t:t,q:'Calibrated airspeed '+cas+' kt at '+alt+' ft. Estimate true airspeed (add about 2% per 1,000 ft).',ans:cas*(1+0.02*alt/1000),u:'kt',cas:cas,alt:alt,tol:2}}
  if(t==='time'){gs=pick([85,95,100,105,110,115,120,125,130,140,150]);d=ri(8,55)*5;return{t:t,q:'Groundspeed '+gs+' kt. How long to fly '+d+' NM?',ans:d/gs*60,u:'minutes',gs:gs,d:d}}
  if(t==='dist'){gs=pick([85,95,100,105,110,115,120,125,130,140,150]);tm=ri(12,110);return{t:t,q:'Groundspeed '+gs+' kt. How far in '+tm+' minutes?',ans:gs*tm/60,u:'NM',gs:gs,tm:tm}}
  if(t==='gs'){tm=ri(15,90);gs=ri(70,160);d=Math.round(gs*tm/60);return{t:t,q:'You flew '+d+' NM in '+tm+' minutes. What was your groundspeed?',ans:60*d/tm,u:'kt',d:d,tm:tm}}
@@ -162,15 +171,24 @@ function cnew(){cp=gen($('c_ty').value);$('c_q').textContent=cp.q;$('c_u').textC
 function csc(){$('c_sc').textContent='Solved '+SC.c[0]+' of '+SC.c[1]+' problems checked so far.'}
 $('c_ty').onchange=cnew;$('c_new').onclick=cnew;
 $('c_ck').onclick=function(){var v=parseFloat(String($('c_a').value).replace(',','.')),m=$('c_m');if(isNaN(v)){m.hidden=false;m.className='msg bad';m.textContent='Type a number first.';return}
- var ok=Math.abs(v-cp.ans)<=Math.max(0.02*Math.abs(cp.ans),cp.t==='div'?0.1:0.5);cp.tries++;m.hidden=false;
+ var ok=Math.abs(v-cp.ans)<=(cp.tol!=null?cp.tol:Math.max(0.02*Math.abs(cp.ans),0.5));cp.tries++;m.hidden=false;
  if(!cp.done){SC.c[1]++;if(ok){SC.c[0]++;cp.done=1}lsSet('aeroguard-e6b-trainer',SC);csc()}
  if(ok){m.className='msg ok';m.innerHTML='<b class="good">Correct.</b> The exact answer is '+(Math.round(cp.ans*100)/100)+(cp.u?' '+cp.u:'')+'.'}else{m.className='msg bad';m.textContent=cp.tries>1?'Still off. Press Show me to see the setup.':'Not quite. Check the decimal place and try again, or press Show me.'}};
 $('c_a').addEventListener('keydown',function(e){if(e.key==='Enter')$('c_ck').click()});
 var TH60=th(60);
-$('c_show').onclick=function(){var p=cp,a,f,txt,fa=p.ans;
- if(p.t==='mult'){a=th(norm(p.a));f=th(norm(p.b))+a;txt='1. Turn the disc so the green 10 index sits under '+p.a+' on the outer scale.<br>2. Find '+p.b+' on the inner scale.<br>3. Read the outer scale at the cursor: digits '+norm(p.a*p.b).toPrecision(3).replace(/\.?0+$/,'')+'.<br>4. Estimate to place the decimal: the answer is '+p.a*p.b+'.'}
- else if(p.t==='div'){a=th(norm(p.a))-th(norm(p.b));f=a;txt='1. Turn the disc so '+p.b+' on the inner scale sits under '+p.a+' on the outer scale.<br>2. Read the outer scale at the green 10 index: digits '+norm(p.a/p.b).toPrecision(3)+'.<br>3. Estimate to place the decimal: the answer is about '+r1(p.a/p.b)+'.'}
- else if(p.t==='time'){a=th(norm(p.gs))-TH60;f=th(norm(p.d));txt='1. Turn the disc so the orange rate arrow (60) sits under '+p.gs+' on the outer scale.<br>2. Find '+p.d+' on the outer scale (red cursor).<br>3. Read minutes on the inner scale under the cursor: digits '+norm(p.ans).toPrecision(3)+'.<br>4. About '+r1(p.ans)+' minutes.'}
+var FS={fuelwt:function(p){return'1. Weight = gallons \u00d7 6.0 lb/gal.<br>2. '+p.g+' \u00d7 6 = <b>'+p.g*6+' lb</b>.'},
+ pa:function(p){return'1. Pressure altitude = field elevation + (29.92 \u2212 altimeter) \u00d7 1,000.<br>2. (29.92 \u2212 '+p.qnh.toFixed(2)+') \u00d7 1,000 = '+Math.round((29.92-p.qnh)*1000)+' ft.<br>3. '+p.el+' + ('+Math.round((29.92-p.qnh)*1000)+') = <b>'+Math.round(p.ans)+' ft</b>. A lower setting means a higher pressure altitude.'},
+ isa:function(p){return'1. ISA temperature = 15\u00b0C \u2212 2\u00b0C per 1,000 ft.<br>2. At '+p.alt+' ft: 15 \u2212 '+2*p.alt/1000+' = '+p.isa+'\u00b0C.<br>3. Deviation = OAT \u2212 ISA = '+p.oat+' \u2212 ('+p.isa+') = <b>'+(p.oat-p.isa)+'\u00b0C</b>.'},
+ da:function(p){return'1. Pressure altitude = '+p.el+' + (29.92 \u2212 '+p.qnh.toFixed(2)+') \u00d7 1,000 = '+Math.round(p.pa)+' ft.<br>2. ISA at that altitude = 15 \u2212 2 \u00d7 '+(p.pa/1000).toFixed(1)+' = '+r1(p.isa)+'\u00b0C.<br>3. Deviation = '+p.oat+' \u2212 '+r1(p.isa)+' = '+r1(p.oat-p.isa)+'\u00b0C.<br>4. DA = PA + 120 \u00d7 deviation = '+Math.round(p.pa)+' + '+Math.round(120*(p.oat-p.isa))+' = <b>'+Math.round(p.ans)+' ft</b>.'},
+ tod:function(p){return'1. Altitude to lose = '+p.cur+' \u2212 '+p.tgt+' = '+(p.cur-p.tgt)+' ft.<br>2. Thousands of feet = '+(p.cur-p.tgt)/1000+'.<br>3. \u00d7 3 NM per 1,000 ft = <b>'+p.ans+' NM</b> before the fix.'},
+ rod:function(p){return'1. A 3\u00b0 path needs about 5 ft of descent per 1 kt of groundspeed each minute.<br>2. '+p.gs+' \u00d7 5 = <b>'+p.gs*5+' ft/min</b>.'},
+ grad:function(p){return'1. Climb rate = gradient \u00d7 groundspeed \u00f7 60.<br>2. '+p.gr+' \u00d7 '+p.gs+' \u00f7 60 = <b>'+Math.round(p.ans)+' ft/min</b>. Round up to a whole number.'},
+ cf:function(p){return'1. \u00b0F = \u00b0C \u00d7 9 \u00f7 5 + 32 (or double it, subtract 10%, add 32).<br>2. '+p.c+' \u00d7 1.8 = '+p.c*1.8+', plus 32 = <b>'+(p.c*1.8+32)+'\u00b0F</b>.'},
+ nmsm:function(p){return'1. SM = NM \u00d7 1.15.<br>2. '+p.d+' \u00d7 1.15 = <b>'+r1(p.ans)+' SM</b>.'},
+ tas:function(p){return'1. Add 2% for each 1,000 ft of altitude: '+p.alt/1000+' \u00d7 2% = '+p.alt/1000*2+'%.<br>2. '+p.cas+' \u00d7 '+(1+0.02*p.alt/1000).toFixed(2)+' = <b>'+Math.round(p.ans)+' kt</b>. (A computer or the wind side of the E6B gives an exact value from pressure altitude and temperature.)'}};
+$('c_show').onclick=function(){var p=cp;if(FS[p.t]){var ex0=$('c_ex');ex0.hidden=false;ex0.innerHTML=FS[p.t](p);return}
+ var a,f,txt,fa=p.ans;
+ if(p.t==='time'){a=th(norm(p.gs))-TH60;f=th(norm(p.d));txt='1. Turn the disc so the orange rate arrow (60) sits under '+p.gs+' on the outer scale.<br>2. Find '+p.d+' on the outer scale (red cursor).<br>3. Read minutes on the inner scale under the cursor: digits '+norm(p.ans).toPrecision(3)+'.<br>4. About '+r1(p.ans)+' minutes.'}
  else if(p.t==='dist'){a=th(norm(p.gs))-TH60;f=th(norm(p.tm))+a;txt='1. Turn the disc so the rate arrow sits under '+p.gs+'.<br>2. Find '+p.tm+' minutes on the inner scale.<br>3. Read miles on the outer scale at the cursor: digits '+norm(p.ans).toPrecision(3)+'.<br>4. About '+r1(p.ans)+' NM.'}
  else if(p.t==='gs'){a=th(norm(p.d))-th(norm(p.tm));f=TH60+a;txt='1. Turn the disc so '+p.tm+' minutes (inner) sits under '+p.d+' NM (outer).<br>2. Read the outer scale above the orange rate arrow: digits '+norm(p.ans).toPrecision(3)+'.<br>3. About '+r1(p.ans)+' kt.'}
  else if(p.t==='fuel'){a=th(norm(p.rt))-TH60;f=th(norm(p.tm))+a;txt='1. Treat gal/hr like groundspeed: turn the disc so the rate arrow sits under '+p.rt+'.<br>2. Find '+p.tm+' minutes on the inner scale.<br>3. Read gallons on the outer scale at the cursor: digits '+norm(p.ans).toPrecision(3)+'.<br>4. About '+r1(p.ans)+' gallons.'}
