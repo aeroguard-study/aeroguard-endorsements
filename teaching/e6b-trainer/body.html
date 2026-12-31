@@ -1,0 +1,43 @@
+<main><a class="back" href="../../hub/resources/">&larr; All resources</a>
+<h1>E6B Practice Trainer</h1><p class="sub">A flight computer you can turn and mark with your finger or mouse. Practice the calculator side and the wind side, then check your answers.</p>
+<div class="card"><div class="tabsx" id="tb"></div>
+
+<section id="p0"><h2>Calculator side</h2>
+<div class="two"><div><svg id="csvg" viewBox="0 0 520 520" role="img" aria-label="E6B calculator side. Drag the inner disc to turn it. Drag the outer ring to move the red cursor line." tabindex="0"></svg>
+<p class="note">Drag inside the disc to turn it. Drag the outer ring to move the red cursor. Arrow keys turn the disc one half degree at a time.</p>
+<label class="sl">Fine-tune the disc <input id="c_al" type="range" min="0" max="360" step="0.1" value="0"></label>
+<label class="sl">Fine-tune the cursor <input id="c_ph" type="range" min="0" max="360" step="0.1" value="0"></label>
+<label class="ck"><input type="checkbox" id="c_help"> Reading helper (shows what is under the cursor)</label><div class="msg" id="c_rd" hidden></div></div>
+<div><h3 style="margin:0 0 6px">Practice problem</h3>
+<div class="ctl"><label>Problem type<select id="c_ty"><option value="any">Mixed</option><option value="mult">Multiply</option><option value="div">Divide</option><option value="time">Time (speed and distance)</option><option value="dist">Distance (speed and time)</option><option value="gs">Groundspeed (distance and time)</option><option value="fuel">Fuel used</option><option value="endur">Endurance</option></select></label></div>
+<div class="msg" id="c_q" style="font-size:18px;font-weight:700"></div>
+<div class="row"><input id="c_a" type="text" inputmode="decimal" class="mono" style="max-width:150px" placeholder="Your answer" aria-label="Your answer"><span id="c_u"></span><button type="button" class="btn p" id="c_ck">Check</button></div>
+<div class="row"><button type="button" class="btn" id="c_new">New problem</button><button type="button" class="btn" id="c_show">Show me</button><button type="button" class="btn" id="c_rs">Reset disc</button></div>
+<div class="msg" id="c_m" hidden></div><div class="msg" id="c_ex" hidden></div><p class="note" id="c_sc"></p>
+<p class="note">The scale shows digits only. Estimate the size of the answer first, then place the decimal point.</p></div></div></section>
+
+<section id="p1" hidden><h2>Wind side</h2>
+<div class="two"><div><svg id="wsvg" viewBox="0 0 560 576" role="img" aria-label="E6B wind side. Turn the compass rose, slide the speed card, and plot the wind dot." tabindex="0"></svg>
+<div class="row"><span>Tool:</span><button type="button" class="btn p" id="w_t1" aria-pressed="true">Move slide</button><button type="button" class="btn" id="w_t2" aria-pressed="false">Plot wind dot</button><button type="button" class="btn" id="w_un">Undo dot</button><button type="button" class="btn" id="w_cl">Clear dots</button></div>
+<p class="note">Drag the outer ring to turn the compass rose. With <b>Move slide</b>, drag inside the circle up or down. With <b>Plot wind dot</b>, tap inside the circle to mark a dot, then drag to nudge it.</p>
+<label class="sl">Rose: heading under the index <input id="w_ro" type="range" min="0" max="360" step="0.5" value="0"></label>
+<label class="sl">Slide: speed under the grommet <input id="w_gs" type="range" min="20" max="300" step="0.5" value="100"></label>
+<div class="out"><div><b id="o_top">0&deg;</b><span>under the index</span></div><div><b id="o_gs">100</b><span>kt under grommet</span></div><div><b id="o_dot">-</b><span id="o_dotl">wind dot</span></div></div></div>
+<div><h3 style="margin:0 0 6px">Practice problem</h3>
+<div class="ctl"><label>Problem type<select id="w_ty"><option value="wca">Wind correction angle and groundspeed</option><option value="comp">Headwind and crosswind components</option></select></label></div>
+<div class="msg" id="w_q" style="font-size:17px;font-weight:700"></div>
+<ol class="steps" id="w_st"></ol>
+<div class="row" id="w_ans"></div>
+<div class="row"><button type="button" class="btn p" id="w_ck">Check</button><button type="button" class="btn" id="w_new">New problem</button><button type="button" class="btn" id="w_show">Show me</button><button type="button" class="btn" id="w_rs">Reset</button></div>
+<div class="msg" id="w_m" hidden></div><div class="msg" id="w_ex" hidden></div><p class="note" id="w_sc"></p></div></div></section>
+
+<section id="p2" hidden><h2>How to use the E6B</h2>
+<details open><summary>Calculator side: reading the scales</summary><ul class="k"><li>The outer ring and the inner disc carry the same scale. It shows only digits, so 24 can mean 2.4, 24 or 240. You place the decimal point yourself by estimating.</li><li>The green <b>10 index</b> on the inner disc is the starting mark for multiplying and dividing. The orange <b>rate</b> arrow sits at 60 and is the speed mark for time and distance.</li><li>The inner scale also has an hours and minutes ring. 1:00 sits at 60 minutes.</li></ul></details>
+<details><summary>Multiply: 24 &times; 35</summary><ol class="k"><li>Turn the disc so the 10 index sits under 24 on the outer scale.</li><li>Find 35 on the inner scale.</li><li>Read the outer scale above it: 84.</li><li>Estimate: 20 &times; 30 is 600 and a bit more, so the answer is 840.</li></ol></details>
+<details><summary>Divide: 840 &divide; 35</summary><ol class="k"><li>Put 35 on the inner scale under 84 on the outer scale.</li><li>Read the outer scale above the 10 index: 24.</li><li>Estimate: 800 &divide; 40 is 20, so the answer is 24.</li></ol></details>
+<details><summary>Time, speed and distance</summary><ol class="k"><li>Turn the disc so the orange rate arrow (60) sits under your groundspeed on the outer scale.</li><li>To find <b>time</b>: find the distance on the outer scale and read minutes on the inner scale under it.</li><li>To find <b>distance</b>: find the minutes on the inner scale and read miles on the outer scale above it.</li><li>To find <b>groundspeed</b>: put the minutes under the distance, then read the outer scale above the rate arrow.</li></ol><p>Example: 120 kt, 90 NM. Rate arrow under 120. Outer 90 sits above inner 45 minutes.</p></details>
+<details><summary>Fuel</summary><p>Fuel works the same as speed. Use fuel flow in gallons per hour where you would use groundspeed. Gallons play the role of distance. At 10 gph, 36 minutes uses 6 gallons.</p></details>
+<details><summary>Wind side: wind correction angle and groundspeed</summary><ol class="k"><li>Turn the rose until the <b>wind direction</b> (where the wind is from) is under the true index.</li><li>Set the slide so the grommet sits over a convenient speed, then plot the <b>wind dot</b> above the grommet by the wind speed. Every grid line is 10 kt apart.</li><li>Turn the rose until your <b>true course</b> is under the index. The dot moves with the rose.</li><li>Slide the card until the dot sits on the arc for your <b>true airspeed</b>.</li><li>Read <b>groundspeed</b> under the grommet. Read the <b>wind correction angle</b> from the slanted line the dot sits on. A dot to the right of the center line means correct to the right: heading is course plus the angle.</li></ol></details>
+<details><summary>Wind side: headwind and crosswind components</summary><ol class="k"><li>Plot the wind dot as above, with the wind direction under the index.</li><li>Turn the rose until the <b>runway heading</b> is under the index.</li><li>Count the vertical distance of the dot above the grommet: that is the <b>headwind</b>. Below the grommet is a tailwind.</li><li>Count the sideways distance: that is the <b>crosswind</b>. A dot to the right means the wind is from the right.</li></ol></details>
+<p class="note">Teaching aid only. Practice on the real E6B too, and use your POH or AOM and current charts for real flight planning.</p></section></div>
+<div class="card"><h2>More practice</h2><p>Want quick arithmetic checks without turning a disc? Use the <a href="../e6b/">Flight Computer (E6B) calculator</a> and the <a href="../e6b-drills/">Flight Computer Drills</a>.</p></div>

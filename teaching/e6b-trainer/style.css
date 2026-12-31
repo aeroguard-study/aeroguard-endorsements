@@ -1,0 +1,9 @@
+label.sl{display:flex;flex-direction:column;gap:2px;font-weight:700;font-size:13px;margin:8px 0}label.sl input{width:100%;accent-color:var(--or)}
+label.ck{display:flex;gap:8px;align-items:center;font-size:14px;margin:8px 0}
+#csvg,#wsvg{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;background:var(--sky)}
+#csvg text,#wsvg text{font-family:Avenir,"Nunito Sans",system-ui,sans-serif}
+#csvg .rt,#wsvg .rt{fill:#fff}#csvg .og,#wsvg .og{fill:#f0922a}
+ol.steps{margin:8px 0;padding-left:0;list-style:none}ol.steps li{padding:6px 10px;border-radius:8px;margin:4px 0;background:var(--soft);font-size:14px}
+ol.steps li.done{background:rgba(46,158,91,.18)}ol.steps li::before{content:"\25CB  ";color:var(--mut)}ol.steps li.done::before{content:"\2713  ";color:var(--ok);font-weight:800}
+.row .mono{width:auto}.btn[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#1a1100}
+.msg b.good{color:var(--ok)}

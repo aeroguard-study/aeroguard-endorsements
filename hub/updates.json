@@ -1,535 +1,540 @@
 {
- "_help": "Newest first. Fields: t (ISO time with offset), title, text. Add a new entry at the top whenever the site changes.",
- "items": [
-  {
-   "t": "2026-12-30T23:05:00-06:00",
-   "title": "Lesson feedback",
-   "text": "At the end of each online course lesson there is now a short \"Was this lesson helpful?\" box. Tell us if a lesson was confusing or missing something and it goes straight to the site administrator."
-  },
-  {
-   "t": "2026-12-30T22:40:00-06:00",
-   "title": "Bug reports now reach the site administrator",
-   "text": "Reports sent from the Report a Bug page are now saved for the site administrator when you are signed in. Your own reports stay listed under My reports on the device you used. Replies are not built yet."
-  },
-  {
-   "t": "2026-12-30T22:05:00-06:00",
-   "title": "Bug reports: pick the page from a list",
-   "text": "The Report a Bug form now has a drop-down of every page and tool, filled in for you when you arrive from a page, plus an optional box for the exact part (for example lesson 4.16 or question 12)."
-  },
-  {
-   "t": "2026-12-30T21:50:00-06:00",
-   "title": "Key figures open in a pop-up",
-   "text": "On the FAA handbook library page, tapping a key figure now opens it in a pop-up over the page instead of a new tab. Use the arrows or your keyboard arrow keys to move between figures, and Esc or the X to close."
-  },
-  {
-   "t": "2026-12-28T09:40:00-06:00",
-   "title": "Grading lists grouped by block",
-   "text": "On the Grade homework and Graded homework tabs, submissions are now grouped under their block (for example PPL Block 3: Weather) in worksheet order, and the worksheet filter is grouped the same way."
-  },
-  {
-   "t": "2026-12-26T18:46:22-06:00",
-   "title": "Holiday lights no longer cut off",
-   "text": "The glow of the string lights was being clipped by the header on desktop. It shows in full now."
-  },
-  {
-   "t": "2026-12-26T17:47:53-06:00",
-   "title": "Phone header tidied",
-   "text": "On phones the day/night switch now sits beside search and sign in instead of on a row of its own, and the New Year hat matches the AeroGuard logo colors."
-  },
-  {
-   "t": "2026-12-26T17:34:14-06:00",
-   "title": "New Year theme",
-   "text": "Christmas is over, so the site now has party lights, falling confetti and a party hat on the logo through Jan 6. You can turn the confetti off in the top bar."
-  },
-  {
-   "t": "2026-12-23T20:53:11-06:00",
-   "title": "Tidier top bar",
-   "text": "The hub top bar is tighter, so Submit score report, your name and Sign out all fit on one row."
-  },
-  {
-   "t": "2026-12-23T20:48:39-06:00",
-   "title": "Stage 1 oral practice",
-   "text": "New Stage 1 Oral Practice page under Resources with all 198 PPL Stage 1 oral stage check questions. Drill by section, run a 10-question mock oral, or work through the checklist. The PDF study guide is on the page too."
-  },
-  {
-   "t": "2026-12-23T09:49:53-06:00",
-   "title": "Course progress: expired sign-in fix",
-   "text": "If your Microsoft sign-in expires, the course now tells you to sign in again instead of showing every lesson as not started. Your saved progress is never overwritten while it cannot be loaded."
-  },
-  {
-   "t": "2026-12-22T17:51:46-06:00",
-   "title": "Holiday decorations",
-   "text": "The site is dressed up for the holidays with string lights under the header, gentle snow and a Santa hat on the logo. There is a Snow on/off link in the top strip. It switches off by itself after January 6."
-  },
-  {
-   "t": "2026-12-22T17:28:10-06:00",
-   "title": "Clearer example score report",
-   "text": "The example score report on the FAA score reports page now shows the form text clearly and blurs only the personal details."
-  },
-  {
-   "t": "2026-12-22T17:17:50-06:00",
-   "title": "Example score report photo",
-   "text": "The FAA score reports page now shows an example of a good score report photo with the text blurred, and marks where the ACS codes line is."
-  },
-  {
-   "t": "2026-12-22T17:11:33-06:00",
-   "title": "Submit button under the Instagram feed",
-   "text": "The hub front page now has a Submit FAA score report button right under the Instagram feed."
-  },
-  {
-   "t": "2026-12-22T17:09:10-06:00",
-   "title": "Easier ways to submit a score report",
-   "text": "There is now a Submit score report button in the top bar, a bigger Submit FAA score report button on the hub front page, a banner on the front page and Student Tools, and a small popup in the bottom right that students can close."
-  },
-  {
-   "t": "2026-12-22T17:02:56-06:00",
-   "title": "Clear steps for submitting FAA score reports",
-   "text": "The FAA score reports page now starts with a four step guide (sign in, pick your report, press Upload, see what to study) that highlights the step you are on. The Student Tools page has a banner at the top that links to it."
-  },
-  {
-   "t": "2026-12-22T16:49:48-06:00",
-   "title": "Top bar alignment on every page",
-   "text": "Fixed the Contact tab and Home button sitting out of line on the front page and a few other pages."
-  },
-  {
-   "t": "2026-12-22T16:46:35-06:00",
-   "title": "One upload for score reports",
-   "text": "After a student uploads a score report on FAA score reports, a button reads the ACS codes from the same file and opens the ACS tracker with them. The tracker also points back to the upload page."
-  },
-  {
-   "t": "2026-12-22T16:40:57-06:00",
-   "title": "Top bar tabs realigned",
-   "text": "Fixed the top bar tabs sitting higher than Contact after the dropdowns were added."
-  },
-  {
-   "t": "2026-12-22T16:35:01-06:00",
-   "title": "Dropdowns for Instructors and Resources",
-   "text": "The Instructors and Resources tabs in the top bar now open dropdown menus on hover, like Students."
-  },
-  {
-   "t": "2026-12-22T16:33:41-06:00",
-   "title": "Students menu in the top bar",
-   "text": "Hover or tab to Students in the top bar to open a dropdown of every student page: AOM app, practice tests, online course, homework, landings, videos and score reports."
-  },
-  {
-   "t": "2026-12-22T15:49:45-06:00",
-   "title": "Homework: figures open in a popup",
-   "text": "Worksheet questions that say 'Refer to Figure N' now have a clickable figure number that opens the figure from the FAA testing supplement in a popup."
-  },
-  {
-   "t": "2026-12-22T15:01:23-06:00",
-   "title": "ACS tracker: automatic reading of photo and scanned reports",
-   "text": "The ACS Code Tracker now reads the ACS codes from a photo or scan of the knowledge test report, right in your browser. Check the codes against your report; a photo can be misread."
-  },
-  {
-   "t": "2026-12-22T14:53:28-06:00",
-   "title": "ACS tracker: photos and scans",
-   "text": "The ACS code tracker now accepts a photo or scan of a knowledge test report. It shows the page so you can read the codes off it, and typed codes are accepted in more formats (for example PA II A K3d)."
-  },
-  {
-   "t": "2026-12-22T09:56:16-06:00",
-   "title": "Homework: new Graded homework tab for instructors",
-   "text": "Instructors now have a Graded homework tab on the homework page that lists every graded worksheet, newest first, with filters for certificate, worksheet and student. You can open it directly at homework/#graded."
-  },
-  {
-   "t": "2026-12-22T09:53:35-06:00",
-   "title": "Homework: fixes for students seeing lost progress",
-   "text": "Fixed the homework page showing worksheets as not done when the sign-in token had expired. It now gets a fresh token each time, retries once, and shows a clear message instead of an empty list if saved homework cannot be loaded."
-  },
-  {
-   "t": "2026-12-22T02:42:15-06:00",
-   "title": "Narration re-recorded: 6.22",
-   "text": "Lessons 6.22 now play recorded narration of the new wording."
-  },
-  {
-   "t": "2026-12-22T02:22:08-06:00",
-   "title": "Narration re-recorded: 5.20 6.23",
-   "text": "Lessons 5.20 6.23 now play recorded narration of the new wording."
-  },
-  {
-   "t": "2026-12-22T02:02:35-06:00",
-   "title": "Narration re-recorded: 6.21",
-   "text": "Lessons 6.21 now play recorded narration of the new wording."
-  },
-  {
-   "t": "2026-12-22T01:52:48-06:00",
-   "title": "Narration re-recorded: 5.18",
-   "text": "Lessons 5.18 now play recorded narration of the new wording."
-  },
-  {
-   "t": "2026-12-22T01:42:55-06:00",
-   "title": "Narration re-recorded: 5.19",
-   "text": "Lessons 5.19 now play recorded narration of the new wording."
-  },
-  {
-   "t": "2026-12-22T01:33:07-06:00",
-   "title": "Narration re-recorded: 5.17",
-   "text": "Lessons 5.17 now play recorded narration of the new wording."
-  },
-  {
-   "t": "2026-12-22T01:23:21-06:00",
-   "title": "Narration re-recorded: 4.16",
-   "text": "Lessons 4.16 now play recorded narration of the new wording."
-  },
-  {
-   "t": "2026-12-22T01:13:29-06:00",
-   "title": "Narration re-recorded: 4.15",
-   "text": "Lessons 4.15 now play recorded narration of the new wording."
-  },
-  {
-   "t": "2026-12-22T01:03:42-06:00",
-   "title": "Narration re-recorded: 4.14",
-   "text": "Lessons 4.14 now play recorded narration of the new wording."
-  },
-  {
-   "t": "2026-12-22T00:53:50-06:00",
-   "title": "Narration re-recorded: 4.13",
-   "text": "Lessons 4.13 now play recorded narration of the new wording."
-  },
-  {
-   "t": "2026-12-22T00:44:03-06:00",
-   "title": "Narration re-recorded: 3.12",
-   "text": "Lessons 3.12 now play recorded narration of the new wording."
-  },
-  {
-   "t": "2026-12-22T00:34:11-06:00",
-   "title": "Narration re-recorded: 3.11",
-   "text": "Lessons 3.11 now play recorded narration of the new wording."
-  },
-  {
-   "t": "2026-12-22T00:14:47-06:00",
-   "title": "Narration re-recorded: 3.10 3.9",
-   "text": "Lessons 3.10 3.9 now play recorded narration of the new wording."
-  },
-  {
-   "t": "2026-12-21T23:55:15-06:00",
-   "title": "Narration re-recorded: 2.8",
-   "text": "Lessons 2.8 now play recorded narration of the new wording."
-  },
-  {
-   "t": "2026-12-21T23:45:21-06:00",
-   "title": "Narration re-recorded: 2.6 2.7",
-   "text": "Lessons 2.6 2.7 now play recorded narration of the new wording."
-  },
-  {
-   "t": "2026-12-21T23:16:09-06:00",
-   "title": "Narration re-recorded: 1.4 2.5",
-   "text": "Lessons 1.4 2.5 now play recorded narration of the new wording."
-  },
-  {
-   "t": "2026-12-21T22:57:30-06:00",
-   "title": "Narration re-recorded: 1.1 1.3",
-   "text": "Lessons 1.1 1.3 now play recorded narration of the new wording."
-  },
-  {
-   "t": "2026-12-21T22:36:32-06:00",
-   "title": "Lesson 1.2: natural-voice narration re-recorded",
-   "text": "Lesson 1.2 now plays recorded narration of the new wording instead of the browser voice."
-  },
-  {
-   "t": "2026-12-21T22:36:04-06:00",
-   "title": "Lesson 6.23: plainer wording and word pop-ups",
-   "text": "Lesson 6.23 (cross-country planning, part 2) now uses plainer wording, with pop-ups for the flight-side navlog columns, TOC and TOD, fuel reserve and compass deviation."
-  },
-  {
-   "t": "2026-12-21T22:35:25-06:00",
-   "title": "Lesson 6.22: plainer wording and word pop-ups",
-   "text": "Lesson 6.22 (cross-country planning, part 1) now uses plainer wording, with pop-ups for the navlog, TOC and TOD, true and magnetic course, variation, interpolation and the wind correction angle."
-  },
-  {
-   "t": "2026-12-21T22:34:37-06:00",
-   "title": "Lesson 6.21: plainer wording and word pop-ups",
-   "text": "Lesson 6.21 (pilotage, dead reckoning, VOR and GPS) now uses plainer wording, with pop-ups for the navigation terms, VOR parts, GPS integrity and the five Cs."
-  },
-  {
-   "t": "2026-12-21T22:34:04-06:00",
-   "title": "Lesson 5.20: plainer wording and word pop-ups",
-   "text": "Lesson 5.20 (human factors, hypoxia, illusions and altitude effects) now uses plainer wording, with pop-ups for the four types of hypoxia, the illusions, the eye terms and decompression sickness."
-  },
-  {
-   "t": "2026-12-21T22:33:14-06:00",
-   "title": "Lesson 5.19: plainer wording and word pop-ups",
-   "text": "Lesson 5.19 (decision making and risk) now uses plainer wording, with pop-ups for the decision models, the five hazardous attitudes, the pitfalls and PAVE and IMSAFE."
-  },
-  {
-   "t": "2026-12-21T22:32:37-06:00",
-   "title": "Lesson 5.18: plainer wording and word pop-ups",
-   "text": "Lesson 5.18 (Part 91 rules and NTSB reporting) now uses plainer wording, with pop-ups for right-of-way, minimum altitudes, special VFR, oxygen and the accident terms."
-  },
-  {
-   "t": "2026-12-21T22:31:33-06:00",
-   "title": "Lesson 5.17: plainer wording and word pop-ups",
-   "text": "Lesson 5.17 (regulations, certificates, medicals and currency) now uses plainer wording, with pop-ups for the key regulatory terms."
-  },
-  {
-   "t": "2026-12-21T22:30:55-06:00",
-   "title": "Lesson 4.16: plainer wording and word pop-ups",
-   "text": "Lesson 4.16 (performance and weight and balance) now uses plainer wording, with pop-ups for density altitude, hydroplaning types, Vx and Vy, ceilings and the weight and balance terms."
-  },
-  {
-   "t": "2026-12-21T22:30:03-06:00",
-   "title": "Lesson 4.15: plainer wording and word pop-ups",
-   "text": "Lesson 4.15 (climbs, turns, load factor and maneuvering speed) now uses plainer wording, with pop-ups for the force components, slipping and skidding turns, load factor, category limits and Va."
-  },
-  {
-   "t": "2026-12-21T22:29:17-06:00",
-   "title": "Lesson 4.14: plainer wording and word pop-ups",
-   "text": "Lesson 4.14 (stability and left-turning tendencies) now uses plainer wording, with pop-ups for the axes, stability types and left-turning tendencies. A leftover editing note in the weight-shift section was replaced with a proper explanation of w x d = W x change in CG."
-  },
-  {
-   "t": "2026-12-21T22:28:36-06:00",
-   "title": "Lesson 4.13: plainer wording and word pop-ups",
-   "text": "Lesson 4.13 (aerodynamics) now explains lift, drag, stalls, spins and wake turbulence in plainer wording, with pop-ups for the four forces, airfoil terms, each kind of drag and the spin phases."
-  },
-  {
-   "t": "2026-12-21T22:27:48-06:00",
-   "title": "Lesson 3.12: plainer wording and word pop-ups",
-   "text": "Lesson 3.12 (NOTAMs, advisories, PIREPs, winds aloft, radar and satellite) now uses plainer wording, with pop-ups for each NOTAM and advisory type, the AIRMET letters, charts and imagery. PIREP and weather examples were left as they were."
-  },
-  {
-   "t": "2026-12-21T22:26:59-06:00",
-   "title": "Lesson 3.11: plainer wording and word pop-ups",
-   "text": "Lesson 3.11 (weather reports and forecasts) now uses plainer wording, with pop-ups for the briefing types, METAR and SPECI, ATIS, ASOS/AWOS, flight categories, TAF change groups and the GFA."
-  },
-  {
-   "t": "2026-12-21T22:26:16-06:00",
-   "title": "Lesson 3.10: plainer wording and word pop-ups",
-   "text": "Lesson 3.10 (fronts, icing and thunderstorms) now uses plainer wording, with pop-ups for each front type, icing type and intensity, ice protection system, thunderstorm stage and hazard."
-  },
-  {
-   "t": "2026-12-21T22:25:02-06:00",
-   "title": "Lesson 3.9: plainer wording and word pop-ups",
-   "text": "Lesson 3.9 (atmosphere, wind and clouds) now explains each idea in plain words first, with pop-ups for the atmospheric layers, circulation cells, local winds, cloud families, precipitation types and fog types."
-  },
-  {
-   "t": "2026-12-21T22:23:57-06:00",
-   "title": "Lessons 2.7 and 2.8: plainer wording and word pop-ups",
-   "text": "Lesson 2.7 (airspace) and 2.8 (charts) now lead with the plain idea before the regulation number, and have new pop-ups for special use airspace, chart symbols and the maximum elevation figure. Lesson 2.8 also fixes a paragraph that split mid-sentence."
-  },
-  {
-   "t": "2026-12-21T22:22:44-06:00",
-   "title": "Lesson 2.6: plainer wording and word pop-ups",
-   "text": "Lesson 2.6 (airports) now explains markings, signs, lights and the traffic pattern in plainer language, with a pop-up for each sign, light and marking term."
-  },
-  {
-   "t": "2026-12-21T22:21:31-06:00",
-   "title": "Lesson 2.5: plainer wording and word pop-ups",
-   "text": "Lesson 2.5 (airworthiness and maintenance) now explains each rule in plain words first, then gives the regulation number. New pop-ups cover ADs, the inspections, ELT, MEL, KOEL, preventive maintenance and the memory aids."
-  },
-  {
-   "t": "2026-12-21T22:20:27-06:00",
-   "title": "Lessons 1.3 and 1.4: plainer wording and word pop-ups",
-   "text": "Lessons 1.3 (instruments) and 1.4 (gyros and compass) follow the same simple-to-complex style as 1.2, with new pop-ups for gyro, compass and pitot-static words. Lesson 1.4 also now gives the Archer's vacuum range from the AOM (4.8 to 5.2 in. Hg). Narration uses the browser voice until it is re-recorded."
-  },
-  {
-   "t": "2026-12-21T22:18:15-06:00",
-   "title": "Lesson 1.1: plainer wording and word pop-ups",
-   "text": "Lesson 1.1 now follows the same simple-to-complex style as 1.2, with new pop-up definitions for magneto, detonation, pre-ignition, fuel injection, turbocharger and more. Narration for 1.1 uses the browser voice until it is re-recorded."
-  },
-  {
-   "t": "2026-12-21T22:09:51-06:00",
-   "title": "Lesson 1.2: oxygen system pictures now in the word pop-ups",
-   "text": "Pulse-demand, diluter-demand and pressure-demand each show their picture when you click the word in the oxygen paragraph."
-  },
-  {
-   "t": "2026-12-21T22:00:41-06:00",
-   "title": "Lesson 1.2: removed the oil, grease and smoking line from Oxygen Systems",
-   "text": "The Oxygen Systems and Equipment paragraph no longer includes the sentence about oil, grease and smoking near oxygen fittings."
-  },
-  {
-   "t": "2026-12-21T21:59:13-06:00",
-   "title": "Lesson 1.2: EIS and CAS defined in the ammeter paragraph",
-   "text": "The electrical section now spells out EIS (engine indication system) and CAS (Crew Alerting System) where they first appear."
-  },
-  {
-   "t": "2026-12-21T21:56:45-06:00",
-   "title": "Lesson 1.2: STOL removed from the helpers section",
-   "text": "The STOL term and its picture are gone, and the leading-edge devices sentence now says they are found mostly on larger aircraft."
-  },
-  {
-   "t": "2026-12-21T21:54:54-06:00",
-   "title": "Lesson 1.2: clearer definition of a stall",
-   "text": "The Stall term now says a stall happens when the angle of attack passes the critical angle of attack, and the airflow separates because of that."
-  },
-  {
-   "t": "2026-12-21T21:53:53-06:00",
-   "title": "Lesson 1.2: Tab picture shows the Archer's anti-servo tab",
-   "text": "The Tab diagram now shows the Archer's stabilator with its anti-servo tab, labeled, moving the same way as the trailing edge."
-  },
-  {
-   "t": "2026-12-21T21:51:06-06:00",
-   "title": "Lesson 1.2: term pictures open on click",
-   "text": "In the \"Words used in this section\" box, each diagram is now hidden until you click its word. Click the word again to hide it."
-  },
-  {
-   "t": "2026-12-21T21:45:14-06:00",
-   "title": "Lesson 1.2: a picture for every term in the helpers section",
-   "text": "The \"Words used in this section\" box in the helpers section now has a diagram under each word (critical angle of attack, tab, high-lift device, stall, separation, slot and slat, lift coefficient, STOL), and a new first term, Critical angle of attack."
-  },
-  {
-   "t": "2026-12-21T21:45:00-06:00",
-   "title": "Lesson 1.2: stall warning section stresses the critical angle of attack",
-   "text": "Explains that the wing stalls at its critical angle of attack at any speed, and that the Archer's lift-detector vane warns just before it. Tap the new bold term for a definition."
-  },
-  {
-   "t": "2026-12-21T21:19:27-06:00",
-   "title": "Lesson 1.2: clearer stabilator explanation",
-   "text": "Rewrote the paragraph to say why the stabilator is so powerful and why it carries an anti-servo tab."
-  },
-  {
-   "t": "2026-12-21T21:18:09-06:00",
-   "title": "Lesson 1.2: removed an off-topic AOM card",
-   "text": "The elevator and stabilator AOM popup no longer shows the static wicks fact, which the lesson does not cover."
-  },
-  {
-   "t": "2026-12-21T20:51:30-06:00",
-   "title": "Course accuracy pass",
-   "text": "Corrected the LAHSO wind and glidepath wording, TRSA chart lines, high cloud range, SIGWX turbulence color and the Archer forward CG limit (88.6 in)."
-  },
-  {
-   "t": "2026-12-21T20:32:50-06:00",
-   "title": "Lesson 1.2 fact-check fixes",
-   "text": "Main strut extension 4.50 in, 28 V system with 24 V battery, 32 V overvoltage, ammeter acts as a loadmeter, softer canard wording."
-  },
-  {
-   "t": "2026-12-21T20:24:16-06:00",
-   "title": "Lesson 1.2: AOM badges beside each system",
-   "text": "A small AOM badge opens what the Archer III AOM says for that system, for both the Standard 6-pack and the G1000."
-  },
-  {
-   "t": "2026-12-21T20:18:00-06:00",
-   "title": "Lesson 1.2: sharper figures and pop-up definitions",
-   "text": "Bold terms show a definition with an FAA figure on tap or hover. Figures are crisp vector drawings from the PHAK, with labeled photos."
-  },
-  {
-   "t": "2026-12-21T19:23:00-06:00",
-   "title": "Lesson 1.2: rewritten for the Archer",
-   "text": "Simple-to-complex rewrite, and Cessna figures replaced with low-wing Archer-style diagrams."
-  },
-  {
-   "t": "2026-12-21T19:12:00-06:00",
-   "title": "Terms to know boxes in every lesson",
-   "text": "Plain-language definitions with airplane and airfoil diagrams at the start of each lesson."
-  },
-  {
-   "t": "2026-12-21T13:28:00-06:00",
-   "title": "Homework PPL 1.2 correction",
-   "text": "The question now says three primary flight controls, not four."
-  },
-  {
-   "t": "2026-12-20T19:15:00-06:00",
-   "title": "Forecast (TAF) panel on the home page",
-   "text": "Flight-category timeline, TEMPO and PROB stripes and decoded periods. KGTU falls back to KAUS."
-  },
-  {
-   "t": "2026-12-20T18:43:00-06:00",
-   "title": "New weather (METAR) panel",
-   "text": "Decoded wind, sky and density altitude with station chips, from the NWS feed."
-  },
-  {
-   "t": "2026-12-19T16:11:00-06:00",
-   "title": "Endorsement slips: layout and labels",
-   "text": "Slimmer e-signature line so signed CPL slips fit the logbook size, a whole-class button label that follows the endorsement type, and 306.XX/309.XX/316.XX labeling."
-  },
-  {
-   "t": "2026-12-19T15:58:00-06:00",
-   "title": "Endorsement slips: manual entry and search",
-   "text": "Search by class or student, and a manual option for students or classes not in the data, with several students per entry."
-  },
-  {
-   "t": "2026-12-18T21:03:00-06:00",
-   "title": "My Progress and FlightReady link",
-   "text": "Added a My Progress page and a quick link to FlightReady."
-  },
-  {
-   "t": "2026-12-18T20:11:00-06:00",
-   "title": "Study Tools page",
-   "text": "Study tools are grouped into one page, with more compact sections on the student, instructor and resources pages."
-  },
-  {
-   "t": "2026-12-18T19:47:00-06:00",
-   "title": "ACS code tracker",
-   "text": "Track ACS tasks and read missed ACS codes from a knowledge test report PDF in your browser."
-  },
-  {
-   "t": "2026-12-18T18:46:00-06:00",
-   "title": "Power BI reports viewer",
-   "text": "Embedded Academics reports viewable on the site."
-  },
-  {
-   "t": "2026-12-18T18:22:00-06:00",
-   "title": "Interactive tools",
-   "text": "E6B, VOR/CDI trainer, holding entry trainer, METAR decoder and pitot-static simulator."
-  },
-  {
-   "t": "2026-12-18T17:15:00-06:00",
-   "title": "Site-wide search",
-   "text": "Search from the header or with the / key."
-  },
-  {
-   "t": "2026-12-18T16:01:00-06:00",
-   "title": "New home page and tool pages",
-   "text": "Introduction home page, with separate Instructor Tools and Student Tools pages."
-  },
-  {
-   "t": "2026-12-18T15:32:00-06:00",
-   "title": "FAA Handbook Library",
-   "text": "The handbooks we use, with the key figures and study questions."
-  },
-  {
-   "t": "2026-12-17T17:01:22-06:00",
-   "title": "Recorded narration for all lessons",
-   "text": "Natural-voice audio for all 23 Private Pilot lessons, with highlight sync and speed control."
-  },
-  {
-   "t": "2026-12-17T13:36:00-06:00",
-   "title": "Lessons unlock in order",
-   "text": "A lesson opens after every earlier lesson is complete. Instructors are exempt."
-  },
-  {
-   "t": "2026-12-17T13:01:57-06:00",
-   "title": "Private Pilot online course",
-   "text": "All 23 lessons with figures, AOM callouts, matching activities, look-ups and checks."
-  },
-  {
-   "t": "2026-12-17T11:47:00-06:00",
-   "title": "Homework: figure-based questions",
-   "text": "Questions from the FAA testing supplements, with multiple-choice and numeric auto-marking."
-  },
-  {
-   "t": "2026-12-16T17:45:53-06:00",
-   "title": "Homework system",
-   "text": "Fillable PPL and IR worksheets, an instructor grading queue and class dashboards."
-  },
-  {
-   "t": "2026-12-16T17:26:38-06:00",
-   "title": "New landings video",
-   "text": "PA28-181 video with a transcript, 24 quiz questions and 12 checkpoints."
-  },
-  {
-   "t": "2026-12-16T16:45:45-06:00",
-   "title": "Videos page",
-   "text": "AeroGuard YouTube videos in one place."
-  },
-  {
-   "t": "2026-12-14T10:37:47-06:00",
-   "title": "E-signature for endorsements",
-   "text": "Electronic signatures under AC 120-78B, with signed records and a verify tab."
-  },
-  {
-   "t": "2026-12-10T15:28:18-06:00",
-   "title": "Hub home page launched",
-   "text": "One page linking all AeroGuard ground training tools."
-  },
-  {
-   "t": "2026-12-09T16:18:11-06:00",
-   "title": "Piper Archer III AOM study app",
-   "text": "Interactive lessons, cockpit flows and a tap-to-learn G1000 trainer."
-  },
-  {
-   "t": "2026-12-08T21:00:54-06:00",
-   "title": "Practice test scores page",
-   "text": "Instructors can see student practice test scores."
-  }
- ]
+  "_help": "Newest first. Fields: t (ISO time with offset), title, text. Add a new entry at the top whenever the site changes.",
+  "items": [
+    {
+      "t": "2026-12-31T12:00:00-06:00",
+      "title": "E6B Practice Trainer",
+      "text": "New in Resources: a flight computer you can turn with your finger or mouse. Practice the calculator side (time, distance, fuel, speed) and the wind side (plot the wind dot, find wind correction angle, groundspeed and crosswind), with Show me steps and a How to use guide."
+    },
+    {
+      "t": "2026-12-30T23:05:00-06:00",
+      "title": "Lesson feedback",
+      "text": "At the end of each online course lesson there is now a short \"Was this lesson helpful?\" box. Tell us if a lesson was confusing or missing something and it goes straight to the site administrator."
+    },
+    {
+      "t": "2026-12-30T22:40:00-06:00",
+      "title": "Bug reports now reach the site administrator",
+      "text": "Reports sent from the Report a Bug page are now saved for the site administrator when you are signed in. Your own reports stay listed under My reports on the device you used. Replies are not built yet."
+    },
+    {
+      "t": "2026-12-30T22:05:00-06:00",
+      "title": "Bug reports: pick the page from a list",
+      "text": "The Report a Bug form now has a drop-down of every page and tool, filled in for you when you arrive from a page, plus an optional box for the exact part (for example lesson 4.16 or question 12)."
+    },
+    {
+      "t": "2026-12-30T21:50:00-06:00",
+      "title": "Key figures open in a pop-up",
+      "text": "On the FAA handbook library page, tapping a key figure now opens it in a pop-up over the page instead of a new tab. Use the arrows or your keyboard arrow keys to move between figures, and Esc or the X to close."
+    },
+    {
+      "t": "2026-12-28T09:40:00-06:00",
+      "title": "Grading lists grouped by block",
+      "text": "On the Grade homework and Graded homework tabs, submissions are now grouped under their block (for example PPL Block 3: Weather) in worksheet order, and the worksheet filter is grouped the same way."
+    },
+    {
+      "t": "2026-12-26T18:46:22-06:00",
+      "title": "Holiday lights no longer cut off",
+      "text": "The glow of the string lights was being clipped by the header on desktop. It shows in full now."
+    },
+    {
+      "t": "2026-12-26T17:47:53-06:00",
+      "title": "Phone header tidied",
+      "text": "On phones the day/night switch now sits beside search and sign in instead of on a row of its own, and the New Year hat matches the AeroGuard logo colors."
+    },
+    {
+      "t": "2026-12-26T17:34:14-06:00",
+      "title": "New Year theme",
+      "text": "Christmas is over, so the site now has party lights, falling confetti and a party hat on the logo through Jan 6. You can turn the confetti off in the top bar."
+    },
+    {
+      "t": "2026-12-23T20:53:11-06:00",
+      "title": "Tidier top bar",
+      "text": "The hub top bar is tighter, so Submit score report, your name and Sign out all fit on one row."
+    },
+    {
+      "t": "2026-12-23T20:48:39-06:00",
+      "title": "Stage 1 oral practice",
+      "text": "New Stage 1 Oral Practice page under Resources with all 198 PPL Stage 1 oral stage check questions. Drill by section, run a 10-question mock oral, or work through the checklist. The PDF study guide is on the page too."
+    },
+    {
+      "t": "2026-12-23T09:49:53-06:00",
+      "title": "Course progress: expired sign-in fix",
+      "text": "If your Microsoft sign-in expires, the course now tells you to sign in again instead of showing every lesson as not started. Your saved progress is never overwritten while it cannot be loaded."
+    },
+    {
+      "t": "2026-12-22T17:51:46-06:00",
+      "title": "Holiday decorations",
+      "text": "The site is dressed up for the holidays with string lights under the header, gentle snow and a Santa hat on the logo. There is a Snow on/off link in the top strip. It switches off by itself after January 6."
+    },
+    {
+      "t": "2026-12-22T17:28:10-06:00",
+      "title": "Clearer example score report",
+      "text": "The example score report on the FAA score reports page now shows the form text clearly and blurs only the personal details."
+    },
+    {
+      "t": "2026-12-22T17:17:50-06:00",
+      "title": "Example score report photo",
+      "text": "The FAA score reports page now shows an example of a good score report photo with the text blurred, and marks where the ACS codes line is."
+    },
+    {
+      "t": "2026-12-22T17:11:33-06:00",
+      "title": "Submit button under the Instagram feed",
+      "text": "The hub front page now has a Submit FAA score report button right under the Instagram feed."
+    },
+    {
+      "t": "2026-12-22T17:09:10-06:00",
+      "title": "Easier ways to submit a score report",
+      "text": "There is now a Submit score report button in the top bar, a bigger Submit FAA score report button on the hub front page, a banner on the front page and Student Tools, and a small popup in the bottom right that students can close."
+    },
+    {
+      "t": "2026-12-22T17:02:56-06:00",
+      "title": "Clear steps for submitting FAA score reports",
+      "text": "The FAA score reports page now starts with a four step guide (sign in, pick your report, press Upload, see what to study) that highlights the step you are on. The Student Tools page has a banner at the top that links to it."
+    },
+    {
+      "t": "2026-12-22T16:49:48-06:00",
+      "title": "Top bar alignment on every page",
+      "text": "Fixed the Contact tab and Home button sitting out of line on the front page and a few other pages."
+    },
+    {
+      "t": "2026-12-22T16:46:35-06:00",
+      "title": "One upload for score reports",
+      "text": "After a student uploads a score report on FAA score reports, a button reads the ACS codes from the same file and opens the ACS tracker with them. The tracker also points back to the upload page."
+    },
+    {
+      "t": "2026-12-22T16:40:57-06:00",
+      "title": "Top bar tabs realigned",
+      "text": "Fixed the top bar tabs sitting higher than Contact after the dropdowns were added."
+    },
+    {
+      "t": "2026-12-22T16:35:01-06:00",
+      "title": "Dropdowns for Instructors and Resources",
+      "text": "The Instructors and Resources tabs in the top bar now open dropdown menus on hover, like Students."
+    },
+    {
+      "t": "2026-12-22T16:33:41-06:00",
+      "title": "Students menu in the top bar",
+      "text": "Hover or tab to Students in the top bar to open a dropdown of every student page: AOM app, practice tests, online course, homework, landings, videos and score reports."
+    },
+    {
+      "t": "2026-12-22T15:49:45-06:00",
+      "title": "Homework: figures open in a popup",
+      "text": "Worksheet questions that say 'Refer to Figure N' now have a clickable figure number that opens the figure from the FAA testing supplement in a popup."
+    },
+    {
+      "t": "2026-12-22T15:01:23-06:00",
+      "title": "ACS tracker: automatic reading of photo and scanned reports",
+      "text": "The ACS Code Tracker now reads the ACS codes from a photo or scan of the knowledge test report, right in your browser. Check the codes against your report; a photo can be misread."
+    },
+    {
+      "t": "2026-12-22T14:53:28-06:00",
+      "title": "ACS tracker: photos and scans",
+      "text": "The ACS code tracker now accepts a photo or scan of a knowledge test report. It shows the page so you can read the codes off it, and typed codes are accepted in more formats (for example PA II A K3d)."
+    },
+    {
+      "t": "2026-12-22T09:56:16-06:00",
+      "title": "Homework: new Graded homework tab for instructors",
+      "text": "Instructors now have a Graded homework tab on the homework page that lists every graded worksheet, newest first, with filters for certificate, worksheet and student. You can open it directly at homework/#graded."
+    },
+    {
+      "t": "2026-12-22T09:53:35-06:00",
+      "title": "Homework: fixes for students seeing lost progress",
+      "text": "Fixed the homework page showing worksheets as not done when the sign-in token had expired. It now gets a fresh token each time, retries once, and shows a clear message instead of an empty list if saved homework cannot be loaded."
+    },
+    {
+      "t": "2026-12-22T02:42:15-06:00",
+      "title": "Narration re-recorded: 6.22",
+      "text": "Lessons 6.22 now play recorded narration of the new wording."
+    },
+    {
+      "t": "2026-12-22T02:22:08-06:00",
+      "title": "Narration re-recorded: 5.20 6.23",
+      "text": "Lessons 5.20 6.23 now play recorded narration of the new wording."
+    },
+    {
+      "t": "2026-12-22T02:02:35-06:00",
+      "title": "Narration re-recorded: 6.21",
+      "text": "Lessons 6.21 now play recorded narration of the new wording."
+    },
+    {
+      "t": "2026-12-22T01:52:48-06:00",
+      "title": "Narration re-recorded: 5.18",
+      "text": "Lessons 5.18 now play recorded narration of the new wording."
+    },
+    {
+      "t": "2026-12-22T01:42:55-06:00",
+      "title": "Narration re-recorded: 5.19",
+      "text": "Lessons 5.19 now play recorded narration of the new wording."
+    },
+    {
+      "t": "2026-12-22T01:33:07-06:00",
+      "title": "Narration re-recorded: 5.17",
+      "text": "Lessons 5.17 now play recorded narration of the new wording."
+    },
+    {
+      "t": "2026-12-22T01:23:21-06:00",
+      "title": "Narration re-recorded: 4.16",
+      "text": "Lessons 4.16 now play recorded narration of the new wording."
+    },
+    {
+      "t": "2026-12-22T01:13:29-06:00",
+      "title": "Narration re-recorded: 4.15",
+      "text": "Lessons 4.15 now play recorded narration of the new wording."
+    },
+    {
+      "t": "2026-12-22T01:03:42-06:00",
+      "title": "Narration re-recorded: 4.14",
+      "text": "Lessons 4.14 now play recorded narration of the new wording."
+    },
+    {
+      "t": "2026-12-22T00:53:50-06:00",
+      "title": "Narration re-recorded: 4.13",
+      "text": "Lessons 4.13 now play recorded narration of the new wording."
+    },
+    {
+      "t": "2026-12-22T00:44:03-06:00",
+      "title": "Narration re-recorded: 3.12",
+      "text": "Lessons 3.12 now play recorded narration of the new wording."
+    },
+    {
+      "t": "2026-12-22T00:34:11-06:00",
+      "title": "Narration re-recorded: 3.11",
+      "text": "Lessons 3.11 now play recorded narration of the new wording."
+    },
+    {
+      "t": "2026-12-22T00:14:47-06:00",
+      "title": "Narration re-recorded: 3.10 3.9",
+      "text": "Lessons 3.10 3.9 now play recorded narration of the new wording."
+    },
+    {
+      "t": "2026-12-21T23:55:15-06:00",
+      "title": "Narration re-recorded: 2.8",
+      "text": "Lessons 2.8 now play recorded narration of the new wording."
+    },
+    {
+      "t": "2026-12-21T23:45:21-06:00",
+      "title": "Narration re-recorded: 2.6 2.7",
+      "text": "Lessons 2.6 2.7 now play recorded narration of the new wording."
+    },
+    {
+      "t": "2026-12-21T23:16:09-06:00",
+      "title": "Narration re-recorded: 1.4 2.5",
+      "text": "Lessons 1.4 2.5 now play recorded narration of the new wording."
+    },
+    {
+      "t": "2026-12-21T22:57:30-06:00",
+      "title": "Narration re-recorded: 1.1 1.3",
+      "text": "Lessons 1.1 1.3 now play recorded narration of the new wording."
+    },
+    {
+      "t": "2026-12-21T22:36:32-06:00",
+      "title": "Lesson 1.2: natural-voice narration re-recorded",
+      "text": "Lesson 1.2 now plays recorded narration of the new wording instead of the browser voice."
+    },
+    {
+      "t": "2026-12-21T22:36:04-06:00",
+      "title": "Lesson 6.23: plainer wording and word pop-ups",
+      "text": "Lesson 6.23 (cross-country planning, part 2) now uses plainer wording, with pop-ups for the flight-side navlog columns, TOC and TOD, fuel reserve and compass deviation."
+    },
+    {
+      "t": "2026-12-21T22:35:25-06:00",
+      "title": "Lesson 6.22: plainer wording and word pop-ups",
+      "text": "Lesson 6.22 (cross-country planning, part 1) now uses plainer wording, with pop-ups for the navlog, TOC and TOD, true and magnetic course, variation, interpolation and the wind correction angle."
+    },
+    {
+      "t": "2026-12-21T22:34:37-06:00",
+      "title": "Lesson 6.21: plainer wording and word pop-ups",
+      "text": "Lesson 6.21 (pilotage, dead reckoning, VOR and GPS) now uses plainer wording, with pop-ups for the navigation terms, VOR parts, GPS integrity and the five Cs."
+    },
+    {
+      "t": "2026-12-21T22:34:04-06:00",
+      "title": "Lesson 5.20: plainer wording and word pop-ups",
+      "text": "Lesson 5.20 (human factors, hypoxia, illusions and altitude effects) now uses plainer wording, with pop-ups for the four types of hypoxia, the illusions, the eye terms and decompression sickness."
+    },
+    {
+      "t": "2026-12-21T22:33:14-06:00",
+      "title": "Lesson 5.19: plainer wording and word pop-ups",
+      "text": "Lesson 5.19 (decision making and risk) now uses plainer wording, with pop-ups for the decision models, the five hazardous attitudes, the pitfalls and PAVE and IMSAFE."
+    },
+    {
+      "t": "2026-12-21T22:32:37-06:00",
+      "title": "Lesson 5.18: plainer wording and word pop-ups",
+      "text": "Lesson 5.18 (Part 91 rules and NTSB reporting) now uses plainer wording, with pop-ups for right-of-way, minimum altitudes, special VFR, oxygen and the accident terms."
+    },
+    {
+      "t": "2026-12-21T22:31:33-06:00",
+      "title": "Lesson 5.17: plainer wording and word pop-ups",
+      "text": "Lesson 5.17 (regulations, certificates, medicals and currency) now uses plainer wording, with pop-ups for the key regulatory terms."
+    },
+    {
+      "t": "2026-12-21T22:30:55-06:00",
+      "title": "Lesson 4.16: plainer wording and word pop-ups",
+      "text": "Lesson 4.16 (performance and weight and balance) now uses plainer wording, with pop-ups for density altitude, hydroplaning types, Vx and Vy, ceilings and the weight and balance terms."
+    },
+    {
+      "t": "2026-12-21T22:30:03-06:00",
+      "title": "Lesson 4.15: plainer wording and word pop-ups",
+      "text": "Lesson 4.15 (climbs, turns, load factor and maneuvering speed) now uses plainer wording, with pop-ups for the force components, slipping and skidding turns, load factor, category limits and Va."
+    },
+    {
+      "t": "2026-12-21T22:29:17-06:00",
+      "title": "Lesson 4.14: plainer wording and word pop-ups",
+      "text": "Lesson 4.14 (stability and left-turning tendencies) now uses plainer wording, with pop-ups for the axes, stability types and left-turning tendencies. A leftover editing note in the weight-shift section was replaced with a proper explanation of w x d = W x change in CG."
+    },
+    {
+      "t": "2026-12-21T22:28:36-06:00",
+      "title": "Lesson 4.13: plainer wording and word pop-ups",
+      "text": "Lesson 4.13 (aerodynamics) now explains lift, drag, stalls, spins and wake turbulence in plainer wording, with pop-ups for the four forces, airfoil terms, each kind of drag and the spin phases."
+    },
+    {
+      "t": "2026-12-21T22:27:48-06:00",
+      "title": "Lesson 3.12: plainer wording and word pop-ups",
+      "text": "Lesson 3.12 (NOTAMs, advisories, PIREPs, winds aloft, radar and satellite) now uses plainer wording, with pop-ups for each NOTAM and advisory type, the AIRMET letters, charts and imagery. PIREP and weather examples were left as they were."
+    },
+    {
+      "t": "2026-12-21T22:26:59-06:00",
+      "title": "Lesson 3.11: plainer wording and word pop-ups",
+      "text": "Lesson 3.11 (weather reports and forecasts) now uses plainer wording, with pop-ups for the briefing types, METAR and SPECI, ATIS, ASOS/AWOS, flight categories, TAF change groups and the GFA."
+    },
+    {
+      "t": "2026-12-21T22:26:16-06:00",
+      "title": "Lesson 3.10: plainer wording and word pop-ups",
+      "text": "Lesson 3.10 (fronts, icing and thunderstorms) now uses plainer wording, with pop-ups for each front type, icing type and intensity, ice protection system, thunderstorm stage and hazard."
+    },
+    {
+      "t": "2026-12-21T22:25:02-06:00",
+      "title": "Lesson 3.9: plainer wording and word pop-ups",
+      "text": "Lesson 3.9 (atmosphere, wind and clouds) now explains each idea in plain words first, with pop-ups for the atmospheric layers, circulation cells, local winds, cloud families, precipitation types and fog types."
+    },
+    {
+      "t": "2026-12-21T22:23:57-06:00",
+      "title": "Lessons 2.7 and 2.8: plainer wording and word pop-ups",
+      "text": "Lesson 2.7 (airspace) and 2.8 (charts) now lead with the plain idea before the regulation number, and have new pop-ups for special use airspace, chart symbols and the maximum elevation figure. Lesson 2.8 also fixes a paragraph that split mid-sentence."
+    },
+    {
+      "t": "2026-12-21T22:22:44-06:00",
+      "title": "Lesson 2.6: plainer wording and word pop-ups",
+      "text": "Lesson 2.6 (airports) now explains markings, signs, lights and the traffic pattern in plainer language, with a pop-up for each sign, light and marking term."
+    },
+    {
+      "t": "2026-12-21T22:21:31-06:00",
+      "title": "Lesson 2.5: plainer wording and word pop-ups",
+      "text": "Lesson 2.5 (airworthiness and maintenance) now explains each rule in plain words first, then gives the regulation number. New pop-ups cover ADs, the inspections, ELT, MEL, KOEL, preventive maintenance and the memory aids."
+    },
+    {
+      "t": "2026-12-21T22:20:27-06:00",
+      "title": "Lessons 1.3 and 1.4: plainer wording and word pop-ups",
+      "text": "Lessons 1.3 (instruments) and 1.4 (gyros and compass) follow the same simple-to-complex style as 1.2, with new pop-ups for gyro, compass and pitot-static words. Lesson 1.4 also now gives the Archer's vacuum range from the AOM (4.8 to 5.2 in. Hg). Narration uses the browser voice until it is re-recorded."
+    },
+    {
+      "t": "2026-12-21T22:18:15-06:00",
+      "title": "Lesson 1.1: plainer wording and word pop-ups",
+      "text": "Lesson 1.1 now follows the same simple-to-complex style as 1.2, with new pop-up definitions for magneto, detonation, pre-ignition, fuel injection, turbocharger and more. Narration for 1.1 uses the browser voice until it is re-recorded."
+    },
+    {
+      "t": "2026-12-21T22:09:51-06:00",
+      "title": "Lesson 1.2: oxygen system pictures now in the word pop-ups",
+      "text": "Pulse-demand, diluter-demand and pressure-demand each show their picture when you click the word in the oxygen paragraph."
+    },
+    {
+      "t": "2026-12-21T22:00:41-06:00",
+      "title": "Lesson 1.2: removed the oil, grease and smoking line from Oxygen Systems",
+      "text": "The Oxygen Systems and Equipment paragraph no longer includes the sentence about oil, grease and smoking near oxygen fittings."
+    },
+    {
+      "t": "2026-12-21T21:59:13-06:00",
+      "title": "Lesson 1.2: EIS and CAS defined in the ammeter paragraph",
+      "text": "The electrical section now spells out EIS (engine indication system) and CAS (Crew Alerting System) where they first appear."
+    },
+    {
+      "t": "2026-12-21T21:56:45-06:00",
+      "title": "Lesson 1.2: STOL removed from the helpers section",
+      "text": "The STOL term and its picture are gone, and the leading-edge devices sentence now says they are found mostly on larger aircraft."
+    },
+    {
+      "t": "2026-12-21T21:54:54-06:00",
+      "title": "Lesson 1.2: clearer definition of a stall",
+      "text": "The Stall term now says a stall happens when the angle of attack passes the critical angle of attack, and the airflow separates because of that."
+    },
+    {
+      "t": "2026-12-21T21:53:53-06:00",
+      "title": "Lesson 1.2: Tab picture shows the Archer's anti-servo tab",
+      "text": "The Tab diagram now shows the Archer's stabilator with its anti-servo tab, labeled, moving the same way as the trailing edge."
+    },
+    {
+      "t": "2026-12-21T21:51:06-06:00",
+      "title": "Lesson 1.2: term pictures open on click",
+      "text": "In the \"Words used in this section\" box, each diagram is now hidden until you click its word. Click the word again to hide it."
+    },
+    {
+      "t": "2026-12-21T21:45:14-06:00",
+      "title": "Lesson 1.2: a picture for every term in the helpers section",
+      "text": "The \"Words used in this section\" box in the helpers section now has a diagram under each word (critical angle of attack, tab, high-lift device, stall, separation, slot and slat, lift coefficient, STOL), and a new first term, Critical angle of attack."
+    },
+    {
+      "t": "2026-12-21T21:45:00-06:00",
+      "title": "Lesson 1.2: stall warning section stresses the critical angle of attack",
+      "text": "Explains that the wing stalls at its critical angle of attack at any speed, and that the Archer's lift-detector vane warns just before it. Tap the new bold term for a definition."
+    },
+    {
+      "t": "2026-12-21T21:19:27-06:00",
+      "title": "Lesson 1.2: clearer stabilator explanation",
+      "text": "Rewrote the paragraph to say why the stabilator is so powerful and why it carries an anti-servo tab."
+    },
+    {
+      "t": "2026-12-21T21:18:09-06:00",
+      "title": "Lesson 1.2: removed an off-topic AOM card",
+      "text": "The elevator and stabilator AOM popup no longer shows the static wicks fact, which the lesson does not cover."
+    },
+    {
+      "t": "2026-12-21T20:51:30-06:00",
+      "title": "Course accuracy pass",
+      "text": "Corrected the LAHSO wind and glidepath wording, TRSA chart lines, high cloud range, SIGWX turbulence color and the Archer forward CG limit (88.6 in)."
+    },
+    {
+      "t": "2026-12-21T20:32:50-06:00",
+      "title": "Lesson 1.2 fact-check fixes",
+      "text": "Main strut extension 4.50 in, 28 V system with 24 V battery, 32 V overvoltage, ammeter acts as a loadmeter, softer canard wording."
+    },
+    {
+      "t": "2026-12-21T20:24:16-06:00",
+      "title": "Lesson 1.2: AOM badges beside each system",
+      "text": "A small AOM badge opens what the Archer III AOM says for that system, for both the Standard 6-pack and the G1000."
+    },
+    {
+      "t": "2026-12-21T20:18:00-06:00",
+      "title": "Lesson 1.2: sharper figures and pop-up definitions",
+      "text": "Bold terms show a definition with an FAA figure on tap or hover. Figures are crisp vector drawings from the PHAK, with labeled photos."
+    },
+    {
+      "t": "2026-12-21T19:23:00-06:00",
+      "title": "Lesson 1.2: rewritten for the Archer",
+      "text": "Simple-to-complex rewrite, and Cessna figures replaced with low-wing Archer-style diagrams."
+    },
+    {
+      "t": "2026-12-21T19:12:00-06:00",
+      "title": "Terms to know boxes in every lesson",
+      "text": "Plain-language definitions with airplane and airfoil diagrams at the start of each lesson."
+    },
+    {
+      "t": "2026-12-21T13:28:00-06:00",
+      "title": "Homework PPL 1.2 correction",
+      "text": "The question now says three primary flight controls, not four."
+    },
+    {
+      "t": "2026-12-20T19:15:00-06:00",
+      "title": "Forecast (TAF) panel on the home page",
+      "text": "Flight-category timeline, TEMPO and PROB stripes and decoded periods. KGTU falls back to KAUS."
+    },
+    {
+      "t": "2026-12-20T18:43:00-06:00",
+      "title": "New weather (METAR) panel",
+      "text": "Decoded wind, sky and density altitude with station chips, from the NWS feed."
+    },
+    {
+      "t": "2026-12-19T16:11:00-06:00",
+      "title": "Endorsement slips: layout and labels",
+      "text": "Slimmer e-signature line so signed CPL slips fit the logbook size, a whole-class button label that follows the endorsement type, and 306.XX/309.XX/316.XX labeling."
+    },
+    {
+      "t": "2026-12-19T15:58:00-06:00",
+      "title": "Endorsement slips: manual entry and search",
+      "text": "Search by class or student, and a manual option for students or classes not in the data, with several students per entry."
+    },
+    {
+      "t": "2026-12-18T21:03:00-06:00",
+      "title": "My Progress and FlightReady link",
+      "text": "Added a My Progress page and a quick link to FlightReady."
+    },
+    {
+      "t": "2026-12-18T20:11:00-06:00",
+      "title": "Study Tools page",
+      "text": "Study tools are grouped into one page, with more compact sections on the student, instructor and resources pages."
+    },
+    {
+      "t": "2026-12-18T19:47:00-06:00",
+      "title": "ACS code tracker",
+      "text": "Track ACS tasks and read missed ACS codes from a knowledge test report PDF in your browser."
+    },
+    {
+      "t": "2026-12-18T18:46:00-06:00",
+      "title": "Power BI reports viewer",
+      "text": "Embedded Academics reports viewable on the site."
+    },
+    {
+      "t": "2026-12-18T18:22:00-06:00",
+      "title": "Interactive tools",
+      "text": "E6B, VOR/CDI trainer, holding entry trainer, METAR decoder and pitot-static simulator."
+    },
+    {
+      "t": "2026-12-18T17:15:00-06:00",
+      "title": "Site-wide search",
+      "text": "Search from the header or with the / key."
+    },
+    {
+      "t": "2026-12-18T16:01:00-06:00",
+      "title": "New home page and tool pages",
+      "text": "Introduction home page, with separate Instructor Tools and Student Tools pages."
+    },
+    {
+      "t": "2026-12-18T15:32:00-06:00",
+      "title": "FAA Handbook Library",
+      "text": "The handbooks we use, with the key figures and study questions."
+    },
+    {
+      "t": "2026-12-17T17:01:22-06:00",
+      "title": "Recorded narration for all lessons",
+      "text": "Natural-voice audio for all 23 Private Pilot lessons, with highlight sync and speed control."
+    },
+    {
+      "t": "2026-12-17T13:36:00-06:00",
+      "title": "Lessons unlock in order",
+      "text": "A lesson opens after every earlier lesson is complete. Instructors are exempt."
+    },
+    {
+      "t": "2026-12-17T13:01:57-06:00",
+      "title": "Private Pilot online course",
+      "text": "All 23 lessons with figures, AOM callouts, matching activities, look-ups and checks."
+    },
+    {
+      "t": "2026-12-17T11:47:00-06:00",
+      "title": "Homework: figure-based questions",
+      "text": "Questions from the FAA testing supplements, with multiple-choice and numeric auto-marking."
+    },
+    {
+      "t": "2026-12-16T17:45:53-06:00",
+      "title": "Homework system",
+      "text": "Fillable PPL and IR worksheets, an instructor grading queue and class dashboards."
+    },
+    {
+      "t": "2026-12-16T17:26:38-06:00",
+      "title": "New landings video",
+      "text": "PA28-181 video with a transcript, 24 quiz questions and 12 checkpoints."
+    },
+    {
+      "t": "2026-12-16T16:45:45-06:00",
+      "title": "Videos page",
+      "text": "AeroGuard YouTube videos in one place."
+    },
+    {
+      "t": "2026-12-14T10:37:47-06:00",
+      "title": "E-signature for endorsements",
+      "text": "Electronic signatures under AC 120-78B, with signed records and a verify tab."
+    },
+    {
+      "t": "2026-12-10T15:28:18-06:00",
+      "title": "Hub home page launched",
+      "text": "One page linking all AeroGuard ground training tools."
+    },
+    {
+      "t": "2026-12-09T16:18:11-06:00",
+      "title": "Piper Archer III AOM study app",
+      "text": "Interactive lessons, cockpit flows and a tap-to-learn G1000 trainer."
+    },
+    {
+      "t": "2026-12-08T21:00:54-06:00",
+      "title": "Practice test scores page",
+      "text": "Instructors can see student practice test scores."
+    }
+  ]
 }
