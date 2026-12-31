@@ -325,9 +325,17 @@ function wxCard(){var b=$('wxb'),link='<p class="m"><a href="https://aviationwea
   var cl=(m.clouds||[]).map(function(c){return c.cover+(c.base!=null?' '+c.base:'')}).join(', ')||'Clear';
   b.innerHTML='<div class="big"><span class="fc" style="background:'+col+'">'+(cat||'METAR')+'</span><b>'+f(m.temp)+'°F</b></div><dl><dt>Wind</dt><dd>'+wd+' at '+sp+' kt'+g+'</dd><dt>Visibility</dt><dd>'+vis+' SM</dd><dt>Sky</dt><dd>'+esc2(cl)+'</dd><dt>Altimeter</dt><dd>'+alt+' inHg</dd></dl><code>'+esc2(m.rawOb||'')+'</code>'+link}).catch(function(){b.innerHTML=link})}
 /* announcements: edit hub/announcements.json */
-function annCard(){fetch('../announcements.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(j){var a=(j&&j.items||[]).filter(function(x){return x&&x.title&&(!x.until||new Date(x.until+'T23:59:59')>=new Date())});if(!a.length)return;
+function annLive(){var FL='https://default08e617455193422eb98f80de1f581f.6c.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/26/workflows/56d82d5b25cc4c48a11b39cf6eb3c860/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=SxtFXReVXJSfGXS7TE6eVvvIuH1ejUIF1ywv7phBqPE';
+ return (async function(){try{if(!window.msal)return false;var p=new window.msal.PublicClientApplication({auth:{clientId:'172b7e73-62e2-42e1-bdb7-8fd2c7494556',authority:'https://login.microsoftonline.com/08e61745-5193-422e-b98f-80de1f581f6c',redirectUri:location.origin+location.pathname},cache:{cacheLocation:'localStorage'}});if(p.initialize)await p.initialize();var ac=p.getAllAccounts()[0];if(!ac)return false;
+  var t=(await p.acquireTokenSilent({scopes:['User.Read'],account:ac})).accessToken;var r=await fetch(FL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({token:t,action:'list'})});if(!r.ok)return false;var j=await r.json();if(!j||!j.ok)return false;
+  var E=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+  var a=(j.items||[]).filter(function(x){return x&&x.Title&&(!x.Until||new Date(String(x.Until).trim()+'T23:59:59')>=new Date())}).sort(function(x,y){return String(y.Created).localeCompare(String(x.Created))});if(!a.length)return false;
+  var box=document.getElementById('annb');if(!box)return false;
+  box.innerHTML=a.slice(0,5).map(function(x){var d='';try{d=new Date(x.Created).toLocaleDateString([],{month:'long',year:'numeric'})}catch(e){}return '<div class="it"><b>'+E(x.Title)+'</b>'+(d?'<span>'+E(d)+'</span>':'')+(x.Details?'<p>'+E(x.Details)+'</p>':'')+(x.Link&&/^(https?:\/\/|\.\.?\/|\/)/.test(x.Link)?'<p><a href="'+E(x.Link)+'">More</a></p>':'')+'</div>'}).join('');return true}catch(e){return false}})()}
+function annCard(){annLive().then(function(ok){if(!ok)annFile()})}
+function annFile(){fetch('../announcements.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(j){var a=(j&&j.items||[]).filter(function(x){return x&&x.title&&(!x.until||new Date(x.until+'T23:59:59')>=new Date())});if(!a.length)return;
  $('annb').innerHTML=a.slice(0,5).map(function(x){return '<div class="it"><b>'+esc2(x.title)+'</b>'+(x.date?'<span>'+esc2(x.date)+'</span>':'')+(x.text?'<p>'+esc2(x.text)+'</p>':'')+(x.link?'<p><a href="'+esc2(x.link)+'">More</a></p>':'')+'</div>'}).join('')}).catch(function(){})}
-mine();setTimeout(classPanel,700);
+annCard();mine();setTimeout(classPanel,700);
 if(location.search.indexOf('signin=1')>-1)setTimeout(function(){var b=$('si');if(b&&b.style.display!=='none')b.click()},900);
 })()</script><script src="../../site.js" data-root="../../"></script><script>(function(){
 var c=document.getElementById('content');if(!c)return;
