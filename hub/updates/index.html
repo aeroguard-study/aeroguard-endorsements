@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("aeroguard-aom-theme")||"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<title>All Site Updates | AeroGuard Ground Training</title>
+<style>
+:root{--bg:#f2f2f3;--fg:#1d1d1f;--mut:#5f6368;--card:#fff;--line:#dcdcdf;--or:#e8890c}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121416;--fg:#f0f0f1;--mut:#a3a3a8;--card:#1d2023;--line:#33373b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121416;--fg:#f0f0f1;--mut:#a3a3a8;--card:#1d2023;--line:#33373b;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 Avenir,"Avenir Next","Nunito Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.w{max-width:860px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-size:clamp(24px,4vw,32px);margin:6px 0 2px}h2{font-size:17px;margin:22px 0 6px}
+.mut{color:var(--mut);font-size:13.5px}a{color:var(--or)}
+#q{width:100%;min-height:42px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);font:inherit;margin:12px 0 4px}
+.ul{list-style:none;margin:10px 0 0;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
+.ul li{padding:11px 14px;border-top:1px solid var(--line)}.ul li:first-child{border-top:0}
+.ul time{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}.ul b{display:block;font-size:15px}.ul span{display:block;font-size:13.5px;color:var(--mut);margin-top:2px}
+.btn{font:600 14px inherit;font-family:inherit;min-height:38px;padding:7px 14px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer}
+[hidden]{display:none!important}
+</style></head><body><div class="w">
+<div class="mut"><a href="../">Back to the hub</a></div>
+<h1>All site updates</h1>
+<p class="mut">Every change to the site, newest first. <span id="cnt"></span></p>
+<div id="priv" hidden></div>
+<h2 id="ph" hidden>Public updates</h2>
+<input id="q" type="search" placeholder="Search updates" aria-label="Search updates">
+<div id="pub"><p class="mut">Loading updates...</p></div>
+<script src="https://cdn.jsdelivr.net/npm/@azure/msal-browser@2.38.3/lib/msal-browser.min.js"></script>
+<script>(function(){
+var $=function(i){return document.getElementById(i)},e=function(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+function fmt(t){var d=new Date(t);if(isNaN(d))return '';try{return new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'}).format(d).replace(/,? (\d+:\d+ [AP]M)$/,' at $1')+' CT'}catch(x){return d.toLocaleString()}}
+function li(x){return '<li data-k="'+e((x.title+' '+(x.text||'')).toLowerCase())+'"><time datetime="'+e(x.t)+'">'+e(fmt(x.t))+'</time><b>'+e(x.title)+'</b>'+(x.text?'<span>'+e(x.text)+'</span>':'')+'</li>'}
+var PUB=[];
+function filt(){var t=$('q').value.trim().toLowerCase().split(/\s+/).filter(Boolean),n=0;[].forEach.call(document.querySelectorAll('.ul li'),function(l){var k=l.getAttribute('data-k'),ok=t.every(function(w){return k.indexOf(w)>-1});l.hidden=!ok;if(ok)n++});$('cnt').textContent=n+' shown.'}
+$('q').addEventListener('input',filt);
+fetch('../updates.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(j){PUB=(j&&j.items||[]).filter(function(x){return x&&x.title&&x.t});
+ $('pub').innerHTML=PUB.length?'<ul class="ul">'+PUB.map(li).join('')+'</ul>':'<p class="mut">No updates yet.</p>';filt()}).catch(function(){$('pub').innerHTML='<p class="mut">Updates could not be loaded right now.</p>'});
+/* owner-only private updates (same file the hub reads) */
+var MS={cid:'172b7e73-62e2-42e1-bdb7-8fd2c7494556',tid:'08e61745-5193-422e-b98f-80de1f581f6c'},SC=['Files.ReadWrite.All'],PATH='AeroGuard Site Admin/site-updates.json',OWNER='Hayden Furgeson';
+function nt(t){return String(t||'').toLowerCase().replace(/[^a-z\s]/g,' ').split(/\s+/).filter(Boolean)}
+function isOwner(ac){var x=nt(ac&&ac.name),y=nt(OWNER);return x.length>1&&y.every(function(w){return x.indexOf(w)>-1})}
+function draw(items){var a=(items||[]).filter(function(x){return x&&x.title&&x.t});$('priv').hidden=false;$('ph').hidden=false;
+ $('priv').innerHTML='<h2 style="margin-top:14px">Private updates <small class="mut" style="font-weight:500">only you can see this</small></h2>'+(a.length?'<ul class="ul">'+a.map(li).join('')+'</ul>':'<p class="mut">No private updates yet.</p>');filt()}
+async function get(p,ac,t){var r=await fetch('https://graph.microsoft.com/v1.0/me/drive/root:/'+PATH.split('/').map(encodeURIComponent).join('/')+':/content',{headers:{Authorization:'Bearer '+t},cache:'no-store'});if(r.status===404){draw([]);return}if(!r.ok)throw new Error(r.status);draw((await r.json()).items)}
+(async function(){try{var p=new msal.PublicClientApplication({auth:{clientId:MS.cid,authority:'https://login.microsoftonline.com/'+MS.tid,redirectUri:new URL('../',location.href).href},cache:{cacheLocation:'localStorage'}});if(p.initialize)await p.initialize();var ac=p.getAllAccounts()[0];if(!ac||!isOwner(ac))return;
+ try{var t=(await p.acquireTokenSilent({scopes:SC,account:ac})).accessToken;await get(p,ac,t)}catch(x){$('priv').hidden=false;$('priv').innerHTML='<p class="mut">Private updates need one more permission. <button type="button" class="btn" id="pb">Load private updates</button></p>';$('pb').onclick=async function(){try{var t=(await p.acquireTokenPopup({scopes:SC,account:ac})).accessToken;await get(p,ac,t)}catch(y){$('priv').innerHTML='<p class="mut">Could not load private updates.</p>'}}}}catch(x){}})();
+})();</script>
+</div></body></html>
