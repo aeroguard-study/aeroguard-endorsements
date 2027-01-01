@@ -139,9 +139,18 @@ function rName(n,m){var x=rWords(n),y=rWords(m);return x.length>1&&y.every(funct
 function roleApply(r){
  if(r!=='student'&&r!=='instructor')return;
  document.documentElement.setAttribute('data-role',r);
+ if(r==='instructor'){instrApply();return}
  if(r!=='student')return;
  [].forEach.call(document.querySelectorAll('a[href]'),function(a){var u=a.getAttribute('href')||'';if(/(^|\/)hub\/instructors\/?$|^instructors\/?$|^\.\.\/instructors\/?$/.test(u.split('#')[0].split('?')[0])){var w=a.closest('.dd')||a;w.style.display='none';w.setAttribute('data-role-hidden','1')}});
  if(/\/hub\/instructors\/?(index\.html)?$/.test(location.pathname)){var c=document.getElementById('content');if(c&&!c.getAttribute('data-role-note')){c.setAttribute('data-role-note','1');c.innerHTML='<div class="note" style="display:block;margin:10px 0"><b>This page is for AeroGuard instructors.</b> <a href="'+ROOT+'hub/students/">Go to student tools</a>.</div>'}}}
+/* Instructors do not see student tools: no Students menu, no "submit a score report" buttons, and FAA score reports opens the folder of submitted reports. Display only. */
+var FAA_FOLDER='https://transpacacademy.sharepoint.com/sites/AeroGuardDVTGroundTraining/Shared%20Documents/FAA%20Score%20Reports';
+function instrApply(){
+ if(!document.getElementById('agInstrCss')){var st=document.createElement('style');st.id='agInstrCss';st.textContent='html[data-role="instructor"] .snavcta,html[data-role="instructor"] .fpop,html[data-role="instructor"] a.fsub{display:none!important}html[data-role="instructor"] #how,html[data-role="instructor"] #in,html[data-role="instructor"] #up{display:none!important}';document.head.appendChild(st)}
+ [].forEach.call(document.querySelectorAll('.snav a,.top .nav a'),function(a){var u=(a.getAttribute('href')||'').split('#')[0].split('?')[0];if(/(^|\/)hub\/students\/?$|^students\/?$|^\.\.\/students\/?$/.test(u)&&!a.closest('.ddm')){var w=a.closest('.dd')||a;w.style.display='none';w.setAttribute('data-role-hidden','1')}});
+ [].forEach.call(document.querySelectorAll('a[href]'),function(a){if(a.classList.contains('snavcta')||a.classList.contains('fsub'))return;var u=(a.getAttribute('href')||'').split('#')[0].split('?')[0];if(/(^|\/)faa-reports\/?(index\.html)?$/.test(u)&&!a.closest('.sfi,footer')){a.setAttribute('href',FAA_FOLDER);a.setAttribute('target','_blank');a.setAttribute('rel','noopener');if(a.closest('.ddm'))a.textContent='FAA score reports (submitted)'}});
+ if(/\/faa-reports\/?(index\.html)?$/.test(location.pathname)&&!document.getElementById('agInstrNote')){var h=document.querySelector('header');if(h){var n=document.createElement('div');n.id='agInstrNote';n.className='card';n.style.cssText='margin:14px 0';n.innerHTML='<b>Submitted FAA score reports</b><p class="mut" style="margin:6px 0 10px">Students upload their reports here. As an instructor you can open the reports they have submitted.</p><a class="b" href="'+FAA_FOLDER+'" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none;padding:11px 18px;border-radius:8px;background:var(--or,#e8890c);color:#1c1c1e;font-weight:700">Open submitted reports</a>';h.after(n)}}
+}
 window.__agRole=roleApply;
 async function roleInit(){
  if(!acct)return;var key='aeroguard-role:'+(acct.username||'').toLowerCase(),c=null;

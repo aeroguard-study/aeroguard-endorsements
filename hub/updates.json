@@ -2,6 +2,11 @@
   "_help": "Newest first. Fields: t (ISO time with offset), title, text. Add a new entry at the top whenever the site changes.",
   "items": [
     {
+      "t": "2027-01-01T01:30:00-06:00",
+      "title": "Cleaner menus for instructors",
+      "text": "Signed-in instructors no longer see the Students menu or the Submit FAA score report buttons. FAA score reports now opens the folder of reports students have submitted."
+    },
+    {
       "t": "2026-12-31T12:00:00-06:00",
       "title": "E6B Practice Trainer",
       "text": "New in Resources: a flight computer you can turn with your finger or mouse. Practice the calculator side (time, distance, fuel, speed) and the wind side (plot the wind dot, find wind correction angle, groundspeed and crosswind), with Show me steps and a How to use guide."
