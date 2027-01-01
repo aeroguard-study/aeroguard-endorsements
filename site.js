@@ -130,7 +130,12 @@ function addChip(){document.querySelectorAll('.pfb,.sbsi').forEach(function(x){x
  var el;if(acct){el=document.createElement('button');el.type='button';el.className='pfb';el.title='My profile';el.innerHTML='<span class="av"></span><span class="n"></span>';el.querySelector('.av').textContent=initial(acct.name||acct.username);el.querySelector('.n').textContent=(acct.name||acct.username||'').split(' ')[0];el.setAttribute('aria-label','My profile: '+(acct.name||acct.username));el.onclick=openProfile}
  else{el=document.createElement('a');el.className='sbsi sbhome';el.href=ROOT+'hub/?signin=1';el.textContent='Sign in'}
  if(tg)host.insertBefore(el,tg);else host.appendChild(el)}
-function initAcct(){loadMsal(function(){var a=app();if(!a){return}Promise.resolve(a.initialize?a.initialize():0).then(function(){return ownMsal?null:a.handleRedirectPromise().catch(function(){return null})}).then(function(){acct=a.getAllAccounts()[0]||null;addChip();roleInit()}).catch(function(){addChip()})})}
+/* Owner only: Site health link in the footer's Help column. */
+function ownerFoot(){try{if(!acct||!rName(acct.name||'','Hayden Furgeson'))return;var f=document.querySelector('footer');if(!f||f.querySelector('a[data-owner-health]'))return;
+ var a=document.createElement('a');a.href=ROOT+'hub/health/';a.textContent='Site health';a.setAttribute('data-owner-health','1');
+ var hs=[].slice.call(f.querySelectorAll('h4')).filter(function(h){return /^help$/i.test(h.textContent.trim())});
+ var box=hs.length?hs[0].parentNode:(f.querySelector('.sfi')||f);box.appendChild(a)}catch(e){}}
+function initAcct(){loadMsal(function(){var a=app();if(!a){return}Promise.resolve(a.initialize?a.initialize():0).then(function(){return ownMsal?null:a.handleRedirectPromise().catch(function(){return null})}).then(function(){acct=a.getAllAccounts()[0]||null;addChip();ownerFoot();roleInit()}).catch(function(){addChip()})})}
 
 /* ---------- Roles: students do not see instructor-only links (display only; the instructor tools still check access themselves) ---------- */
 var RMGMT=['Bjarki Arnarson','Jay Meade','Eric Noel','Hayden Furgeson'];
