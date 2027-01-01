@@ -146,6 +146,10 @@ function roleApply(r){
 /* Instructors do not see student tools: no Students menu, no "submit a score report" buttons, and FAA score reports opens the folder of submitted reports. Display only. */
 var FAA_FOLDER='https://transpacacademy.sharepoint.com/sites/AeroGuardDVTGroundTraining/Shared%20Documents/FAA%20Score%20Reports';
 function instrApply(){
+ /* The site owner keeps the student tools so he can test them; add ?view=instructor to any page to preview the instructor view, ?view=all to go back. */
+ try{var q=(location.search.match(/[?&]view=(\w+)/)||[])[1];if(q==='instructor'||q==='all')localStorage.setItem('aeroguard-view',q)}catch(e){}
+ var own=false;try{own=acct&&rName(acct.name||'','Hayden Furgeson')&&localStorage.getItem('aeroguard-view')!=='instructor'}catch(e){}
+ if(own)return;
  if(!document.getElementById('agInstrCss')){var st=document.createElement('style');st.id='agInstrCss';st.textContent='html[data-role="instructor"] .snavcta,html[data-role="instructor"] .fpop,html[data-role="instructor"] a.fsub{display:none!important}html[data-role="instructor"] #how,html[data-role="instructor"] #in,html[data-role="instructor"] #up{display:none!important}';document.head.appendChild(st)}
  [].forEach.call(document.querySelectorAll('.snav a,.top .nav a'),function(a){var u=(a.getAttribute('href')||'').split('#')[0].split('?')[0];if(/(^|\/)hub\/students\/?$|^students\/?$|^\.\.\/students\/?$/.test(u)&&!a.closest('.ddm')){var w=a.closest('.dd')||a;w.style.display='none';w.setAttribute('data-role-hidden','1')}});
  [].forEach.call(document.querySelectorAll('a[href]'),function(a){if(a.classList.contains('snavcta')||a.classList.contains('fsub'))return;var u=(a.getAttribute('href')||'').split('#')[0].split('?')[0];if(/(^|\/)faa-reports\/?(index\.html)?$/.test(u)&&!a.closest('.sfi,footer')){a.setAttribute('href',FAA_FOLDER);a.setAttribute('target','_blank');a.setAttribute('rel','noopener');if(a.closest('.ddm'))a.textContent='FAA score reports (submitted)'}});
