@@ -2,6 +2,11 @@
   "_help": "Newest first. Fields: t (ISO time with offset), title, text. Add a new entry at the top whenever the site changes.",
   "items": [
     {
+      "t": "2027-01-01T19:30:00-06:00",
+      "title": "Install the site as an app",
+      "text": "Add AeroGuard Ground Training to your phone's home screen and open it full screen like an app. Tap Install on the home page, or Install the app at the bottom of any page, for the steps."
+    },
+    {
       "t": "2027-01-01T18:45:00-06:00",
       "title": "Harder Private Pilot practice test with real sectional charts",
       "text": "More than 200 new hard questions, with a new cross-country flight planning topic. Many use sectional charts from the FAA testing supplement, with an on-screen plotter to measure true course and distance. 45 of the 60 questions on the required exam are now hard. There is also a 20-question Challenge test and a chart and plotter practice set."

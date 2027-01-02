@@ -284,7 +284,7 @@ function ready(f){if(document.readyState==='loading')document.addEventListener('
 /* recent pages */
 try{if(!/\/hub\/saved\/$/.test(P)){var r=g('aeroguard-recent').filter(function(x){return x.u!==P});r.unshift({t:title(),u:P});s('aeroguard-recent',r.slice(0,8))}}catch(e){}
 /* manifest and offline worker */
-try{var m=document.createElement('link');m.rel='manifest';m.href=ROOT+'manifest.webmanifest';document.head.appendChild(m);
+try{if(!document.querySelector('link[rel=manifest]')){var m=document.createElement('link');m.rel='manifest';m.href=ROOT+'manifest.webmanifest';document.head.appendChild(m)}
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register(ROOT+'sw.js').catch(function(){})}catch(e){}
 /* save button */
 ready(function(){if(document.querySelector('[data-nobm]'))return;var st=document.createElement('style');st.textContent='.bmk{position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:55;width:42px;height:42px;border-radius:50%;border:1px solid #8886;background:var(--card,#fff);color:var(--ink,#1c1c1e);font:700 20px/1 system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.2);display:grid;place-items:center;padding:0}.bmk:hover{border-color:#e8890c}.bmk:focus-visible{outline:3px solid #e8890c;outline-offset:2px}.bmk.on{color:#e8890c}@media print{.bmk{display:none}}';document.head.appendChild(st);
@@ -344,4 +344,37 @@ function strip(){var ub=document.querySelector('.ub .ubi');if(!ub||ub.querySelec
  b.onclick=function(){snowOn=!snowOn;try{localStorage.setItem(KEY+'-snow',snowOn?'1':'0')}catch(e){}b.textContent=snowOn?'Snow: on':'Snow: off';b.setAttribute('aria-pressed',String(snowOn));snowOn?snow():nosnow()};s.insertBefore(b,s.firstChild)}
 function go(){lights();strip();snow()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(go,0)});else setTimeout(go,0);
+})();
+/* Install as a home screen app: banner on the hub for phones, footer link everywhere, steps for each device. */
+(function(){
+var sc=document.currentScript,ROOT=(sc&&sc.getAttribute('data-root'))||'',UA=navigator.userAgent,KEY='aeroguard-install-no',ev=null;
+var IOS=/iPad|iPhone|iPod/.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),AND=/Android/.test(UA);
+var APP=navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
+if(APP)return;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e});
+window.addEventListener('appinstalled',function(){ev=null;var b=document.getElementById('agib');if(b)b.remove()});
+var css='.agib{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 16px 0;padding:12px 14px;border:1px solid var(--line,#ccc);border-radius:12px;background:var(--card,#fff);color:var(--ink,#1d1d1f);font:15px/1.4 Avenir,"Avenir Next","Nunito Sans",system-ui,sans-serif}.agib img{width:44px;height:44px;border-radius:10px;flex:none}.agib div{flex:1;min-width:150px}.agib b{display:block}.agb{font:700 15px Avenir,"Avenir Next","Nunito Sans",system-ui,sans-serif;min-height:44px;padding:8px 18px;border-radius:22px;border:0;background:#e8890c;color:#1a1100;cursor:pointer}.agb.x{background:none;color:inherit;text-decoration:underline;padding:8px 10px;font-weight:600}'
++'dialog.agid{border:0;border-radius:16px;padding:20px;width:min(440px,calc(100vw - 32px));box-sizing:border-box;background:var(--card,#fff);color:var(--ink,#1d1d1f);font:16px/1.5 Avenir,"Avenir Next","Nunito Sans",system-ui,sans-serif}dialog.agid::backdrop{background:rgba(0,0,0,.55)}.agid h2{margin:0 0 6px;font-size:22px}.agid ol{margin:10px 0;padding-left:22px}.agid li{margin:8px 0}.agid p{margin:8px 0}.agid .sm{font-size:14px;opacity:.8}.agid svg{width:20px;height:20px;vertical-align:-4px}';
+function ready(f){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f()}
+var share='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M6 11H5v10h14V11h-1"/></svg>';
+function steps(){
+ if(IOS)return '<ol><li>Tap the <b>Share</b> button '+share+'. If you do not see it, tap the <b>\u2022\u2022\u2022</b> menu first.</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>If you see <b>Open as Web App</b>, leave it on. Tap <b>Add</b>.</li></ol><p class="sm">Opened this from Teams, Outlook or another app? Open it in Safari first.</p>';
+ if(AND)return '<ol><li>Tap the <b>\u22ee</b> menu at the top right of Chrome.</li><li>Tap <b>Add to Home screen</b> or <b>Install app</b>.</li><li>Tap <b>Install</b>.</li></ol><p class="sm">Opened this from Teams, Outlook or another app? Open it in Chrome first.</p>';
+ return '<p><b>On your phone:</b> open this site on it and tap <b>Install the app</b> there.</p><p><b>On this computer:</b> in Chrome or Edge, click the install icon at the right end of the address bar.</p>'}
+function show(){
+ if(ev){var e=ev;ev=null;e.prompt();return}
+ var d=document.createElement('dialog');d.className='agid';d.setAttribute('aria-labelledby','agih');
+ d.innerHTML='<h2 id="agih">Install the AeroGuard app</h2><p>It opens full screen from your home screen and updates by itself.</p>'+steps()+'<p class="sm">The first time you open it you may need to sign in again.</p><button type="button" class="agb">Got it</button>';
+ document.body.appendChild(d);d.querySelector('button').onclick=function(){d.close()};d.addEventListener('close',function(){d.remove()});d.addEventListener('click',function(x){if(x.target===d)d.close()});if(d.showModal)d.showModal();else d.setAttribute('open','')}
+ready(function(){
+ var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+ var f=document.querySelector('footer');if(f){var h=[].filter.call(f.querySelectorAll('h4'),function(x){return /^help$/i.test(x.textContent.trim())})[0],box=h?h.parentNode:f.querySelector('.sfi,.in');
+  if(box){var a=document.createElement('a');a.href='#';a.textContent='Install the app';a.onclick=function(e){e.preventDefault();show()};box.appendChild(a)}}
+ var qk=document.querySelector('.hero .quick');if(qk&&(IOS||AND)){var c=document.createElement('a');c.href='#';c.textContent='Install the app';c.onclick=function(e){e.preventDefault();show()};qk.insertBefore(c,qk.firstChild)}
+ var no=0;try{no=+localStorage.getItem(KEY)||0}catch(e){}
+ var m=document.querySelector('.main');
+ if((IOS||AND)&&m&&/\/hub\/(index\.html)?$/.test(location.pathname)&&Date.now()-no>30*864e5){
+  var b=document.createElement('div');b.className='agib';b.id='agib';b.innerHTML='<img src="'+ROOT+'hub/app-192.png" alt=""><div><b>Install the AeroGuard app</b>Open it from your home screen.</div><button type="button" class="agb">Install</button><button type="button" class="agb x">Not now</button>';
+  var B=b.querySelectorAll('button');B[0].onclick=show;B[1].onclick=function(){try{localStorage.setItem(KEY,Date.now())}catch(e){}b.remove()};m.parentNode.insertBefore(b,m)}
+});
 })();
