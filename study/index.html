@@ -76,6 +76,15 @@ a{color:var(--or2)}
 .sr{position:absolute;left:-9999px}
 :focus-visible{outline:3px solid var(--or);outline-offset:2px}
 .figs{margin:10px 0}.figs img{display:block;max-width:100%;height:auto;margin:8px auto;border:1px solid #cfd6de;border-radius:8px;background:#fff}body.inrun .fpop{display:none}
+body.chartq{overflow:hidden!important}
+.ws{position:fixed;inset:0;height:100vh;height:100dvh;z-index:9000;background:var(--card);display:grid;grid-template:"c q" auto "c a" minmax(0,1fr) "c b" auto/minmax(0,1fr) minmax(300px,360px);padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+.wsq{grid-area:q;padding:14px 16px 4px;border-left:1px solid var(--line)}.wsq .q{margin:12px 0 6px;font-size:18px}
+.wsc{grid-area:c;min-width:0;min-height:0;display:flex}.wsc>#chart{flex:1;min-width:0;min-height:0;display:flex}
+.wsc .cv{flex:1;min-width:0;margin:0;border:0;border-radius:0;display:flex;flex-direction:column}.wsc .cvp{flex:1;height:auto;min-height:0}.wsc .cvh{max-height:42%;overflow:auto;border-top:1px solid var(--line)}
+.wsa{grid-area:a;min-height:0;overflow:auto;overscroll-behavior:contain;padding:6px 16px 12px;border-left:1px solid var(--line)}.wsa .mut{margin-top:12px}
+.wsb{grid-area:b;padding:0 16px 14px;border-left:1px solid var(--line);border-top:1px solid var(--line)}
+@media(max-width:900px){.ws{grid-template:"q" auto "c" minmax(0,1fr) "a" auto "b" auto/minmax(0,1fr)}.wsq,.wsa,.wsb{border-left:0}.wsq{padding:8px 12px 6px;border-bottom:1px solid var(--line)}.wsq .bar{margin-top:6px;height:5px}.wsq .q{margin:8px 0 2px;font-size:16px;line-height:1.35}.wsa{max-height:34vh;max-height:34dvh;padding:8px 12px;border-top:1px solid var(--line)}.wsb{padding:0 12px 10px}.wsb .row{margin-top:8px!important}}
+@media(max-width:600px){.wsq .q{font-size:15px}.wsa .choice{min-height:44px;padding:8px 10px}.wsc .cvh{display:none}.wsc .cvb{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}.wsc .cvb button{flex:none}.wsa .mut{display:none}}
 </style>
 <script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("aeroguard-aom-theme")||"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Nunito+Sans:wght@400;600;700;800&display=swap"><style id="sitebar">
 :root{--sbb:#fff;--sbf:#1d1d1f;--sbo:#e8890c}
@@ -102,7 +111,7 @@ header{border-bottom:1px solid var(--line)!important}
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@azure/msal-browser@2.38.3/lib/msal-browser.min.js"></script>
 <script src="questions.js?v=20270101h"></script>
-<script src="chart.js?v=20270101i"></script>
+<script src="chart.js?v=20270101j"></script>
 <script>
 (function(){
 'use strict';
@@ -156,7 +165,7 @@ async function report(r){
  catch(e){return 'NOT SENT ('+(e.message||e)+'). Tell your instructor.'}}
 var run=null; // current session
 function go(view){S.view=view;render()}
-function render(){render_();document.body.classList.toggle('inrun',!!(typeof run!=='undefined'&&run&&run.screen!=='res'));if(!(typeof run!=='undefined'&&run)&&(!S.view||S.view==='home'))groupHome()}
+function render(){document.body.classList.remove('chartq');render_();document.body.classList.toggle('inrun',!!(typeof run!=='undefined'&&run&&run.screen!=='res'));if(!(typeof run!=='undefined'&&run)&&(!S.view||S.view==='home'))groupHome()}
 function groupHome(){var a=document.getElementById('app');if(!a||a.querySelector('.hg'))return;var kids=[].slice.call(a.children),i=0;while(i<kids.length&&kids[i].tagName!=='H2')i++;if(i>=kids.length)return;
  var g=document.createElement('div');g.className='hg';var cur=null;kids.slice(i).forEach(function(k){if(k.tagName==='H2'){cur=document.createElement('section');cur.className='hs';g.appendChild(cur)}cur.appendChild(k)});
  g.querySelectorAll('.hs').forEach(function(s){if(s.querySelector('.grid')||s.querySelector('.row')&&!s.querySelector('.card'))s.classList.add('full')});a.appendChild(g)}
@@ -220,7 +229,7 @@ function areasHtml(cert){
       h+='</details>'}
     h+='<div style="margin-top:10px"><button class="btn sec" data-topic="'+r.t+'" type="button">Practice this topic</button></div></div>'});
   return h}
-function renderHome(){
+function renderHome(){document.body.classList.remove('chartq','inrun');window.AGChart.unlock();
   var cert=S.cert,all=qs(cert),st=stat(all),mm=missed(cert);
   var h='<div class="card" style="margin-bottom:14px"><div class="row" style="justify-content:space-between">'+(who?'<div><b>'+esc(who.name)+'</b><div class="mut" style="font-size:14px">Signed in. Your practice test scores go to your instructors.</div></div><button class="btn sec" id="so" type="button">Sign out</button>':'<div><b>Sign in so your scores count</b><div class="mut" style="font-size:14px">Use your AeroGuard Microsoft account. Practice test scores are sent to your instructors.</div></div><button class="btn" id="si" type="button">Sign in with Microsoft</button>')+'</div>'+(sendNote?'<div class="mut" style="margin-top:8px">'+esc(sendNote)+'</div>':'')+'</div>';
   h+='<div class="seg" role="group" aria-label="Certificate">';
@@ -264,6 +273,7 @@ function start(mode,list,title){if(!list.length)return;run={mode:mode,title:titl
 function record(q,ok){var h=S.h[q.id]||{n:0,c:0};h.n++;if(ok)h.c++;h.last=ok?'c':'w';S.h[q.id]=h;persist()}
 function renderQ(){
   var it=run.list[run.i],q=it.q,exam=run.mode==='exam',done=it.ans!==null,L='ABC';
+  document.body.classList.toggle('chartq',!!q.ch);
   var h='<div class="meta"><span>'+esc(run.title)+' · Question '+(run.i+1)+' of '+run.list.length+'</span><span class="chip">'+esc(T[q.c][q.t])+'</span></div>';
   h+='<div class="bar"><i style="width:'+Math.round(100*run.i/run.list.length)+'%"></i></div>';
   h+='<div class="card" style="margin-top:12px"><p class="q" id="qt">'+esc(q.q)+'</p>'+(q.ch?'<div id="chart"></div><div class="mut" style="font-size:13px;margin-bottom:10px"><a href="../teaching/e6b/" target="_blank" rel="noopener">Open the E6B</a> in a new tab for wind, time and fuel.</div>':q.f?'<div class="figs">'+q.f.map(function(f){return '<a href="figs/'+f+'" target="_blank" rel="noopener"><img src="figs/'+f+'" alt="'+esc(q.q.split('.)')[0].replace('(','')+')')+'" loading="lazy"></a>'}).join('')+'<div class="mut" style="font-size:13px">Tap a figure to enlarge it.</div></div>':'')+'<div class="choices" role="group" aria-labelledby="qt">';
@@ -280,6 +290,12 @@ function renderQ(){
   var can=exam?it.ans!==null:done;
   h+='<button class="btn" id="next" type="button"'+(can?'':' disabled')+'>'+(last?'See results':'Next question')+'</button></div>';
   app.innerHTML=h;
+  if(q.ch){ // one fixed window: question, chart, answers and buttons. Only the chart and the answer list move.
+    var w=document.createElement('div'),cd=app.querySelector('.card'),mk=function(c,a){var d=document.createElement('div');d.className=c;a.forEach(function(x){if(x)d.appendChild(x)});w.appendChild(d);return d};w.className='ws';
+    mk('wsq',[app.querySelector('.meta'),app.querySelector('.bar'),$('#qt')]);mk('wsc',[$('#chart')]);
+    var wa=mk('wsa',[cd.querySelector('.choices'),cd.querySelector('.fb'),cd.querySelector('.mut')]);mk('wsb',[$('#quit').parentNode]);
+    app.innerHTML='';app.appendChild(w);var fb=wa.querySelector('.fb');if(fb)setTimeout(function(){wa.scrollTop=fb.offsetTop-wa.offsetTop-8},0);
+  }
   if(q.ch)window.AGChart.mount($('#chart'),window.AGQ.charts[q.ch],run.t0+':'+run.i,q.q);
   app.querySelectorAll('.choice').forEach(function(b){b.onclick=function(){choose(+b.getAttribute('data-oi'))}});
   $('#quit').onclick=function(){if(exam&&run.list.some(function(x){return x.ans!==null})){finish()}else{run=null;renderHome()}};

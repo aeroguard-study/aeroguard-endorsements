@@ -2,6 +2,11 @@
   "_help": "Newest first. Fields: t (ISO time with offset), title, text. Add a new entry at the top whenever the site changes.",
   "items": [
     {
+      "t": "2027-01-01T23:50:00-06:00",
+      "title": "Chart questions now fit in one window",
+      "text": "On sectional chart questions, the chart, the question and the answers stay in one fixed window. Scrolling moves only the chart, and a small map shows which part you are looking at. The plotter also turns a full 360 degrees and is easier to use on an iPad."
+    },
+    {
       "t": "2027-01-01T21:45:00-06:00",
       "title": "Harder questions across the site",
       "text": "The Instrument practice test now has more than 90 hard questions and its own Challenge Test, and 42 of the 60 questions on the required exam are hard. The AOM study app has 40 new scenario and calculation questions. The online course checks, flash cards, flight computer drills, radio practice, holding, airport and oral practice tools, and the landing quiz also have harder questions. There is a new Archer III loading challenge. We also corrected several Instrument answers, including currency rules and holding speeds."

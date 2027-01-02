@@ -1,7 +1,7 @@
 /* Chart viewer with a plotter. Works in chart pixels; s = pixels per nautical mile on that chart. */
 (function(){
 'use strict';
-var NS='http://www.w3.org/2000/svg',MEM={key:null,v:null};
+var NS='http://www.w3.org/2000/svg',MEM={key:null,v:null},NOMAP=false;
 var css='.cv{margin:10px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}'
 +'.cvb{display:flex;flex-wrap:wrap;gap:6px;padding:8px;border-bottom:1px solid var(--line)}'
 +'.cvb button,.cvb a{touch-action:manipulation;font-family:inherit;font-size:14px;font-weight:600;line-height:1;min-height:44px;min-width:44px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}'
@@ -10,6 +10,7 @@ var css='.cv{margin:10px 0;border:1px solid var(--line);border-radius:12px;overf
 +'.cvs{position:absolute;left:0;top:0;transform-origin:0 0}.cvs img{display:block;max-width:none!important;margin:0!important;border:0!important;border-radius:0!important;pointer-events:none;width:100%;height:100%}'
 +'.cvs svg{position:absolute;left:0;top:0;overflow:visible}.cvh{padding:8px 12px;font-size:14px;color:var(--mut)}.cvh summary{cursor:pointer;font-weight:600;min-height:28px}.cvh ol{margin:6px 0;padding-left:20px}'
 +'@media(max-width:600px){.cvb{gap:5px;padding:6px}.cvb button{padding:6px 9px;font-size:13px;min-height:42px;min-width:40px}.cvp{height:56vh}}'
++'.cvm{position:absolute;left:10px;bottom:10px;border:2px solid #16181c;border-radius:6px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.35);touch-action:none;cursor:pointer;background:#fff}.cvm img{display:block;width:100%;height:100%;max-width:none!important;margin:0!important;border:0!important;border-radius:0!important;pointer-events:none}.cvm i{position:absolute;border:2.5px solid #d0021b;background:rgba(208,2,27,.14);box-sizing:border-box;pointer-events:none}.cvm.off{display:none}'
 +'.cvq{display:none;padding:10px 12px 0;font-weight:600;font-size:15px;line-height:1.35}'
 +'.cv.full{position:fixed;inset:0;z-index:200;margin:0;border:0;border-radius:0;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}.cv.full .cvp{flex:1;height:auto;min-height:0}.cv.full .cvh{display:none}.cv.full .cvq{display:block}';
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
@@ -57,28 +58,30 @@ function drawPlotter(g,s){
 function mount(host,c,key,qtext){
  var fresh=MEM.key!==key;if(fresh)MEM={key:key,v:{z:0,x:0,y:0,plot:true,line:false,unit:'NM',px:c.w/2,py:c.h/2,pa:0,A:[c.w*.35,c.h*.55],B:[c.w*.65,c.h*.45],full:false}};
  var V=MEM.v,box=document.createElement('div');box.className='cv'+(V.full?' full':'');
- box.innerHTML='<div class="cvq"></div><div class="cvb" role="toolbar" aria-label="Chart tools"><button type="button" data-a="plot">Plotter</button><button type="button" data-a="line">Course line</button><button type="button" data-a="ccw" aria-label="Rotate plotter 1 degree left">\u21ba 1\u00b0</button><button type="button" data-a="cw" aria-label="Rotate plotter 1 degree right">\u21bb 1\u00b0</button><button type="button" data-a="out" aria-label="Zoom out">\u2212</button><button type="button" data-a="in" aria-label="Zoom in">+</button><button type="button" data-a="fit">Fit</button><button type="button" data-a="here">Plotter here</button><button type="button" data-a="full"></button></div>'
- +'<div class="cvp" tabindex="0" aria-label="Sectional chart. Drag to move, pinch or scroll to zoom. Arrow keys move the plotter."><div class="cvs"><img alt="" draggable="false"></div></div>'
- +'<details class="cvh"><summary>How to use the plotter</summary><ol><li>Tap <b>Course line</b> and drag the two rings onto the airports.</li><li>Drag the plotter so its bottom edge lies along the line. Use the orange knob to turn it all the way around, or the 1\u00b0 buttons for small steps.</li><li>True course: keep the edge on the line and slide the plotter until the red center hole is over a meridian (a north-south line with tick marks). Read the ring where that meridian crosses it. Flying to the right, use the outer ring (\u2192). Flying to the left, use the ring just inside it (\u2190). If the plotter is upside down, the arrows are reversed, so pick the number that fits your direction.</li><li>Courses near north or south: put the hole over a parallel (an east-west line) instead and read the small inner scale. Pick the number that fits your direction.</li><li>Distance: put the 0 at the left end of the NAUT scale on the first airport and read the bottom edge at the second. STAT is statute miles.</li></ol></details>';
+ box.innerHTML='<div class="cvq"></div><div class="cvb" role="toolbar" aria-label="Chart tools"><button type="button" data-a="plot">Plotter</button><button type="button" data-a="line">Course line</button><button type="button" data-a="ccw" aria-label="Rotate plotter 1 degree left">\u21ba 1\u00b0</button><button type="button" data-a="cw" aria-label="Rotate plotter 1 degree right">\u21bb 1\u00b0</button><button type="button" data-a="out" aria-label="Zoom out">\u2212</button><button type="button" data-a="in" aria-label="Zoom in">+</button><button type="button" data-a="fit">Whole chart</button><button type="button" data-a="here">Plotter here</button><button type="button" data-a="map">Small map</button><button type="button" data-a="full"></button></div>'
+ +'<div class="cvp" tabindex="0" aria-label="Sectional chart. Drag or scroll to move. Pinch, hold Ctrl and scroll, or use the plus and minus buttons to zoom. Arrow keys move the plotter."><div class="cvs"><img alt="" draggable="false"></div><div class="cvm" title="Small map. The red box is the part you see. Tap to jump."><img alt="" draggable="false"><i></i></div></div>'
+ +'<details class="cvh"><summary>How to use the plotter</summary><ol><li>Move the chart by dragging it or scrolling. Zoom with + and \u2212, a pinch, or Ctrl and scroll. The small map in the corner shows where you are. Tap it to jump.</li><li>Tap <b>Course line</b> and drag the two rings onto the airports.</li><li>Drag the plotter so its bottom edge lies along the line. Use the orange knob to turn it all the way around, or the 1\u00b0 buttons for small steps.</li><li>True course: keep the edge on the line and slide the plotter until the red center hole is over a meridian (a north-south line with tick marks). Read the ring where that meridian crosses it. Flying to the right, use the outer ring (\u2192). Flying to the left, use the ring just inside it (\u2190). If the plotter is upside down, the arrows are reversed, so pick the number that fits your direction.</li><li>Courses near north or south: put the hole over a parallel (an east-west line) instead and read the small inner scale. Pick the number that fits your direction.</li><li>Distance: put the 0 at the left end of the NAUT scale on the first airport and read the bottom edge at the second. STAT is statute miles.</li></ol></details>';
  host.appendChild(box);box.querySelector('.cvq').textContent=qtext||'';
- var P=box.querySelector('.cvp'),S=box.querySelector('.cvs'),im=box.querySelector('img');im.src='figs/'+c.f;im.alt='Sectional chart excerpt from the FAA testing supplement';
+ var P=box.querySelector('.cvp'),S=box.querySelector('.cvs'),im=box.querySelector('img');im.src='figs/'+c.f;var MM=box.querySelector('.cvm'),mi=MM.querySelector('i');MM.querySelector('img').src='figs/'+c.f;im.alt='Sectional chart excerpt from the FAA testing supplement';
  S.style.width=c.w+'px';S.style.height=c.h+'px';
- var svg=el('svg',{width:c.w,height:c.h,viewBox:'0 0 '+c.w+' '+c.h},S),gl=el('g',{},svg),gp=el('g',{},svg);
- var ln0=el('line',{stroke:'#fff','stroke-width':6,opacity:.8},gl),ln=el('line',{stroke:'#d0021b','stroke-width':2.5},gl),pins=['A','B'].map(function(k){var g=el('g',{'data-h':k,style:'cursor:move'},gl);el('circle',{r:46,fill:'#d0021b','fill-opacity':.08,stroke:'#d0021b','stroke-width':3.5},g);el('path',{d:'M-46 0H-8M8 0H46M0 -46V-8M0 8V46',stroke:'#d0021b','stroke-width':2},g);el('circle',{r:2.5,fill:'#d0021b'},g);return g});
+ var svg=el('svg',{width:c.w,height:c.h,viewBox:'0 0 '+c.w+' '+c.h},S),gp=el('g',{},svg),gl=el('g',{},svg);
+ var ln0=el('line',{stroke:'#fff','stroke-width':6,opacity:.8,'pointer-events':'none'},gl),ln=el('line',{stroke:'#d0021b','stroke-width':2.5,'pointer-events':'none'},gl),pins=['A','B'].map(function(k){var g=el('g',{'data-h':k,style:'cursor:move'},gl);el('circle',{r:46,fill:'#d0021b','fill-opacity':.08,stroke:'#d0021b','stroke-width':3.5},g);el('path',{d:'M-46 0H-8M8 0H46M0 -46V-8M0 8V46',stroke:'#d0021b','stroke-width':2},g);el('circle',{r:2.5,fill:'#d0021b'},g);return g});
  function fitZ(){return Math.min(P.clientWidth/c.w,P.clientHeight/c.h)}
  function fit(){V.z=fitZ();V.x=(P.clientWidth-c.w*V.z)/2;V.y=(P.clientHeight-c.h*V.z)/2}
- function clamp(){var m=60;V.x=Math.min(P.clientWidth-m,Math.max(m-c.w*V.z,V.x));V.y=Math.min(P.clientHeight-m,Math.max(m-c.h*V.z,V.y))}
- function paint(){clamp();S.style.transform='translate('+V.x+'px,'+V.y+'px) scale('+V.z+')';
+ function lim(v,view,size){var m=24;return size<=view?(view-size)/2:Math.min(m,Math.max(view-size-m,v))}
+ function clamp(){V.x=lim(V.x,P.clientWidth,c.w*V.z);V.y=lim(V.y,P.clientHeight,c.h*V.z)}
+ function mini(){var W=P.clientWidth,H=P.clientHeight,k=Math.min((W<600?84:130)/c.w,(W<600?104:160)/c.h),x0=Math.max(0,-V.x/V.z),y0=Math.max(0,-V.y/V.z),x1=Math.min(c.w,(W-V.x)/V.z),y1=Math.min(c.h,(H-V.y)/V.z);MM.style.width=c.w*k+'px';MM.style.height=c.h*k+'px';mi.style.cssText='left:'+x0*k+'px;top:'+y0*k+'px;width:'+(x1-x0)*k+'px;height:'+(y1-y0)*k+'px';MM.className='cvm'+(NOMAP||(x1-x0)*(y1-y0)>.97*c.w*c.h?' off':'');return k}
+ function paint(){clamp();mini();S.style.transform='translate('+V.x+'px,'+V.y+'px) scale('+V.z+')';
   gp.style.display=V.plot?'':'none';gl.style.display=V.line?'':'none';gp.setAttribute('transform','translate('+V.px+' '+V.py+') rotate('+V.pa+')');
   [ln0,ln].forEach(function(l){l.setAttribute('x1',V.A[0]);l.setAttribute('y1',V.A[1]);l.setAttribute('x2',V.B[0]);l.setAttribute('y2',V.B[1])});
   pins[0].setAttribute('transform','translate('+V.A+')');pins[1].setAttribute('transform','translate('+V.B+')');
-  b('plot').setAttribute('aria-pressed',V.plot);b('line').setAttribute('aria-pressed',V.line);b('full').textContent=V.full?'Close':'Full screen'}
+  b('plot').setAttribute('aria-pressed',V.plot);b('line').setAttribute('aria-pressed',V.line);b('map').setAttribute('aria-pressed',!NOMAP);b('full').textContent=V.full?'Close':'Full screen'}
  function b(a){return box.querySelector('[data-a='+a+']')}
- function zoom(f,cx,cy){var z=Math.min(3,Math.max(fitZ()*.9,V.z*f));f=z/V.z;V.x=cx-(cx-V.x)*f;V.y=cy-(cy-V.y)*f;V.z=z;paint()}
+ function zoom(f,cx,cy){var z=Math.min(3,Math.max(fitZ(),V.z*f));f=z/V.z;V.x=cx-(cx-V.x)*f;V.y=cy-(cy-V.y)*f;V.z=z;paint()}
  function mid(){return [(P.clientWidth/2-V.x)/V.z,(P.clientHeight/2-V.y)/V.z]}
  drawPlotter(gp,c.s);
  box.querySelector('.cvb').onclick=function(e){var t=e.target.closest('[data-a]');if(!t)return;var a=t.getAttribute('data-a'),m;
-  if(a==='plot')V.plot=!V.plot;else if(a==='line'){V.line=!V.line;if(V.line&&!V.lset){V.lset=1;m=mid();var w=Math.min(300,P.clientWidth*.3/V.z);V.A=[m[0]-w,m[1]+w*.3];V.B=[m[0]+w,m[1]-w*.3]}}
+  if(a==='plot')V.plot=!V.plot;else if(a==='map')NOMAP=!NOMAP;else if(a==='line'){V.line=!V.line;if(V.line&&!V.lset){V.lset=1;m=mid();var w=Math.min(300,P.clientWidth*.3/V.z);V.A=[m[0]-w,m[1]+w*.3];V.B=[m[0]+w,m[1]-w*.3]}}
   else if(a==='cw')V.pa=norm(V.pa+1);else if(a==='ccw')V.pa=norm(V.pa-1);
   else if(a==='in')return zoom(1.35,P.clientWidth/2,P.clientHeight/2);else if(a==='out')return zoom(1/1.35,P.clientWidth/2,P.clientHeight/2);else if(a==='fit')fit();
   else if(a==='here'){m=mid();V.px=m[0];V.py=m[1];V.plot=true}
@@ -101,7 +104,10 @@ function mount(host,c,key,qtext){
   paint()});
  function up(e){delete pt[e.pointerId];var i=Object.keys(pt);act=i.length===1?{t:'pan',l:pt[i[0]]}:null}
  P.addEventListener('pointerup',up);P.addEventListener('pointercancel',up);
- P.addEventListener('wheel',function(e){e.preventDefault();var l=loc(e);zoom(Math.exp(-e.deltaY*.0015),l[0],l[1])},{passive:false});
+ P.addEventListener('wheel',function(e){e.preventDefault();var l=loc(e),u=e.deltaMode===1?18:e.deltaMode===2?P.clientHeight*.8:1,dx=e.deltaX*u,dy=e.deltaY*u;if(e.ctrlKey||e.metaKey)return zoom(Math.exp(-Math.max(-60,Math.min(60,dy))*.006),l[0],l[1]);if(e.shiftKey&&!dx){dx=dy;dy=0}V.x-=dx;V.y-=dy;paint()},{passive:false});
+ function jump(e){var r=MM.getBoundingClientRect(),k=mini();V.x=P.clientWidth/2-(e.clientX-r.left)/k*V.z;V.y=P.clientHeight/2-(e.clientY-r.top)/k*V.z;paint()}
+ MM.addEventListener('pointerdown',function(e){e.stopPropagation();e.preventDefault();try{MM.setPointerCapture(e.pointerId)}catch(_){ }MM.dn=1;jump(e)});MM.addEventListener('pointermove',function(e){e.stopPropagation();if(MM.dn)jump(e)});['pointerup','pointercancel'].forEach(function(n){MM.addEventListener(n,function(e){e.stopPropagation();MM.dn=0})});
+ if(window.ResizeObserver){var pw=0,ph=0;new ResizeObserver(function(){if(!P.isConnected)return;var w=P.clientWidth,h=P.clientHeight;if(pw&&(w!==pw||h!==ph)){V.x+=(w-pw)/2;V.y+=(h-ph)/2}pw=w;ph=h;paint()}).observe(P)}
  P.addEventListener('keydown',function(e){var k={ArrowLeft:[-2,0],ArrowRight:[2,0],ArrowUp:[0,-2],ArrowDown:[0,2]}[e.key];if(!k)return;V.px+=k[0];V.py+=k[1];paint();e.preventDefault();e.stopPropagation()});
  if(!V.z){fit();V.z=Math.max(V.z,.4,Math.min(.62,P.clientWidth/c.w));V.x=(P.clientWidth-c.w*V.z)/2;V.y=(P.clientHeight-c.h*V.z)/2;if(V.z*c.h<P.clientHeight)V.y=0}
  document.body.style.overflow=V.full?'hidden':'';paint();
