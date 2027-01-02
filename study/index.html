@@ -100,7 +100,8 @@ header{border-bottom:1px solid var(--line)!important}
 <p class="note">Original practice questions written as a study aid, organized by the 14 CFR 61.105 (Private) and 61.65 (Instrument) knowledge areas. They are not actual FAA test questions, and regulations and procedures change, so always verify against current FAA publications and your instructor. Your progress is saved only on this device.</p>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@azure/msal-browser@2.38.3/lib/msal-browser.min.js"></script>
-<script src="questions.js?v=20261220"></script>
+<script src="questions.js?v=20270101"></script>
+<script src="chart.js?v=20270101"></script>
 <script>
 (function(){
 'use strict';
@@ -159,6 +160,7 @@ function groupHome(){var a=document.getElementById('app');if(!a||a.querySelector
  var g=document.createElement('div');g.className='hg';var cur=null;kids.slice(i).forEach(function(k){if(k.tagName==='H2'){cur=document.createElement('section');cur.className='hs';g.appendChild(cur)}cur.appendChild(k)});
  g.querySelectorAll('.hs').forEach(function(s){if(s.querySelector('.grid')||s.querySelector('.row')&&!s.querySelector('.card'))s.classList.add('full')});a.appendChild(g)}
 function render_(){
+  window.AGChart.unlock();
   if(run&&run.screen==='q')return renderQ();
   if(run&&run.screen==='res')return renderRes();
   renderHome();
@@ -211,7 +213,7 @@ function areasHtml(cert){
     var miss=qs(cert,r.t).filter(function(q){var x=S.h[q.id];return x&&x.last==='w'});
     h+='<div class="rv"><h3>'+esc(T[cert][r.t])+' <span class="b-'+r.b+'" style="font-size:14px">'+r.s.pct+'%</span></h3><div class="mut" style="font-size:14px">Read these FAA sections:</div><ul>'+(FAA[r.t]||[]).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>';
     if(miss.length){h+='<details><summary>Questions you missed here ('+miss.length+')</summary>';
-      miss.slice(0,6).forEach(function(q){h+='<div class="mq"><div>'+esc(q.q)+(q.f?' <span class="mut">(figure question)</span>':'')+'</div><div class="ans"><b>Correct answer:</b> '+esc(q.a[0])+'</div><div class="rf">Study: '+esc(q.r)+'</div></div>'});
+      miss.slice(0,6).forEach(function(q){h+='<div class="mq"><div>'+esc(q.q)+(q.f||q.ch?' <span class="mut">(figure question)</span>':'')+'</div><div class="ans"><b>Correct answer:</b> '+esc(q.a[0])+'</div><div class="rf">Study: '+esc(q.r)+'</div></div>'});
       if(miss.length>6)h+='<div class="mut" style="font-size:14px">And '+(miss.length-6)+' more. Use Review missed questions below.</div>';
       h+='</details>'}
     h+='<div style="margin-top:10px"><button class="btn sec" data-topic="'+r.t+'" type="button">Practice this topic</button></div></div>'});
@@ -224,11 +226,12 @@ function renderHome(){
   h+='</div>';
   h+='<div class="card" style="margin-top:14px"><div class="row" style="justify-content:space-between"><div><b>'+all.length+' questions</b><div class="mut" style="font-size:14px">'+st.seen+' seen'+(st.pct!==null?' · '+st.pct+'% correct overall':'')+'</div></div></div><div class="bar'+(st.pct>=70?' g':'')+'"><i style="width:'+(st.total?Math.round(100*st.seen/st.total):0)+'%"></i></div></div>';
   h+=areasHtml(cert);
-  h+='<h2>AeroGuard Required Practice Exam</h2><div class="card"><p style="margin-top:0"><b>You must score 90% or higher on this exam 2 times.</b> Then your instructor can sign you off.</p><ul class="mut" style="margin:8px 0 12px;padding-left:20px"><li>60 questions, picked at random.</li><li>You see your answers only at the end.</li><li>Your score is sent to your instructors by itself.</li><li>Under 90% does not count. Just take it again.</li></ul><button class="btn" id="req" type="button">Take AeroGuard required practice exam</button></div>';
+  h+='<h2>AeroGuard Required Practice Exam</h2><div class="card"><p style="margin-top:0"><b>You must score 90% or higher on this exam 2 times.</b> Then your instructor can sign you off.</p><ul class="mut" style="margin:8px 0 12px;padding-left:20px"><li>60 questions, picked at random.</li>'+(cert==='PPL'?'<li>About half are hard: calculations, interpolation and multi-step problems. About 12 use a sectional chart with a plotter.</li><li>Have an E6B, a calculator and scratch paper ready.</li>':'')+'<li>You see your answers only at the end.</li><li>Your score is sent to your instructors by itself.</li><li>Under 90% does not count. Just take it again.</li></ul><button class="btn" id="req" type="button">Take AeroGuard required practice exam</button></div>';
   h+='<h2>Practice Test</h2><div class="card"><p style="margin-top:0" class="mut">A mixed test across every topic with no feedback until the end, like the real thing. A score of 70% or higher passes.</p><div class="row"><label for="mockn" class="mut">Questions</label><select id="mockn">';
   var opts=[20,40,60].filter(function(n){return n<=all.length});if(opts.indexOf(all.length)<0&&all.length<60)opts.push(all.length);
   opts.forEach(function(n,i){h+='<option value="'+n+'"'+(n===(S.mockn||40)?' selected':'')+'>'+n+'</option>'});
   h+='</select><button class="btn" id="mock" type="button">Start practice test</button></div></div>';
+  if(cert==='PPL')h+='<h2>Challenge Test</h2><div class="card"><p style="margin-top:0" class="mut">20 of the hardest questions only, with 6 on sectional charts. No feedback until the end.</p><button class="btn" id="hard" type="button">Start challenge test</button></div><h2>Sectional Charts and Plotter</h2><div class="card"><p style="margin-top:0" class="mut">Real FAA testing supplement charts. Use the on-screen plotter to measure true course and distance, with an explanation after each answer.</p><button class="btn" id="plot" type="button">Practice 10 chart questions</button></div>';
   h+='<h2>Practice by Topic</h2><div class="grid">';
   h+='<button class="tile" data-topic="" type="button"><b>All topics</b><small>Mixed, weighted toward questions you missed or haven\'t seen</small></button>';
   Object.keys(T[cert]).forEach(function(t){var l=qs(cert,t),s=stat(l);h+='<button class="tile" data-topic="'+t+'" type="button"><b>'+esc(T[cert][t])+'</b><small>'+l.length+' questions'+(s.pct!==null?' · '+s.pct+'% correct':' · not started')+'</small><div class="bar'+(s.pct>=70?' g':'')+'"><i style="width:'+(s.pct||0)+'%"></i></div></button>'});
@@ -239,11 +242,19 @@ function renderHome(){
   app.querySelectorAll('[data-topic]').forEach(function(b){b.onclick=function(){startPractice(b.getAttribute('data-topic'))}});
   var si=$('#si');if(si)si.onclick=signIn;var so=$('#so');if(so)so.onclick=signOut;
   var rq=$('#req');if(rq)rq.onclick=function(){start('exam',examPick(all,60),'AeroGuard required practice exam')};
+  var hd=$('#hard');if(hd)hd.onclick=function(){var H=all.filter(function(q){return q.d===2}),c=shuffle(H.filter(function(q){return q.ch})).slice(0,6);start('exam',shuffle(c.concat(shuffle(H.filter(function(q){return !q.ch})).slice(0,14))),'Challenge test')};
+  var pl=$('#plot');if(pl)pl.onclick=function(){start('practice',pick(all.filter(function(q){return q.ch&&q.d===2}),10),'Sectional charts and plotter')};
   var mk=$('#mock');if(mk)mk.onclick=function(){S.mockn=+$('#mockn').value;persist();start('exam',examPick(all,S.mockn),'Practice test')};
   var rv=$('#rev');if(rv)rv.onclick=function(){start('practice',shuffle(mm),'Missed questions')};
   $('#reset').onclick=function(){$('#confirm').innerHTML='<div class="fb bad" style="margin-top:12px"><b>Erase all saved progress on this device?</b><div class="row" style="margin-top:10px"><button class="btn" id="yes" type="button">Yes, erase</button><button class="btn sec" id="no" type="button">Cancel</button></div></div>';$('#yes').onclick=function(){S.h={};persist();renderHome()};$('#no').onclick=function(){$('#confirm').innerHTML=''}};
 }
-function examPick(pool,n){var cap=Math.max(1,Math.round(n*0.15));var f=shuffle(pool.filter(function(q){return q.f})),p=shuffle(pool.filter(function(q){return !q.f}));var out=p.slice(0,Math.max(0,n-Math.min(cap,f.length)));out=out.concat(f.slice(0,n-out.length));if(out.length<n)out=out.concat(p.slice(out.length-Math.min(cap,f.length)).filter(function(x){return out.indexOf(x)<0}).slice(0,n-out.length));return shuffle(out).slice(0,n)}
+function oldPick(pool,n){var cap=Math.max(1,Math.round(n*0.15));var f=shuffle(pool.filter(function(q){return q.f})),p=shuffle(pool.filter(function(q){return !q.f}));var out=p.slice(0,Math.max(0,n-Math.min(cap,f.length)));out=out.concat(f.slice(0,n-out.length));if(out.length<n)out=out.concat(p.slice(out.length-Math.min(cap,f.length)).filter(function(x){return out.indexOf(x)<0}).slice(0,n-out.length));return shuffle(out).slice(0,n)}
+// Private exams: about half hard questions (q.d===2), 20% from sectional charts, and no basic recall questions (q.e)
+function examPick(pool,n){if(!pool.some(function(q){return q.d===2}))return oldPick(pool,n);
+  var take=function(a,k){return shuffle(a).slice(0,Math.max(0,k))},nc=Math.round(n*.2),np=Math.ceil(nc*.65);
+  var out=take(pool.filter(function(q){return q.ch&&q.p}),np);out=out.concat(take(pool.filter(function(q){return q.ch&&!q.p&&q.d===2}),nc-np));
+  out=out.concat(take(pool.filter(function(q){return !q.ch&&q.d===2}),Math.round(n*.32)));
+  return shuffle(out.concat(oldPick(pool.filter(function(q){return !q.ch&&!q.e&&q.d!==2}),n-out.length)))}
 function startPractice(topic){var pool=qs(S.cert,topic);start('practice',pick(pool,Math.min(10,pool.length)),topic?T[S.cert][topic]:'All topics')}
 function start(mode,list,title){if(!list.length)return;run={mode:mode,title:title,list:list.map(function(q){return {q:q,order:shuffle([0,1,2]),ans:null}}),i:0,screen:'q',t0:Date.now()};render();window.scrollTo(0,0)}
 function record(q,ok){var h=S.h[q.id]||{n:0,c:0};h.n++;if(ok)h.c++;h.last=ok?'c':'w';S.h[q.id]=h;persist()}
@@ -251,7 +262,7 @@ function renderQ(){
   var it=run.list[run.i],q=it.q,exam=run.mode==='exam',done=it.ans!==null,L='ABC';
   var h='<div class="meta"><span>'+esc(run.title)+' · Question '+(run.i+1)+' of '+run.list.length+'</span><span class="chip">'+esc(T[q.c][q.t])+'</span></div>';
   h+='<div class="bar"><i style="width:'+Math.round(100*run.i/run.list.length)+'%"></i></div>';
-  h+='<div class="card" style="margin-top:12px"><p class="q" id="qt">'+esc(q.q)+'</p>'+(q.f?'<div class="figs">'+q.f.map(function(f){return '<a href="figs/'+f+'" target="_blank" rel="noopener"><img src="figs/'+f+'" alt="'+esc(q.q.split('.)')[0].replace('(','')+')')+'" loading="lazy"></a>'}).join('')+'<div class="mut" style="font-size:13px">Tap a figure to enlarge it.</div></div>':'')+'<div class="choices" role="group" aria-labelledby="qt">';
+  h+='<div class="card" style="margin-top:12px"><p class="q" id="qt">'+esc(q.q)+'</p>'+(q.ch?'<div id="chart"></div><div class="mut" style="font-size:13px;margin-bottom:10px"><a href="../teaching/e6b/" target="_blank" rel="noopener">Open the E6B</a> in a new tab for wind, time and fuel.</div>':q.f?'<div class="figs">'+q.f.map(function(f){return '<a href="figs/'+f+'" target="_blank" rel="noopener"><img src="figs/'+f+'" alt="'+esc(q.q.split('.)')[0].replace('(','')+')')+'" loading="lazy"></a>'}).join('')+'<div class="mut" style="font-size:13px">Tap a figure to enlarge it.</div></div>':'')+'<div class="choices" role="group" aria-labelledby="qt">';
   it.order.forEach(function(oi,pos){
     var cls='choice',dis='';
     if(exam){if(it.ans===oi)cls+=' sel'}
@@ -265,6 +276,7 @@ function renderQ(){
   var can=exam?it.ans!==null:done;
   h+='<button class="btn" id="next" type="button"'+(can?'':' disabled')+'>'+(last?'See results':'Next question')+'</button></div>';
   app.innerHTML=h;
+  if(q.ch)window.AGChart.mount($('#chart'),window.AGQ.charts[q.ch],run.t0+':'+run.i,q.q);
   app.querySelectorAll('.choice').forEach(function(b){b.onclick=function(){choose(+b.getAttribute('data-oi'))}});
   $('#quit').onclick=function(){if(exam&&run.list.some(function(x){return x.ans!==null})){finish()}else{run=null;renderHome()}};
   $('#next').onclick=next;
