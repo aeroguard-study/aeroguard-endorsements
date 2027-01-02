@@ -14,7 +14,7 @@ var css='.cv{margin:10px 0;border:1px solid var(--line);border-radius:12px;overf
 +'.cv.full{position:fixed;inset:0;z-index:200;margin:0;border:0;border-radius:0;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}.cv.full .cvp{flex:1;height:auto;min-height:0}.cv.full .cvh{display:none}.cv.full .cvq{display:block}';
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 function el(n,a,p,t){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;if(p)p.appendChild(e);return e}
-function norm(a){a=((a+90)%180+180)%180-90;return a}
+function norm(a){return ((a+180)%360+360)%360-180}
 function drawPlotter(g,s){
  g.textContent='';var R=300,H=132,sm=s/1.15078,len=25*s,i,K='#16181c',D=Math.PI/180;
  function pol(r,a){return [(r*Math.cos(a*D)).toFixed(2),(-r*Math.sin(a*D)).toFixed(2)]}
@@ -59,7 +59,7 @@ function mount(host,c,key,qtext){
  var V=MEM.v,box=document.createElement('div');box.className='cv'+(V.full?' full':'');
  box.innerHTML='<div class="cvq"></div><div class="cvb" role="toolbar" aria-label="Chart tools"><button type="button" data-a="plot">Plotter</button><button type="button" data-a="line">Course line</button><button type="button" data-a="ccw" aria-label="Rotate plotter 1 degree left">\u21ba 1\u00b0</button><button type="button" data-a="cw" aria-label="Rotate plotter 1 degree right">\u21bb 1\u00b0</button><button type="button" data-a="out" aria-label="Zoom out">\u2212</button><button type="button" data-a="in" aria-label="Zoom in">+</button><button type="button" data-a="fit">Fit</button><button type="button" data-a="here">Plotter here</button><button type="button" data-a="full"></button></div>'
  +'<div class="cvp" tabindex="0" aria-label="Sectional chart. Drag to move, pinch or scroll to zoom. Arrow keys move the plotter."><div class="cvs"><img alt="" draggable="false"></div></div>'
- +'<details class="cvh"><summary>How to use the plotter</summary><ol><li>Tap <b>Course line</b> and drag the two rings onto the airports.</li><li>Drag the plotter so its bottom edge lies along the line. Use the orange knob or the 1\u00b0 buttons to turn it.</li><li>True course: keep the edge on the line and slide the plotter until the red center hole is over a meridian (a north-south line with tick marks). Read the ring where that meridian crosses it. Flying to the right, use the outer ring (\u2192). Flying to the left, use the ring just inside it (\u2190).</li><li>Courses near north or south: put the hole over a parallel (an east-west line) instead and read the small inner scale. Pick the number that fits your direction.</li><li>Distance: put the 0 at the left end of the NAUT scale on the first airport and read the bottom edge at the second. STAT is statute miles.</li></ol></details>';
+ +'<details class="cvh"><summary>How to use the plotter</summary><ol><li>Tap <b>Course line</b> and drag the two rings onto the airports.</li><li>Drag the plotter so its bottom edge lies along the line. Use the orange knob to turn it all the way around, or the 1\u00b0 buttons for small steps.</li><li>True course: keep the edge on the line and slide the plotter until the red center hole is over a meridian (a north-south line with tick marks). Read the ring where that meridian crosses it. Flying to the right, use the outer ring (\u2192). Flying to the left, use the ring just inside it (\u2190). If the plotter is upside down, the arrows are reversed, so pick the number that fits your direction.</li><li>Courses near north or south: put the hole over a parallel (an east-west line) instead and read the small inner scale. Pick the number that fits your direction.</li><li>Distance: put the 0 at the left end of the NAUT scale on the first airport and read the bottom edge at the second. STAT is statute miles.</li></ol></details>';
  host.appendChild(box);box.querySelector('.cvq').textContent=qtext||'';
  var P=box.querySelector('.cvp'),S=box.querySelector('.cvs'),im=box.querySelector('img');im.src='figs/'+c.f;im.alt='Sectional chart excerpt from the FAA testing supplement';
  S.style.width=c.w+'px';S.style.height=c.h+'px';
@@ -85,17 +85,18 @@ function mount(host,c,key,qtext){
   else if(a==='full'){m=mid();V.full=!V.full;box.classList.toggle('full',V.full);document.body.style.overflow=V.full?'hidden':'';V.x=P.clientWidth/2-m[0]*V.z;V.y=P.clientHeight/2-m[1]*V.z}
   paint()};
  var pt={},act=null;
+ function ang(l){return Math.atan2(l[0]-V.x-V.px*V.z,V.y+V.py*V.z-l[1])*180/Math.PI}
  function loc(e){var r=P.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
  P.addEventListener('pointerdown',function(e){var l=loc(e);pt[e.pointerId]=l;try{P.setPointerCapture(e.pointerId)}catch(_){ }
   var ids=Object.keys(pt);if(ids.length===2){var p=pt[ids[0]],q=pt[ids[1]];act={t:'pinch',d:Math.hypot(p[0]-q[0],p[1]-q[1]),m:[(p[0]+q[0])/2,(p[1]+q[1])/2]};return}
   if(ids.length>2)return;
   var h=e.target.closest&&e.target.closest('[data-h]');
-  act=h?{t:h.getAttribute('data-h')}:(gp.contains(e.target)?{t:'plot'}:{t:'pan'});act.l=l;e.preventDefault();P.focus({preventScroll:true})});
+  act=h?{t:h.getAttribute('data-h')}:(gp.contains(e.target)?{t:'plot'}:{t:'pan'});act.l=l;if(act.t==='rot')act.o=ang(l)-V.pa;e.preventDefault();P.focus({preventScroll:true})});
  P.addEventListener('pointermove',function(e){if(!pt[e.pointerId]||!act)return;var l=loc(e);pt[e.pointerId]=l;
   if(act.t==='pinch'){var i=Object.keys(pt);if(i.length<2)return;var p=pt[i[0]],q=pt[i[1]],d=Math.hypot(p[0]-q[0],p[1]-q[1]),m=[(p[0]+q[0])/2,(p[1]+q[1])/2];V.x+=m[0]-act.m[0];V.y+=m[1]-act.m[1];act.m=m;var f=d/act.d;act.d=d;return zoom(f,m[0],m[1])}
   var dx=l[0]-act.l[0],dy=l[1]-act.l[1];act.l=l;
   if(act.t==='pan'){V.x+=dx;V.y+=dy}else if(act.t==='plot'){V.px+=dx/V.z;V.py+=dy/V.z}
-  else if(act.t==='rot'){var cx=V.x+V.px*V.z,cy=V.y+V.py*V.z;V.pa=Math.max(-90,Math.min(90,Math.atan2(l[0]-cx,cy-l[1])*180/Math.PI))}
+  else if(act.t==='rot')V.pa=norm(ang(l)-act.o)
   else{V[act.t][0]+=dx/V.z;V[act.t][1]+=dy/V.z}
   paint()});
  function up(e){delete pt[e.pointerId];var i=Object.keys(pt);act=i.length===1?{t:'pan',l:pt[i[0]]}:null}
