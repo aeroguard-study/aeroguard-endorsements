@@ -100,7 +100,7 @@ header{border-bottom:1px solid var(--line)!important}
 <p class="note">Original study questions written from the AeroGuard Piper Archer III Aircraft Operating Manual (AOM). The AOM and the airplane’s approved flight manual always take priority over this app, so verify anything important against the current documents and your instructor. Your progress is saved only on this device. <a href="../study/">Knowledge test practice</a></p>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@azure/msal-browser@2.38.3/lib/msal-browser.min.js"></script>
-<script src="questions.js?v=20261222"></script>
+<script src="questions.js?v=20270101"></script>
 <script>
 (function(){
 'use strict';
@@ -976,7 +976,8 @@ function renderHome(){
   h+='</div><div class="mut" style="font-size:13px;margin-top:6px">Questions that apply to both versions show for either choice. Version specific questions are labeled.</div>';
   h+='<div class="card" style="margin-top:14px"><b>'+all.length+' questions</b><div class="mut" style="font-size:14px">'+st.seen+' seen'+(st.pct!==null?' · '+st.pct+'% correct overall':'')+'</div><div class="bar'+(st.pct>=70?' g':'')+'"><i style="width:'+(st.total?Math.round(100*st.seen/st.total):0)+'%"></i></div></div>';
   h+=areasHtml();
-  h+='<h2>Full AOM Exam</h2><div class="card"><p style="margin-top:0"><b>Score '+PASS+'% or higher to pass.</b></p><ul class="mut" style="margin:8px 0 12px;padding-left:20px"><li>60 questions from every section, picked at random for '+esc(VERS[S.ver])+'.</li><li>You see your answers only at the end.</li><li>Your score is sent to your instructors by itself when you are signed in.</li></ul><button class="btn" id="req" type="button">Start the AOM exam</button></div>';
+  h+='<h2>Full AOM Exam</h2><div class="card"><p style="margin-top:0"><b>Score '+PASS+'% or higher to pass.</b></p><ul class="mut" style="margin:8px 0 12px;padding-left:20px"><li>60 questions from every section, picked at random for '+esc(VERS[S.ver])+'.</li><li>27 of the 60 are hard: loading, interpolation, descent planning and emergencies. Have a calculator ready.</li><li>You see your answers only at the end.</li><li>Your score is sent to your instructors by itself when you are signed in.</li></ul><button class="btn" id="req" type="button">Start the AOM exam</button></div>';
+  h+='<h2>Challenge Questions</h2><div class="card"><p style="margin-top:0" class="mut">15 hard scenario and calculation questions, with an explanation after each answer.</p><button class="btn" id="hard" type="button">Start challenge questions</button></div>';
   h+='<h2>Learn</h2><div class="grid">';
   Object.keys(T).forEach(function(t){var n=CARDS.filter(function(c){return c.t===t&&okV(c.v)}).length;h+='<button class="tile" data-learn="'+t+'" type="button"><b>'+esc(T[t])+'</b><small>'+n+' study cards</small></button>'});
   h+='</div>';
@@ -992,12 +993,14 @@ function renderHome(){
   app.querySelectorAll('[data-learn]').forEach(function(b){b.onclick=function(){go('learn',b.getAttribute('data-learn'))}});
   var si=$('#si');if(si)si.onclick=signIn;var so=$('#so');if(so)so.onclick=signOut;
   $('#req').onclick=function(){start('exam',examPick(all,60),'AOM exam')};
+  $('#hard').onclick=function(){start('practice',pick(qs().filter(function(q){return q.d===2}),15),'Challenge questions')};
   $('#drl').onclick=function(){go('drills')};$('#pnl').onclick=function(){go('panel')};
   var rv=$('#rev');if(rv)rv.onclick=function(){start('practice',shuffle(mm),'Missed questions')};
   $('#reset').onclick=function(){$('#confirm').innerHTML='<div class="fb bad" style="margin-top:12px"><b>Erase all saved progress on this device?</b><div class="row" style="margin-top:10px"><button class="btn" id="yes" type="button">Yes, erase</button><button class="btn sec" id="no" type="button">Cancel</button></div></div>';$('#yes').onclick=function(){S.h={};S.d={};persist();renderHome()};$('#no').onclick=function(){$('#confirm').innerHTML=''}};
 }
 // exam: sample in proportion to each section's share of the pool
-function examPick(pool,n){
+function examPick(pool,n){var H=shuffle(pool.filter(function(q){return q.d===2})).slice(0,Math.round(n*.45));return shuffle(H.concat(basePick(pool.filter(function(q){return q.d!==2}),n-H.length)))}
+function basePick(pool,n){
   n=Math.min(n,pool.length);var by={};pool.forEach(function(q){(by[q.t]=by[q.t]||[]).push(q)});
   var keys=Object.keys(by),out=[],rest=[];
   keys.forEach(function(k){var s=shuffle(by[k]),take=Math.max(1,Math.floor(n*s.length/pool.length));out=out.concat(s.slice(0,take));rest=rest.concat(s.slice(take))});

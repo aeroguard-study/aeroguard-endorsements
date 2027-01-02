@@ -70,13 +70,13 @@ main a:not(.btn):not(.back):not(.card){color:var(--or2)}
 function ri(a,b,s){s=s||1;return a+s*Math.floor(Math.random()*((b-a)/s+1))}
 function pick(a){return a[Math.floor(Math.random()*a.length)]}
 var MIN={ceil:3000,vis:5,xw:12,gust:25};
-function gen(){var good=Math.random();var rw=ri(1,36),wd=ri(0,350,10),ws=ri(3,22),g=Math.random()<.35?ws+ri(5,12):0,vis,ceil,cl=[],wx='';
+function gen(){var rw=ri(1,36),wd=((Math.round(rw+ri(-7,7))+36)%36)*10,ws=ri(3,22),g=Math.random()<.35?ws+ri(5,12):0,vis,ceil,cl=[],wx='';
  var kind=pick(['vfr','vfr','mvfr','ifr','lifr']);
  if(kind==='vfr'){vis=pick([10,10,7,6]);ceil=pick([0,0,4500,5000,8000]);}
  if(kind==='mvfr'){vis=pick([3,4,5]);ceil=pick([1500,2000,2500]);}
  if(kind==='ifr'){vis=pick([1,2,2.5]);ceil=pick([600,800,900]);}
  if(kind==='lifr'){vis=pick([.5,.75,.25]);ceil=pick([100,200,300]);}
- if(vis<=3)wx=pick(['BR','-RA','RA','FG']);if(vis<=.75)wx='FG';
+ if(vis<=3)wx=pick(['BR','-RA BR','RA BR']);if(vis<=.5)wx='FG';
  if(!ceil){cl=[['FEW',ri(40,70,10)*100]];if(Math.random()<.5)cl.push(['SCT',ri(80,120,10)*100])}
  else{if(Math.random()<.6)cl.push(['SCT',Math.max(100,ceil-ri(5,10)*100)]);cl.push([pick(['BKN','OVC']),ceil])}
  var T=ri(8,30),D=T-ri(1,12);if(vis<=3)D=T-ri(0,2);
@@ -88,8 +88,8 @@ function gen(){var good=Math.random();var rw=ri(1,36),wd=ri(0,350,10),ws=ri(3,22
  var cat=(vis<1||cg<500)?'LIFR':(vis<3||cg<1000)?'IFR':(vis<=5||cg<=3000)?'MVFR':'VFR';
  var ang=Math.abs(((wd-rw*10+540)%360)-180),xw=Math.abs((g||ws)*Math.sin(ang*R)),xs=Math.abs(ws*Math.sin(ang*R));
  return{raw:raw,rw:rw,wd:wd,ws:ws,g:g,vis:vis,cg:cg,cat:cat,xw:xs,xwg:xw,ang:ang,vrb:ws<3}}
-function go(){var r=[];if(m.cg<MIN.ceil)r.push('ceiling '+(m.cg>=99999?'':m.cg)+' ft is below your '+MIN.ceil+' ft minimum');if(m.vis<MIN.vis)r.push('visibility '+m.vis+' SM is below your '+MIN.vis+' SM minimum');if(m.xwg>MIN.xw)r.push('crosswind '+Math.round(m.xwg)+' kt (with gusts) exceeds your '+MIN.xw+' kt limit');if(m.g&&m.g>MIN.gust)r.push('gusts to '+m.g+' kt exceed '+MIN.gust+' kt');return r}
-function newW(){m=gen();step=1;n++;$('wn').textContent='Weather '+n;$('wm').textContent=m.raw;$('wr').textContent='Runway in use: '+m.rw+'. Winds are given in degrees from.';$('w1').hidden=false;$('w2').hidden=$('w3').hidden=true;$('wmsg').textContent='';$('wmsg').className='msg';$('wnx').hidden=true;$('wx').value='';
+function go(){var r=[];if(m.cg<MIN.ceil)r.push('ceiling '+(m.cg>=99999?'':m.cg)+' ft is below your '+MIN.ceil+' ft minimum');if(m.vis<MIN.vis)r.push('visibility '+m.vis+' SM is below your '+MIN.vis+' SM minimum');if(m.xwg>MIN.xw)r.push('crosswind '+m.xwg.toFixed(1)+' kt (with gusts) exceeds your '+MIN.xw+' kt limit');if(m.g&&m.g>MIN.gust)r.push('gusts to '+m.g+' kt exceed '+MIN.gust+' kt');return r}
+function newW(){m=gen();step=1;n++;$('wn').textContent='Weather '+n;$('wm').textContent=m.raw;$('wr').textContent='Runway in use: '+m.rw+'. Treat the wind and the runway as if both were magnetic.';$('w1').hidden=false;$('w2').hidden=$('w3').hidden=true;$('wmsg').textContent='';$('wmsg').className='msg';$('wnx').hidden=true;$('wx').value='';
  $('wc').innerHTML='';['VFR','MVFR','IFR','LIFR'].forEach(function(c){var b=document.createElement('button');b.type='button';b.className='btn';b.textContent=c;b.onclick=function(){var ok=c===m.cat;AGP.rec(null,'Weather',ok);if(ok)sc++;$('ws').textContent=sc+' correct';$('wmsg').className='msg '+(ok?'ok':'bad');$('wmsg').textContent=(ok?'Correct. ':'Not quite. ')+'This is '+m.cat+' (ceiling '+(m.cg>=99999?'none':m.cg+' ft')+', visibility '+m.vis+' SM).';$('w1').hidden=true;$('w2').hidden=false;$('w2q').textContent='2. What is the crosswind component for runway '+m.rw+' (sustained wind, not gusts)?'};$('wc').appendChild(b)})}
 $('wxb').onclick=function(){var v=parseFloat($('wx').value);if(isNaN(v))return;var ok=Math.abs(v-m.xw)<=1.5;AGP.rec(null,'Weather',ok);if(ok)sc++;$('ws').textContent=sc+' correct';$('wmsg').className='msg '+(ok?'ok':'bad');$('wmsg').textContent=(ok?'Correct. ':'Not quite. ')+'Angle off the runway is '+Math.round(m.ang)+'\u00b0. Crosswind = '+m.ws+' x sin('+Math.round(m.ang)+'\u00b0) = '+m.xw.toFixed(1)+' kt'+(m.vrb?' (variable winds, treat as the full speed).':'.');$('w2').hidden=true;$('w3').hidden=false;$('wmin').textContent='Your minimums: ceiling '+MIN.ceil+' ft, visibility '+MIN.vis+' SM, crosswind '+MIN.xw+' kt, gusts '+MIN.gust+' kt.'};
 function dec(g){var r=go(),ok=g===!r.length;AGP.rec(null,'Weather',ok);if(ok)sc++;$('ws').textContent=sc+' correct';$('wmsg').className='msg '+(ok?'ok':'bad');$('wmsg').textContent=(ok?'Good call. ':'Reconsider. ')+(r.length?'No-go: '+r.join('; ')+'.':'Go: every item is within your minimums.');$('w3').hidden=true;$('wnx').hidden=false}

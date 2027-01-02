@@ -118,6 +118,7 @@ body.ov header{text-align:center;max-width:900px;margin:0 auto}body.ov header h1
 </main>
 <script src="data.js"></script>
 <script src="lessons.js"></script>
+<script src="harder.js?v=20270101"></script>
 <script src="voice.js"></script>
 <script src="glossary.js"></script>
 <script src="aomx.js"></script>
@@ -278,7 +279,7 @@ function checkHtml(id,r){var D=content(id),st=chk[id]||{ans:{},done:false},h='';
   h+='<div class="q"><div class="qt"><span class="qn">'+q.n+'</span><span>'+esc(q.t)+'</span></div>';
   if(q.o)h+=q.o.map(function(o,i){var cls=st.done?(i===q.a?' good':(v===LET[i]?' bad':'')):'';return'<label class="opt'+cls+'"><input type="radio" name="q'+q.n+'" value="'+LET[i]+'"'+(v===LET[i]?' checked':'')+(st.done?' disabled':'')+'><span>'+LET[i]+'. '+esc(o)+'</span></label>'}).join('');
   else h+='<input class="num" type="text" inputmode="decimal" data-q="'+q.n+'" placeholder="Answer'+(q.k.u?' in '+esc(q.k.u):'')+'" value="'+esc(v||'')+'"'+(st.done?' disabled':'')+'>';
-  if(st.done)h+='<div class="fb '+m+'">'+(m==='c'?'Correct':'Not quite. Correct answer: '+esc(keyText(q)))+'</div>';
+  if(st.done)h+='<div class="fb '+m+'">'+(m==='c'?'Correct':'Not quite. Correct answer: '+esc(keyText(q)))+(q.w?'<div style="font-weight:400;margin-top:4px">'+esc(q.w)+'</div>':'')+'</div>';
   h+='</div>'});
  if(st.done){var n=D.check.length,c=D.check.filter(function(q){return autoMark(q,st.ans[q.n])==='c'}).length,p=Math.round(100*c/n);
   h+='<div class="res"><b>'+p+'%</b><span>'+c+' of '+n+' correct. '+(p>=C.pass?'<b style="font-size:inherit;font-family:inherit;color:var(--ok)">Passed.</b> The lesson is complete.':'You need '+C.pass+'% to pass. Review the lesson and try again.')+'</span><button type="button" class="btn" id="rt">Retake the check</button></div>'}

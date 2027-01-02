@@ -2,6 +2,11 @@
   "_help": "Newest first. Fields: t (ISO time with offset), title, text. Add a new entry at the top whenever the site changes.",
   "items": [
     {
+      "t": "2027-01-01T21:45:00-06:00",
+      "title": "Harder questions across the site",
+      "text": "The Instrument practice test now has more than 90 hard questions and its own Challenge Test, and 42 of the 60 questions on the required exam are hard. The AOM study app has 40 new scenario and calculation questions. The online course checks, flash cards, flight computer drills, radio practice, holding, airport and oral practice tools, and the landing quiz also have harder questions. There is a new Archer III loading challenge. We also corrected several Instrument answers, including currency rules and holding speeds."
+    },
+    {
       "t": "2027-01-01T19:30:00-06:00",
       "title": "Install the site as an app",
       "text": "Add AeroGuard Ground Training to your phone's home screen and open it full screen like an app. Tap Install on the home page, or Install the app at the bottom of any page, for the steps."

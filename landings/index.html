@@ -79,7 +79,7 @@ header p{margin:0 0 14px;color:var(--mut)}
 <div class="hint"><span>Already watched it?</span><a href="#quiz" id="skip">Jump to the quiz</a></div></div>
 <aside class="tw" aria-label="Video transcript"><div class="tr"><div class="th"><b>Transcript</b><span class="sp"></span><label><input type="checkbox" id="fol" checked> Follow video</label><a href="transcript.txt" target="_blank" rel="noopener">Text file</a></div><div class="tl" id="tl" tabindex="0"></div></div></aside></div>
 <p class="note">This video shows TransPac Aviation Academy's standard operating procedures for normal landings in the Piper Archer (PA28-181), filmed at Phoenix Deer Valley Airport. Its speeds, power settings and callouts come from those procedures, so check them against the AeroGuard AOM and your instructor. The transcript is machine-generated and lightly corrected.</p>
-<section id="quiz" hidden aria-live="polite"><h2>Landing Quiz</h2><div id="qb"></div></section>
+<section id="quiz" hidden aria-live="polite"><h2>Landing Quiz</h2><p style="color:var(--mut);margin:4px 0 12px;font-size:15px">These answers follow the video. Where the AOM is different, fly the AOM: for example, the AOM calls for a stable approach by 100 feet AGL.</p><div id="qb"></div></section>
 </main>
 <script>
 (function(){
@@ -347,7 +347,12 @@ var Q=[
   ],
   "a": 2,
   "e": "Rudder maintains directional control, ailerons are set for the crosswind correction, and smooth, equal brake pressure slows the airplane. The pilot flies until clear of the runway and stopped beyond the hold markings."
- }
+ },
+ {"p": "You are level at 1,000 feet AGL at the 3-mile point. To fly a 3 degree path (about 300 feet per mile), when should you start down?", "o": ["At about 3.3 miles, so start now", "At about 2 miles", "At about 5 miles, so you are already low", "Only after you see a high VASI indication"], "a": 0, "e": "1,000 ÷ 300 = 3.3 miles. At 3 miles you are about 100 feet high, so start down now."},
+ {"p": "Your groundspeed on final drops from 80 to 60 knots because of a strong headwind. What descent rate keeps the 3 degree path?", "o": ["About 400 feet per minute", "About 500 feet per minute", "About 300 feet per minute", "About 600 feet per minute"], "a": 2, "e": "Groundspeed × 5 gives the rate: 60 × 5 = 300 feet per minute. At 80 knots it was 400."},
+ {"p": "Wind is 15 knots gusting to 25. Final approach speed in calm wind is 66 knots. What do you fly?", "o": ["66 knots", "71 knots", "76 knots", "91 knots"], "a": 1, "e": "Add half of the gust factor: 25 − 15 = 10, and half is 5. 66 + 5 = 71 knots."},
+ {"p": "On short final you are on speed but low, and the aiming point moves up in the windscreen. What is the best response?", "o": ["Pull back and accept the lower speed", "Push forward to gain speed first", "Retract the flaps to reduce drag", "Add power and hold the pitch that keeps your airspeed, then go around if you are not stable"], "a": 3, "e": "Raising the nose without power loses airspeed close to the ground. Add power to get back to the path. If the approach is not stable, go around."},
+ {"p": "You flare too high and the airplane balloons at 8 knots below approach speed. Runway ahead is short. What should you do?", "o": ["Push the nose down to get back to the runway", "Go around: full power, hold a safe attitude and clean up in steps", "Cut the power and hold full back pressure", "Retract the flaps fully at once"], "a": 1, "e": "A balloon with low airspeed can turn into a stall or a hard landing. A go-around is the safe choice, and flaps come up in steps."}
 ];
 var perm=[];
 function shuf(n){var a=[],k,j,t;for(k=0;k<n;k++)a.push(k);for(k=n-1;k>0;k--){j=Math.floor(Math.random()*(k+1));t=a[k];a[k]=a[j];a[j]=t}return a}
