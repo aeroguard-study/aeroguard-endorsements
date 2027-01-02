@@ -15,32 +15,51 @@ var css='.cv{margin:10px 0;border:1px solid var(--line);border-radius:12px;overf
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 function el(n,a,p,t){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;if(p)p.appendChild(e);return e}
 function norm(a){a=((a+90)%180+180)%180-90;return a}
-function drawPlotter(g,s,unit){
- g.textContent='';var R=300,u=unit==='SM'?s/1.15078:s,n=unit==='SM'?56:50,len=n*u/2,i;
- el('path',{d:'M'+(-R)+' 0A'+R+' '+R+' 0 0 1 '+R+' 0Z',fill:'#fff','fill-opacity':.22},g);
- el('path',{d:'M'+(-R)+' 0A'+R+' '+R+' 0 0 1 '+R+' 0H'+(R-74)+'A'+(R-74)+' '+(R-74)+' 0 0 0 '+(74-R)+' 0Z',fill:'#fffdf2','fill-opacity':.66,stroke:'#111','stroke-width':1.5},g);
- el('rect',{x:-len-22,y:-46,width:2*len+44,height:46,fill:'#fffdf2','fill-opacity':.72,stroke:'#111','stroke-width':1.5},g);
- for(i=0;i<=180;i++){var a=i*Math.PI/180,c=Math.cos(a),d=-Math.sin(a),l=i%10===0?20:i%5===0?14:8;
-  el('line',{x1:R*c,y1:R*d,x2:(R-l)*c,y2:(R-l)*d,stroke:'#111','stroke-width':i%10===0?2:1},g);
-  if(i%10===0&&i>=10&&i<=170){
-   el('text',{x:(R-32)*c,y:(R-32)*d,'font-size':19,'font-weight':700,fill:'#0b3d91','text-anchor':'middle','dominant-baseline':'central',transform:'rotate('+(90-i)+' '+(R-32)*c+' '+(R-32)*d+')'},g,('00'+i).slice(-3));
-   el('text',{x:(R-56)*c,y:(R-56)*d,'font-size':17,'font-weight':700,fill:'#b3261e','text-anchor':'middle','dominant-baseline':'central',transform:'rotate('+(90-i)+' '+(R-56)*c+' '+(R-56)*d+')'},g,String(i+180))}}
- for(i=0;i<=n;i++){var x=-len+i*u,h=i%10===0?24:i%5===0?18:11;el('line',{x1:x,y1:0,x2:x,y2:-h,stroke:'#111','stroke-width':i%5===0?2:1.2},g);
-  if(i%5===0&&i!==n/2)el('text',{x:x,y:-28,'font-size':16,'font-weight':700,fill:'#111','text-anchor':'middle'},g,i)}
- el('text',{x:-len+2.5*u,y:-27,'font-size':15,'font-weight':700,fill:'#111','text-anchor':'middle'},g,unit);
- el('text',{x:112,y:-70,'font-size':20,'font-weight':700,fill:'#0b3d91','text-anchor':'middle'},g,'blue scale \u2192');
- el('text',{x:-112,y:-70,'font-size':20,'font-weight':700,fill:'#b3261e','text-anchor':'middle'},g,'\u2190 red scale');
- el('line',{x1:0,y1:-46,x2:0,y2:-R+74,stroke:'#111','stroke-width':1,'stroke-dasharray':'4 6',opacity:.45},g);
- el('circle',{cx:0,cy:0,r:11,fill:'#fff','fill-opacity':.25,stroke:'#b3261e','stroke-width':2.5},g);
- el('path',{d:'M-11 0H11M0 -11V11',stroke:'#b3261e','stroke-width':1.2},g);
- var k=el('g',{'data-h':'rot',style:'cursor:grab'},g);el('line',{x1:0,y1:-R,x2:0,y2:-R-26,stroke:'#111','stroke-width':3},k);el('circle',{cx:0,cy:-R-58,r:34,fill:'#ee9232',stroke:'#111','stroke-width':2},k);el('text',{x:0,y:-R-56,'font-size':36,'font-weight':700,'text-anchor':'middle','dominant-baseline':'central',fill:'#111'},k,'\u21bb');
+function drawPlotter(g,s){
+ g.textContent='';var R=300,H=132,sm=s/1.15078,len=25*s,i,K='#16181c',D=Math.PI/180;
+ function pol(r,a){return [(r*Math.cos(a*D)).toFixed(2),(-r*Math.sin(a*D)).toFixed(2)]}
+ function ring(r1,r2,a1,a2,o){var p=pol(r1,a1),q=pol(r1,a2),u=pol(r2,a2),v=pol(r2,a1);el('path',{d:'M'+p+'A'+r1+' '+r1+' 0 0 0 '+q+'L'+u+'A'+r2+' '+r2+' 0 0 1 '+v+'Z',fill:'#fff','fill-opacity':o},g)}
+ function arc(r,a1,a2,w){el('path',{d:'M'+pol(r,a1)+'A'+r+' '+r+' 0 0 0 '+pol(r,a2),fill:'none',stroke:K,'stroke-width':w||1},g)}
+ function rad(r1,r2,a,w,o){var p=pol(r1,a),q=pol(r2,a);el('line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:K,'stroke-width':w,opacity:o||1},g)}
+ function num(r,a,t,z){var p=pol(r,a);el('text',{x:p[0],y:p[1],'font-size':z,'font-weight':600,fill:K,'text-anchor':'middle','dominant-baseline':'central',transform:'rotate('+(90-a)+' '+p+')'},g,t)}
+ function txt(x,y,t,z,o){el('text',{x:x,y:y,'font-size':z,'font-weight':600,fill:K,'text-anchor':'middle','letter-spacing':o||0},g,t)}
+ function three(n){return ('00'+((n+360)%360||360)).slice(-3)}
+ // clear plastic body
+ el('path',{d:'M'+(-R)+' 0A'+R+' '+R+' 0 0 1 '+R+' 0Z',fill:'#eaf4fb','fill-opacity':.2},g);
+ el('rect',{x:-len-26,y:0,width:2*len+52,height:H,rx:3,fill:'#eaf4fb','fill-opacity':.24},g);
+ // main protractor: two white rings
+ ring(R,R-44,0,180,.84);ring(R-52,R-82,0,180,.84);arc(R,0,180,1.6);arc(R-44,0,180,1);arc(R-52,0,180,1);arc(R-82,0,180,1);
+ for(i=0;i<=180;i++)rad(R,R-(i%10===0?20:i%5===0?16:10),i,i%5===0?1.7:1);
+ for(i=0;i<=180;i+=10){rad(R-82,i%30===0?17:60,i,i%30===0?1.3:.9,.72);if(i>0&&i<180){num(R-32,i,three(i),16);num(R-67,i,three(i+180),15.5)}}
+ // direction arrows on each ring
+ [25,65,115,155].forEach(function(a){num(R-32,a,'\u2192',15);num(R-67,a,'\u2190',15)});
+ // inner scale for courses near north and south, read at a parallel of latitude
+ ring(206,134,50,130,.84);arc(206,50,130,1);arc(170,50,130,1);arc(134,50,130,1);
+ for(i=50;i<=130;i++){rad(170,170+(i%10===0?12:i%5===0?9:6),i,i%5===0?1.2:.7);rad(170,170-(i%10===0?12:i%5===0?9:6),i,i%5===0?1.2:.7)}
+ for(i=60;i<=120;i+=10){num(194,i,three(i+90),14);num(147,i,three(i-90),12.5)}
+ // rulers: NM from the hole on the top edge, statute and nautical on the lower white band
+ el('rect',{x:-len-26,y:0,width:2*len+52,height:34,fill:'#fff','fill-opacity':.9},g);
+ el('rect',{x:-len-26,y:62,width:2*len+52,height:70,fill:'#fff','fill-opacity':.9},g);
+ el('line',{x1:-len-26,y1:48,x2:len+26,y2:48,stroke:K,'stroke-width':1.1,'stroke-dasharray':'12 6'},g);
+ el('line',{x1:-len-26,y1:97,x2:len+26,y2:97,stroke:K,'stroke-width':.7,'stroke-dasharray':'8 5',opacity:.7},g);
+ function tick(x,y,dir,k){el('line',{x1:x,y1:y,x2:x,y2:y+dir*(k%10===0?17:k%5===0?14:9),stroke:K,'stroke-width':k%5===0?1.8:1.1},g)}
+ for(i=-25;i<=25;i++){tick(i*s,0,1,i);if(i%5===0&&i)txt(i*s,30,Math.abs(i),15)}
+ for(i=0;i<=50;i++){tick(-len+i*s,H,-1,i);if(i%5===0)txt(-len+i*s,H-19,i,16)}
+ for(i=0;i*sm<=2*len;i++){tick(-len+i*sm,62,1,i);if(i%5===0)txt(-len+i*sm,91,i,14)}
+ txt(-len+2.5*s,H-20,'NAUT',13);txt(-len+2.5*sm,91,'STAT',12);
+ txt(-len*.62,58,'SECTIONAL  1:500,000',12,1);txt(len*.62,58,'SECTIONAL  1:500,000',12,1);
+ // outline of the plastic
+ el('path',{d:'M'+(-R)+' 0A'+R+' '+R+' 0 0 1 '+R+' 0H'+(len+26)+'V'+H+'H'+(-len-26)+'V0Z',fill:'none',stroke:K,'stroke-width':1.6},g);
+ // center hole
+ el('circle',{cx:0,cy:0,r:15,fill:'#fff','fill-opacity':.55,stroke:K,'stroke-width':1},g);el('circle',{cx:0,cy:0,r:8,fill:'#fff','fill-opacity':.35,stroke:'#c8102e','stroke-width':2.4},g);el('path',{d:'M-8 0H8M0 -8V8',stroke:'#c8102e','stroke-width':1},g);
+ var k=el('g',{'data-h':'rot',style:'cursor:grab'},g);el('circle',{cx:0,cy:-R-42,r:30,fill:'#ee9232','fill-opacity':.95,stroke:K,'stroke-width':1.5},k);el('text',{x:0,y:-R-40,'font-size':32,'font-weight':700,'text-anchor':'middle','dominant-baseline':'central',fill:K},k,'\u21bb');
 }
 function mount(host,c,key,qtext){
  var fresh=MEM.key!==key;if(fresh)MEM={key:key,v:{z:0,x:0,y:0,plot:true,line:false,unit:'NM',px:c.w/2,py:c.h/2,pa:0,A:[c.w*.35,c.h*.55],B:[c.w*.65,c.h*.45],full:false}};
  var V=MEM.v,box=document.createElement('div');box.className='cv'+(V.full?' full':'');
- box.innerHTML='<div class="cvq"></div><div class="cvb" role="toolbar" aria-label="Chart tools"><button type="button" data-a="plot">Plotter</button><button type="button" data-a="line">Course line</button><button type="button" data-a="unit"></button><button type="button" data-a="ccw" aria-label="Rotate plotter 1 degree left">\u21ba 1\u00b0</button><button type="button" data-a="cw" aria-label="Rotate plotter 1 degree right">\u21bb 1\u00b0</button><button type="button" data-a="out" aria-label="Zoom out">\u2212</button><button type="button" data-a="in" aria-label="Zoom in">+</button><button type="button" data-a="fit">Fit</button><button type="button" data-a="here">Plotter here</button><button type="button" data-a="full"></button></div>'
+ box.innerHTML='<div class="cvq"></div><div class="cvb" role="toolbar" aria-label="Chart tools"><button type="button" data-a="plot">Plotter</button><button type="button" data-a="line">Course line</button><button type="button" data-a="ccw" aria-label="Rotate plotter 1 degree left">\u21ba 1\u00b0</button><button type="button" data-a="cw" aria-label="Rotate plotter 1 degree right">\u21bb 1\u00b0</button><button type="button" data-a="out" aria-label="Zoom out">\u2212</button><button type="button" data-a="in" aria-label="Zoom in">+</button><button type="button" data-a="fit">Fit</button><button type="button" data-a="here">Plotter here</button><button type="button" data-a="full"></button></div>'
  +'<div class="cvp" tabindex="0" aria-label="Sectional chart. Drag to move, pinch or scroll to zoom. Arrow keys move the plotter."><div class="cvs"><img alt="" draggable="false"></div></div>'
- +'<details class="cvh"><summary>How to use the plotter</summary><ol><li>Tap <b>Course line</b> and drag the two rings onto the airports.</li><li>Drag the plotter so its bottom edge lies on the line. Use the orange knob or the 1\u00b0 buttons to turn it.</li><li>True course: slide it along the line until the red hole is over a meridian (a north-south line with tick marks). Read the scale where that meridian crosses it. Flying right, use blue. Flying left, use red.</li><li>Distance: slide the plotter so 0 is on the first airport and read the edge at the second.</li></ol></details>';
+ +'<details class="cvh"><summary>How to use the plotter</summary><ol><li>Tap <b>Course line</b> and drag the two rings onto the airports.</li><li>Drag the plotter so its bottom edge lies along the line. Use the orange knob or the 1\u00b0 buttons to turn it.</li><li>True course: keep the edge on the line and slide the plotter until the red center hole is over a meridian (a north-south line with tick marks). Read the ring where that meridian crosses it. Flying to the right, use the outer ring (\u2192). Flying to the left, use the ring just inside it (\u2190).</li><li>Courses near north or south: put the hole over a parallel (an east-west line) instead and read the small inner scale. Pick the number that fits your direction.</li><li>Distance: put the 0 at the left end of the NAUT scale on the first airport and read the bottom edge at the second. STAT is statute miles.</li></ol></details>';
  host.appendChild(box);box.querySelector('.cvq').textContent=qtext||'';
  var P=box.querySelector('.cvp'),S=box.querySelector('.cvs'),im=box.querySelector('img');im.src='figs/'+c.f;im.alt='Sectional chart excerpt from the FAA testing supplement';
  S.style.width=c.w+'px';S.style.height=c.h+'px';
@@ -53,14 +72,14 @@ function mount(host,c,key,qtext){
   gp.style.display=V.plot?'':'none';gl.style.display=V.line?'':'none';gp.setAttribute('transform','translate('+V.px+' '+V.py+') rotate('+V.pa+')');
   [ln0,ln].forEach(function(l){l.setAttribute('x1',V.A[0]);l.setAttribute('y1',V.A[1]);l.setAttribute('x2',V.B[0]);l.setAttribute('y2',V.B[1])});
   pins[0].setAttribute('transform','translate('+V.A+')');pins[1].setAttribute('transform','translate('+V.B+')');
-  b('plot').setAttribute('aria-pressed',V.plot);b('line').setAttribute('aria-pressed',V.line);b('unit').textContent=V.unit==='NM'?'Scale: NM':'Scale: SM';b('full').textContent=V.full?'Close':'Full screen'}
+  b('plot').setAttribute('aria-pressed',V.plot);b('line').setAttribute('aria-pressed',V.line);b('full').textContent=V.full?'Close':'Full screen'}
  function b(a){return box.querySelector('[data-a='+a+']')}
  function zoom(f,cx,cy){var z=Math.min(3,Math.max(fitZ()*.9,V.z*f));f=z/V.z;V.x=cx-(cx-V.x)*f;V.y=cy-(cy-V.y)*f;V.z=z;paint()}
  function mid(){return [(P.clientWidth/2-V.x)/V.z,(P.clientHeight/2-V.y)/V.z]}
- drawPlotter(gp,c.s,V.unit);
+ drawPlotter(gp,c.s);
  box.querySelector('.cvb').onclick=function(e){var t=e.target.closest('[data-a]');if(!t)return;var a=t.getAttribute('data-a'),m;
   if(a==='plot')V.plot=!V.plot;else if(a==='line'){V.line=!V.line;if(V.line&&!V.lset){V.lset=1;m=mid();var w=Math.min(300,P.clientWidth*.3/V.z);V.A=[m[0]-w,m[1]+w*.3];V.B=[m[0]+w,m[1]-w*.3]}}
-  else if(a==='unit'){V.unit=V.unit==='NM'?'SM':'NM';drawPlotter(gp,c.s,V.unit)}else if(a==='cw')V.pa=norm(V.pa+1);else if(a==='ccw')V.pa=norm(V.pa-1);
+  else if(a==='cw')V.pa=norm(V.pa+1);else if(a==='ccw')V.pa=norm(V.pa-1);
   else if(a==='in')return zoom(1.35,P.clientWidth/2,P.clientHeight/2);else if(a==='out')return zoom(1/1.35,P.clientWidth/2,P.clientHeight/2);else if(a==='fit')fit();
   else if(a==='here'){m=mid();V.px=m[0];V.py=m[1];V.plot=true}
   else if(a==='full'){m=mid();V.full=!V.full;box.classList.toggle('full',V.full);document.body.style.overflow=V.full?'hidden':'';V.x=P.clientWidth/2-m[0]*V.z;V.y=P.clientHeight/2-m[1]*V.z}
