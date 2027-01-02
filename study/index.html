@@ -75,7 +75,8 @@ a{color:var(--or2)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) a{color:var(--or)}}:root[data-theme=dark] a{color:var(--or)}
 .sr{position:absolute;left:-9999px}
 :focus-visible{outline:3px solid var(--or);outline-offset:2px}
-.figs{margin:10px 0}.figs img{display:block;max-width:100%;height:auto;margin:8px auto;border:1px solid #cfd6de;border-radius:8px;background:#fff}</style>
+.figs{margin:10px 0}.figs img{display:block;max-width:100%;height:auto;margin:8px auto;border:1px solid #cfd6de;border-radius:8px;background:#fff}body.inrun .fpop{display:none}
+</style>
 <script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("aeroguard-aom-theme")||"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Nunito+Sans:wght@400;600;700;800&display=swap"><style id="sitebar">
 :root{--sbb:#fff;--sbf:#1d1d1f;--sbo:#e8890c}
 :root[data-theme=dark]{--sbb:#0c1522;--sbf:#fff}
@@ -101,7 +102,7 @@ header{border-bottom:1px solid var(--line)!important}
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@azure/msal-browser@2.38.3/lib/msal-browser.min.js"></script>
 <script src="questions.js?v=20270101h"></script>
-<script src="chart.js?v=20270101g"></script>
+<script src="chart.js?v=20270101h"></script>
 <script>
 (function(){
 'use strict';
@@ -155,7 +156,7 @@ async function report(r){
  catch(e){return 'NOT SENT ('+(e.message||e)+'). Tell your instructor.'}}
 var run=null; // current session
 function go(view){S.view=view;render()}
-function render(){render_();if(!(typeof run!=='undefined'&&run)&&(!S.view||S.view==='home'))groupHome()}
+function render(){render_();document.body.classList.toggle('inrun',!!(typeof run!=='undefined'&&run&&run.screen!=='res'));if(!(typeof run!=='undefined'&&run)&&(!S.view||S.view==='home'))groupHome()}
 function groupHome(){var a=document.getElementById('app');if(!a||a.querySelector('.hg'))return;var kids=[].slice.call(a.children),i=0;while(i<kids.length&&kids[i].tagName!=='H2')i++;if(i>=kids.length)return;
  var g=document.createElement('div');g.className='hg';var cur=null;kids.slice(i).forEach(function(k){if(k.tagName==='H2'){cur=document.createElement('section');cur.className='hs';g.appendChild(cur)}cur.appendChild(k)});
  g.querySelectorAll('.hs').forEach(function(s){if(s.querySelector('.grid')||s.querySelector('.row')&&!s.querySelector('.card'))s.classList.add('full')});a.appendChild(g)}
